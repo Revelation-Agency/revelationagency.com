@@ -175,7 +175,7 @@ html.rm-js .rm-hero.is-in [data-rm-intro="3"] { transition-delay: .8s; }
    Proof strip under the hero
    ========================================================================== */
 .rm-strip { background: var(--rm-ink-2); color: #fff; border-bottom: 1px solid var(--rm-line-dark); }
-.rm-strip__row { display: grid; grid-template-columns: repeat(4, 1fr); }
+.rm-stripcells { display: grid; grid-template-columns: repeat(4, 1fr); }
 .rm-strip__cell { padding: 26px 24px; border-left: 1px solid var(--rm-line-dark); display: flex; align-items: baseline; gap: 14px; }
 .rm-strip__cell:first-child { border-left: 0; padding-left: 0; }
 .rm-strip__num { font: 400 42px/1 var(--rm-display); color: #fff; }
@@ -283,7 +283,7 @@ html.rm-js .rm-tilt:hover { box-shadow: 0 30px 80px rgba(0, 0, 0, .35); }
     linear-gradient(90deg, rgba(11, 11, 12, .96) 0%, rgba(11, 11, 12, .7) 50%, rgba(11, 11, 12, .3) 100%),
     linear-gradient(0deg, rgba(11, 11, 12, 1) 0%, rgba(11, 11, 12, 0) 45%);
 }
-.rm-pagehero__title { font: 400 clamp(60px, 8.6vw, 136px)/.86 var(--rm-display); text-transform: uppercase; margin: 22px 0 22px; max-width: 14ch; color: #fff; }
+.rm-pagehero__title { font: 400 clamp(60px, 8.6vw, 136px)/.86 var(--rm-display); text-transform: uppercase; margin: 22px 0 22px; max-width: none; color: #fff; }
 .rm-pagehero__title em { font-style: normal; color: var(--rm-red); }
 .rm-pagehero__desc { max-width: 560px; color: rgba(255, 255, 255, .76); font-size: 17px; line-height: 1.65; margin: 0; }
 .rm-pagehero__meta { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 34px; padding-top: 22px; border-top: 1px solid var(--rm-line-dark); }
@@ -309,7 +309,7 @@ html.rm-js .rm-tilt:hover { box-shadow: 0 30px 80px rgba(0, 0, 0, .35); }
   .rm-scrollcue { display: none; }
   .rm-hero__chapters { width: 100%; justify-content: space-between; gap: 10px; }
   .rm-chapter { min-width: 0; flex: 1; min-height: 44px; }
-  .rm-strip__row { grid-template-columns: 1fr 1fr; }
+  .rm-stripcells { grid-template-columns: 1fr 1fr; }
   .rm-strip__cell { padding: 18px 0 18px 16px; border-top: 1px solid var(--rm-line-dark); }
   .rm-strip__cell:nth-child(odd) { border-left: 0; padding-left: 0; }
   .rm-strip__cell:nth-child(-n+2) { border-top: 0; }
