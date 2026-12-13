@@ -92,12 +92,14 @@
         slides[i].classList.add('is-on');
         if (chips[i]) { void chips[i].offsetWidth; chips[i].classList.add('is-on'); chips[i].setAttribute('aria-pressed', 'true'); }
       }
-      function play() { stop(); if (!reduce) timer = setInterval(function () { go(i + 1); }, dur); }
+      function play() { stop(); if (!reduce && !hero.classList.contains('is-held')) timer = setInterval(function () { go(i + 1); }, dur); }
       function stop() { if (timer) clearInterval(timer); timer = null; }
       chips.forEach(function (c, k) { c.addEventListener('click', function () { go(k); play(); }); });
       hero.addEventListener('mouseenter', function () { hero.classList.add('is-paused'); stop(); });
-      hero.addEventListener('mouseleave', function () { hero.classList.remove('is-paused'); play(); });
+      hero.addEventListener('mouseleave', function () { if (!hero.classList.contains('is-held')) { hero.classList.remove('is-paused'); play(); } });
       doc.addEventListener('visibilitychange', function () { doc.hidden ? stop() : play(); });
+      hero.addEventListener('rm:hold', function () { hero.classList.add('is-paused'); stop(); });
+      hero.addEventListener('rm:release', function () { hero.classList.remove('is-paused'); play(); });
       play();
     });
   }
@@ -162,7 +164,8 @@
     $$('.rm-magnetic').forEach(function (b) {
       b.addEventListener('mousemove', function (e) {
         var r = b.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2;
-        b.style.transform = 'translate(' + (x * 0.18).toFixed(1) + 'px,' + (y * 0.3).toFixed(1) + 'px)';
+        var cx = Math.max(-4, Math.min(4, x * 0.08)), cy = Math.max(-4, Math.min(4, y * 0.15));
+        b.style.transform = 'translate(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px)';
       });
       b.addEventListener('mouseleave', function () { b.style.transform = ''; });
     });
@@ -183,6 +186,39 @@
     $$('.btn--primary').forEach(function (b) { b.classList.add('rm-magnetic'); });
   }
 
+  /* ---------- Moving bands: pause button, stop offscreen ---------- */
+  function bands() {
+    $$('.rm-band').forEach(function (band) {
+      if (reduce) return;
+      var btn = doc.createElement('button');
+      btn.type = 'button'; btn.className = 'rm-pause'; btn.setAttribute('aria-label', 'Pause moving text'); btn.setAttribute('aria-pressed', 'false');
+      btn.innerHTML = '<span aria-hidden="true"></span>';
+      btn.addEventListener('click', function () {
+        var on = band.classList.toggle('is-paused');
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        btn.setAttribute('aria-label', on ? 'Play moving text' : 'Pause moving text');
+      });
+      band.removeAttribute('aria-hidden');
+      var track = band.querySelector('.rm-band__track'); if (track) track.setAttribute('aria-hidden', 'true');
+      band.appendChild(btn);
+      if ('IntersectionObserver' in win) new IntersectionObserver(function (en) { en.forEach(function (e) { band.classList.toggle('is-off', !e.isIntersecting); }); }).observe(band);
+    });
+    $$('.rm-hero').forEach(function (hero) {
+      if (reduce || !hero.querySelector('.rm-chapter')) return;
+      var btn = doc.createElement('button');
+      btn.type = 'button'; btn.className = 'rm-pause rm-pause--hero'; btn.setAttribute('aria-label', 'Pause the slideshow'); btn.setAttribute('aria-pressed', 'false');
+      btn.innerHTML = '<span aria-hidden="true"></span>';
+      btn.addEventListener('click', function () {
+        var on = !hero.classList.contains('is-held');
+        hero.classList.toggle('is-held', on);
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        btn.setAttribute('aria-label', on ? 'Play the slideshow' : 'Pause the slideshow');
+        hero.dispatchEvent(new CustomEvent(on ? 'rm:hold' : 'rm:release'));
+      });
+      hero.querySelector('.rm-hero__chapters').appendChild(btn);
+    });
+  }
+
   /* ---------- Work rail arrows ---------- */
   function rails() {
     $$('[data-rm-rail]').forEach(function (b) {
@@ -197,6 +233,7 @@
 
   function init() {
     rails();
+    bands();
     splitLines();
     autoEnhance();
     reveal();
