@@ -1069,6 +1069,11 @@ h1, h2, h3, h4, h5, h6,
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <!-- /RA-REFRESH-2026:favicons -->
 <link rel="stylesheet" href="/assets/css/ra-premium-brand-2026.css?v=20260820a">
+<!-- RA-MOTION-2027 -->
+<link rel="stylesheet" href="/assets/css/ra-motion-2027.css?v=20261212a">
+<link rel="stylesheet" href="/assets/css/ra-brand-v2.css?v=20261213a">
+<link rel="preload" href="/assets/fonts/brand-v2/orbitron.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('rm','rm-js');</script>
 </head>
 
 <body>
@@ -1174,15 +1179,14 @@ h1, h2, h3, h4, h5, h6,
 </nav>
 <!-- RA-NAV-CANONICAL-END -->
 
-<section class="pf-hero">
-  <div class="pf-hero__grid" aria-hidden="true"></div>
-  <div class="pf-hero__glow" aria-hidden="true"></div>
+<section class="rm-pagehero rm-hero-lite" aria-label="Portfolio">
+  <div class="rm-pagehero__bg" aria-hidden="true"><img src="/assets/brand/visuals/2026/identity-design-signal.webp" srcset="/assets/brand/visuals/2026/identity-design-signal-m.webp 900w, /assets/brand/visuals/2026/identity-design-signal.webp 1672w" sizes="(max-width: 760px) 300px, 100vw" alt="" width="1672" height="941" fetchpriority="high" data-rm-parallax="0.12"></div>
   <div class="container">
-    <div class="pf-hero__inner">
-      <div class="pf-hero__tagline fade-up">Portfolio</div>
-      <h1 class="pf-hero__title fade-up fade-up-d1">Proof<em>.</em></h1>
-      <p class="pf-hero__desc fade-up fade-up-d2">Premium execution across Branding, Marketing, and Sales — with AI and automation woven through. The work speaks: case studies, campaigns, and systems we've shipped for operators who refuse to stall.</p>
-    </div>
+    <span class="rm-kicker rm-reveal">Portfolio</span>
+    <h1 class="rm-pagehero__title rm-lines"><span class="rm-line"><span>Proof<span class="rm-dot">.</span></span></span></h1>
+    <p class="rm-pagehero__desc rm-reveal" style="--d:.35s">Premium execution across Branding, Marketing, and Sales — with AI and automation woven through. The work speaks: case studies, campaigns, and systems we've shipped for operators who refuse to stall.</p>
+    <div class="rm-pagehero__actions rm-reveal" style="--d:.5s"><a href="/booking" class="btn btn--primary">Start a Growth Conversation <i class="fa-solid fa-arrow-right btn-arrow"></i></a></div>
+    <div class="rm-pagehero__meta rm-reveal" style="--d:.6s"><span>23 brands</span><span>71 case studies</span><span>Branding · Marketing · Sales</span></div>
   </div>
 </section>
 
@@ -1521,6 +1525,8 @@ h1, h2, h3, h4, h5, h6,
           <a href="https://www.linkedin.com/company/reviiiagency" target="_blank" aria-label="LinkedIn" rel="noopener noreferrer"><i class="fa-brands fa-linkedin-in"></i></a>
           <a href="https://www.instagram.com/reviiiagency/" target="_blank" aria-label="Instagram" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i></a>
           <a href="https://www.facebook.com/revelationagency/" target="_blank" aria-label="Facebook" rel="noopener noreferrer"><i class="fa-brands fa-facebook"></i></a>
+          <a href="https://www.linkedin.com/company/revelationagency" target="_blank" aria-label="LinkedIn" rel="noopener noreferrer"><i class="fa-brands fa-linkedin"></i></a>
+          <a href="https://www.youtube.com/@reviiiagency" target="_blank" aria-label="YouTube" rel="noopener noreferrer"><i class="fa-brands fa-youtube"></i></a>
         </div>
         <!-- FOOTER-ADDRESS -->
         <address style="font-style:normal; margin-top:18px; font-size:12.5px; line-height:1.55; color:rgba(255,255,255,0.5); letter-spacing:0.01em;">
@@ -1807,5 +1813,8 @@ h1, h2, h3, h4, h5, h6,
 <script src="assets/js/analytics-events.js" defer></script>
 <!-- RA-REFRESH-2026:js -->
 <script src="/assets/js/ra-refresh-2026.js?v=20260817g" defer></script>
+<!-- RA-MOTION-2027:js -->
+<script src="/assets/js/vendor/lenis-1.3.min.js" defer></script>
+<script src="/assets/js/ra-motion-2027.js?v=20261212a" defer></script>
 </body>
 </html>

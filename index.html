@@ -3327,7 +3327,9 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
   "sameAs": [
     "https://www.linkedin.com/company/reviiiagency",
     "https://www.instagram.com/reviiiagency/",
-    "https://www.facebook.com/revelationagency/"
+    "https://www.facebook.com/revelationagency/",
+    "https://www.linkedin.com/company/revelationagency",
+    "https://www.youtube.com/@reviiiagency"
   ],
   "@id": "https://www.revelationagency.com/#organization",
   "image": "https://www.revelationagency.com/assets/brand/current/ra-social-card.png",
@@ -3491,6 +3493,12 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <!-- /RA-REFRESH-2026:favicons -->
 <link rel="stylesheet" href="/assets/css/ra-premium-brand-2026.css?v=20260820a">
+<!-- RA-MOTION-2027 -->
+<link rel="stylesheet" href="/assets/css/ra-motion-2027.css?v=20261212a">
+<link rel="stylesheet" href="/assets/css/ra-brand-v2.css?v=20261213a">
+<link rel="preload" href="/assets/fonts/brand-v2/orbitron.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="/assets/brand/visuals/2026/branding-signal.webp" fetchpriority="high">
+<script>document.documentElement.classList.add('rm','rm-js');</script>
 </head>
 <body>
 
@@ -3595,67 +3603,59 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
 </nav>
 
 <!-- ==================== HERO ==================== -->
-<section class="ra-hero">
-  <canvas id="hero-network" aria-hidden="true"></canvas>
-  <div class="ra-hero__glow"></div>
-  <div class="ra-hero__grid-lines"></div>
+<section class="rm-hero" aria-label="Revelation Agency">
+  <div class="rm-hero__reel" aria-hidden="true">
+    <div class="rm-hero__slide is-on"><img src="/assets/brand/visuals/2026/branding-signal.webp" srcset="/assets/brand/visuals/2026/branding-signal-m.webp 900w, /assets/brand/visuals/2026/branding-signal.webp 1672w" sizes="(max-width: 760px) 300px, 100vw" alt="" width="1672" height="941" fetchpriority="high"></div>
+    <div class="rm-hero__slide"><img src="/assets/brand/visuals/2026/marketing-signal.webp" srcset="/assets/brand/visuals/2026/marketing-signal-m.webp 900w, /assets/brand/visuals/2026/marketing-signal.webp 1672w" sizes="(max-width: 760px) 300px, 100vw" alt="" width="1672" height="941" loading="lazy"></div>
+    <div class="rm-hero__slide"><img src="/assets/brand/visuals/2026/sales-signal.webp" srcset="/assets/brand/visuals/2026/sales-signal-m.webp 900w, /assets/brand/visuals/2026/sales-signal.webp 1672w" sizes="(max-width: 760px) 300px, 100vw" alt="" width="1672" height="941" loading="lazy"></div>
+  </div>
+  <div class="rm-hero__shade" aria-hidden="true"></div>
+  <div class="rm-hero__grain" aria-hidden="true"></div>
   <div class="container">
-    <div class="ra-hero__inner">
-
-      <div class="ra-hero__content">
-        <div class="ra-hero__tagline">We help with Branding, Marketing &amp; Sales Systems</div>
-        <h1 class="ra-hero__title">
-          Build the brand.<br><em>Create demand.</em><br>Convert the opportunity.
-        </h1>
-        <p class="ra-hero__desc">
-          Revelation Agency helps you run your Branding, Marketing, and Sales as one connected growth system — operator-led, deliberately scoped, and backed by receipts.
-        </p>
-        <div class="ra-hero__actions">
-          <a href="/booking" class="btn btn--primary">Start a Growth Conversation <i class="fa-solid fa-arrow-right btn-arrow"></i></a>
-          <a href="/portfolio" class="btn btn--outline">Explore the Proof <i class="fa-solid fa-arrow-right btn-arrow"></i></a>
-        </div>
-        <div class="ra-hero__trust">
-          <div class="ra-hero__trust-label">One connected growth system.</div>
-          <div class="ra-hero__trust-items">
-            <div class="ra-hero__trust-item"><i class="fa-solid fa-compass"></i> Branding</div>
-            <div class="ra-hero__trust-item"><i class="fa-solid fa-bullseye"></i> Marketing</div>
-            <div class="ra-hero__trust-item"><i class="fa-solid fa-handshake"></i> Sales Systems</div>
-          </div>
-        </div>
+    <div class="rm-hero__content">
+      <div class="rm-kicker" data-rm-intro="1">We help with Branding, Marketing &amp; Sales Systems</div>
+      <h1 class="rm-hero__title rm-lines">
+        <span class="rm-line"><span>Build the brand.</span></span>
+        <span class="rm-line"><span><em>Create demand.</em></span></span>
+        <span class="rm-line"><span>Convert the opportunity<span class="rm-dot">.</span></span></span>
+      </h1>
+      <p class="rm-hero__desc" data-rm-intro="2">
+        Revelation Agency helps you run your Branding, Marketing, and Sales as one connected growth system — operator-led, deliberately scoped, and backed by receipts.
+      </p>
+      <div class="rm-hero__actions" data-rm-intro="3">
+        <a href="/booking" class="btn btn--primary">Start a Growth Conversation <i class="fa-solid fa-arrow-right btn-arrow"></i></a>
+        <a href="#about" class="rm-play"><span class="rm-play__ring"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg></span> Message from the founder</a>
+        <a href="/portfolio" class="rm-link">Explore the Proof <i class="fa-solid fa-arrow-right"></i></a>
       </div>
-
-      <div class="ra-hero__visual">
-        <div class="ra-orbit" role="group" aria-label="Branding, Marketing, and Sales Systems connected as one growth system">
-          <div class="ra-orbit__frame">
-            <svg class="ra-orbit__routes" viewBox="0 0 620 620" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-              <path class="ra-orbit__route ra-orbit__route--branding" d="M310 310 C310 250 310 196 310 142"></path>
-              <path class="ra-orbit__route ra-orbit__route--marketing" d="M310 310 C252 342 202 395 146 464"></path>
-              <path class="ra-orbit__route ra-orbit__route--sales" d="M310 310 C368 342 418 395 474 464"></path>
-            </svg>
-            <div class="ra-orbit__track ra-orbit__track--outer" aria-hidden="true"><i></i></div>
-            <a class="ra-orbit__node ra-orbit__node--branding" href="/services/branding">
-              <span>01 /</span>
-              <strong>Branding</strong>
-            </a>
-            <a class="ra-orbit__node ra-orbit__node--marketing" href="/services/marketing">
-              <span>02 /</span>
-              <strong>Marketing</strong>
-            </a>
-            <a class="ra-orbit__node ra-orbit__node--sales" href="/services/sales">
-              <span>03 /</span>
-              <strong>Sales Systems</strong>
-            </a>
-            <div class="ra-orbit__core">
-              <img src="/assets/brand/current/ra-mark-red.png" alt="" width="116" height="116">
-            </div>
-          </div>
-          <p class="ra-orbit__summary">Branding makes you clear. Marketing earns attention. Sales Systems turn that attention into revenue.</p>
-        </div>
+    </div>
+    <div class="rm-hero__foot" data-rm-intro="3">
+      <div class="rm-scrollcue"><i></i> Scroll to explore</div>
+      <div class="rm-hero__chapters" role="group" aria-label="Hero chapters">
+        <button type="button" class="rm-chapter is-on" aria-pressed="true"><b></b>01 Brand</button>
+        <button type="button" class="rm-chapter" aria-pressed="false"><b></b>02 Demand</button>
+        <button type="button" class="rm-chapter" aria-pressed="false"><b></b>03 Revenue</button>
       </div>
-
     </div>
   </div>
 </section>
+
+<section class="rm-strip" aria-label="At a glance">
+  <div class="container">
+    <div class="rm-stripcells">
+      <div class="rm-strip__cell rm-reveal"><span class="rm-strip__num"><span data-rm-count="3">3</span><i>.</i></span><span class="rm-strip__label">Connected systems<br>one team</span></div>
+      <div class="rm-strip__cell rm-reveal" style="--d:.08s"><span class="rm-strip__num"><span data-rm-count="13">13</span></span><span class="rm-strip__label">Services under<br>one roof</span></div>
+      <div class="rm-strip__cell rm-reveal" style="--d:.16s"><span class="rm-strip__num"><span data-rm-count="23">23</span></span><span class="rm-strip__label">Brands in<br>the portfolio</span></div>
+      <div class="rm-strip__cell rm-reveal" style="--d:.24s"><span class="rm-strip__num"><span data-rm-count="71">71</span></span><span class="rm-strip__label">Case studies<br>with receipts</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="rm-band" aria-hidden="true">
+  <div class="rm-band__track">
+    <div class="rm-band__set"><span class="rm-band__word">Branding</span><i class="rm-band__mark"></i><span class="rm-band__word rm-band__word--ghost">Websites</span><i class="rm-band__mark"></i><span class="rm-band__word">SEO &amp; AI Answers</span><i class="rm-band__mark"></i><span class="rm-band__word rm-band__word--ghost">Social</span><i class="rm-band__mark"></i><span class="rm-band__word">Ads</span><i class="rm-band__mark"></i><span class="rm-band__word rm-band__word--ghost">Outreach</span><i class="rm-band__mark"></i><span class="rm-band__word">CRM</span><i class="rm-band__mark"></i><span class="rm-band__word rm-band__word--ghost">AI Automation</span><i class="rm-band__mark"></i></div>
+    <div class="rm-band__set"><span class="rm-band__word">Branding</span><i class="rm-band__mark"></i><span class="rm-band__word rm-band__word--ghost">Websites</span><i class="rm-band__mark"></i><span class="rm-band__word">SEO &amp; AI Answers</span><i class="rm-band__mark"></i><span class="rm-band__word rm-band__word--ghost">Social</span><i class="rm-band__mark"></i><span class="rm-band__word">Ads</span><i class="rm-band__mark"></i><span class="rm-band__word rm-band__word--ghost">Outreach</span><i class="rm-band__mark"></i><span class="rm-band__word">CRM</span><i class="rm-band__mark"></i><span class="rm-band__word rm-band__word--ghost">AI Automation</span><i class="rm-band__mark"></i></div>
+  </div>
+</div>
 
 <!-- ==================== FOUNDER ==================== -->
 <section class="ra-founder" id="about">
@@ -3670,7 +3670,7 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
              tabindex="0"
              aria-label="Play Message from the Founder">
           <div class="ra-founder__video-placeholder">
-            <img src="assets/blaine.png" alt="Blaine McKenzie, Founder of Revelation Agency" class="ra-founder__video-img">
+            <img src="assets/blaine.png" alt="Blaine McKenzie, Founder of Revelation Agency" class="ra-founder__video-img" loading="lazy" decoding="async">
             <div class="ra-founder__video-overlay" aria-hidden="true"></div>
             <div class="ra-founder__video-glow" aria-hidden="true"></div>
           </div>
@@ -3777,35 +3777,43 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
 </section>
 
 <!-- ==================== SYSTEM ==================== -->
-<section class="ra-system" id="growth-machine">
+<section class="rm-sweep" id="growth-machine">
   <div class="container">
-    <div class="ra-system__header fade-up">
-      <span class="eyebrow">The System</span>
-      <h2 class="display-2">Brand. <span class="highlight">Demand.</span> Revenue.</h2>
-      <p class="body-lead" style="max-width:580px; margin: 16px auto 0;">The brand people remember, the demand you earn, and the sales system that converts it — designed to move as one.</p>
+    <div class="rm-sweep__head">
+      <span class="rm-kicker">The System</span>
+      <h2 class="rm-sweep__title rm-lines"><span class="rm-line"><span>Brand. <span style="color:var(--rm-red)">Demand.</span> Revenue<span class="rm-dot">.</span></span></span></h2>
+      <p class="rm-sweep__lead rm-reveal">The brand people remember, the demand you earn, and the sales system that converts it — designed to move as one.</p>
     </div>
-    <div class="ra-system__cols">
-      <div class="ra-system__col fade-up fade-up-d1">
-        <div class="ra-system__phase">Phase 01</div>
-        <div class="ra-system__col-icon"><i class="fa-solid fa-compass"></i></div>
-        <h3>Brand — Identity</h3>
-        <p>Websites, apps, brand identity, design, and video — the things customers see and use to understand your business.</p>
-        <a href="/services/branding" class="btn btn--outline" style="font-size:13px; padding:12px 24px;">Explore Branding <i class="fa-solid fa-arrow-right btn-arrow"></i></a>
+    <div class="rm-sweep__stage rm-reveal">
+      <div class="rm-sweep__layer is-on" id="rm-panel-1"><img src="/assets/brand/visuals/2026/identity-design-signal.webp" srcset="/assets/brand/visuals/2026/identity-design-signal-m.webp 900w, /assets/brand/visuals/2026/identity-design-signal.webp 1672w" sizes="(max-width: 760px) 300px, 100vw" alt="" width="1672" height="941" loading="lazy"></div>
+      <div class="rm-sweep__layer" id="rm-panel-2"><img src="/assets/brand/visuals/2026/discoverability-signal.webp" srcset="/assets/brand/visuals/2026/discoverability-signal-m.webp 900w, /assets/brand/visuals/2026/discoverability-signal.webp 1672w" sizes="(max-width: 760px) 300px, 100vw" alt="" width="1672" height="941" loading="lazy"></div>
+      <div class="rm-sweep__layer" id="rm-panel-3"><img src="/assets/brand/visuals/2026/sales-automation-signal.webp" srcset="/assets/brand/visuals/2026/sales-automation-signal-m.webp 900w, /assets/brand/visuals/2026/sales-automation-signal.webp 1672w" sizes="(max-width: 760px) 300px, 100vw" alt="" width="1672" height="941" loading="lazy"></div>
+      <div class="rm-sweep__edge" aria-hidden="true"></div>
+      <div class="rm-sweep__caption">
+        <div class="rm-sweep__cap is-on" role="tabpanel" aria-labelledby="rm-tab-1">
+          <div class="rm-sweep__phase">Phase 01</div>
+          <h3>Brand — Identity</h3>
+          <p>Websites, apps, brand identity, design, and video — the things customers see and use to understand your business.</p>
+          <a href="/services/branding" class="rm-link">Explore Branding <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="rm-sweep__cap" role="tabpanel" aria-labelledby="rm-tab-2">
+          <div class="rm-sweep__phase">Phase 02</div>
+          <h3>Demand — Marketing</h3>
+          <p>SEO / AI Answers, social media, digital advertising, and customer nurture — the work that helps the right people find, remember, and return to you.</p>
+          <a href="/services/marketing" class="rm-link">Explore Marketing <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="rm-sweep__cap" role="tabpanel" aria-labelledby="rm-tab-3">
+          <div class="rm-sweep__phase">Phase 03</div>
+          <h3>Revenue — Sales Systems</h3>
+          <p>Outreach, lead gen ads, CRMs / sales tools, and AI automation systems — the work that creates opportunities and helps your team move them forward.</p>
+          <a href="/services/sales" class="rm-link">Explore Sales Systems <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
       </div>
-      <div class="ra-system__col fade-up fade-up-d2">
-        <div class="ra-system__phase">Phase 02</div>
-        <div class="ra-system__col-icon"><i class="fa-solid fa-bullseye"></i></div>
-        <h3>Demand — Marketing</h3>
-        <p>SEO / AI Answers, social media, digital advertising, and customer nurture — the work that helps the right people find, remember, and return to you.</p>
-        <a href="/services/marketing" class="btn btn--outline" style="font-size:13px; padding:12px 24px;">Explore Marketing <i class="fa-solid fa-arrow-right btn-arrow"></i></a>
-      </div>
-      <div class="ra-system__col fade-up fade-up-d3">
-        <div class="ra-system__phase">Phase 03</div>
-        <div class="ra-system__col-icon"><i class="fa-solid fa-handshake"></i></div>
-        <h3>Revenue — Sales Systems</h3>
-        <p>Outreach, lead gen ads, CRMs / sales tools, and AI automation systems — the work that creates opportunities and helps your team move them forward.</p>
-        <a href="/services/sales" class="btn btn--outline" style="font-size:13px; padding:12px 24px;">Explore Sales Systems <i class="fa-solid fa-arrow-right btn-arrow"></i></a>
-      </div>
+    </div>
+    <div class="rm-tabs" role="tablist" aria-label="The three connected systems">
+      <button type="button" class="rm-tab is-on" role="tab" id="rm-tab-1" aria-selected="true" aria-controls="rm-panel-1"><small>Phase 01</small>Brand — Identity</button>
+      <button type="button" class="rm-tab" role="tab" id="rm-tab-2" aria-selected="false" aria-controls="rm-panel-2" tabindex="-1"><small>Phase 02</small>Demand — Marketing</button>
+      <button type="button" class="rm-tab" role="tab" id="rm-tab-3" aria-selected="false" aria-controls="rm-panel-3" tabindex="-1"><small>Phase 03</small>Revenue — Sales Systems</button>
     </div>
   </div>
 </section>
@@ -3861,38 +3869,30 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
 </section>
 
 <!-- ==================== WORK ==================== -->
-<section class="ra-work" id="work">
-  <div class="container--wide">
-    <div class="ra-work__header fade-up">
-      <span class="eyebrow">Selected Work</span>
-      <h2 class="display-2">Branding, Marketing, and <span class="highlight">Sales Systems</span> — proven in the work.</h2>
-      <p class="body-lead" style="max-width:580px; margin: 16px auto 0;">Real engagements. Real outcomes. Each project follows the same system: diagnose the constraint, build the asset, measure the result.</p>
-    </div>
-
-    <div class="ra-work__grid ra-work__grid--preview fade-up fade-up-d1">
-      <a class="ra-work__item ra-work__item--locked" href="/portfolio/case-studies/ivory-pools">
-        <div class="ra-work__placeholder" style="background:#1E1E1E url('/assets/img/portfolio/ivory-pools/thumbnail.png') center/cover no-repeat;"></div>
-      </a>
-      <a class="ra-work__item ra-work__item--locked" href="/portfolio/case-studies/net-metering-systems">
-        <div class="ra-work__placeholder" style="background:#1E1E1E url('/assets/img/portfolio/net-metering-systems/thumbnail.png') center/cover no-repeat;"></div>
-      </a>
-      <a class="ra-work__item ra-work__item--locked" href="/portfolio/case-studies/infinite-roofing-solutions">
-        <div class="ra-work__placeholder" style="background:#1E1E1E url('/assets/img/portfolio/infinite-roofing-solutions/thumbnail.png') center/cover no-repeat;"></div>
-      </a>
-      <a class="ra-work__item ra-work__item--locked" href="/portfolio/case-studies/the-whole-vine">
-        <div class="ra-work__placeholder" style="background:#1E1E1E url('/assets/img/portfolio/the-whole-vine/thumbnail.png') center/cover no-repeat;"></div>
-      </a>
-      <a class="ra-work__item ra-work__item--locked" href="/portfolio/case-studies/reservwise">
-        <div class="ra-work__placeholder" style="background:#1E1E1E url('/assets/img/portfolio/reservwise/thumbnail.png') center/cover no-repeat;"></div>
-      </a>
-      <a class="ra-work__item ra-work__item--locked" href="/portfolio/case-studies/risen-sun-solar-roofing">
-        <div class="ra-work__placeholder" style="background:#1E1E1E url('/assets/img/portfolio/risen-sun-solar-roofing/thumbnail.png') center/cover no-repeat;"></div>
-      </a>
+<section class="rm-work" id="work">
+  <div class="container">
+    <div class="rm-work__head">
+      <div>
+        <span class="rm-kicker">Selected Work</span>
+        <h2 class="rm-work__title rm-lines"><span class="rm-line"><span>Proven in</span></span><span class="rm-line"><span>the work<span class="rm-dot">.</span></span></span></h2>
+        <p class="rm-work__lead rm-reveal">Real engagements. Real outcomes. Each project follows the same system: diagnose the constraint, build the asset, measure the result.</p>
       </div>
-
-    <div class="ra-work__footer fade-up">
-      <a href="/portfolio" class="btn btn--outline">View full portfolio <i class="fa-solid fa-arrow-right btn-arrow"></i></a>
+      <div class="rm-work__controls">
+        <button type="button" class="rm-arrow" data-rm-rail="prev" aria-label="Previous projects"><i class="fa-solid fa-arrow-left"></i></button>
+        <button type="button" class="rm-arrow" data-rm-rail="next" aria-label="Next projects"><i class="fa-solid fa-arrow-right"></i></button>
+      </div>
     </div>
+  </div>
+  <div class="rm-rail" data-lenis-prevent-horizontal tabindex="0" aria-label="Selected projects">
+    <a class="rm-card" href="/portfolio/case-studies/ivory-pools"><div class="rm-card__img rm-wipe"><img src="/assets/img/work-rail/ivory-pools.webp" alt="Ivory Pool Services truck wrap" width="960" height="720" loading="lazy"></div><div class="rm-card__meta"><strong>Ivory Pool Services</strong><span>Branding · Website · Video</span></div></a>
+    <a class="rm-card" href="/portfolio/case-studies/net-metering-systems"><div class="rm-card__img rm-wipe" style="--d:.08s"><img src="/assets/img/work-rail/net-metering-systems.webp" alt="Net Metering Systems website" width="960" height="720" loading="lazy"></div><div class="rm-card__meta"><strong>Net Metering Systems</strong><span>Website · SEO · Marketing</span></div></a>
+    <a class="rm-card" href="/portfolio/case-studies/reservwise"><div class="rm-card__img rm-wipe" style="--d:.16s"><img src="/assets/img/work-rail/reservwise.webp" alt="ReservWise website" width="960" height="720" loading="lazy"></div><div class="rm-card__meta"><strong>ReservWise</strong><span>App · Branding · Sales Systems</span></div></a>
+    <a class="rm-card" href="/portfolio/case-studies/hope-now-for-youth"><div class="rm-card__img rm-wipe" style="--d:.24s"><img src="/assets/img/work-rail/hope-now-for-youth.webp" alt="Hope Now for Youth brochure" width="960" height="720" loading="lazy"></div><div class="rm-card__meta"><strong>Hope Now for Youth</strong><span>Branding · Video</span></div></a>
+    <a class="rm-card" href="/portfolio/case-studies/wealth-coach-360"><div class="rm-card__img rm-wipe"><img src="/assets/img/work-rail/wealth-coach-360.webp" alt="Wealth Coach 360 website" width="960" height="720" loading="lazy"></div><div class="rm-card__meta"><strong>Wealth Coach 360</strong><span>Website · App · Branding</span></div></a>
+    <a class="rm-card" href="/portfolio/case-studies/risen-sun-solar-roofing"><div class="rm-card__img rm-wipe"><img src="/assets/img/work-rail/risen-sun.webp" alt="Risen Sun Energy business card" width="960" height="720" loading="lazy"></div><div class="rm-card__meta"><strong>Risen Sun Solar &amp; Roofing</strong><span>Branding · Website</span></div></a>
+  </div>
+  <div class="container rm-work__foot">
+    <a href="/portfolio" class="btn btn--primary">View full portfolio <i class="fa-solid fa-arrow-right btn-arrow"></i></a>
   </div>
 </section>
 
@@ -4615,7 +4615,7 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
     <div class="ra-footer__inner">
       <div class="ra-footer__brand">
         <div class="ra-footer__logo">
-          <img src="/assets/brand/current/ra-mark-red.png" alt="Revelation Agency" style="height:76px;width:auto;display:block;">
+          <img src="/assets/brand/current/ra-mark-red.png" alt="Revelation Agency" style="height:76px;width:auto;display:block;" loading="lazy" decoding="async">
         </div>
         <p>We run Branding, Marketing, and Sales as one connected growth system — and make the receipts visible.</p>
         <div class="ra-footer__tagline">Branding. Marketing. Sales Systems.</div>
@@ -4623,6 +4623,8 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
           <a href="https://www.linkedin.com/company/reviiiagency" target="_blank" aria-label="LinkedIn" rel="noopener noreferrer"><i class="fa-brands fa-linkedin-in"></i></a>
           <a href="https://www.instagram.com/reviiiagency/" target="_blank" aria-label="Instagram" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i></a>
           <a href="https://www.facebook.com/revelationagency/" target="_blank" aria-label="Facebook" rel="noopener noreferrer"><i class="fa-brands fa-facebook"></i></a>
+          <a href="https://www.linkedin.com/company/revelationagency" target="_blank" aria-label="LinkedIn" rel="noopener noreferrer"><i class="fa-brands fa-linkedin"></i></a>
+          <a href="https://www.youtube.com/@reviiiagency" target="_blank" aria-label="YouTube" rel="noopener noreferrer"><i class="fa-brands fa-youtube"></i></a>
         </div>
         <!-- FOOTER-ADDRESS -->
         <address style="font-style:normal; margin-top:18px; font-size:12.5px; line-height:1.55; color:rgba(255,255,255,0.5); letter-spacing:0.01em;">
@@ -5650,5 +5652,8 @@ document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
 <script src="assets/js/analytics-events.js" defer></script>
 <!-- RA-REFRESH-2026:js -->
 <script src="/assets/js/ra-refresh-2026.js?v=20260817g" defer></script>
+<!-- RA-MOTION-2027:js -->
+<script src="/assets/js/vendor/lenis-1.3.min.js" defer></script>
+<script src="/assets/js/ra-motion-2027.js?v=20261212a" defer></script>
 </body>
 </html>

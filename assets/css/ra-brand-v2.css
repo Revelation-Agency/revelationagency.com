@@ -1,0 +1,136 @@
+/* ==========================================================================
+   Revelation Agency brand kit v2 skin (Dec 12 2026)
+   Source: house deck system (Brooke deck v5) + Revelation app colors.
+   Orbitron headlines, Inter body, charcoal #171717, red #C91C1D, paper #F6F3EE,
+   dot grid + red glow, red corner brackets, ghost numbers, curved red button.
+   Loaded last on the redesigned pages, on top of ra-motion-2027.css.
+   ========================================================================== */
+@font-face { font-family: 'RA Orbitron'; src: url('/assets/fonts/brand-v2/orbitron.woff2') format('woff2'); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: 'RA Inter'; src: url('/assets/fonts/brand-v2/inter.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+
+:root {
+  --ra-display: 'RA Orbitron', 'Orbitron', 'Arial Black', sans-serif;
+  --ra-body: 'RA Inter', 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --font-head: var(--ra-display);
+  --font-body: var(--ra-body);
+  --rm-display: var(--ra-display);
+  --ra-ink: #171717;
+  --rm-ink: #171717;
+  --rm-ink-2: #1f1f1f;
+  --rm-ink-3: #262626;
+  --charcoal: #171717;
+  --black: #171717;
+  --ra-hero-radius: 45px 0 45px 45px;
+  --btn-radius: 45px 0 45px 45px;
+  --rv2-dot: rgba(255, 255, 255, .34);
+}
+
+html body { font-family: var(--ra-body); }
+
+/* Headlines: Orbitron, heavy, capitals. Beats the old phone-only Bebas override. */
+html body :is(h1, h2, h3, h4, h5, h6, .display-1, .display-2, .display-3,
+  .ra-hero__title, .ra-hero__tagline, .ra-problem__title, .ra-founder__sig,
+  .ra-process__step-num, .ra-sprint__fw-title, .ra-sprint__stat-num, .ra-footer__tagline,
+  .ra-system__col h3, .ra-problem__card h3, .ra-work__item-title, .ra-cta__title) {
+  font-family: var(--ra-display) !important;
+  font-weight: 800;
+  letter-spacing: -.01em;
+}
+html body :is(.eyebrow, .eyebrow--white) { font-family: var(--ra-body) !important; font-weight: 700; letter-spacing: .24em; }
+html body :is(h1, h2) { font-weight: 900; line-height: 1.04; }
+html body :is(h1, h2) em { font-style: normal; color: var(--ra-red, #c91c1d); }
+
+/* Orbitron runs much wider than Bebas: rescale the big titles */
+html body .rm-hero__title { font-weight: 900; font-size: clamp(40px, 4.6vw, 76px); line-height: 1.04; letter-spacing: -.012em; margin: 24px 0 26px; }
+html body .rm-pagehero__title { font-weight: 900; font-size: clamp(36px, 4.4vw, 72px); line-height: 1.05; letter-spacing: -.012em; }
+html body .rm-sweep__title, html body .rm-work__title, html body .rm-band__word { font-family: var(--ra-display) !important; font-weight: 900; letter-spacing: -.01em; }
+html body .rm-band__word { font-size: clamp(30px, 3.6vw, 56px); }
+html body .rm-strip__num { font-family: var(--ra-display); font-weight: 900; }
+
+/* Kicker: line + label (kit style) instead of red slashes */
+.rm-kicker { font-family: var(--ra-body); font-size: 12px; line-height: 1.5; letter-spacing: .26em; color: rgba(255, 255, 255, .78); gap: 14px; }
+.rm-kicker::before { content: ''; width: 44px; height: 1px; background: currentColor; opacity: .7; letter-spacing: 0; }
+.rm-kicker--ink { color: #4b4b47; }
+
+/* Buttons: the curved red button */
+html body .btn--primary { border-radius: var(--ra-hero-radius) !important; font-family: var(--ra-display); font-weight: 800; letter-spacing: .12em; }
+html body .btn { border-radius: var(--ra-hero-radius); }
+
+/* ---------- Dot grid + red glow + corner brackets ---------- */
+.rm-hero__grain {
+  inset: 0; opacity: 1; mix-blend-mode: normal; animation: none; z-index: -1;
+  background-image: radial-gradient(circle, var(--rv2-dot) 1.2px, transparent 1.5px);
+  background-size: 32px 32px;
+  -webkit-mask-image: linear-gradient(120deg, transparent 30%, rgba(0,0,0,.28) 100%);
+          mask-image: linear-gradient(120deg, transparent 30%, rgba(0,0,0,.28) 100%);
+}
+.rm-hero__shade {
+  background:
+    radial-gradient(900px 640px at 100% 0, rgba(215, 37, 50, .2), transparent 70%),
+    linear-gradient(90deg, #171717 0%, #171717 38%, rgba(23, 23, 23, .82) 58%, rgba(23, 23, 23, .45) 100%),
+    linear-gradient(0deg, #171717 0%, rgba(23, 23, 23, 0) 40%);
+}
+/* Pictures stay quiet behind words: text never sits on a busy picture */
+.rm-hero__slide img { filter: saturate(.85) brightness(.82); }
+
+.rm-hero::after, .rm-pagehero::after {
+  content: ''; position: absolute; inset: 22px; pointer-events: none; z-index: 2;
+  --b: var(--rm-red, #c91c1d);
+  background:
+    linear-gradient(var(--b), var(--b)) top left / 26px 3px no-repeat,
+    linear-gradient(var(--b), var(--b)) top left / 3px 26px no-repeat,
+    linear-gradient(var(--b), var(--b)) top right / 26px 3px no-repeat,
+    linear-gradient(var(--b), var(--b)) top right / 3px 26px no-repeat,
+    linear-gradient(var(--b), var(--b)) bottom left / 26px 3px no-repeat,
+    linear-gradient(var(--b), var(--b)) bottom left / 3px 26px no-repeat,
+    linear-gradient(var(--b), var(--b)) bottom right / 26px 3px no-repeat,
+    linear-gradient(var(--b), var(--b)) bottom right / 3px 26px no-repeat;
+}
+.rm-hero::after { top: 96px; }
+.rm-pagehero::after { top: 96px; }
+
+.rm-pagehero::before {
+  background:
+    radial-gradient(circle, var(--rv2-dot) 1.2px, transparent 1.5px) 0 0 / 32px 32px,
+    radial-gradient(900px 640px at 100% 0, rgba(215, 37, 50, .22), transparent 70%),
+    linear-gradient(90deg, #171717 0%, rgba(23, 23, 23, .9) 50%, rgba(23, 23, 23, .55) 100%),
+    linear-gradient(0deg, #171717 0%, rgba(23, 23, 23, 0) 45%);
+}
+.rm-pagehero__bg img { opacity: .38; filter: saturate(.8); }
+.rm-pagehero { background: #171717; }
+
+/* Ghost numbers: the hero chapters and the sweep tabs read as outlined numerals */
+.rm-chapter { font-family: var(--ra-body); font-weight: 700; letter-spacing: .18em; }
+.rm-tab { font-family: var(--ra-display); font-weight: 800; letter-spacing: .08em; }
+
+/* Section backgrounds: charcoal, not black */
+.rm-sweep { background: radial-gradient(900px 640px at 100% 0, rgba(215, 37, 50, .16), transparent 70%), #171717; }
+.rm-band--dark, .rm-work { background-color: #171717; }
+
+@media (max-width: 760px) {
+  html body .rm-hero__title { font-size: clamp(28px, 8.4vw, 38px); }
+  html body .rm-pagehero__title { font-size: clamp(26px, 8vw, 36px); }
+  html body .rm-band__word { font-size: 28px; }
+  .rm-hero::after, .rm-pagehero::after { inset: 14px; top: 84px; }
+  .rm-hero__shade {
+    background:
+      radial-gradient(120% 60% at 100% 0, rgba(215, 37, 50, .22), transparent 60%),
+      linear-gradient(0deg, #171717 0%, rgba(23, 23, 23, .9) 52%, rgba(23, 23, 23, .45) 100%);
+  }
+}
+@media (max-width: 760px) { .rm-kicker { font-size: 11px; letter-spacing: .18em; } .rm-kicker::before { width: 28px; flex: none; } }
+
+/* Problem section: quiet charcoal with the kit's dot grid, not the flame shader (Astra round 3) */
+html body #problem-shader { display: none !important; }
+html body .ra-problem {
+  background:
+    radial-gradient(circle, rgba(255,255,255,.3) 1.2px, transparent 1.5px) 0 0 / 32px 32px,
+    radial-gradient(900px 640px at 100% 0, rgba(215, 37, 50, .16), transparent 70%),
+    #171717;
+}
+html body .ra-problem::after { background: linear-gradient(120deg, #171717 30%, rgba(23,23,23,.55) 100%); }
+html body .ra-problem__title { text-shadow: none; }
+html body .ra-problem__card { background: #262626; }
+
+/* Readable labels: chapter labels up from 10px (Astra round 3) */
+.rm-chapter { font-size: 12px; color: rgba(255, 255, 255, .7); }
