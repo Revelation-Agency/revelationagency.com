@@ -1,0 +1,111 @@
+/* Revelation Agency homepage upgrade, Dec 2026.
+   Keeps every live section and word; adds finish and scroll motion.
+   Brand: red #C91C1D / #ED2A31, black #0C0C0C, ink #171717, paper #F6F3EE. */
+
+:root { --rh-red: #C91C1D; --rh-ink: #171717; --rh-black: #0C0C0C; --rh-paper: #F6F3EE; }
+
+/* ---------- Hero: headline lines rise out of a mask ---------- */
+.rh-line { display: block; overflow: hidden; padding-bottom: 0.04em; margin-bottom: -0.04em; }
+.rh-line__in { display: inline-block; will-change: transform; }
+.rh-js .ra-hero__title .rh-line__in { transform: translateY(105%); }
+.rh-js .ra-hero__tagline,
+.rh-js .ra-hero__desc,
+.rh-js .ra-hero__actions,
+.rh-js .ra-hero__trust { opacity: 0; transform: translateY(18px); }
+
+/* ---------- Founder: larger portrait, framed reveal ---------- */
+@media (min-width: 1025px) {
+  .ra-founder__inner { grid-template-columns: 6fr 6fr !important; gap: 72px !important; }
+}
+.ra-founder__video-wrap--photo { box-shadow: 0 40px 90px -30px rgba(12,12,12,0.55); }
+.ra-founder__video-wrap--photo .ra-founder__video-img { will-change: transform; transform-origin: 50% 35%; }
+
+/* ---------- System pillars: lock together ---------- */
+.ra-system__cols { position: relative; }
+.rh-lock-line {
+  position: absolute; left: 0; right: 0; top: 0; height: 3px; z-index: 3;
+  background: var(--rh-red); transform: scaleX(0); transform-origin: 50% 50%;
+  border-radius: 3px; pointer-events: none;
+}
+@media (max-width: 900px) { .rh-lock-line { display: none; } }
+
+/* ---------- Work: client sites in device frames ---------- */
+.ra-work { overflow: hidden; }
+.rh-showcase { position: relative; margin-top: 56px; }
+@media (min-width: 901px) { .rh-showcase { padding: 2vh 0; } .rh-showcase__track { padding: 0 calc((100vw - min(940px, 64vw, calc((100vh - 250px) * 1.62))) / 2); } }
+.rh-showcase__track { display: flex; gap: 6vw; padding: 0 7vw; will-change: transform; }
+.rh-slide {
+  flex: 0 0 min(940px, 64vw, calc((100vh - 250px) * 1.62)); display: grid; grid-template-columns: 1fr; gap: 28px;
+  color: var(--rh-ink); text-decoration: none;
+}
+.rh-devices { position: relative; padding-right: 9%; padding-bottom: 4%; }
+.rh-laptop { position: relative; will-change: transform; }
+.rh-laptop__lid {
+  background: #111; border-radius: 18px 18px 6px 6px; padding: 2.2% 2.2% 2.6%;
+  box-shadow: 0 0 0 1px #2a2a2a inset, 0 50px 90px -40px rgba(12,12,12,0.6);
+}
+.rh-laptop__screen { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 4px; background: #1e1e1e; }
+.rh-laptop__screen img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; display: block; will-change: transform; }
+.rh-laptop__base {
+  height: clamp(10px, 1.6vw, 18px); margin: 0 -6%;
+  background: linear-gradient(180deg, #d9d6d0 0%, #b9b5ae 60%, #8f8b85 100%);
+  border-radius: 0 0 16px 16px; position: relative;
+}
+.rh-laptop__base::before {
+  content: ''; position: absolute; left: 42%; right: 42%; top: 0; height: 40%;
+  background: #a7a39c; border-radius: 0 0 8px 8px;
+}
+.rh-phone {
+  position: absolute; right: 0; bottom: 0; width: 22%; aspect-ratio: 390 / 844;
+  background: #0c0c0c; border-radius: 13% / 6%; padding: 2.2%;
+  box-shadow: 0 0 0 1px #2b2b2b inset, 0 40px 70px -24px rgba(12,12,12,0.7);
+  will-change: transform;
+}
+.rh-phone__screen { width: 100%; height: 100%; overflow: hidden; border-radius: 11% / 5%; background: #fff; }
+.rh-phone__screen img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; display: block; }
+.rh-slide__meta {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; column-gap: 20px; row-gap: 4px;
+  border-top: 1px solid rgba(23,23,23,0.14); padding-top: 18px;
+}
+.rh-slide__num { font-family: 'Inter', system-ui, sans-serif; font-size: 12px; letter-spacing: 0.14em; color: var(--rh-red); font-weight: 600; }
+.rh-slide__name { font-family: 'Bebas Neue', 'Oswald', Impact, sans-serif; font-size: clamp(28px, 3vw, 44px); line-height: 1; margin: 0; letter-spacing: 0.01em; color: var(--rh-ink); }
+.rh-slide__tags { grid-column: 2; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(23,23,23,0.6); }
+.rh-slide__link { grid-column: 3; grid-row: 1; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--rh-ink); white-space: nowrap; }
+.rh-slide__link i { color: var(--rh-red); margin-left: 6px; transition: transform .25s ease; }
+.rh-slide:hover .rh-slide__link i { transform: translateX(4px); }
+.rh-slide:focus-visible { outline: 3px solid var(--rh-red); outline-offset: 8px; border-radius: 8px; }
+.rh-showcase__progress { height: 2px; margin: 48px 7vw 0; background: rgba(23,23,23,0.12); overflow: hidden; }
+.rh-showcase__progress span { display: block; height: 100%; background: var(--rh-red); transform: scaleX(0); transform-origin: 0 50%; }
+
+/* Phones and tablets: stacked, no pin */
+@media (max-width: 900px) {
+  .rh-showcase { margin-top: 36px; }
+  .rh-showcase__track { flex-direction: column; gap: 56px; padding: 0 20px; }
+  .rh-slide { flex: none; width: 100%; gap: 18px; }
+  .rh-devices { padding-right: 12%; }
+  .rh-phone { width: 27%; }
+  .rh-slide__meta { grid-template-columns: auto 1fr; }
+  .rh-slide__link { grid-column: 1 / -1; grid-row: auto; margin-top: 6px; }
+  .rh-showcase__progress { display: none; }
+}
+
+/* ---------- Process: a red line draws through the four steps ---------- */
+.rh-process-line {
+  position: absolute; top: 28px; left: 12.5%; right: 12.5%; height: 2px; z-index: 0;
+  background: var(--rh-red); transform: scaleX(0); transform-origin: 0 50%; pointer-events: none;
+}
+.rh-js .ra-process__step:nth-child(1) .ra-process__step-num { background: var(--white, #fff); border-color: var(--grey-mid, #ddd); color: var(--charcoal, #171717); }
+.rh-js .ra-process__step.rh-on .ra-process__step-num { background: var(--rh-red); border-color: var(--rh-red); color: #fff; transform: scale(1.08); }
+.ra-process__step-num { transition: background .35s ease, border-color .35s ease, color .35s ease, transform .35s ease; }
+@media (max-width: 900px) { .rh-process-line { display: none; } }
+
+/* ---------- Proof quote: words light up as you read ---------- */
+.rh-word { opacity: 0.18; transition: none; }
+
+/* ---------- Reduced motion: everything visible, nothing moves ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .rh-js .ra-hero__title .rh-line__in,
+  .rh-js .ra-hero__tagline, .rh-js .ra-hero__desc, .rh-js .ra-hero__actions, .rh-js .ra-hero__trust { opacity: 1 !important; transform: none !important; }
+  .rh-word { opacity: 1 !important; }
+  .rh-lock-line, .rh-process-line { transform: scaleX(1) !important; }
+}
