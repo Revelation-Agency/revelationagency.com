@@ -1,0 +1,53 @@
+.ra-video-spot {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: min(88%, 880px);
+  aspect-ratio: 16 / 9;
+  margin: clamp(36px, 6vw, 88px) auto;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #171717 var(--poster) center / cover;
+}
+.ra-video-spot::before,
+.ra-video-spot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #c91c1d;
+  mix-blend-mode: color;
+}
+.ra-video-spot::after {
+  background: linear-gradient(transparent 50%, rgba(0,0,0,.88));
+  mix-blend-mode: normal;
+}
+.ra-video-spot button {
+  display: grid;
+  place-items: center;
+  width: clamp(48px, 8vw, 80px);
+  aspect-ratio: 1;
+  border: 1px solid #ffffff66;
+  border-radius: 50%;
+  background: #c91c1d;
+  box-shadow: 0 0 0 9px #ffffff12;
+  cursor: default;
+}
+.ra-video-spot button::before {
+  content: "";
+  border: 9px solid transparent;
+  border-left: 15px solid #fff;
+  margin-right: -13px;
+}
+.ra-video-spot figcaption {
+  position: absolute;
+  inset: auto 6% 8%;
+  color: #f6f3ee;
+  font-size: clamp(11px, 1.2vw, 14px);
+  font-weight: 600;
+  line-height: 1.3;
+}
+@media (max-width: 600px) {
+  .ra-video-spot { background-image: url('/assets/media/gemini/ra-bg-6.webp'); }
+}
