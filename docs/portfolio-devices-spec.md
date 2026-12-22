@@ -18,3 +18,9 @@ The approved look is `samples/portfolio-excel-signs.html` + `samples/excel.css` 
 - portfolio.html rebuilt with fresh captures, on this branch's Vercel preview.
 - Screenshots of the finished page at 1440 and 390 wide in `docs/portfolio-devices/`, plus one 390-wide and one 1280-wide mp4 (10 MB or less) scrolling the page top to bottom.
 - Report to Reviii (tenant revagency, project "Revelation Agency website") listing clients shown on devices and any skipped, then STOP.
+
+## Update, Dec 21 evening: the captures are already here
+The ten sites below were captured for you and are in `assets/img/portfolio/devices/<slug>-computer.jpg` and `-phone.jpg`. You don't need any network access, so do not try to capture anything.
+excel-sign-company, fresno-financial, highlands-energy, infinite-heating-cooling, ivory-pool-services, net-metering-systems, plan-grow-lead, risen-sun, shepherd-cleaning, whole-vine.
+Keep the current card for bill-gerard, hope-now, wealth-coach-360 and 4cs-construction: their sites were blocked, blank, offline or not our design. Captures under 1100 px tall don't scroll: hold them still on the screen.
+Look at every device at 390 and 1440 wide, moving, before you finish.
