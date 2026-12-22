@@ -225,7 +225,7 @@ img.ad-detail { aspect-ratio: 940/530; object-fit: cover; object-position: top; 
   border-radius: var(--ra-radius-md);
   color: white;
 }
-.ad-frames > div { display: grid; justify-items: center; align-content: center; gap: 22px; }
+.ad-frames > div { display: grid; grid-template-rows: 1fr auto; align-self: stretch; place-items: center; gap: 22px; }
 .ad-frames img {
   width: min(100%, 360px);
   height: auto;
@@ -248,7 +248,11 @@ img.ad-detail { aspect-ratio: 940/530; object-fit: cover; object-position: top; 
   .ad-gallery:is(.waiting, .playing) .ad-frames > div { grid-area: 1/1; }
   .ad-gallery.waiting .ad-frames > div + div { opacity: 0; }
   .ad-gallery.playing .ad-frames > div { animation: ad-fade 12s ease-in-out infinite; }
-  .ad-gallery.playing .ad-frames > div + div { animation-delay: -6s; }
-  .ad-gallery.playing.paused .ad-frames > div { animation-play-state: paused; }
+  /* Only one label is visible during the cross-fade. */
+  .ad-gallery.playing .ad-frames strong { animation: ad-caption 12s ease-in-out infinite; }
+  .ad-gallery.playing .ad-frames > div + div,
+  .ad-gallery.playing .ad-frames > div + div strong { animation-delay: -6s; }
+  .ad-gallery.playing.paused .ad-frames :is(div, strong) { animation-play-state: paused; }
 }
 @keyframes ad-fade { 0%, 41%, 100% { opacity: 1; } 50%, 91% { opacity: 0; } }
+@keyframes ad-caption { 0%, 44%, 100% { opacity: 1; } 45.5%, 95.5% { opacity: 0; } }
