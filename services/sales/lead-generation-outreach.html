@@ -93,6 +93,8 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
 .svc .btn--ghost-dark { background: #171717b3 !important; border-color: #ffffff80 !important; }
 .svc .btn--ghost-dark:hover { background: white !important; color: var(--ra-ink); }
 
+/* Keep long headlines within their columns while the display font loads. */
+.svc h1, .svc h2 { font-size-adjust: ch-width .4; overflow-wrap: anywhere; }
 .svc .svc-hero {
   min-height: 100vh;
   min-height: 100svh;

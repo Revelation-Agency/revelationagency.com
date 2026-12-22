@@ -67,7 +67,7 @@
   border-radius: .7cqw;
   box-shadow: -.4cqw .8cqw #d8d3cb, -.5cqw 1cqw #fffcf6, 0 1.4cqw 2cqw #27030266;
 }
-.out-folder .out-plan b { font: 700 7.6cqw/1 var(--ra-display); text-transform: uppercase; letter-spacing: .01em; }
+.out-folder .out-plan b { font: 700 7.4cqw/1 var(--ra-display); font-size-adjust: ch-width .4; text-transform: uppercase; letter-spacing: .01em; }
 .out-folder .out-plan::after {
   content: "";
   position: absolute;
