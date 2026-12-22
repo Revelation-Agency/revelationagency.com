@@ -135,6 +135,7 @@
 
 /* The contact cleanup is also the third picture in the walkthrough. */
 .crm-list, .crm-guide { position: relative; width: 68cqw; background: white; }
+.crm-list { overflow: visible; }
 .svc-demo .crm-list {
   position: absolute;
   top: 15cqw;
@@ -189,8 +190,8 @@
   .svc-build[data-state="ready"] .crm-list { opacity: 1; }
   .svc-build[data-state="ready"] :is(.crm-board, .crm-training, .crm-on) { opacity: 0; }
   .svc-build.is-running .crm-list { animation: crm-clean 1.36s var(--c1) both; }
-  .is-running .crm-list span:last-child { animation: crm-merge .79s var(--c1, .12s) both; }
-  .is-running .crm-list span svg:nth-child(2) { animation: walk-show .32s .6s both; }
+  .is-running :is(.svc-demo, .is-current) .crm-list span:last-child { animation: crm-merge .79s var(--c1, .12s) both; }
+  .is-running :is(.svc-demo, .is-current) .crm-list span svg:nth-child(2) { animation: walk-show .32s .6s both; }
   .svc-build.is-running .crm-board { animation: walk-show .6s var(--c2) both; }
   .svc-build.is-running .crm-lanes > div { animation: walk-show .58s calc(var(--c2) + .18s) both; }
   .svc-build.is-running .crm-lanes > div:nth-child(2) { animation-delay: calc(var(--c2) + .34s); }
