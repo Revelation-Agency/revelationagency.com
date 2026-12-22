@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>From idea to plan to done</title>
 <style>
-@font-face{font-family:'Bebas Neue';src:url(bebas.woff2) format('woff2');}
+@font-face{font-family:'Bebas Neue';src:url(/assets/motion/idea-plan-done/bebas.woff2) format('woff2');}
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--red:#C91C1D;--red2:#E3262F;--ink:#1B1B1B;--char:#2B2B2B;--paper:#FAF7F4;--line:#E7E1DB;--mute:#8A847E}
 html,body{width:100%;height:100%;overflow:hidden;background:var(--paper);font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;color:var(--ink)}
@@ -79,7 +79,7 @@ body{background:
 html,body{background:transparent!important}
 .nav,.copy{display:none!important}
 </style></head><body>
-<div class="nav"><img src="mark.png"><div class="links"><b>HOME</b><span>ABOUT</span><span>SERVICES</span><span>THE REVEAL</span><span>PORTFOLIO</span><span>CONTACT</span></div><div class="cta">START A GROWTH CONVERSATION →</div></div>
+<div class="nav"><img src="/assets/motion/idea-plan-done/mark.png"><div class="links"><b>HOME</b><span>ABOUT</span><span>SERVICES</span><span>THE REVEAL</span><span>PORTFOLIO</span><span>CONTACT</span></div><div class="cta">START A GROWTH CONVERSATION →</div></div>
 <div class="copy" id="copy">
   <div class="eyebrow">WE HELP WITH MARKETING &amp; SALES</div>
   <div class="h1" id="h1"><span id="w1">FROM IDEA</span><span id="w2">TO PLAN</span><span id="w3">TO DONE.</span></div>
@@ -149,7 +149,7 @@ const wb=[ // blocks inside website: [x,y,w,h,color]
  [10,48,96,12,'#2B2B2B'],[10,64,78,12,'#C91C1D'],[10,84,90,5,'#ddd6cf'],[10,93,70,5,'#ddd6cf'],
  [10,106,46,14,'#C91C1D'],[112,46,56,74,'linear-gradient(160deg,#3a3a3a,#C91C1D)']
 ].map(b=>{const d=el('blk','',win);set(d,{left:b[0]+'px',top:b[1]+'px',width:b[2]+'px',height:b[3]+'px',background:b[4]});return d});
-const brandMark=el('abs','<img src="mark.png" style="width:100%">');set(brandMark,{width:'44px',height:'44px',padding:'7px',background:'#fff',borderRadius:'12px',boxShadow:'0 10px 22px -8px rgba(0,0,0,.35)',border:'1px solid #eee5df'});
+const brandMark=el('abs','<img src="/assets/motion/idea-plan-done/mark.png" style="width:100%">');set(brandMark,{width:'44px',height:'44px',padding:'7px',background:'#fff',borderRadius:'12px',boxShadow:'0 10px 22px -8px rgba(0,0,0,.35)',border:'1px solid #eee5df'});
 
 const phone=el('abs phone','<div class="scr"></div>');const scr=phone.firstChild;
 const pb=[[8,10,14,14,'#C91C1D',7],[26,12,34,5,'#2B2B2B',2],[26,20,22,4,'#ddd6cf',2],[0,32,80,74,'linear-gradient(150deg,#C91C1D,#5a0c10)',0],[8,112,40,5,'#2B2B2B',2],[8,121,60,4,'#ddd6cf',2],[8,129,48,4,'#ddd6cf',2]].map(b=>{const d=el('blk','',scr);set(d,{left:b[0]+'px',top:b[1]+'px',width:b[2]+'px',height:b[3]+'px',background:b[4],borderRadius:b[5]+'px'});return d});
