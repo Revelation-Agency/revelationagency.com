@@ -1,0 +1,234 @@
+/* Customer Nurture artwork. The sample messages are deliberately unaddressed. */
+.svc-demo svg {
+  width: 1em;
+  height: 1em;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.mail-timeline, .mail-letter, .mail-tests, .mail-reply, .mail-compose, .mail-received, .mail-desktop {
+  border-radius: 2.2cqw;
+  background: white;
+  box-shadow: var(--card-shadow, 0 1.4cqw 4cqw #10020255);
+}
+.mail-timeline {
+  text-align: center;
+  padding: 2.6cqw 2cqw;
+  font-size: 3.35cqw;
+  letter-spacing: -.025em;
+}
+.mail-timeline div, .mail-series, .mail-milestones {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  justify-items: center;
+  position: relative;
+}
+.mail-timeline div { margin-top: 2cqw; font-size: .84em; }
+.mail-timeline div::before {
+  content: "";
+  position: absolute;
+  inset: .94cqw 16.66% auto;
+  height: .32cqw;
+  background: var(--ra-red);
+}
+.mail-timeline span::before {
+  content: "";
+  display: block;
+  width: 2.2cqw;
+  height: 2.2cqw;
+  margin: 0 auto 1.3cqw;
+  position: relative;
+  background: var(--ra-red);
+  border-radius: 50%;
+  box-shadow: 0 0 0 .46cqw #fff;
+}
+.mail-series { gap: 2.3cqw; }
+.mail-letter {
+  width: 100%;
+  padding: 1.5cqw;
+  font-size: 3cqw;
+  letter-spacing: -.035em;
+  text-align: left;
+  overflow: hidden;
+}
+.mail-letter svg {
+  display: block;
+  margin-bottom: 1.5cqw;
+  width: 100%;
+  height: 11.5cqw;
+  background: linear-gradient(120deg, #fce4df, #faefee);
+  color: var(--ra-red);
+  padding: 2cqw;
+  border-radius: 1.2cqw;
+  stroke-width: 1.65;
+}
+.mail-series .mail-letter:nth-child(2) svg {
+  color: white;
+  background: linear-gradient(120deg, #8e1016, var(--ra-red-bright));
+}
+.mail-series .mail-letter:nth-child(3) svg {
+  color: white;
+  background: linear-gradient(120deg, #171717, #483b3b);
+}
+.mail-letter::after, .mail-compose::after {
+  content: "";
+  display: block;
+  margin-block: 1.8cqw .8cqw;
+  height: 3cqw;
+  background: linear-gradient(#d9d7d5 0 0) top left / 95% .9cqw no-repeat,
+              linear-gradient(#d9d7d5 0 0) bottom left / 65% .9cqw no-repeat;
+}
+.mail-tests, .mail-tests span, .mail-send, .mail-reply, .mail-received, .mail-compose > div, .mail-desktop > div:first-child {
+  display: flex;
+  align-items: center;
+  gap: .55em;
+}
+.mail-tests {
+  padding: 2cqw;
+  font-size: 2.9cqw;
+  font-weight: bold;
+  gap: 3cqw;
+}
+.mail-tests span > svg:first-child { color: #5f5c5b; width: 1.35em; height: 1.35em; }
+.mail-tests span > svg:last-child, .mail-compose > div + div > svg,
+.mail-desktop > div > svg:last-child, .mail-handset > svg {
+  border-radius: 50%;
+  width: 1.45em;
+  height: 1.45em;
+  background: #d7f6e4;
+  color: #137348;
+  padding: .15em;
+  stroke-width: 3;
+}
+.mail-send {
+  border-radius: 12em;
+  padding: .7em 1.25em;
+  background: var(--ra-red);
+  color: #fff;
+  font-weight: bold;
+}
+.mail-reply {
+  padding: 2cqw 2.5cqw;
+  font-size: 3.05cqw;
+  font-weight: bold;
+  text-align: left;
+}
+.mail-reply small {
+  display: block;
+  margin-bottom: .22em;
+  color: #635d5b;
+  font-weight: 500;
+}
+.mail-reply svg:first-child {
+  width: 2.35em;
+  height: 2.35em;
+  border-radius: 50%;
+  padding: .47em;
+  background: #fbe8e6;
+  color: var(--ra-red);
+}
+.mail-reply svg:last-child { margin-left: auto; color: #625954; width: 1.4em; height: 1.4em; }
+
+/* The send sequence */
+.svc-demo .mail-timeline { position: absolute; inset: 2cqw 3cqw auto; }
+.svc-demo .mail-series { position: absolute; inset: 22.5cqw 4cqw auto; }
+.svc-demo .mail-tests { position: absolute; top: 50cqw; left: 4cqw; }
+.svc-demo .mail-send { position: absolute; left: 11cqw; top: 61.5cqw; font-size: 3.4cqw; }
+.svc-demo .mail-reply { position: absolute; top: 54.4cqw; right: 4cqw; width: 43cqw; }
+
+/* Walkthrough illustrations */
+.mail-plan .mail-timeline { width: 84cqw; font-size: 3.9cqw; margin-bottom: 15cqw; padding-block: 4cqw; }
+.mail-milestones { width: 80cqw; margin-top: 26cqw; }
+.mail-milestones svg {
+  width: 10cqw;
+  height: 10cqw;
+  padding: 2.4cqw;
+  background: var(--ra-red);
+  box-shadow: var(--card-shadow);
+  border-radius: 50%;
+  color: white;
+}
+.mail-review .mail-series { width: 86cqw; }
+.mail-review .mail-letter { font-size: 3.9cqw; padding: 1.9cqw; }
+.mail-review .mail-letter svg { height: 16cqw; padding: 3.4cqw; margin-bottom: 2.6cqw; }
+.mail-review .mail-letter::after { margin-block: 2.2cqw; }
+.mail-desktop {
+  justify-self: start;
+  margin-left: 10cqw;
+  width: 57cqw;
+  padding: 3cqw;
+  background: #eeeae7;
+  font-size: 3.4cqw;
+  font-weight: bold;
+}
+.mail-desktop > div:first-child { padding-bottom: 2.5cqw; }
+.mail-desktop > div:first-child > svg:last-child { margin-left: auto; }
+.mail-preview .mail-letter { box-shadow: none; }
+.mail-handset {
+  background: white;
+  border: .95cqw solid #151516;
+  border-radius: 4cqw;
+  box-shadow: 0 0 0 .22cqw #aaa, var(--card-shadow);
+  width: 23.5cqw;
+  padding-block: 2.6cqw;
+  font-size: 4cqw;
+  margin-top: 3.6cqw;
+  margin-left: 55cqw;
+  text-align: center;
+}
+.mail-handset .mail-letter { font-size: 2.72cqw; }
+.mail-handset > svg { margin-top: 1.6cqw; }
+.mail-compose {
+  display: flex;
+  flex-direction: column;
+  padding: 4cqw;
+  width: 69cqw;
+  font-size: 4cqw;
+  font-weight: bold;
+}
+.mail-compose > div:first-child > svg { color: var(--ra-red); }
+.mail-compose::after { margin-block: 3.8cqw; height: 4cqw; }
+.mail-compose > div + div { order: 1; font-size: 3.4cqw; }
+.mail-compose .mail-send { margin-left: auto; }
+.mail-received { font-size: 3.5cqw; font-weight: bold; margin-bottom: 22cqw; padding: 2.6cqw; }
+.mail-received svg { color: var(--ra-red); }
+.mail-answer .mail-reply { font-size: 4cqw; width: 66cqw; padding: 3.2cqw; margin-top: 14cqw; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .is-running .svc-demo .mail-timeline { animation: walk-show .45s var(--c1) both; }
+  .is-running .svc-demo .mail-timeline div, .is-running .is-current .mail-timeline div {
+    animation: build-type .7s calc(var(--c1, 0s) + .22s) ease-in-out both;
+  }
+  .is-running .svc-demo .mail-series { --start: var(--c2); }
+  .is-running :is(.svc-demo, .is-current) .mail-series .mail-letter,
+  .is-running .is-current .mail-milestones svg {
+    animation: mail-arrive .62s var(--start, .16s) var(--ease-out) both;
+  }
+  .is-running :is(.svc-demo, .is-current) .mail-series .mail-letter:nth-child(2),
+  .is-running .is-current .mail-milestones svg:nth-child(2) { animation-delay: calc(var(--start, .16s) + .24s); }
+  .is-running :is(.svc-demo, .is-current) .mail-series .mail-letter:last-child,
+  .is-running .is-current .mail-milestones svg:last-child { animation-delay: calc(var(--start, .16s) + .48s); }
+  .is-running .mail-tests { animation: walk-show .44s var(--c3) both; }
+  .is-running .mail-tests span svg:last-child { animation: walk-show .35s calc(var(--c3) + .35s) both; }
+  .is-running .mail-tests span + span svg:last-child { animation-delay: calc(var(--c3) + .58s); }
+  .is-running .is-current .mail-send {
+    animation: mail-tap .56s .45s both, walk-pulse .65s .69s;
+  }
+  .is-running .svc-demo .mail-send {
+    animation: walk-show .35s calc(var(--c4) - .32s) both,
+               mail-tap .56s var(--c4), walk-pulse .65s calc(var(--c4) + .24s);
+  }
+  .is-running .svc-demo .mail-reply { animation: mail-delivered 1s var(--c5) both; }
+  .is-running .is-current .mail-handset { animation: mail-arrive .52s .25s both; }
+  .is-running .is-current .mail-handset > svg { animation: walk-show .45s .69s both; }
+  .is-running .is-current .mail-received { animation: walk-show .42s both; }
+  .is-running .is-current .mail-reply { animation: mail-delivered .9s .4s both; }
+}
+@keyframes mail-arrive { from { opacity: 0; transform: translateY(5cqw) rotate(-4deg); } }
+@keyframes mail-tap { 45% { scale: .88; background: var(--ra-red-deep); } }
+@keyframes mail-delivered {
+  from { opacity: 0; transform: translateX(7cqw) scale(.9); }
+  56% { opacity: 1; transform: translateX(-.8cqw) scale(1.02); }
+}
