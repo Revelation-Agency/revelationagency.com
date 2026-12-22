@@ -27,7 +27,7 @@ body{background:
 .btn.s{border:1.5px solid #d8d2cc;color:var(--char);background:#fff}
 /* stage */
 #stage{position:absolute;width:640px;height:560px;transform-origin:0 0}
-.card{position:absolute;inset:0;border-radius:30px;background:#fff;box-shadow:0 2px 3px rgba(0,0,0,.05),0 30px 80px -20px rgba(60,20,20,.25);overflow:hidden}
+.card{position:absolute;inset:0;border-radius:30px;background:#fff;box-shadow:0 2px 3px rgba(0,0,0,.05),0 18px 40px -18px rgba(60,20,20,.28);overflow:hidden}
 .card:before{content:'';position:absolute;inset:0;background:
  linear-gradient(rgba(0,0,0,.04) 1px,transparent 1px) 0 0/24px 24px,
  linear-gradient(90deg,rgba(0,0,0,.04) 1px,transparent 1px) 0 0/24px 24px}
@@ -78,6 +78,8 @@ body{background:
 .dot{position:absolute;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--red2);box-shadow:0 0 10px 2px rgba(227,38,47,.55)}
 html,body{background:transparent!important}
 .nav,.copy{display:none!important}
+/* card-only: let the page behind show through, no box */
+html,body{background:transparent!important}
 </style></head><body>
 <div class="nav"><img src="/assets/motion/idea-plan-done/mark.png"><div class="links"><b>HOME</b><span>ABOUT</span><span>SERVICES</span><span>THE REVEAL</span><span>PORTFOLIO</span><span>CONTACT</span></div><div class="cta">START A GROWTH CONVERSATION →</div></div>
 <div class="copy" id="copy">
@@ -100,7 +102,7 @@ const set=(e,s)=>Object.assign(e.style,s);
 
 /* stage only: fit the card to this frame, leave room for its shadow */
 const stage=document.getElementById('stage');
-function fit(){const k=Math.min(innerWidth/688,innerHeight/608);set(stage,{left:((innerWidth-640*k)/2)+'px',top:((innerHeight-560*k)/2)+'px',transform:`scale(${k})`});}
+function fit(){const k=Math.min(innerWidth/720,innerHeight/640);set(stage,{left:((innerWidth-640*k)/2)+'px',top:((innerHeight-560*k)/2)+'px',transform:`scale(${k})`});}
 fit();addEventListener('resize',fit);
 /* ---------- stage build ---------- */
 const rail=el('abs rail','<div class="track"></div><div class="fill"></div>');
@@ -279,8 +281,8 @@ if(still){render(END);}else{
   render(0);
   let seen=false;
   new IntersectionObserver(es=>es.forEach(e=>{
-    if(e.isIntersecting&&e.intersectionRatio>=.35){if(!seen){seen=true;play();}}
+    if(e.isIntersecting&&e.intersectionRatio>=.8){if(!seen){seen=true;setTimeout(play,200);}}
     else if(!e.isIntersecting){seen=false;}
-  }),{threshold:[0,.35]}).observe(document.body);
+  }),{threshold:[0,.8]}).observe(document.body);
 }
 </script></body></html>
