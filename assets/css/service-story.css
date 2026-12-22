@@ -1,0 +1,432 @@
+/* Shared service-page story: the "What you get" build stage and the "How it goes"
+   guided walk, from the approved Websites pattern. Each service page adds its own
+   <slug>-story.css for its artwork only. Change the shared look here. */
+.svc-symbols { position: absolute; }
+.svc-build, .svc-walk {
+  width: min(90%, 1440px);
+  margin-inline: auto;
+  position: relative;
+}
+.svc-build :where(.build-bar, .build-dial, .build-call, .svc-control) svg,
+.svc-walk svg {
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.svc-control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 44px;
+  min-width: 44px;
+  font: 600 15px/1 var(--ra-body);
+  border: 1px solid;
+  border-radius: 50px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  z-index: 1;
+}
+.svc-control:hover { background: #8882; }
+.svc-control[hidden], .svc-control > * { display: none; }
+.svc-control::before {
+  content: "";
+  width: 11px;
+  height: 14px;
+  border-inline: 3px solid;
+}
+[data-state="paused"] .svc-control::before {
+  width: 0;
+  height: 0;
+  margin-left: 3px;
+  border: 8px solid transparent;
+  border-left: 12px solid;
+  border-right: none;
+}
+[data-state="complete"] .svc-control::before { display: none; }
+[data-state="complete"] .svc-control > * { display: block; }
+[data-state="complete"] .svc-control svg { width: 20px; height: 20px; }
+[data-state="paused"] *, [data-state="paused"] *::before, [data-state="paused"] *::after { animation-play-state: paused !important; }
+
+/* Build stage */
+.svc .svc-includes {
+  display: grid;
+  align-items: center;
+  min-height: 90svh;
+  padding-block: clamp(62px, 7vw, 118px);
+  overflow: clip;
+  text-align: left;
+  color: white;
+  background:
+    radial-gradient(ellipse 50% 78% at 97% 50%, #a721234f, transparent),
+    radial-gradient(ellipse 41% 44% at 69% 70%, #b0252430, transparent),
+    linear-gradient(110deg, #19191a, #101011 55%, #241516);
+}
+.svc-build {
+  display: grid;
+  grid-template-columns: 39% 58%;
+  column-gap: 3%;
+  grid-template-areas: "title stage" "lines stage";
+  grid-template-rows: auto 1fr;
+  align-items: start;
+}
+.svc-build h2 { grid-area: title; }
+.svc-build ul {
+  grid-area: lines;
+  list-style: none;
+  margin-top: clamp(20px, 2.3vw, 38px);
+  font-size: clamp(22px, 2.15vw, 34px);
+  letter-spacing: -.025em;
+  line-height: 1.19;
+}
+.svc-build li {
+  display: flex;
+  align-items: flex-start;
+  gap: .65em;
+  padding-block: .54em;
+  border-top: 1px solid #ffffff24;
+  text-wrap: balance;
+}
+.svc-build li::before {
+  content: "";
+  flex: none;
+  width: .72em;
+  height: .4em;
+  margin-top: .31em;
+  border: solid #ff4146;
+  border-width: 0 0 .11em .11em;
+  transform: rotate(-45deg);
+}
+.svc-build .svc-control {
+  grid-area: stage;
+  align-self: end;
+  justify-self: start;
+  margin: 0 0 2% 1%;
+  border-color: #fff5;
+}
+.svc-demo {
+  grid-area: stage;
+  align-self: center;
+  position: relative;
+  aspect-ratio: 100/74;
+  width: 100%;
+  container-type: inline-size;
+  isolation: isolate;
+  line-height: 1;
+  color: var(--ra-ink);
+}
+.svc-demo::before {
+  content: "";
+  position: absolute;
+  inset: -25%;
+  background: radial-gradient(#ffede931 1px, transparent 1.3px) 0 0 / 2.7cqw 2.7cqw;
+  mask-image: radial-gradient(ellipse, black 15%, transparent 71%);
+  z-index: -1;
+}
+
+@media (max-width: 900px) {
+  .svc .svc-includes { padding-block: clamp(42px, 8vw, 66px); min-height: auto; }
+  .svc-build {
+    width: min(100% - 44px, 560px);
+    grid-template-areas: "title" "stage" "lines";
+    grid-template-columns: 100%;
+    row-gap: 20px;
+  }
+  .svc-build ul { margin-top: 0; font-size: clamp(18px, 5vw, 23px); }
+  .svc-build li { padding-block: .55em; }
+  .svc-build .svc-control { grid-area: title; justify-self: end; margin: 0; align-self: center; }
+  .svc-build h2 { padding-right: 52px; }
+  .svc-demo { width: 104%; margin-inline: -2%; }
+}
+
+
+/* Five cue times drive both the checks and each page's artwork. Pages may
+   override --c1..--c5 on their own .svc-build. */
+.svc-build { --c1: 0s; --c2: 1.08s; --c3: 2.65s; --c4: 3.8s; --c5: 5s; }
+.svc-build li:first-child { --cue: var(--c1); }
+.svc-build li:nth-child(2) { --cue: var(--c2); }
+.svc-build li:nth-child(3) { --cue: var(--c3); }
+.svc-build li:nth-child(4) { --cue: var(--c4); }
+.svc-build li:last-child { --cue: var(--c5); }
+@media (prefers-reduced-motion: no-preference) {
+  .svc-build[data-state="ready"] li { color: #a3a1a2; }
+  .svc-build[data-state="ready"] li::before { visibility: hidden; }
+  .svc-build.is-running li { animation: build-light .44s var(--cue) both; }
+  .svc-build.is-running li::before { animation: build-tick .42s var(--cue) var(--ease-out) both; }
+}
+@keyframes build-light { from { color: #a3a1a2; } }
+@keyframes build-tick { from { opacity: 0; transform: translateY(.25em) rotate(-45deg) scale(.35); } }
+@keyframes build-line { from { stroke-dashoffset: 1; } }
+@keyframes build-type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes build-done { from { opacity: .999; } to { opacity: 1; } }
+@keyframes walk-show { from { opacity: 0; transform: translateY(1.6cqw) scale(.93); } }
+@keyframes walk-pulse { from { box-shadow: 0 0 0 0 #ed2a3199; } to { box-shadow: 0 0 0 2cqw #ed2a3100; } }
+
+/* Walkthrough. Each picture lives with its step in reading order. On wide
+   screens the six pictures share the last row and cross-fade in place. */
+.svc .svc-process {
+  padding-block: clamp(54px, 5vw, 82px);
+  background: var(--ra-paper);
+  color: var(--ra-ink);
+}
+.svc-walk {
+  --step-time: 1.6s;
+  --panel: min(100%, 960px, max(700px, 95svh));
+  --dot: 38px;
+  --track: #d4cfca;
+  max-width: 1360px;
+}
+.walk-heading {
+  position: relative;
+  margin-bottom: clamp(32px, 3vw, 52px);
+}
+.svc-walk .svc-control {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  border-color: #17171740;
+}
+.svc-walk[data-state="complete"] .svc-control {
+  color: #ae1519;
+  padding-inline: 10px;
+  border-color: transparent;
+}
+.svc-walk ol {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px;
+  counter-reset: step;
+}
+.svc-walk li { counter-increment: step; min-width: 0; }
+.walk-step {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0;
+  margin-bottom: 18px;
+  color: inherit;
+  background: none;
+  border: none;
+  text-align: left;
+  font: 600 clamp(16px, 1.25vw, 20px)/1.28 var(--ra-body);
+  letter-spacing: -.02em;
+  text-wrap: balance;
+  opacity: 1;
+}
+.walk-step:enabled { cursor: pointer; }
+.walk-step:enabled:hover { color: var(--ra-red); }
+.walk-step::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: var(--dot);
+  height: var(--dot);
+  flex: none;
+  border-radius: 50%;
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--ra-red);
+  position: relative;
+  z-index: 1;
+}
+.svc-walk[data-state] li:not(.is-past) .walk-step::before {
+  background: var(--ra-paper);
+  color: #5a5654;
+  box-shadow: inset 0 0 0 2px var(--track);
+}
+.svc-walk[data-state] li.is-current .walk-step::before {
+  background: white;
+  color: var(--ra-red);
+  transform: scale(1.22);
+  box-shadow: inset 0 0 0 2px var(--ra-red), 0 0 0 5px #c91c1d11, 0 4px 12px #581a181f;
+}
+.svc-walk[data-state] .walk-step { margin: 0; }
+.svc-walk[data-state] li:not(.is-past, .is-current) { color: #66615d; }
+.svc-walk[data-state] li.is-current { color: #181615; }
+.svc-walk[data-state] li:not(:last-child)::before,
+.svc-walk[data-state] li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  background: var(--track);
+}
+.svc-walk[data-state] li:not(:last-child)::after { background: var(--ra-red); }
+.walk-panel {
+  container-type: inline-size;
+  overflow: hidden;
+  border-radius: var(--ra-radius-md);
+  box-shadow: 0 1px 2px #40272219, 0 2vw 4vw -2vw #33231e59;
+}
+.svc-walk[data-state] .walk-panel { opacity: 0; pointer-events: none; }
+.svc-walk[data-state] .is-current .walk-panel { opacity: 1; }
+.walk-scene {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 16/9;
+  container-type: inline-size;
+  isolation: isolate;
+  position: relative;
+  border-radius: inherit;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 92% 80%, #912e293d, transparent 50%),
+    linear-gradient(130deg, #363535 0%, #19191b 55%, #21191a);
+  color: var(--ra-ink);
+  line-height: 1.15;
+}
+.walk-scene::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(#fff3 .14cqw, transparent .17cqw) center / 2.5cqw 2.5cqw;
+  mask-image: radial-gradient(ellipse, #000a, transparent 90%);
+}
+.walk-scene > * { grid-area: 1/1; }
+@media (min-width: 901px) {
+  .svc-walk[data-state] ol {
+    position: relative;
+    grid-template-columns: repeat(6, 1fr);
+    gap: clamp(28px, 2.4vw, 42px) 0;
+  }
+  .svc-walk[data-state] ol::after {
+    content: "";
+    grid-column: 1/-1;
+    justify-self: center;
+    width: var(--panel);
+    aspect-ratio: 16/9;
+    background: #211f20;
+    border-radius: var(--ra-radius-md);
+    box-shadow: 0 2vw 4vw -2vw #33231e66;
+  }
+  /* Anchor each connector to the left edge of its equal-width column. */
+  .svc-walk[data-state] li { text-align: left; }
+  .svc-walk[data-state] .walk-step {
+    padding-inline: clamp(8px, .9vw, 16px);
+    flex-direction: column;
+    gap: 19px;
+    text-align: center;
+  }
+  .svc-walk[data-state] li:not(:last-child)::before,
+  .svc-walk[data-state] li:not(:last-child)::after {
+    top: calc(var(--dot) / 2 - 1px);
+    width: calc(100% / 6);
+    height: 2px;
+    transform: translateX(50%);
+    transform-origin: left;
+  }
+  .svc-walk[data-state] li:not(.is-past, :last-child)::after { transform: translateX(50%) scaleX(0); }
+  .svc-walk.is-running li.is-current:not(:last-child)::after { animation: walk-across var(--step-time) ease-in-out both; }
+  .svc-walk[data-state] .walk-panel {
+    position: absolute;
+    width: var(--panel);
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    box-shadow: none;
+  }
+  .svc-walk[data-state] .is-current .walk-panel { z-index: 1; }
+}
+@media (max-width: 900px) {
+  .svc-walk {
+    width: min(100% - 44px, 560px);
+    --rail: 46px;
+    --dot: 30px;
+    text-align: left;
+  }
+  .walk-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 22px; }
+  .svc-walk .svc-control { position: static; transform: none; flex: none; }
+  .svc-walk[data-state="complete"] .svc-control { padding-inline: 0; font-size: 14px; }
+  .svc-walk ol { grid-template-columns: 1fr; gap: 0; }
+  .svc-walk li { position: relative; container-type: inline-size; }
+  .svc-walk .walk-step {
+    padding-block: 12px;
+    gap: calc(var(--rail) - var(--dot));
+    margin: 0;
+    align-items: flex-start;
+    text-wrap: pretty;
+    font-size: clamp(16px, 4.3vw, 19px);
+    line-height: 1.25;
+    min-height: 56px;
+  }
+  .walk-step::before { font-size: 16px; margin-top: -3px; }
+  .svc-walk li:not(:last-child)::before,
+  .svc-walk li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: calc(10px + var(--dot)/2);
+    height: 100%;
+    width: 2px;
+    left: calc(var(--dot)/2 - 1px);
+    background: var(--ra-red);
+    transform-origin: top;
+  }
+  .svc-walk[data-state] li:not(.is-past, :last-child)::after { transform: scaleY(0); }
+  .svc-walk.is-running li.is-current:not(:last-child)::after { animation: walk-down var(--step-time) ease-in-out both; }
+  .walk-panel {
+    margin: 2px 0 14px var(--rail);
+    border-radius: var(--ra-radius-sm);
+    overflow: hidden;
+  }
+  .svc-walk[data-state] .walk-panel { height: 0; margin-block: 0; }
+  .svc-walk[data-state] .is-current .walk-panel {
+    height: calc((100cqw - var(--rail)) * .5625);
+    margin-bottom: 14px;
+  }
+}
+@media (max-width: 365px) {
+  .svc-walk { width: calc(100% - 32px); --rail: 39px; }
+  .svc .svc-walk h2 { font-size: 36px; }
+  .svc-walk[data-state="complete"] .svc-control { font-size: 13px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .svc-walk[data-state] .walk-panel {
+    transition: opacity .42s, height .4s ease-in-out, margin-bottom .4s ease-in-out;
+  }
+  .svc-walk[data-state] .walk-step::before {
+    transition: transform .34s var(--ease-out), color .26s, background .26s, box-shadow .26s;
+  }
+  .svc-walk.is-running .is-current .walk-scene {
+    animation: walk-visit var(--step-time) ease-out both;
+  }
+}
+@keyframes walk-across {
+  0%, 22% { transform: translateX(50%) scaleX(0); }
+  100% { transform: translateX(50%) scaleX(1); }
+}
+@keyframes walk-down {
+  0%, 22% { transform: scaleY(0); }
+  100% { transform: scaleY(1); }
+}
+@keyframes walk-visit {
+  from { transform: scale(1); }
+  to { transform: scale(1.04); }
+}
+
+/* The six illustrations share a 100 by 56.25 canvas in container units. */
+.svc-walk[data-state] .walk-scene { transform: scale(1.04); }
+.walk-scene {
+  --card-shadow: 0 .5cqw 1.2cqw #0002, 0 3cqw 5cqw #0004;
+  --green: #137348;
+  --mint: #d7f6e4;
+  --card: 2.2cqw;
+}
+
+/* Override the shared theme's tiny transition duration when the preference
+   changes during playback. Switch straight to the finished illustrations. */
+@media (prefers-reduced-motion: reduce) {
+  :is(.svc-build, .svc-walk), :is(.svc-build, .svc-walk) *,
+  :is(.svc-build, .svc-walk) *::before, :is(.svc-build, .svc-walk) *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

@@ -1,6 +1,8 @@
 # Rolling out the Websites pattern to the other 12 service pages (Codex, draft only)
 
-**DO NOT START until Blaine approves the Websites pattern page** (draft PR 25, branch codex/service-websites-pattern). His notes on that page apply to every page below.
+**STARTED Dec 22, drafts only** (coordinator's call after Blaine asked for more running in parallel; he has not yet approved the Websites pattern page, draft PR 25). If he marks up the pattern, those notes apply to every page below, so keep shared styling in service-story.css.
+
+Device captures live on branch codex/portfolio-devices. Bring in only the 7 approved clients: `git checkout origin/codex/portfolio-devices -- assets/img/portfolio/devices/<name>-computer.jpg assets/img/portfolio/devices/<name>-phone.jpg`.
 
 Leave the 13 vs 12 question alone: prepare every service page that is on the live site menu today.
 
@@ -23,7 +25,7 @@ Use the same files and the same build:
 - assets/css/websites-story.css
 - assets/js/websites-story.js
 
-Turn the story CSS and JS into shared files that every page can use: assets/css/service-story.css and assets/js/service-story.js. Websites keeps working exactly as approved.
+Shared files (already built, do not fork them): every page links /assets/css/service-story.css and /assets/js/service-story.js, plus its own /assets/css/<slug>-story.css for that page's artwork only. Copy the Websites markup structure (.svc-includes > .svc-build with h2, ul of five li, .svc-control, .svc-demo; .svc-process > .svc-walk with .walk-heading, ol of li > button.walk-step + .walk-panel > .walk-scene). On .svc-build set data-name (for example "brand build") and data-done = the name of your page's last artwork keyframe animation, so the stage knows when it has finished. The five checks are timed by --c1..--c5 on .svc-build; your artwork uses the same variables. Shared keyframes you can reuse: build-line, build-type, walk-show, walk-pulse. If Blaine marks up the pattern, the change is made once in service-story.css, so keep page files to artwork only.
 
 **Every page has these parts, top to bottom:**
 
@@ -48,6 +50,11 @@ Turn the story CSS and JS into shared files that every page can use: assets/css/
 - Keep each page's address, title tag and search details.
 - Draft PRs only. Never merge.
 
+
+**Proven work only (rule, Dec 22):** show a client WEBSITE on a laptop or phone only if it is one of these 7, which we can prove we built: Whole Vine, Net Metering Systems, Excel Sign Company, Ivory Pool Services, Risen Sun, Shepherd Cleaning, Plan Grow Lead. Never show the Mason Street / Fresno Financial, Highlands Energy or Infinite Heating websites: for those we made videos, ads or branding, so show only those pieces (video thumbnails, ad files) and label them as what they are. Never invent a record (meeting, plan, invoice, message) that carries a real client's name.
+
+**No empty gaps:** Blaine circles big empty bands between sections. Each section's padding must be tight enough that no screen at 390 or 1440 shows a band of plain background taller than about 120 px between two sections. Check this in the screenshots.
+
 **Done means**, for each page:
 1. Screenshots at 1440 and 390, plus 390 and 1280 mp4s of 10 MB or less, in docs/service-pages/<slug>/.
 2. One report to Reviii (tenant revagency, project "Revelation Agency website") per job.
@@ -60,7 +67,7 @@ Each job gets its own branch from codex/service-websites-pattern after it is app
 - **Job A (codex/service-pages-branding):** Apps, Brand Identity, Design, Video
 - **Job B (codex/service-pages-marketing):** SEO / AI Answers, Social Media, Digital Advertising, Customer Nurture
 - **Job C (codex/service-pages-sales):** Outreach, Lead Gen Ads, CRMs / Sales Tools, AI Automation Systems
-- **Job D (codex/service-story-shared):** runs first and is small. It makes the shared service-story CSS and JS, and switches Websites over to them with no visible change. Jobs A to C start from Job D's branch.
+- **Job D: DONE by Claude (Dec 22).** assets/css/service-story.css and assets/js/service-story.js now exist on codex/service-websites-pattern. Jobs A, B and C all start from that branch at the same time. Websites itself is not switched over yet: leave websites-landing-pages.html and websites-story.* untouched.
 
 ---
 
@@ -141,7 +148,7 @@ Each job gets its own branch from codex/service-websites-pattern after it is app
   4. You check the facts.
   5. It goes live.
   6. We check again and report.
-- **Real work:** device tours of Net Metering Systems and Highlands Energy, plus Infinite Roofing if a capture exists, otherwise its desktop.png.
+- **Real work:** device tours of Shepherd Cleaning (its live card names AI answer visibility) and Net Metering Systems.
 - **Opening still:** NMS on a laptop with a phone showing a search.
 
 ### Social Media: services/marketing/social-media.html
@@ -176,7 +183,7 @@ Each job gets its own branch from codex/service-websites-pattern after it is app
   4. It starts when you say go.
   5. We watch it every day.
   6. You get a wrap-up.
-- **Real work:** the real ad pieces, plus device tours of NMS and Infinite.
+- **Real work:** the real ad pieces, plus device tours of NMS and Whole Vine.
 - **Opening still:** the real ads beside a phone.
 
 ### Customer Nurture: services/marketing/email-lifecycle-marketing.html
