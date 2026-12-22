@@ -881,7 +881,7 @@ def apply_home_copy(text: str) -> str:
     )
     text = re.sub(
         r'<div class="ra-hero__tagline">.*?</div>',
-        '<div class="ra-hero__tagline">We help with Branding, Marketing &amp; Sales Systems</div>',
+        '<div class="ra-hero__tagline">We help with Marketing &amp; Sales</div>',
         text,
         count=1,
         flags=re.S,
