@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>From a meeting, to a plan, to a live build</title>
+<style>
+@font-face{font-family:'Bebas Neue';src:url(/assets/motion/meeting-plan-build/bebas.woff2) format('woff2');}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--red:#C91C1D;--red2:#E3262F;--ink:#1B1B1B;--char:#2B2B2B;--line:#E7E1DB;--mute:#8A847E}
+html,body{width:100%;height:100%;overflow:hidden;background:transparent;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;color:var(--ink)}
+#stage{position:absolute;width:640px;height:560px;transform-origin:0 0}
+.card{position:absolute;inset:0;border-radius:30px;background:#fff;box-shadow:0 2px 3px rgba(0,0,0,.05),0 18px 40px -18px rgba(60,20,20,.28);overflow:hidden}
+.card:before{content:'';position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.03) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,rgba(0,0,0,.03) 1px,transparent 1px) 0 0/28px 28px}
+.abs{position:absolute}
+/* rail */
+.rail{position:absolute;left:46px;right:46px;top:30px;height:44px}
+.rail .track{position:absolute;left:8px;right:8px;top:8px;height:2px;background:var(--line)}
+.rail .fill{position:absolute;left:8px;top:8px;height:2px;background:var(--red);width:0}
+.step{position:absolute;top:0;width:120px;margin-left:-60px;text-align:center;font-family:'Bebas Neue';font-size:15px;letter-spacing:.12em;color:#9a938c}
+.step i{display:block;margin:0 auto 6px;width:18px;height:18px;border-radius:50%;background:#fff;border:2px solid var(--line)}
+.step.on{color:var(--ink)} .step.on i{border-color:var(--red);background:var(--red)}
+/* caption */
+.cap{position:absolute;left:0;right:0;bottom:26px;text-align:center;font-family:'Bebas Neue';font-size:24px;letter-spacing:.06em;color:var(--ink)}
+.cap b{color:var(--red);font-weight:400}
+/* idea */
+.bubble{position:absolute;background:#fff;border:1.5px solid #e2dbd4;border-radius:16px;box-shadow:0 10px 22px -12px rgba(0,0,0,.3);padding:12px 14px}
+.bubble:after{content:'';position:absolute;bottom:-8px;width:14px;height:14px;background:#fff;border-right:1.5px solid #e2dbd4;border-bottom:1.5px solid #e2dbd4;transform:rotate(45deg)}
+.bubble.l:after{left:26px}.bubble.r:after{right:26px}
+.bubble s{display:block;height:6px;border-radius:3px;background:#e9e3dd;margin:5px 0;text-decoration:none}
+.bubble s.k{background:var(--char)}
+/* plan */
+.col{position:absolute;width:150px}
+.chip{height:34px;border-radius:10px;background:#1d1d1d;color:#fff;font-family:'Bebas Neue';font-size:16px;letter-spacing:.16em;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 3px rgba(201,28,29,.12)}
+.pc{height:46px;margin-top:10px;border-radius:10px;background:#fff;border:1px solid var(--line);box-shadow:0 6px 14px -10px rgba(0,0,0,.35);padding:9px 11px;display:flex;gap:9px;align-items:center}
+.pc i{flex:none;width:12px;height:12px;border-radius:50%;border:2px solid var(--red)}
+.pc span{flex:1}
+.pc span s{display:block;height:5px;border-radius:3px;background:#e6e0da;margin:4px 0;text-decoration:none}
+.pc span s:first-child{background:var(--char);width:70%}
+.arrow{position:absolute;height:2px;background:var(--red);transform-origin:0 50%}
+.arrow:after{content:'';position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:7px solid var(--red);border-right:0}
+/* build */
+.win{position:absolute;left:30px;top:112px;width:580px;border-radius:14px;background:#fff;border:1px solid #e3ddd7;box-shadow:0 22px 40px -18px rgba(0,0,0,.35);overflow:hidden}
+.win .bar{height:24px;background:#f4f0ec;display:flex;align-items:center;gap:5px;padding:0 10px;border-bottom:1px solid #ebe5df}
+.win .bar i{width:7px;height:7px;border-radius:50%;background:#d9d2cb}
+.win .bar u{margin-left:10px;height:12px;width:190px;border-radius:6px;background:#fff;text-decoration:none;font-size:8px;line-height:12px;color:#8a847e;padding-left:8px;letter-spacing:.02em}
+.win .view{position:relative;width:580px;height:362.5px;overflow:hidden;background:#f6fbf6}
+.win .view img{position:absolute;left:0;top:0;width:580px;height:362.5px;display:block}
+.ring{position:absolute;border-radius:50%;border:2px solid rgba(46,160,67,.55)}
+.live{position:absolute;right:44px;top:118px;display:flex;align-items:center;gap:7px;background:#fff;border:1px solid #e3ddd7;border-radius:999px;padding:6px 12px 6px 9px;font-family:'Bebas Neue';font-size:14px;letter-spacing:.14em;box-shadow:0 8px 18px -10px rgba(0,0,0,.35)}
+.live i{width:9px;height:9px;border-radius:50%;background:#22a447;box-shadow:0 0 0 4px rgba(34,164,71,.18)}
+</style></head>
+<body>
+<div id="stage"><div class="card" id="card"></div></div>
+<script>
+/* One play-through, about 9 seconds, drawn live on the page (no video).
+   A meeting, then the plan, then the real ReservWise site with its income split filling in. */
+const $=s=>document.querySelector(s);
+const set=(e,o)=>{for(const k in o)e.style[k]=o[k];};
+const el=(cls,html='',parent)=>{const d=document.createElement('div');d.className=cls;d.innerHTML=html;(parent||card).appendChild(d);return d;};
+const clamp=v=>v<0?0:v>1?1:v;
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+const eo=p=>1-Math.pow(1-p,3);
+const eio=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+const card=$('#card'), stage=$('#stage');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* fit the card into whatever frame the page gives us, with room for its shadow */
+function fit(){const k=Math.min(innerWidth/720,innerHeight/640);set(stage,{left:((innerWidth-640*k)/2)+'px',top:((innerHeight-560*k)/2)+'px',transform:`scale(${k})`});}
+addEventListener('resize',fit);fit();
+
+/* ---------- rail ---------- */
+const rail=el('rail','<div class="track"></div><div class="fill"></div>');
+const fill=rail.querySelector('.fill');
+const stepX=[8,274,540];
+const steps=['01 Idea','02 Plan','03 Built'].map((n,i)=>{const s=el('step','<i></i>'+n,rail);set(s,{left:(stepX[i]+0)+'px'});return s;});
+
+/* ---------- scene 1: two people talking ---------- */
+const people=el('abs',`
+<svg width="420" height="230" viewBox="0 0 420 230" xmlns="http://www.w3.org/2000/svg">
+  <ellipse cx="210" cy="214" rx="190" ry="10" fill="#f1ebe5"/>
+  <!-- left person -->
+  <circle cx="92" cy="92" r="26" fill="#d9b8a0"/>
+  <path d="M66 84c2-22 20-32 36-28 12 3 18 12 16 22-8-8-26-10-52 6z" fill="#2B2B2B"/>
+  <path d="M44 206c0-50 20-82 48-82s46 30 50 64l2 18z" fill="#2B2B2B"/>
+  <path d="M120 160c18 4 34 8 52 6" stroke="#2B2B2B" stroke-width="14" stroke-linecap="round" fill="none"/>
+  <!-- right person -->
+  <circle cx="328" cy="92" r="26" fill="#c9a58c"/>
+  <path d="M302 86c-2-20 14-34 32-30 14 3 22 14 20 26-12-10-30-12-52 4z" fill="#3b2a22"/>
+  <path d="M376 206c0-50-20-82-48-82s-46 30-50 64l-2 18z" fill="#C91C1D"/>
+  <path d="M300 160c-18 4-34 8-52 6" stroke="#C91C1D" stroke-width="14" stroke-linecap="round" fill="none"/>
+  <!-- table -->
+  <rect x="130" y="170" width="160" height="10" rx="5" fill="#1d1d1d"/>
+  <rect x="150" y="180" width="8" height="34" fill="#1d1d1d"/><rect x="262" y="180" width="8" height="34" fill="#1d1d1d"/>
+  <!-- notebook and cups -->
+  <rect x="178" y="160" width="46" height="10" rx="2" fill="#fff" stroke="#d9d2cb"/>
+  <rect x="152" y="152" width="14" height="18" rx="3" fill="#fff" stroke="#d9d2cb"/>
+  <rect x="256" y="152" width="14" height="18" rx="3" fill="#C91C1D"/>
+</svg>`);
+set(people,{left:'110px',top:'230px',width:'420px',height:'230px'});
+const b1=el('bubble l','<s class="k" style="width:110px"></s><s style="width:80px"></s><s style="width:96px"></s>');
+set(b1,{left:'92px',top:'126px',width:'140px'});
+const b2=el('bubble r',`<svg width="96" height="40" viewBox="0 0 96 40"><circle cx="20" cy="16" r="11" fill="none" stroke="#C91C1D" stroke-width="2.5"/><path d="M15 30h10M16 34h8" stroke="#C91C1D" stroke-width="2.5" stroke-linecap="round"/><rect x="40" y="9" width="52" height="6" rx="3" fill="#2B2B2B"/><rect x="40" y="21" width="38" height="6" rx="3" fill="#e9e3dd"/></svg>`);
+set(b2,{left:'382px',top:'118px',width:'126px'});
+const b3=el('bubble l','<s class="k" style="width:70px"></s><s style="width:92px"></s>');
+set(b3,{left:'150px',top:'186px',width:'124px'});
+
+/* ---------- scene 2: the plan ---------- */
+const COLS=[['Brand',60],['Marketing',245],['Sales',430]];
+const cols=COLS.map(([n,x])=>{const c=el('col','<div class="chip">'+n+'</div>'+'<div class="pc"><i></i><span><s></s><s></s></span></div>'.repeat(3));set(c,{left:x+'px',top:'126px'});return c;});
+const arrows=[[215,143],[400,143]].map(([x,y])=>{const a=el('arrow');set(a,{left:x+'px',top:y+'px',width:'26px'});return a;});
+
+/* ---------- scene 3: the real ReservWise site ---------- */
+const win=el('win',`<div class="bar"><i></i><i></i><i></i><u>reservwise.com</u></div>
+<div class="view"><img src="/assets/motion/meeting-plan-build/reservwise.webp" alt=""><img class="bars" src="/assets/motion/meeting-plan-build/reservwise-bars.webp" alt=""></div>`);
+const view=win.querySelector('.view'), barsImg=win.querySelector('.bars');
+/* the five bars, in 1440-wide page pixels: [left, top, right, bottom] */
+const BARS=[[873,660,932,760],[960,674,1019,760],[1048,660,1107,759],[1135,717,1194,759],[1222,732,1281,759]];
+const S=580/1440;
+const barMasks=BARS.map(([x0,y0,x1,y1])=>{const m=document.createElement('div');m.className='abs';
+  set(m,{left:((x0-3)*S)+'px',top:((y0-3)*S)+'px',width:((x1-x0+6)*S)+'px',height:((y1-y0+6)*S)+'px',overflow:'hidden'});
+  const img=document.createElement('img');img.src='/assets/motion/meeting-plan-build/reservwise-bars.webp';img.alt='';
+  set(img,{position:'absolute',left:(-(x0-3)*S)+'px',top:(-(y0-3)*S)+'px',width:'580px',height:'362.5px'});
+  m.appendChild(img);view.appendChild(m);return m;});
+barsImg.remove();
+const ring=document.createElement('div');ring.className='ring';view.appendChild(ring);
+const live=el('live','<i></i>Live');
+
+/* captions */
+const caps=['We talk it <b>through.</b>','You see the <b>plan.</b>','Built and <b>live.</b>'].map(h=>el('cap',h));
+
+const END=9.2;
+function render(t){
+  /* rail */
+  set(fill,{width:(stepX[2]*eio(seg(t,2.4,3.2))*.5+stepX[2]*eio(seg(t,4.9,5.6))*.5)+'px'});
+  steps.forEach((s,i)=>s.classList.toggle('on',t>=[0,2.9,5.4][i]));
+  card.style.opacity=eo(seg(t,0,.35));
+
+  /* scene 1 */
+  const out1=eio(seg(t,2.5,3.1));
+  set(people,{opacity:eo(seg(t,.1,.6))*(1-out1),transform:`translateY(${(1-eo(seg(t,.1,.6)))*16+out1*40}px) scale(${1-out1*.12})`});
+  [[b1,.5],[b2,1.15],[b3,1.8]].forEach(([b,a],i)=>{
+    const p=eo(seg(t,a,a+.4));
+    /* each bubble lifts up into the plan board */
+    const fly=eio(seg(t,2.5+i*.08,3.15+i*.08));
+    const tx=[60,245,430][i]-parseFloat(b.style.left), ty=170+i*0-parseFloat(b.style.top);
+    set(b,{opacity:p*(1-seg(t,3.0+i*.08,3.25+i*.08)),transform:`translate(${tx*fly}px,${ty*fly}px) scale(${(.85+.15*p)*(1-fly*.25)})`});
+  });
+  caps[0].style.opacity=eo(seg(t,.6,1))*(1-seg(t,2.4,2.7));
+
+  /* scene 2 */
+  const out2=eio(seg(t,4.9,5.5));
+  cols.forEach((c,i)=>{
+    const chip=c.querySelector('.chip'), pcs=c.querySelectorAll('.pc');
+    const p=eo(seg(t,2.9+i*.12,3.35+i*.12));
+    set(chip,{opacity:p,transform:`translateY(${(1-p)*-12}px)`});
+    pcs.forEach((pc,k)=>{const q=eo(seg(t,3.2+i*.1+k*.14,3.6+i*.1+k*.14));set(pc,{opacity:q,transform:`translateY(${(1-q)*14}px)`});});
+    set(c,{opacity:1-out2,transform:`translate(${(320-([60,245,430][i]+75))*out2*.6}px,${out2*60}px) scale(${1-out2*.35})`});
+  });
+  arrows.forEach((a,i)=>{const p=eio(seg(t,3.9+i*.2,4.2+i*.2));set(a,{transform:`scaleX(${p})`,opacity:(p>0?1:0)*(1-out2)});});
+  caps[1].style.opacity=eo(seg(t,3.2,3.6))*(1-seg(t,4.8,5.1));
+
+  /* scene 3 */
+  const w=eo(seg(t,5.0,5.8));
+  set(win,{opacity:w,transform:`translateY(${(1-w)*30}px) scale(${.9+.1*w})`});
+  view.style.clipPath=`inset(0 ${100-100*eio(seg(t,5.3,6.0))}% 0 0)`;
+  /* the coin pulses as money comes in */
+  const r=seg(t,6.1,6.9); const cx=1077*S, cy=425*S, rad=24+r*34;
+  set(ring,{left:(cx-rad)+'px',top:(cy-rad)+'px',width:rad*2+'px',height:rad*2+'px',opacity:r>0&&r<1?(1-r):0});
+  /* then the money splits into the five reserves */
+  barMasks.forEach((m,i)=>{const p=eo(seg(t,6.5+i*.16,7.3+i*.16));m.style.clipPath=`inset(${100-100*p}% 0 0 0)`;});
+  const l=eo(seg(t,7.9,8.3));set(live,{opacity:l,transform:`translateY(${(1-l)*-8}px)`});
+  caps[2].style.opacity=eo(seg(t,6.0,6.4));
+}
+
+let t0=null,playing=false;
+function tick(now){if(t0===null)t0=now;const t=(now-t0)/1000;render(Math.min(t,END));if(t<END)requestAnimationFrame(tick);else playing=false;}
+function play(){if(playing)return;playing=true;t0=null;requestAnimationFrame(tick);}
+if(still){render(END);}else{
+  render(0);
+  let seen=false;
+  new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting&&e.intersectionRatio>=.8){if(!seen){seen=true;setTimeout(play,200);}}
+    else if(!e.isIntersecting){seen=false;}
+  }),{threshold:[0,.8]}).observe(document.body);
+}
+</script></body></html>

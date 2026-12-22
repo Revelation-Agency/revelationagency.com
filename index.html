@@ -38,6 +38,10 @@
   font-style: normal;
   font-display: swap;
 }
+
+/* Idea > plan > done animation (replaces the circling diagram, Dec 2026) */
+.ra-flow{position:relative;width:100%;max-width:672px;margin:0 auto;aspect-ratio:720/640}
+.ra-flow__frame{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;display:block;pointer-events:none}
 </style>
 <style>
 /* =============================================
@@ -3303,6 +3307,31 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
   }
 }
 /* RA-MOBILE-GRID-FIX-END */
+
+/* Full-screen opening film (Google Flow H2: meeting, plan, build). Plays once only
+   when the browser allows autoplay, then holds; otherwise the still of real client
+   sites stays, moving slowly. No play button. Never blocks scrolling. */
+.ra-film { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: flex-end; overflow: hidden; isolation: isolate; background: #0b0b0b; color: #fff; padding: 140px 0 clamp(48px, 8vh, 96px); }
+.ra-film__still, .ra-film__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.ra-film__video { opacity: 0; transition: opacity .9s ease; }
+.ra-film__video:not([src]) { display: none; }
+.ra-film__video.is-playing { opacity: 1; }
+.ra-film::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, #0b0b0b 0%, #0b0b0bf0 20%, #0b0b0b99 34%, transparent 52%); }
+@media (prefers-reduced-motion: no-preference) {
+  .ra-film__still { animation: ra-film-drift 18s ease-in-out infinite alternate; transform-origin: 60% 50%; }
+}
+@keyframes ra-film-drift { from { transform: scale(1); } to { transform: scale(1.06); } }
+.ra-film__eyebrow { font-size: 11px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: #fff; display: inline-flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+.ra-film__eyebrow::before { content: ""; width: 28px; height: 2px; background: var(--red); }
+.ra-film__inner { width: min(100% - 48px, 1240px); margin: 0 auto; }
+.ra-film__title { font-family: var(--font-head); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; line-height: 1.02; font-size: clamp(38px, 4.4vw, 66px); max-width: 24ch; color: #fff; margin: 0 0 22px; }
+.ra-film__title em { font-style: normal; color: var(--red); }
+.ra-film__next { display: inline-flex; align-items: center; gap: 10px; color: #fff; font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; padding: 10px 0; }
+.ra-film__next svg { width: 18px; height: 18px; }
+@media (max-width: 860px) {
+  .ra-film__still, .ra-film__video { object-position: center top; }
+  .ra-film::after { background: linear-gradient(0deg, #0b0b0b 0%, #0b0b0b 30%, #0b0b0bb0 48%, transparent 68%); }
+}
 </style>
 <script type="application/ld+json">
 {
@@ -3595,7 +3624,20 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
 </nav>
 
 <!-- ==================== HERO ==================== -->
-<section class="ra-hero">
+<section class="ra-film" aria-label="It starts with a meeting, then a plan, then the build">
+  <picture>
+    <source media="(max-width: 860px)" srcset="/assets/img/home-film/h2-tall.webp">
+    <img class="ra-film__still" src="/assets/img/home-film/h2-wide.webp" alt="" width="1920" height="1080" fetchpriority="high" decoding="async">
+  </picture>
+  <video class="ra-film__video" aria-hidden="true" muted playsinline preload="none" data-wide="/assets/video/flow/home-h2-wide.mp4" data-tall="/assets/video/flow/home-h2-tall.mp4"></video>
+  <div class="ra-film__inner">
+    <div class="ra-film__eyebrow">We help with Marketing &amp; Sales</div>
+    <h2 class="ra-film__title">It starts with a meeting. Then a plan. <em>Then we build.</em></h2>
+    <a class="ra-film__next" href="#ra-hero-main">See how it works <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+  </div>
+</section>
+
+<section class="ra-hero" id="ra-hero-main">
   <canvas id="hero-network" aria-hidden="true"></canvas>
   <div class="ra-hero__glow"></div>
   <div class="ra-hero__grid-lines"></div>
@@ -3625,31 +3667,8 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
       </div>
 
       <div class="ra-hero__visual">
-        <div class="ra-orbit" role="group" aria-label="Branding, Marketing, and Sales Systems connected as one growth system">
-          <div class="ra-orbit__frame">
-            <svg class="ra-orbit__routes" viewBox="0 0 620 620" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-              <path class="ra-orbit__route ra-orbit__route--branding" d="M310 310 C310 250 310 196 310 142"></path>
-              <path class="ra-orbit__route ra-orbit__route--marketing" d="M310 310 C252 342 202 395 146 464"></path>
-              <path class="ra-orbit__route ra-orbit__route--sales" d="M310 310 C368 342 418 395 474 464"></path>
-            </svg>
-            <div class="ra-orbit__track ra-orbit__track--outer" aria-hidden="true"><i></i></div>
-            <a class="ra-orbit__node ra-orbit__node--branding" href="/services/branding">
-              <span>01 /</span>
-              <strong>Branding</strong>
-            </a>
-            <a class="ra-orbit__node ra-orbit__node--marketing" href="/services/marketing">
-              <span>02 /</span>
-              <strong>Marketing</strong>
-            </a>
-            <a class="ra-orbit__node ra-orbit__node--sales" href="/services/sales">
-              <span>03 /</span>
-              <strong>Sales Systems</strong>
-            </a>
-            <div class="ra-orbit__core">
-              <img src="/assets/brand/current/ra-mark-red.png" alt="" width="116" height="116">
-            </div>
-          </div>
-          <p class="ra-orbit__summary">Branding makes you clear. Marketing earns attention. Sales Systems turn that attention into revenue.</p>
+        <div class="ra-flow" role="img" aria-label="From a kickoff meeting, to a clear plan, to real sites live: meeting notes with a client, a four-week plan for brand, website, ads and follow-up, then real Revelation client sites for Shepherd Cleaning, Whole Vine and Ivory Pool Services on a laptop and phone.">
+          <iframe class="ra-flow__frame" src="/assets/motion/kickoff-plan-live/index.html" title="From a kickoff meeting, to a clear plan, to real sites live" loading="lazy" scrolling="no" tabindex="-1" aria-hidden="true"></iframe>
         </div>
       </div>
 
@@ -5637,5 +5656,16 @@ document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
 <script src="assets/js/analytics-events.js" defer></script>
 <!-- RA-REFRESH-2026:js -->
 <script src="/assets/js/ra-refresh-2026.js?v=20260817g" defer></script>
+<script>
+(() => {
+  const v = document.querySelector('.ra-film__video[data-wide]');
+  if (!v || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  v.muted = true;
+  v.src = matchMedia('(max-width: 860px)').matches ? v.dataset.tall : v.dataset.wide;
+  v.addEventListener('playing', () => v.classList.add('is-playing'), { once: true });
+  const p = v.play();
+  if (p && p.catch) p.catch(() => v.removeAttribute('src'));
+})();
+</script>
 </body>
 </html>
