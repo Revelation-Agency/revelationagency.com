@@ -28,7 +28,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Orbitron:wght@400;500;600;700;800;900&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <style>
-@font-face { font-family: 'Orbitron'; src: url('../../assets/webfonts/Orbitron-VF.woff2') format('woff2'); font-weight: 400 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Orbitron'; src: url('/assets/webfonts/Orbitron-VF.woff2') format('woff2'); font-weight: 400 900; font-style: normal; font-display: swap; }
 
 :root {
   --red: #C91C1D; --red-deep: #9E1115; --red-dark: #780A0E;
@@ -60,50 +60,6 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
 .btn--white:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(0,0,0,0.15); }
 .btn--ghost-dark { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,0.25); }
 .btn--ghost-dark:hover { border-color: #fff; background: #fff; color: var(--charcoal); }
-
-/* Pillar page skeleton */
-.p-hero { background: var(--off-black); color: var(--white); padding: 160px 0 100px; position: relative; overflow: hidden; }
-.p-hero::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px); background-size: 44px 44px; }
-.p-hero__inner { position: relative; max-width: 900px; }
-.p-hero h1 { font-size: clamp(44px, 6vw, 84px); line-height: 1.02; color: var(--white); margin-bottom: 22px; }
-.p-hero p.lead { font-size: 19px; line-height: 1.65; color: rgba(255,255,255,0.7); max-width: 720px; margin-bottom: 36px; }
-.p-hero__cta { display: flex; flex-wrap: wrap; gap: 16px; }
-
-.p-section { padding: var(--section-pad); }
-.p-section--dark { background: var(--off-black); color: var(--white); }
-.p-section--grey { background: var(--grey-light); }
-.p-section h2 { font-size: clamp(30px, 3.6vw, 50px); margin-bottom: 18px; }
-.p-section p.lead { font-size: 18px; color: #555; line-height: 1.7; max-width: 780px; margin-bottom: 42px; }
-.p-section--dark p.lead { color: rgba(255,255,255,0.7); }
-
-.p-leaves { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
-.p-leaf { background: var(--white); border: 1px solid rgba(0,0,0,0.08); border-radius: 20px; padding: 32px 28px; display: flex; flex-direction: column; gap: 12px; transition: transform .25s var(--ease-out), box-shadow .25s, border-color .25s; }
-.p-leaf:hover { transform: translateY(-3px); box-shadow: 0 18px 44px rgba(0,0,0,0.08); border-color: rgba(201,28,29,0.4); }
-.p-leaf__num { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--red); }
-.p-leaf h3 { font-size: 22px; }
-.p-leaf p { font-size: 15px; color: #555; line-height: 1.6; }
-.p-leaf__cta { margin-top: 8px; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--red); }
-
-.p-two { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
-.p-two h2 { margin-bottom: 20px; }
-.p-two ul { list-style: none; display: flex; flex-direction: column; gap: 14px; }
-.p-two li { padding-left: 28px; position: relative; font-size: 16px; color: #333; line-height: 1.6; }
-.p-two li::before { content: ""; position: absolute; left: 0; top: 10px; width: 14px; height: 2px; background: var(--red); }
-
-.p-crosscut { background: linear-gradient(135deg, #1a1a1a 0%, #2a1518 100%); color: #fff; padding: 90px 0; }
-.p-crosscut h2 { margin-bottom: 18px; }
-.p-crosscut p { font-size: 17px; line-height: 1.65; color: rgba(255,255,255,0.72); max-width: 760px; margin-bottom: 24px; }
-
-.p-cta { background: var(--red); color: var(--white); padding: 100px 0; text-align: center; }
-.p-cta h2 { font-size: clamp(30px, 3.8vw, 48px); color: var(--white); margin-bottom: 18px; }
-.p-cta p { font-size: 17px; color: rgba(255,255,255,0.85); max-width: 620px; margin: 0 auto 32px; }
-.p-cta .btn--white { background: var(--white); color: var(--red); }
-.p-cta .btn--white:hover { background: var(--charcoal); color: var(--white); }
-
-@media (max-width: 780px) {
-  .p-two { grid-template-columns: 1fr; gap: 32px; }
-  .p-hero { padding: 130px 0 72px; }
-}
 </style>
 <!-- RA-NAV-FOOTER-CSS:start -->
 <link rel="stylesheet" href="/assets/css/ra-nav-footer.css">
@@ -114,7 +70,7 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:title" content="AI Automation Systems | Sales Systems Services | Revelation Agency">
-  <meta name="twitter:description" content="AI and automation that respond faster, move work forward, and keep people in control.">
+<meta name="twitter:description" content="AI and automation that respond faster, move work forward, and keep people in control.">
 <meta name="theme-color" content="#C91C1D">
 <!-- RA-REFRESH-2026:favicons -->
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -122,6 +78,157 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <!-- /RA-REFRESH-2026:favicons -->
 <link rel="stylesheet" href="/assets/css/ra-premium-brand-2026.css?v=20260820a">
+<link rel="stylesheet" href="/samples/excel.css">
+<style>
+.ra-scroll-progress { display: none; }
+.svc { background: var(--ra-paper-bright); text-align: center; }
+/* Keep adjoining sections within the rollout's spacing budget. */
+.svc > section:not(.svc-hero) { min-height: auto; padding-block: min(var(--ra-section-y), 46px); }
+.svc > section.svc-close { padding-bottom: 36px; }
+.svc .container { width: 100%; }
+.svc h1, .svc h2 { letter-spacing: .005em; line-height: .98; text-wrap: balance; }
+.svc h2 { font-size: clamp(44px, 5.4vw, 78px); }
+.svc p { text-wrap: pretty; font-size: clamp(17px, 1.45vw, 20px); max-width: 60ch; margin: 22px auto 0; }
+.svc-actions { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 32px; }
+.svc .btn { justify-content: center; padding: 16px 28px; font-size: 13px; }
+.svc .btn--primary { background: var(--ra-red) !important; }
+.svc .btn--ghost-dark { background: #171717b3 !important; border-color: #ffffff80 !important; }
+.svc .btn--ghost-dark:hover { background: white !important; color: var(--ra-ink); }
+
+.svc .svc-hero {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  padding-block: 130px min(7.5svh, 68px);
+  color: white;
+  background: radial-gradient(ellipse at 83% 58%, #852225, transparent 48%), #151515;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+@media (min-width: 901px) {
+  .svc-hero .container {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-top: clamp(0px, 100svh - 62vw, 6svh);
+  }
+}
+.svc-hero__video:not([src]) { display: none; }
+.svc-hero__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  object-fit: cover;
+  mask-image: linear-gradient(90deg, transparent, #0003 44%, black 83%);
+}
+.svc-hero__still {
+  position: absolute;
+  right: 1%;
+  width: min(50%, 900px);
+  height: auto;
+  filter: drop-shadow(0 26px 28px #0006);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .svc-hero__still { animation: svc-hero-drift 16s ease-in-out infinite alternate; }
+}
+@keyframes svc-hero-drift { to { transform: scale(1.045); } }
+.svc-hero .eyebrow { display: flex; align-items: center; gap: 12px; color: #fffbf6; }
+.svc-hero .eyebrow::before { content: ""; width: 38px; height: 3px; background: var(--ra-red-bright); }
+.svc-hero h1 { max-width: 49%; font-size: clamp(46px, min(5.3vw, 8.1svh), 76px); }
+.svc-hero p { margin-inline: 0; max-width: min(48ch, 48%); color: #f3eee9; }
+.svc-hero .svc-actions { max-width: 49%; }
+.svc-video { background: var(--ra-ink); color: white; }
+.svc-video figure { margin: 36px auto 0; max-width: 900px; }
+.svc-video img { width: 100%; height: auto; aspect-ratio: 16/9; object-fit: contain; padding: 4%; background: radial-gradient(ellipse at 75% 45%, #792123, #201617 72%); border-radius: var(--ra-radius-md); border: 1px solid #fff3; }
+.svc-video figcaption { margin-top: 18px; font-size: 15px; color: #e5dfdb; }
+#work { background: var(--ra-paper); scroll-margin-top: 80px; overflow: clip; }
+#work figure { position: relative; max-width: 1040px; margin: clamp(34px, 4vw, 56px) auto 0; padding-top: 28px; border-top: 1px solid var(--ra-line); }
+#work figcaption { font: 700 clamp(29px, 3vw, 44px)/1.1 var(--ra-display); margin-bottom: 28px; }
+#work .in-house { max-width: 700px; }
+.in-house a { display: block; width: 100%; font-size: clamp(18px, 2vw, 24px); font-weight: 600; }
+.in-house img {
+  margin: 14px auto 0;
+  width: 100%;
+  height: auto;
+  border-radius: var(--ra-radius-sm);
+  box-shadow: var(--ra-shadow-sm);
+}
+.svc-pause {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: absolute;
+  top: 24px;
+  right: 0;
+  width: 40px;
+  height: 40px;
+  background: white;
+  color: var(--ra-ink);
+  border: 1px solid var(--ra-line);
+  border-radius: 50%;
+}
+.svc-pause::after { content: ""; width: 10px; height: 14px; border-inline: 3px solid; }
+.svc-pause[aria-pressed="true"]::after {
+  width: 0;
+  height: 0;
+  border: 7px solid transparent;
+  border-left: 11px solid;
+  border-right: none;
+}
+#work .paused .screen img { animation-play-state: paused; }
+#work .btn { margin-top: clamp(34px, 4vw, 56px); }
+.svc-close { background: linear-gradient(120deg, var(--ra-red), #980e14); color: white; }
+.svc-close .btn { margin-top: 30px; color: var(--ra-red-deep); }
+.svc-close .btn:hover { color: white; }
+.svc-close small { display: block; margin-top: 20px; font-size: 16px; }
+.svc-close small a { text-decoration: underline; text-underline-offset: 5px; }
+
+@media (max-width: 900px) {
+  .svc .svc-hero {
+    flex-direction: column-reverse;
+    justify-content: center;
+    gap: 30px;
+    padding-block: 116px 38px;
+    background: radial-gradient(ellipse at 73% 86%, #772123, transparent 45%), #151515;
+  }
+  .svc-hero__still { position: static; width: min(91%, 560px); }
+  .svc-hero h1 { max-width: 620px; font-size: clamp(40px, 11vw, 68px); }
+  .svc-hero p, .svc-hero .svc-actions { max-width: 60ch; }
+}
+@media (max-width: 600px) {
+  .svc .container { padding-inline: 22px; }
+  .svc .svc-hero { padding-block: 100px 22px; gap: 18px; }
+  .svc-hero p { margin-top: 15px; line-height: 1.43; }
+  .svc-hero .eyebrow { font-size: 10px; letter-spacing: .13em; }
+  .svc-hero .eyebrow::before { width: 24px; }
+  .svc .btn { font-size: 12px; padding-inline: 18px; }
+  .svc-hero .btn { width: 100%; }
+  .svc-actions { gap: 12px; margin-top: 22px; }
+  .svc-video img { border-radius: var(--ra-radius-sm); }
+  #work figcaption { font-size: clamp(22px, 6.8vw, 29px); }
+  .svc-pause { top: 21px; }
+}
+
+/* The portfolio devices stay still without motion or script. */
+@media (prefers-reduced-motion: no-preference) {
+  .playing .svc-pause { display: flex; }
+  #work figcaption { padding-inline: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .svc .btn:hover { transform: none !important; }
+  .svc .btn::before { display: none; }
+}
+</style>
+<link rel="stylesheet" href="/assets/css/service-story.css">
+<link rel="stylesheet" href="/assets/css/ai-automation-systems-story.css">
+<script src="/assets/js/service-story.js" defer></script>
 </head>
 <body data-ra-service="ai-automation-systems" data-ra-visual="sales">
 
@@ -226,64 +333,242 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
 </nav>
 <!-- RA-NAV-CANONICAL-END -->
 
-<section class="p-hero ra-service-hero" data-service-code="S4">
-  <div class="container">
-    <div class="p-hero__inner fade-up">
-      <div class="eyebrow" style="color:rgba(255,255,255,0.62);">Sales Systems Service</div>
-      <h1>AI Automation Systems</h1>
-      <p class="lead">AI and automation that respond faster, move work forward, and keep people in control.</p>
-      <div class="p-hero__cta">
-        <a href="/booking" class="btn btn--primary" data-cta="primary" data-cta-placement="leaf-hero" data-booking-open="1">Start a Conversation <i class="fa-solid fa-arrow-right"></i></a>
-        <a href="/services/sales" class="btn btn--ghost-dark">See all Sales Systems services</a>
+<main class="svc">
+  <section class="svc-hero" data-service-code="S4">
+    <!-- Keep the in-house product still until the Flow clip is approved. -->
+    <img class="svc-hero__still" src="/assets/img/services/ai-automation-systems/real-work-hero.webp" alt="" width="1920" height="1080" fetchpriority="high" decoding="async">
+    <video class="svc-hero__video" aria-hidden="true" muted playsinline preload="none"></video>
+    <div class="container">
+      <div class="eyebrow">We help with marketing and sales</div>
+      <h1>AI and automation that answer faster and handle the busywork, with people in control.</h1>
+      <p>We set up automation for answering new leads, sorting them, sending reminders, updating your pipeline and reporting. AI is used only where it makes things faster or more consistent, with clear rules and a person to hand off to.</p>
+      <div class="svc-actions">
+        <a href="/booking" class="btn btn--primary" data-cta="primary" data-cta-placement="leaf-hero" data-booking-open="1">Book a strategy session</a>
+        <a href="#work" class="btn btn--ghost-dark">See the work</a>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="p-section ra-service-intro">
-  <div class="container">
-    <div class="ra-service-intro__lede fade-up">
-      <div class="eyebrow">What It Is</div>
-      <h2>AI Automation Systems, explained plainly.</h2>
-      <p class="lead">We build sales-focused automation for lead response, qualification, routing, reminders, updates, and reporting. AI is used where it improves speed or consistency, with clear rules, human handoffs, and visible ownership.</p>
+  <section class="svc-includes" aria-labelledby="includes-title">
+    <svg class="svc-symbols" aria-hidden="true" width="0" height="0">
+      <defs>
+        <symbol id="svc-again" viewBox="0 0 24 24"><path d="M4 10a8.2 8.2 0 1 1 1 7M4 4v6h6"/></symbol>
+        <symbol id="svc-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+        <symbol id="svc-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></symbol>
+        <symbol id="svc-team" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1M16 4a4 4 0 0 1 0 8m2 3q4 1 4 6"/></symbol>
+        <symbol id="svc-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+        <symbol id="svc-chat" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-13 8l-6 2 2-6a9 9 0 1 1 17-4ZM8 10h8m-8 4h5"/></symbol>
+        <symbol id="svc-date" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-12 5 2 2 4-4"/></symbol>
+        <symbol id="svc-right" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+        <symbol id="svc-board" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 8v6m4-6v9m4-9v4"/></symbol>
+        <symbol id="svc-bell" viewBox="0 0 24 24"><path d="M5 10a7 7 0 0 1 14 0q0 4 3 7H2q3-3 3-7Zm5 10q2 3 4 0"/></symbol>
+        <symbol id="svc-tune" viewBox="0 0 24 24"><path d="M3 7h4m6 0h8M3 17h8m6 0h4"/><circle cx="10" cy="7" r="3"/><circle cx="14" cy="17" r="3"/></symbol>
+        <symbol id="svc-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+      </defs>
+    </svg>
+    <div class="svc-build" data-name="automation build" data-done="ai-done">
+      <h2 id="includes-title">What you get</h2>
+      <div class="svc-demo" role="img" aria-label="A new inquiry follows a reply and scheduling map. A practice chat tests the reply. The team can handle exceptions and turn on scheduling.">
+        <div class="ai-flow">
+          <span><svg aria-hidden="true"><use href="#svc-mail"/></svg> New lead</span><svg aria-hidden="true"><use href="#svc-right"/></svg>
+          <span><svg aria-hidden="true"><use href="#svc-chat"/></svg> Reply</span><svg aria-hidden="true"><use href="#svc-right"/></svg>
+          <span><svg aria-hidden="true"><use href="#svc-date"/></svg> Schedule</span>
+        </div>
+        <div class="ai-routes">
+          <svg viewBox="0 0 100 12" aria-hidden="true">
+            <path pathLength="1" d="M50 0V3Q50 6 47 6H26Q23 6 23 9V12"/>
+            <path pathLength="1" d="M50 0V3Q50 6 53 6H72Q75 6 75 9V12"/>
+          </svg>
+          <span>Routine request</span>
+          <span>Needs a person</span>
+        </div>
+        <div class="ai-chat">
+          <div class="ai-bar"><svg aria-hidden="true"><use href="#svc-chat"/></svg> Practice chat</div>
+          <span>Can I book a call?</span>
+          <span>Of course. What day works for you?</span>
+          <b><svg aria-hidden="true"><use href="#svc-check"/></svg> Tested</b>
+        </div>
+        <div class="ai-team">
+          <div class="ai-bar"><svg aria-hidden="true"><use href="#svc-team"/></svg> Team view</div>
+          <span><svg aria-hidden="true"><use href="#svc-user"/></svg> Assigned to sales</span>
+          <span><svg aria-hidden="true"><use href="#svc-bell"/></svg> Follow up</span>
+        </div>
+        <div class="ai-schedule">
+          <div class="ai-switch">On</div>
+          <div class="ai-calendar">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+        </div>
+      </div>
+      <ul>
+        <li>Fast first replies to new leads, and help sorting them</li>
+        <li>Automatic tasks and reminders</li>
+        <li>Leads sent to the right person and the pipeline kept up to date</li>
+        <li>Sales assistants, answer tools and reports</li>
+        <li>Approvals, a person for anything unusual, and monitoring</li>
+      </ul>
+      <button type="button" class="svc-control" aria-label="Pause automation build" hidden>
+        <svg aria-hidden="true"><use href="#svc-again"/></svg>
+      </button>
     </div>
-    <div class="p-two">
-      <div class="fade-up fade-up-d1"><div class="eyebrow">What We Do</div><h2>Included in the work.</h2><ul><li>AI-assisted lead response and qualification</li><li>Workflow, task, and reminder automation</li><li>Lead routing and pipeline updates</li><li>Sales assistants, knowledge tools, and reporting</li><li>Human approvals, exception handling, and monitoring</li></ul></div>
-      <div class="fade-up fade-up-d2"><div class="eyebrow">How We Work</div><h2>Clear and accountable.</h2><ul><li>Automate a proven process, not confusion</li><li>Keep customer-facing behavior clear and supervised</li><li>Make every handoff and exception visible</li><li>Document how to pause, change, and own the system</li></ul></div>
-    </div>
-  </div>
-</section>
+  </section>
 
-<section class="p-section p-section--grey ra-service-proof-section">
-  <div class="container">
-    <div class="ra-service-proof-heading fade-up"><div class="eyebrow">Related Work</div><h2>See AI Automation Systems in real projects.</h2><p class="lead">These are real client engagements. Generated concept art is never presented as client proof.</p></div>
-    <div class="ra-service-proof-grid">
-      <a class="ra-service-proof fade-up fade-up-d1" href="/portfolio/case-studies/reservwise">
-        <img src="/assets/img/portfolio/reservwise/thumbnail.png" alt="ReservWise case study" loading="lazy" width="1600" height="900">
-        <span>Related work</span>
-        <strong>ReservWise</strong>
-        <p>Brand, app, website, CRM, and automation system.</p>
-      </a>
-      <a class="ra-service-proof fade-up fade-up-d2" href="/portfolio/case-studies/net-metering-systems">
-        <img src="/assets/img/portfolio/net-metering-systems/thumbnail.png" alt="Net Metering Systems case study" loading="lazy" width="1600" height="900">
-        <span>Related work</span>
-        <strong>Net Metering Systems</strong>
-        <p>Website, content, SEO, paid media, CRM, and automation.</p>
-      </a>
-      <a class="ra-service-proof fade-up fade-up-d3" href="/portfolio/case-studies/wealth-coach-360">
-        <img src="/assets/img/portfolio/wealth-coach-360/thumbnail.png" alt="Wealth Coach 360 case study" loading="lazy" width="1600" height="900">
-        <span>Related work</span>
-        <strong>Wealth Coach 360</strong>
-        <p>Brand, app, website, nurture, CRM, and automation.</p>
-      </a>
+  <section class="svc-process" aria-labelledby="process-title">
+    <div class="svc-walk">
+      <div class="walk-heading">
+        <h2 id="process-title">How it goes</h2>
+        <button type="button" class="svc-control" aria-label="Pause walkthrough" hidden>
+          <svg aria-hidden="true"><use href="#svc-again"/></svg>
+          <span>Play it again</span>
+        </button>
+      </div>
+      <ol>
+        <li>
+          <button type="button" class="walk-step" disabled>We find the work that eats your time.</button>
+          <div class="walk-panel" aria-hidden="true">
+            <div class="walk-scene">
+              <div class="ai-tasks">
+                <div class="ai-bar"><svg aria-hidden="true"><use href="#svc-clock"/></svg> Repeated tasks</div>
+                <span><svg aria-hidden="true"><use href="#svc-chat"/></svg> Answer inquiries</span>
+                <span><svg aria-hidden="true"><use href="#svc-bell"/></svg> Send reminders</span>
+                <span><svg aria-hidden="true"><use href="#svc-board"/></svg> Update the pipeline</span>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li>
+          <button type="button" class="walk-step" disabled>You see every step it will take.</button>
+          <div class="walk-panel" aria-hidden="true">
+            <div class="walk-scene">
+              <div class="ai-map">
+                <div class="ai-flow">
+                  <span><svg aria-hidden="true"><use href="#svc-mail"/></svg> New lead</span><svg aria-hidden="true"><use href="#svc-right"/></svg>
+                  <span><svg aria-hidden="true"><use href="#svc-chat"/></svg> Reply</span><svg aria-hidden="true"><use href="#svc-right"/></svg>
+                  <span><svg aria-hidden="true"><use href="#svc-date"/></svg> Schedule</span>
+                </div>
+                <div class="ai-routes">
+                  <svg viewBox="0 0 100 12" aria-hidden="true">
+                    <path pathLength="1" d="M50 0V3Q50 6 47 6H26Q23 6 23 9V12"/>
+                    <path pathLength="1" d="M50 0V3Q50 6 53 6H72Q75 6 75 9V12"/>
+                  </svg>
+                  <span>Routine request</span>
+                  <span>Needs a person</span>
+                </div>
+                <div class="ai-branches">
+                  <span><svg aria-hidden="true"><use href="#svc-chat"/></svg> Reply</span>
+                  <span><svg aria-hidden="true"><use href="#svc-team"/></svg> Hand off</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li>
+          <button type="button" class="walk-step" disabled>We build it and test it with practice customers.</button>
+          <div class="walk-panel" aria-hidden="true">
+            <div class="walk-scene">
+              <div class="ai-chat">
+                <div class="ai-bar"><svg aria-hidden="true"><use href="#svc-chat"/></svg> Practice chat</div>
+                <span>Can I book a call?</span>
+                <span>Of course. What day works for you?</span>
+                <b><svg aria-hidden="true"><use href="#svc-check"/></svg> Tested</b>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li>
+          <button type="button" class="walk-step" disabled>We set up what your team sees.</button>
+          <div class="walk-panel" aria-hidden="true">
+            <div class="walk-scene">
+              <div class="ai-team">
+                <div class="ai-bar"><svg aria-hidden="true"><use href="#svc-team"/></svg> Team view</div>
+                <span><svg aria-hidden="true"><use href="#svc-chat"/></svg> Needs a reply</span>
+                <span><svg aria-hidden="true"><use href="#svc-user"/></svg> Assigned to sales</span>
+                <span><svg aria-hidden="true"><use href="#svc-bell"/></svg> Follow up</span>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li>
+          <button type="button" class="walk-step" disabled>It starts when you say.</button>
+          <div class="walk-panel" aria-hidden="true">
+            <div class="walk-scene">
+              <div class="ai-start">
+                <div class="ai-bar"><svg aria-hidden="true"><use href="#svc-date"/></svg> Scheduling</div>
+                <div class="ai-approved"><svg aria-hidden="true"><use href="#svc-check"/></svg> Approved</div>
+                <div class="ai-schedule">
+                  <div class="ai-switch">On</div>
+                  <div class="ai-calendar">
+                    <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                    <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li>
+          <button type="button" class="walk-step" disabled>We watch it closely, then tune it monthly.</button>
+          <div class="walk-panel" aria-hidden="true">
+            <div class="walk-scene">
+              <div class="ai-tasks">
+                <div class="ai-bar"><svg aria-hidden="true"><use href="#svc-tune"/></svg> Monthly review</div>
+                <span><svg aria-hidden="true"><use href="#svc-chat"/></svg> Check replies</span>
+                <span><svg aria-hidden="true"><use href="#svc-team"/></svg> Review handoffs</span>
+                <span><svg aria-hidden="true"><use href="#svc-clock"/></svg> Adjust timing</span>
+              </div>
+            </div>
+          </div>
+        </li>
+      </ol>
     </div>
-    <div class="ra-service-proof-more fade-up"><a href="/portfolio" class="btn btn--outline">Explore the full portfolio <i class="fa-solid fa-arrow-right"></i></a></div>
-  </div>
-</section>
+  </section>
 
-<section class="p-cta">
-  <div class="container fade-up"><h2>Need AI Automation Systems?</h2><p>Tell us what you are trying to improve. We will ask a few direct questions, explain the right next step, and be honest about fit.</p><a href="/booking" class="btn btn--white" data-booking-open="1">Start a Conversation <i class="fa-solid fa-arrow-right"></i></a></div>
-</section>
+  <section class="svc-video">
+    <div class="container">
+      <h2>AI Automation Systems in 60 seconds.</h2>
+      <figure>
+        <img loading="lazy" decoding="async" src="/assets/img/services/ai-automation-systems/real-work-hero.webp" width="1920" height="1080" alt="The ReservWise dashboard beside a phone answering a practice message">
+        <figcaption>Video coming soon</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="container">
+      <h2>Real clients, real work.</h2>
+      <p>Every name here is a real client. Example sites we built to show a trade are kept separate and always labelled.</p>
+      <figure data-reveal>
+        <figcaption><a href="/portfolio/case-studies/net-metering-systems">Net Metering Systems</a></figcaption>
+        <button type="button" class="svc-pause" aria-label="Pause website scrolling" aria-pressed="false"></button>
+        <div class="devices">
+          <div class="laptop">
+            <div class="screen"><img loading="lazy" decoding="async" src="/assets/img/portfolio/devices/net-metering-systems-computer.jpg" alt="Net Metering Systems website on a laptop" width="1440" height="9000"></div>
+          </div>
+          <div class="phone">
+            <div class="screen"><img loading="lazy" decoding="async" src="/assets/img/portfolio/devices/net-metering-systems-phone.jpg" alt="Net Metering Systems website on a phone" width="780" height="15200"></div>
+          </div>
+        </div>
+      </figure>
+      <figure class="in-house">
+        <figcaption>Built in-house</figcaption>
+        <a href="/portfolio/case-studies/reservwise-strategy">ReservWise
+          <img loading="lazy" decoding="async" src="/assets/img/portfolio/reservwise/thumbnail-strategy.png" alt="AI automation case study" width="1600" height="900">
+        </a>
+      </figure>
+      <a class="btn btn--primary" href="/portfolio">See the full portfolio</a>
+    </div>
+  </section>
+
+  <section class="svc-close">
+    <div class="container">
+      <h2>Tell us what isn't working.</h2>
+      <p>Book a 30-minute strategy session. We'll look at where things stand and tell you what we would fix first and why. If we're not the right fit, we'll say so.</p>
+      <a href="/booking" class="btn btn--white" data-cta="primary" data-cta-placement="leaf-close" data-booking-open="1">Book a strategy session</a>
+      <small>Rather call? <a href="tel:+15592017039">(559) 201-7039</a>.</small>
+    </div>
+  </section>
+</main>
 
 <!-- RA-FOOTER-CANONICAL-START -->
 <footer class="ra-footer">
@@ -291,7 +576,7 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
     <div class="ra-footer__inner">
       <div class="ra-footer__brand">
         <div class="ra-footer__logo">
-          <img src="/assets/brand/current/ra-lockup-red.png" alt="Revelation Agency" width="960" height="960">
+          <img loading="lazy" decoding="async" src="/assets/brand/current/ra-lockup-red.png" alt="Revelation Agency" width="960" height="960">
         </div>
         <p>We run Branding, Marketing, and Sales as one connected growth system &mdash; and make the receipts visible.</p>
         <div class="ra-footer__tagline">Branding. Marketing. Sales Systems.</div>
@@ -368,8 +653,33 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
 </footer>
 <!-- RA-FOOTER-CANONICAL-END -->
 
-<script src="../../assets/js/analytics-events.js" defer></script>
+<script src="/assets/js/analytics-events.js" defer></script>
 <!-- RA-REFRESH-2026:js -->
 <script src="/assets/js/ra-refresh-2026.js?v=20260817g" defer></script>
+<script>
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('.svc-pause').forEach(button => {
+      button.addEventListener('click', () => {
+        const paused = button.closest('figure').classList.toggle('paused');
+        button.setAttribute('aria-pressed', String(paused));
+      });
+    });
+
+    const entrance = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.intersectionRatio < .35) continue;
+        const panel = entry.target;
+        entrance.unobserve(panel);
+        const show = () => panel.classList.add('playing');
+        const screens = panel.querySelectorAll('img');
+        Promise.allSettled(Array.from(screens, image => image.decode())).then(show);
+      }
+    }, { threshold: .35 });
+
+    document.querySelectorAll('[data-reveal]').forEach(panel => {
+      entrance.observe(panel);
+    });
+  }
+</script>
 </body>
 </html>
