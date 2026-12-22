@@ -122,6 +122,20 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
 }
 @keyframes svc-hero-drift { from { transform: scale(1); } to { transform: scale(1.07) translateX(-1.2%); } }
 .svc-hero { overflow: hidden; }
+/* The Flow film plays once over the moving still, only when the browser lets it
+   autoplay. It holds on its last frame. No play button, nothing waits on it. */
+.svc-hero__video { opacity: 0; transition: opacity .9s ease; }
+.svc-hero__video.is-playing { opacity: 1; }
+@media (min-width: 861px) {
+  /* On computers the film sits on the right so the headline stays on plain dark. */
+  .svc-hero__video { left: 48%; width: 52%; object-position: 58% center; -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%); mask-image: linear-gradient(90deg, transparent, #000 22%); }
+  .svc-hero.has-film .svc-hero__still { opacity: 0; transition: opacity .9s ease; }
+}
+@media (max-width: 860px) {
+  .svc-hero__video { object-position: center top; }
+  .svc .svc-hero.has-film { align-items: flex-end; }
+  .svc-hero.has-film::after { background: linear-gradient(180deg, transparent 32%, #0b0b0bcc 52%, #0b0b0b 66%); }
+}
 .svc-hero::after {
   content: "";
   background: radial-gradient(ellipse at 85% 5%, #c91c1d42, transparent 54%),
@@ -311,10 +325,10 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
 
 <main class="svc">
   <section class="svc-hero" data-service-code="B1">
-    <!-- Empty Google Flow slot. The poster stays in place until the clip is approved. -->
+    <!-- Google Flow film (W1): wide on computers, tall on phones. Plays once if autoplay is allowed. -->
     <!-- Real client work (Excel, Whole Vine, Ivory). It moves on its own, so nothing waits on video autoplay. -->
     <img class="svc-hero__still" src="/assets/img/services/websites/real-work-hero.webp" alt="" width="2400" height="1350" fetchpriority="high" decoding="async">
-    <video class="svc-hero__video" aria-hidden="true" muted playsinline preload="none"></video>
+    <video class="svc-hero__video" aria-hidden="true" muted playsinline preload="none" data-wide="/assets/video/flow/websites-w1-wide.mp4" data-tall="/assets/video/flow/websites-w1-tall.mp4"></video>
     <div class="container">
       <div class="eyebrow">We help with marketing and sales</div>
       <h1><span>A website that tells</span> <span>people what you do</span> <span>and gets them to call.</span></h1>
@@ -702,6 +716,17 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
       entrance.observe(panel);
     });
   }
+</script>
+<script>
+(() => {
+  const v = document.querySelector('.svc-hero__video[data-wide]');
+  if (!v || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  v.muted = true;
+  v.src = matchMedia('(max-width: 860px)').matches ? v.dataset.tall : v.dataset.wide;
+  v.addEventListener('playing', () => { v.classList.add('is-playing'); v.closest('.svc-hero').classList.add('has-film'); }, { once: true });
+  const p = v.play();
+  if (p && p.catch) p.catch(() => v.removeAttribute('src'));
+})();
 </script>
 </body>
 </html>
