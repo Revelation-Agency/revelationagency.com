@@ -1,0 +1,241 @@
+/* The pipeline, contact list and training guide share the same scaled artwork. */
+.svc-demo, .walk-scene {
+  --crm-shadow: 0 .6cqw 1cqw #0002, 0 3cqw 6cqw #0004;
+  --crm-green: #10633f;
+  --crm-mint: #dcf8e9;
+}
+.svc-demo svg {
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.crm-board, .crm-list, .crm-guide {
+  overflow: hidden;
+  background: #f7f6f4;
+  border-radius: 2.3cqw;
+  box-shadow: var(--crm-shadow);
+  font-size: 3.5cqw;
+  font-weight: 600;
+  text-align: left;
+}
+.crm-bar {
+  display: flex;
+  align-items: center;
+  gap: 1.6cqw;
+  height: 10cqw;
+  padding-inline: 3cqw;
+  background: linear-gradient(160deg, #393739, #211f20);
+  color: white;
+  box-shadow: inset 0 0 0 .16cqw #ffffff40;
+  border-radius: 2.3cqw 2.3cqw 0 0;
+}
+.crm-bar svg { color: #ff7175; width: 4.2cqw; height: 4.2cqw; }
+.crm-bar::after {
+  content: "";
+  margin-left: auto;
+  margin-right: 2cqw;
+  width: .8cqw;
+  height: .8cqw;
+  background: #fffc;
+  border-radius: 50%;
+  box-shadow: -1.8cqw 0 #fffc, 1.8cqw 0 #fffc;
+}
+
+/* The moving card spans two equal columns and the gutters between them. */
+.crm-board { width: 92cqw; }
+.svc-demo .crm-board { position: absolute; left: 4%; top: 4cqw; }
+.crm-lanes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2cqw;
+  margin: 2.5cqw;
+  font-size: 3cqw;
+  line-height: 1;
+}
+.crm-lanes > div {
+  grid-row: 1;
+  border-radius: 1.6cqw;
+  padding: 1.2cqw;
+  background: #eae8e6;
+}
+.crm-lanes b, .crm-lanes span, .crm-lanes strong {
+  display: flex;
+  align-items: center;
+  gap: 1.3cqw;
+}
+.crm-lanes b { height: 6.6cqw; padding-left: 1cqw; font-size: 3.45cqw; }
+.crm-lanes b::before {
+  content: "";
+  width: 1.65cqw;
+  height: 1.65cqw;
+  border-radius: 50%;
+  background: var(--ra-red);
+}
+.crm-lanes :nth-child(2) b::before { background: #c77616; }
+.crm-lanes :nth-child(3) b::before { background: #148451; }
+.crm-lanes span, .crm-lanes strong, .crm-lanes > div::after {
+  height: 9cqw;
+  padding-inline: 2cqw;
+  border-radius: 1.2cqw;
+  background: white;
+  box-shadow: 0 .2cqw .5cqw #2614131a;
+}
+.crm-lanes > div::after {
+  content: "";
+  display: block;
+  margin-top: 1.4cqw;
+  background: #f7f6f46b;
+  border: .24cqw dashed #cbc6c2;
+  box-shadow: none;
+}
+.crm-lanes svg { font-size: 3.8cqw; color: #635e5e; }
+.crm-lanes strong {
+  grid-area: 1 / 1;
+  align-self: end;
+  margin: 1.2cqw;
+  transform: translateX(calc(200% + 8.8cqw));
+  color: white;
+  background: var(--crm-green);
+  box-shadow: 0 .3cqw 1cqw #10633f40;
+}
+.crm-lanes > div:first-child { grid-column: 1; }
+.crm-lanes strong svg { color: inherit; }
+
+.crm-training, .crm-on {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.6cqw;
+  border-radius: 2cqw;
+  background: white;
+  box-shadow: var(--crm-shadow);
+  font-size: 3.5cqw;
+  font-weight: 700;
+}
+.svc-demo :is(.crm-training, .crm-on) {
+  position: absolute;
+  top: 55cqw;
+  height: 11.5cqw;
+  padding-inline: 3cqw;
+}
+.crm-training { left: 13cqw; }
+.crm-training svg { color: var(--ra-red); font-size: 5cqw; }
+.crm-on { right: 4cqw; color: var(--crm-green); background: var(--crm-mint); }
+.crm-on svg, :is(.crm-list, .crm-guide) span svg:nth-child(2) {
+  border-radius: 50%;
+  color: white;
+  background: var(--crm-green);
+  font-size: 5cqw;
+}
+.crm-on svg { stroke-width: 3; }
+
+/* The contact cleanup is also the third picture in the walkthrough. */
+.crm-list, .crm-guide { position: relative; width: 68cqw; background: white; }
+.svc-demo .crm-list {
+  position: absolute;
+  top: 15cqw;
+  left: 16cqw;
+  opacity: 0;
+}
+.crm-list span, .crm-guide span {
+  display: flex;
+  align-items: center;
+  gap: 2cqw;
+  height: 11cqw;
+  margin-inline: 3cqw;
+  border-bottom: .15cqw solid #eeeae6;
+}
+.crm-list span { height: 14cqw; }
+:is(.crm-list, .crm-guide) span svg:first-child {
+  font-size: 5cqw;
+  color: var(--ra-red);
+}
+:is(.crm-list, .crm-guide) span svg:nth-child(2) { margin-left: auto; }
+.crm-list span:last-child {
+  position: absolute;
+  inset: auto 0 -8cqw;
+  background: #fff4e1;
+  border-radius: 1.8cqw;
+  padding-left: 2cqw;
+  box-shadow: var(--crm-shadow);
+  opacity: 0;
+}
+.crm-route, .crm-launch, .crm-route span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2cqw;
+  font-weight: 700;
+  font-size: 3.6cqw;
+}
+.crm-route > svg { color: #ff696b; font-size: 6cqw; }
+.crm-route span, .crm-launch {
+  flex-direction: column;
+  width: 24cqw;
+  height: 24cqw;
+  background: white;
+  border-radius: var(--card);
+  box-shadow: var(--card-shadow);
+}
+.crm-route span svg, .crm-launch > svg { color: var(--ra-red); font-size: 8cqw; }
+.crm-launch { width: 56cqw; height: 38cqw; font-size: 4.5cqw; }
+.crm-launch .crm-on { margin-top: 1cqw; padding: 1.7cqw 3cqw; box-shadow: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .svc-build[data-state="ready"] .crm-list { opacity: 1; }
+  .svc-build[data-state="ready"] :is(.crm-board, .crm-training, .crm-on) { opacity: 0; }
+  .svc-build.is-running .crm-list { animation: crm-clean 1.36s var(--c1) both; }
+  .is-running .crm-list span:last-child { animation: crm-merge .79s var(--c1, .12s) both; }
+  .is-running .crm-list span svg:nth-child(2) { animation: walk-show .32s .6s both; }
+  .svc-build.is-running .crm-board { animation: walk-show .6s var(--c2) both; }
+  .svc-build.is-running .crm-lanes > div { animation: walk-show .58s calc(var(--c2) + .18s) both; }
+  .svc-build.is-running .crm-lanes > div:nth-child(2) { animation-delay: calc(var(--c2) + .34s); }
+  .svc-build.is-running .crm-lanes > div:nth-child(3) { animation-delay: calc(var(--c2) + .5s); }
+  .svc-build.is-running .crm-lanes strong {
+    animation: crm-card .28s calc(var(--c2) + .56s) both, crm-book 1s var(--c3) ease-in-out both;
+  }
+  .svc-build.is-running .crm-training { animation: walk-show .62s var(--c4) both; }
+  .svc-build.is-running .crm-on { animation: crm-done 1s var(--c5) both; }
+  .is-running .is-current .crm-lanes strong { animation: crm-book .9s .25s ease-in-out both; }
+  .is-running .is-current :is(.crm-route, .crm-guide) span { animation: walk-show .45s .1s both; }
+  .is-running .is-current :is(.crm-route, .crm-guide) span:nth-of-type(2) { animation-delay: .33s; }
+  .is-running .is-current :is(.crm-route, .crm-guide) span:nth-of-type(3) { animation-delay: .56s; }
+  .is-running .is-current .crm-on { animation: walk-show .42s .1s both, walk-pulse .7s .4s both; }
+}
+@keyframes crm-clean {
+  0%, 75% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-4cqw) scale(.92); }
+}
+@keyframes crm-merge {
+  from { opacity: 1; transform: translateX(5cqw) rotate(-4deg); }
+  60% { opacity: 1; }
+  to { opacity: 0; transform: translateY(-22cqw); }
+}
+@keyframes crm-card { from { opacity: 0; } }
+@keyframes crm-book {
+  from { transform: translateX(0); background: var(--ra-red); }
+  45% { transform: translate(calc(100% + 4.4cqw), -2cqw) rotate(-3deg); }
+}
+@keyframes crm-done {
+  from { opacity: 0; transform: translateY(2cqw) scale(.86); }
+  50% { opacity: 1; transform: scale(1.04); }
+}
+
+/* Keep both framed pieces visible without motion or when tabbing into them. */
+.crm-gallery { display: grid; gap: 30px; }
+@media (prefers-reduced-motion: no-preference) {
+  .playing .crm-gallery:not(:focus-within) a {
+    grid-area: 1 / 1;
+    animation: crm-fade 12s infinite;
+  }
+  .playing .crm-gallery:not(:focus-within) a:last-child { animation-delay: -6s; }
+  .playing.paused .crm-gallery:not(:focus-within) a { animation-play-state: paused; }
+}
+@keyframes crm-fade {
+  0%, 40%, 100% { opacity: 1; z-index: 1; }
+  50%, 90% { opacity: 0; z-index: 0; }
+}
