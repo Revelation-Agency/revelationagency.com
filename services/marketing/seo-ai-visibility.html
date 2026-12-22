@@ -28,7 +28,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Orbitron:wght@400;500;600;700;800;900&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <style>
-@font-face { font-family: 'Orbitron'; src: url('../../assets/webfonts/Orbitron-VF.woff2') format('woff2'); font-weight: 400 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Orbitron'; src: url('/assets/webfonts/Orbitron-VF.woff2') format('woff2'); font-weight: 400 900; font-style: normal; font-display: swap; }
 
 :root {
   --red: #C91C1D; --red-deep: #9E1115; --red-dark: #780A0E;
@@ -61,49 +61,6 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
 .btn--ghost-dark { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,0.25); }
 .btn--ghost-dark:hover { border-color: #fff; background: #fff; color: var(--charcoal); }
 
-/* Pillar page skeleton */
-.p-hero { background: var(--off-black); color: var(--white); padding: 160px 0 100px; position: relative; overflow: hidden; }
-.p-hero::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px); background-size: 44px 44px; }
-.p-hero__inner { position: relative; max-width: 900px; }
-.p-hero h1 { font-size: clamp(44px, 6vw, 84px); line-height: 1.02; color: var(--white); margin-bottom: 22px; }
-.p-hero p.lead { font-size: 19px; line-height: 1.65; color: rgba(255,255,255,0.7); max-width: 720px; margin-bottom: 36px; }
-.p-hero__cta { display: flex; flex-wrap: wrap; gap: 16px; }
-
-.p-section { padding: var(--section-pad); }
-.p-section--dark { background: var(--off-black); color: var(--white); }
-.p-section--grey { background: var(--grey-light); }
-.p-section h2 { font-size: clamp(30px, 3.6vw, 50px); margin-bottom: 18px; }
-.p-section p.lead { font-size: 18px; color: #555; line-height: 1.7; max-width: 780px; margin-bottom: 42px; }
-.p-section--dark p.lead { color: rgba(255,255,255,0.7); }
-
-.p-leaves { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
-.p-leaf { background: var(--white); border: 1px solid rgba(0,0,0,0.08); border-radius: 20px; padding: 32px 28px; display: flex; flex-direction: column; gap: 12px; transition: transform .25s var(--ease-out), box-shadow .25s, border-color .25s; }
-.p-leaf:hover { transform: translateY(-3px); box-shadow: 0 18px 44px rgba(0,0,0,0.08); border-color: rgba(201,28,29,0.4); }
-.p-leaf__num { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--red); }
-.p-leaf h3 { font-size: 22px; }
-.p-leaf p { font-size: 15px; color: #555; line-height: 1.6; }
-.p-leaf__cta { margin-top: 8px; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--red); }
-
-.p-two { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
-.p-two h2 { margin-bottom: 20px; }
-.p-two ul { list-style: none; display: flex; flex-direction: column; gap: 14px; }
-.p-two li { padding-left: 28px; position: relative; font-size: 16px; color: #333; line-height: 1.6; }
-.p-two li::before { content: ""; position: absolute; left: 0; top: 10px; width: 14px; height: 2px; background: var(--red); }
-
-.p-crosscut { background: linear-gradient(135deg, #1a1a1a 0%, #2a1518 100%); color: #fff; padding: 90px 0; }
-.p-crosscut h2 { margin-bottom: 18px; }
-.p-crosscut p { font-size: 17px; line-height: 1.65; color: rgba(255,255,255,0.72); max-width: 760px; margin-bottom: 24px; }
-
-.p-cta { background: var(--red); color: var(--white); padding: 100px 0; text-align: center; }
-.p-cta h2 { font-size: clamp(30px, 3.8vw, 48px); color: var(--white); margin-bottom: 18px; }
-.p-cta p { font-size: 17px; color: rgba(255,255,255,0.85); max-width: 620px; margin: 0 auto 32px; }
-.p-cta .btn--white { background: var(--white); color: var(--red); }
-.p-cta .btn--white:hover { background: var(--charcoal); color: var(--white); }
-
-@media (max-width: 780px) {
-  .p-two { grid-template-columns: 1fr; gap: 32px; }
-  .p-hero { padding: 130px 0 72px; }
-}
 </style>
 <!-- RA-NAV-FOOTER-CSS:start -->
 <link rel="stylesheet" href="/assets/css/ra-nav-footer.css">
@@ -122,6 +79,137 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <!-- /RA-REFRESH-2026:favicons -->
 <link rel="stylesheet" href="/assets/css/ra-premium-brand-2026.css?v=20260820a">
+<link rel="stylesheet" href="/samples/excel.css">
+<style>
+.ra-scroll-progress { display: none; }
+.svc { background: var(--ra-paper-bright); text-align: center; }
+.svc section { padding-block: min(var(--ra-section-y), 50px); }
+.svc .container { width: 100%; }
+.svc h1, .svc h2 { letter-spacing: .005em; line-height: .98; text-wrap: balance; }
+.svc h2 { font-size: clamp(44px, 5.4vw, 78px); }
+.svc p { text-wrap: pretty; font-size: clamp(17px, 1.45vw, 20px); max-width: 60ch; margin: 22px auto 0; }
+.svc-actions { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 32px; }
+.svc .btn { justify-content: center; padding: 16px 28px; font-size: 13px; }
+.svc .btn--primary { background: var(--ra-red) !important; }
+.svc .btn--ghost-dark { background: #171717b3 !important; border-color: #ffffff80 !important; }
+.svc .btn--ghost-dark:hover { background: white !important; color: var(--ra-ink); }
+
+.svc .svc-hero {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  padding-block: 152px 32px;
+  color: white;
+  background: #151515;
+  position: relative;
+  isolation: isolate;
+}
+.svc-hero__video:not([src]) { display: none; }
+.svc-hero__still, .svc-hero__video, .svc-hero::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  object-fit: cover;
+  object-position: right center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .svc-hero__still { animation: svc-hero-drift 18s ease-in-out infinite alternate; transform-origin: 70% 50%; }
+}
+@keyframes svc-hero-drift { from { transform: scale(1); } to { transform: scale(1.07) translateX(-1.2%); } }
+.svc-hero { overflow: hidden; }
+.svc-hero::after {
+  content: "";
+  background: linear-gradient(90deg, #121212 5%, #121212ed 30%, transparent 56%);
+}
+.svc-hero .eyebrow { display: flex; align-items: center; gap: 12px; color: #fffbf6; }
+.svc-hero .eyebrow::before { content: ""; width: 38px; height: 3px; background: var(--ra-red-bright); }
+.svc-hero h1 { max-width: 51%; font-size: clamp(46px, 5.4vw, 70px); }
+@media (min-width: 861px) { .svc-hero h1 span { display: block; } }
+.svc-hero p { margin-inline: 0; max-width: min(48ch, 47%); color: #f3eee9; }
+.svc-video { background: var(--ra-ink); color: white; }
+.svc-video figure { margin: 36px auto 0; max-width: 960px; }
+.svc-video img { width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; border-radius: var(--ra-radius-md); border: 1px solid #fff3; }
+.svc-video figcaption { margin-top: 18px; font-size: 15px; color: #e5dfdb; }
+#work { background: var(--ra-paper); scroll-margin-top: 80px; overflow: clip; }
+#work figure { position: relative; max-width: 1040px; margin: clamp(42px, 5vw, 72px) auto 0; padding-top: 28px; border-top: 1px solid var(--ra-line); }
+#work figcaption { font: 700 clamp(29px, 3vw, 44px)/1.1 var(--ra-display); margin-bottom: 28px; }
+.svc-pause {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: absolute;
+  top: 24px;
+  right: 0;
+  width: 40px;
+  height: 40px;
+  background: white;
+  color: var(--ra-ink);
+  border: 1px solid var(--ra-line);
+  border-radius: 50%;
+}
+.svc-pause::after { content: ""; width: 10px; height: 14px; border-inline: 3px solid; }
+.svc-pause[aria-pressed="true"]::after {
+  width: 0;
+  height: 0;
+  border: 7px solid transparent;
+  border-left: 11px solid;
+  border-right: none;
+}
+#work .paused .screen img { animation-play-state: paused; }
+#work .btn { margin-top: clamp(42px, 5vw, 72px); }
+.svc-close { background: linear-gradient(120deg, var(--ra-red), #980e14); color: white; }
+.svc-close .btn { margin-top: 30px; color: var(--ra-red-deep); }
+.svc-close .btn:hover { color: white; }
+.svc-close small { display: block; margin-top: 20px; font-size: 16px; }
+.svc-close small a, .svc-local a { text-decoration: underline; text-underline-offset: 5px; }
+.svc-local .svc-actions { justify-content: center; gap: 38px; margin-top: 22px; }
+.svc-local a { color: var(--ra-red); font-size: 18px; font-weight: bold; padding-block: 8px; }
+
+/* Keep the whole composition visible and away from the headline on narrow screens. */
+.svc-hero__still { object-fit: contain; mask-image: linear-gradient(transparent, black 12% 88%, transparent); }
+@media (min-width: 861px) {
+  .svc-hero__still { top: 54%; height: auto; translate: 0 -50%; }
+}
+@media (max-width: 860px) {
+  .svc .svc-hero { flex-direction: column-reverse; justify-content: center; padding-block: 108px 0; }
+  .svc-hero h1 { width: 100%; max-width: 610px; font-size: clamp(40px, 11.5vw, 68px); }
+  .svc-hero p { max-width: 54ch; margin-top: 15px; }
+  .svc-hero .svc-actions { margin-top: 22px; }
+  .svc-hero picture { width: min(115%, 600px); }
+  .svc-hero__still { position: static; transform-origin: center; }
+  .svc-hero::after { background: none; }
+}
+@media (max-width: 600px) {
+  .svc .container { padding-inline: 22px; }
+  .svc .svc-hero { padding-top: 98px; }
+  .svc-hero .eyebrow { font-size: 10px; letter-spacing: .13em; }
+  .svc-hero .eyebrow::before { width: 24px; }
+  .svc .btn { font-size: 12px; padding-inline: 18px; }
+  .svc-hero .btn { width: 100%; }
+  .svc-actions { gap: 12px; }
+  .svc-video img { border-radius: var(--ra-radius-sm); }
+  #work figcaption { font-size: clamp(22px, 6.8vw, 29px); }
+  .svc-pause { top: 21px; }
+}
+
+/* The portfolio devices stay still without motion or script. */
+@media (prefers-reduced-motion: no-preference) {
+  .playing .svc-pause { display: flex; }
+  #work figcaption { padding-inline: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .svc .btn:hover { transform: none !important; }
+  .svc .btn::before { display: none; }
+}
+</style>
+<link rel="stylesheet" href="/assets/css/service-story.css">
+<link rel="stylesheet" href="/assets/css/seo-ai-visibility-story.css">
+<script src="/assets/js/service-story.js" defer></script>
 </head>
 <body data-ra-service="seo-ai-visibility" data-ra-visual="marketing">
 
@@ -226,88 +314,227 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
 </nav>
 <!-- RA-NAV-CANONICAL-END -->
 
-<section class="p-hero ra-service-hero" data-service-code="M1">
-  <div class="container">
-    <div class="p-hero__inner fade-up">
-      <div class="eyebrow" style="color:rgba(255,255,255,0.62);">Marketing Service</div>
-      <h1>SEO / AI Answers</h1>
-      <p class="lead">Help customers find you in search results and in AI-generated answers.</p>
-      <div class="p-hero__cta">
-        <a href="/booking" class="btn btn--primary" data-cta="primary" data-cta-placement="leaf-hero" data-booking-open="1">Start a Conversation <i class="fa-solid fa-arrow-right"></i></a>
-        <a href="/services/marketing" class="btn btn--ghost-dark">See all Marketing services</a>
+<main class="svc">
+  <section class="svc-hero" data-service-code="M1">
+    <!-- Empty Google Flow slot. The poster stays in place until the clip is approved. -->
+    <picture>
+      <source media="(max-width: 860px)" srcset="/assets/img/services/seo-ai-visibility/real-work-poster.webp">
+      <img class="svc-hero__still" src="/assets/img/services/seo-ai-visibility/real-work-hero.webp" alt="" width="2400" height="1350" fetchpriority="high" decoding="async">
+    </picture>
+    <video class="svc-hero__video" aria-hidden="true" muted playsinline preload="none"></video>
+    <div class="container">
+      <div class="eyebrow">We help with marketing and sales</div>
+      <h1><span>Show up when people</span> <span>search for what you do,</span> <span>and when they ask</span> <span>AI who to call.</span></h1>
+      <p>We fix the behind-the-scenes setup, the pages and the content so Google and AI assistants understand your business and point the right people to you.</p>
+      <div class="svc-actions">
+        <a href="/booking" class="btn btn--primary" data-cta="primary" data-cta-placement="leaf-hero" data-booking-open="1">Book a strategy session</a>
+        <a href="#work" class="btn btn--ghost-dark">See the work</a>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="p-section ra-service-intro">
-  <div class="container">
-    <div class="ra-service-intro__lede fade-up">
-      <div class="eyebrow">What It Is</div>
-      <h2>SEO / AI Answers, explained plainly.</h2>
-      <p class="lead">We improve the technical structure, pages, content, and proof that help search engines and AI answer tools understand your business. The goal is not jargon or traffic for its own sake—it is qualified discovery.</p>
-    </div>
-    <div class="p-two">
-      <div class="fade-up fade-up-d1"><div class="eyebrow">What We Do</div><h2>Included in the work.</h2><ul><li>Technical and on-page SEO</li><li>Local search and service-area visibility</li><li>Content built around customer questions</li><li>Structured data and answer-engine readiness</li><li>Measurement, reporting, and ongoing priorities</li></ul></div>
-      <div class="fade-up fade-up-d2"><div class="eyebrow">How We Work</div><h2>Clear and accountable.</h2><ul><li>Start with how customers actually search</li><li>Fix technical blockers before adding volume</li><li>Publish clear, useful, citable answers</li><li>Measure qualified actions, not vanity rankings</li></ul></div>
-    </div>
-  </div>
-</section>
-
-<section class="p-section p-section--grey ra-service-proof-section">
-  <div class="container">
-    <div class="ra-service-proof-heading fade-up"><div class="eyebrow">Related Work</div><h2>See SEO / AI Answers in real projects.</h2><p class="lead">These are real client engagements. Generated concept art is never presented as client proof.</p></div>
-    <div class="ra-service-proof-grid">
-      <a class="ra-service-proof fade-up fade-up-d1" href="/portfolio/case-studies/net-metering-systems">
-        <img src="/assets/img/portfolio/net-metering-systems/thumbnail.png" alt="Net Metering Systems case study" loading="lazy" width="1600" height="900">
-        <span>Related work</span>
-        <strong>Net Metering Systems</strong>
-        <p>Website, content, SEO, paid media, CRM, and automation.</p>
-      </a>
-      <a class="ra-service-proof fade-up fade-up-d2" href="/portfolio/case-studies/highlands-energy">
-        <img src="/assets/img/portfolio/highlands-energy/thumbnail.png" alt="Highlands Energy case study" loading="lazy" width="1600" height="900">
-        <span>Related work</span>
-        <strong>Highlands Energy</strong>
-        <p>Video, lead gen ads, CRM, and sales operations.</p>
-      </a>
-      <a class="ra-service-proof fade-up fade-up-d3" href="/portfolio/case-studies/infinite-roofing-solutions">
-        <img src="/assets/img/portfolio/infinite-roofing-solutions/thumbnail.png" alt="Infinite Roofing Solutions case study" loading="lazy" width="1600" height="900">
-        <span>Related work</span>
-        <strong>Infinite Roofing Solutions</strong>
-        <p>Website, video, advertising, and CRM delivery.</p>
-      </a>
-    </div>
-    <div class="ra-service-proof-more fade-up"><a href="/portfolio" class="btn btn--outline">Explore the full portfolio <i class="fa-solid fa-arrow-right"></i></a></div>
-  </div>
-</section>
-
-<!-- RA-LOCAL-SERVICE-LINKS-START -->
-<section class="p-section p-section--grey" aria-labelledby="local-seo-heading">
-  <div class="container">
-    <div class="ra-service-intro__lede fade-up">
-      <div class="eyebrow">Local Service Areas</div>
-      <h2 id="local-seo-heading">SEO in Fresno and Clovis.</h2>
-      <p class="lead">Meet with our Clovis-based team and see how this service applies in each local market.</p>
-    </div>
-    <div class="p-two">
-      <div class="fade-up fade-up-d1">
-        <div class="eyebrow">Clovis Service</div>
-        <h3><a href="/locations/clovis-ca/seo">Clovis SEO</a></h3>
-        <p>See the local approach, scope, process, proof, and common questions for Clovis businesses.</p>
+  <section class="svc-includes" aria-labelledby="includes-title">
+    <svg class="svc-symbols" aria-hidden="true" width="0" height="0">
+      <defs>
+        <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+        <symbol id="again" viewBox="0 0 24 24"><path d="M4 10a8.2 8.2 0 1 1 1 7M4 4v6h6"/></symbol>
+        <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+        <symbol id="star" viewBox="0 0 24 24"><path d="M10 4q0 9 9 9-9 0-9 9 0-9-8-9 8 0 8-9ZM19 2v6m-3-3h6"/></symbol>
+        <symbol id="map" viewBox="0 0 24 24"><path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+        <symbol id="file" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 5h4"/></symbol>
+        <symbol id="edit" viewBox="0 0 24 24"><path d="m4 15 13-13 5 5L9 20l-6 1zM14 5l5 5"/></symbol>
+        <symbol id="chat" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-13 8l-6 2 2-6a9 9 0 1 1 17-4Z"/></symbol>
+      </defs>
+    </svg>
+    <div class="svc-build" data-name="search walkthrough" data-done="search-checked">
+      <h2 id="includes-title">What you get</h2>
+      <div class="svc-demo" role="img" aria-label="A phone search for solar company near me, a Net Metering Systems result and an illustrative AI answer. A heading and FAQ are added, then checked again.">
+        <div class="search-phone">
+          <div class="search-query"><svg aria-hidden="true"><use href="#search"/></svg><span>solar company near me</span></div>
+          <div class="search-result">
+            <small>netmeteringsystems.com</small>
+            <b>Net Metering Systems</b>
+            <div class="search-preview"><img loading="lazy" decoding="async" src="/assets/img/portfolio/devices/net-metering-systems-computer.jpg" width="1440" height="9000" alt=""></div>
+          </div>
+        </div>
+        <div class="search-answer">
+          <small><svg aria-hidden="true"><use href="#star"/></svg>AI answer preview</small>
+          <b>Net Metering Systems</b> offers commercial solar in the Central Valley.
+        </div>
+        <div class="search-edit">
+          <small><svg aria-hidden="true"><use href="#edit"/></svg>Page edits</small>
+          <b>Commercial solar</b>
+          <span>FAQ</span>
+          <div>How does net metering work?</div>
+        </div>
+        <div class="search-done"><svg aria-hidden="true"><use href="#check"/></svg>Checked again</div>
       </div>
-      <div class="fade-up fade-up-d2">
-        <div class="eyebrow">Fresno Service</div>
-        <h3><a href="/locations/fresno-ca/seo">Fresno SEO</a></h3>
-        <p>See the local approach, scope, process, proof, and common questions for Fresno businesses.</p>
+      <ul>
+        <li>Technical and page-by-page search fixes</li>
+        <li>Local search, Google profile and service-area pages</li>
+        <li>Content that answers what customers actually ask</li>
+        <li>Setup that helps AI assistants name you</li>
+        <li>Plain reports and a clear list of what's next</li>
+      </ul>
+      <button type="button" class="svc-control" aria-label="Pause search walkthrough" hidden>
+        <svg aria-hidden="true"><use href="#again"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <section class="svc-process" aria-labelledby="process-title">
+    <div class="svc-walk">
+      <div class="walk-heading">
+        <h2 id="process-title">How it goes</h2>
+        <button type="button" class="svc-control" aria-label="Pause walkthrough" hidden>
+          <svg aria-hidden="true"><use href="#again"/></svg>
+          <span>Play it again</span>
+        </button>
+      </div>
+      <ol>
+        <li>
+          <button type="button" class="walk-step" disabled>We check where you show up today.</button>
+          <div class="walk-panel" aria-hidden="true">
+            <div class="walk-scene">
+              <div class="search-review">
+                <div class="search-query"><svg aria-hidden="true"><use href="#search"/></svg><span>solar company near me</span></div>
+                <div><svg aria-hidden="true"><use href="#search"/></svg>Search</div>
+                <div><svg aria-hidden="true"><use href="#star"/></svg>AI answers</div>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li>
+          <button type="button" class="walk-step" disabled>You see the plan.</button>
+          <div class="walk-panel" aria-hidden="true">
+            <div class="walk-scene">
+              <div class="search-sheet">
+                <b>Search plan</b>
+                <div><svg aria-hidden="true"><use href="#map"/></svg>Service areas</div>
+                <div><svg aria-hidden="true"><use href="#file"/></svg>Pages to update</div>
+                <div><svg aria-hidden="true"><use href="#chat"/></svg>Customer questions</div>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li>
+          <button type="button" class="walk-step" disabled>We write and fix pages in batches.</button>
+          <div class="walk-panel" aria-hidden="true">
+            <div class="walk-scene">
+              <div class="search-pages">
+                <span><svg aria-hidden="true"><use href="#file"/></svg>Services</span>
+                <span><svg aria-hidden="true"><use href="#file"/></svg>Locations</span>
+                <span><svg aria-hidden="true"><use href="#edit"/></svg>FAQs</span>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li>
+          <button type="button" class="walk-step" disabled>You check the facts.</button>
+          <div class="walk-panel" aria-hidden="true">
+            <div class="walk-scene">
+              <div class="search-sheet">
+                <b>Check the details</b>
+                <div><svg aria-hidden="true"><use href="#check"/></svg>Business name</div>
+                <div><svg aria-hidden="true"><use href="#check"/></svg>Services</div>
+                <div><svg aria-hidden="true"><use href="#check"/></svg>Service area</div>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li>
+          <button type="button" class="walk-step" disabled>It goes live.</button>
+          <div class="walk-panel" aria-hidden="true">
+            <div class="walk-scene">
+              <div class="search-live">
+                <div>netmeteringsystems.com <span class="seal"><svg aria-hidden="true"><use href="#check"/></svg>Live</span></div>
+                <img loading="lazy" decoding="async" src="/assets/img/portfolio/devices/net-metering-systems-computer.jpg" width="1440" height="9000" alt="">
+              </div>
+            </div>
+          </div>
+        </li>
+        <li>
+          <button type="button" class="walk-step" disabled>We check again and report.</button>
+          <div class="walk-panel" aria-hidden="true">
+            <div class="walk-scene">
+              <div class="search-sheet">
+                <b>Search report</b>
+                <div><svg aria-hidden="true"><use href="#search"/></svg>Search visibility</div>
+                <div><svg aria-hidden="true"><use href="#star"/></svg>AI answers</div>
+                <div><svg aria-hidden="true"><use href="#edit"/></svg>What’s next</div>
+              </div>
+            </div>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="svc-video">
+    <div class="container">
+      <h2>SEO / AI Answers in 60 seconds.</h2>
+      <figure>
+        <img loading="lazy" decoding="async" src="/assets/img/services/seo-ai-visibility/real-work-poster.webp"
+          width="1600" height="900" alt="Net Metering Systems on a laptop next to a phone showing a solar search">
+        <figcaption>Video coming soon</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="container">
+      <h2>Real clients, real work.</h2>
+      <p>Every name here is a real client. Example sites we built to show a trade are kept separate and always labelled.</p>
+      <figure data-reveal>
+        <figcaption>Shepherd Cleaning Solutions</figcaption>
+        <button type="button" class="svc-pause" aria-label="Pause Shepherd Cleaning Solutions website scrolling" aria-pressed="false"></button>
+        <div class="devices">
+          <div class="laptop">
+            <div class="screen"><img loading="lazy" decoding="async" src="/assets/img/portfolio/devices/shepherd-cleaning-computer.jpg" width="1440" height="8166" alt="Shepherd Cleaning Solutions homepage on a laptop"></div>
+          </div>
+          <div class="phone">
+            <div class="screen"><img loading="lazy" decoding="async" src="/assets/img/portfolio/devices/shepherd-cleaning-phone.jpg" width="780" height="15200" alt="Shepherd Cleaning Solutions homepage on a phone"></div>
+          </div>
+        </div>
+      </figure>
+      <figure data-reveal>
+        <figcaption>Net Metering Systems</figcaption>
+        <button type="button" class="svc-pause" aria-label="Pause Net Metering Systems website scrolling" aria-pressed="false"></button>
+        <div class="devices">
+          <div class="laptop">
+            <div class="screen"><img loading="lazy" decoding="async" src="/assets/img/portfolio/devices/net-metering-systems-computer.jpg" width="1440" height="9000" alt="Net Metering Systems homepage on a laptop"></div>
+          </div>
+          <div class="phone">
+            <div class="screen"><img loading="lazy" decoding="async" src="/assets/img/portfolio/devices/net-metering-systems-phone.jpg" width="780" height="15200" alt="Net Metering Systems homepage on a phone"></div>
+          </div>
+        </div>
+      </figure>
+      <a class="btn btn--primary" href="/portfolio">See the full portfolio</a>
+    </div>
+  </section>
+
+  <section class="svc-close">
+    <div class="container">
+      <h2>Tell us what isn't working.</h2>
+      <p>Book a 30-minute strategy session. We'll look at where things stand and tell you what we would fix first and why. If we're not the right fit, we'll say so.</p>
+      <a href="/booking" class="btn btn--white" data-cta="primary" data-cta-placement="leaf-close" data-booking-open="1">Book a strategy session</a>
+      <small>Rather call? <a href="tel:+15592017039">(559) 201-7039</a>.</small>
+    </div>
+  </section>
+
+  <!-- RA-LOCAL-SERVICE-LINKS-START -->
+  <section class="svc-local" aria-labelledby="local-seo-heading">
+    <div class="container">
+      <h2 id="local-seo-heading">SEO / AI Answers in Clovis and Fresno.</h2>
+      <p>We're based in Clovis and work with owners across the Central Valley and around the country.</p>
+      <div class="svc-actions">
+        <a href="/locations/clovis-ca/seo">Clovis</a>
+        <a href="/locations/fresno-ca/seo">Fresno</a>
       </div>
     </div>
-  </div>
-</section>
-<!-- RA-LOCAL-SERVICE-LINKS-END -->
-
-<section class="p-cta">
-  <div class="container fade-up"><h2>Need SEO / AI Answers?</h2><p>Tell us what you are trying to improve. We will ask a few direct questions, explain the right next step, and be honest about fit.</p><a href="/booking" class="btn btn--white" data-booking-open="1">Start a Conversation <i class="fa-solid fa-arrow-right"></i></a></div>
-</section>
+  </section>
+  <!-- RA-LOCAL-SERVICE-LINKS-END -->
+</main>
 
 <!-- RA-FOOTER-CANONICAL-START -->
 <footer class="ra-footer">
@@ -392,8 +619,38 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
 </footer>
 <!-- RA-FOOTER-CANONICAL-END -->
 
-<script src="../../assets/js/analytics-events.js" defer></script>
+<script src="/assets/js/analytics-events.js" defer></script>
 <!-- RA-REFRESH-2026:js -->
 <script src="/assets/js/ra-refresh-2026.js?v=20260817g" defer></script>
+<script>
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('.svc-pause').forEach(button => {
+      button.addEventListener('click', () => {
+        const paused = button.closest('figure').classList.toggle('paused');
+        button.setAttribute('aria-pressed', String(paused));
+      });
+    });
+
+    const entrance = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.intersectionRatio < .35) continue;
+        const panel = entry.target;
+        entrance.unobserve(panel);
+        const show = () => panel.classList.replace('waiting', 'playing');
+        const screens = panel.querySelectorAll('.screen img');
+        if (screens.length) {
+          Promise.allSettled(Array.from(screens, image => image.decode())).then(show);
+        } else {
+          show();
+        }
+      }
+    }, { threshold: .35 });
+
+    document.querySelectorAll('[data-reveal]').forEach(panel => {
+      panel.classList.add('waiting');
+      entrance.observe(panel);
+    });
+  }
+</script>
 </body>
 </html>
