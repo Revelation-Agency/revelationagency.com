@@ -62,48 +62,7 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
 .btn--ghost-dark:hover { border-color: #fff; background: #fff; color: var(--charcoal); }
 
 /* Pillar page skeleton */
-.p-hero { background: var(--off-black); color: var(--white); padding: 160px 0 100px; position: relative; overflow: hidden; }
-.p-hero::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px); background-size: 44px 44px; }
-.p-hero__inner { position: relative; max-width: 900px; }
-.p-hero h1 { font-size: clamp(44px, 6vw, 84px); line-height: 1.02; color: var(--white); margin-bottom: 22px; }
-.p-hero p.lead { font-size: 19px; line-height: 1.65; color: rgba(255,255,255,0.7); max-width: 720px; margin-bottom: 36px; }
-.p-hero__cta { display: flex; flex-wrap: wrap; gap: 16px; }
 
-.p-section { padding: var(--section-pad); }
-.p-section--dark { background: var(--off-black); color: var(--white); }
-.p-section--grey { background: var(--grey-light); }
-.p-section h2 { font-size: clamp(30px, 3.6vw, 50px); margin-bottom: 18px; }
-.p-section p.lead { font-size: 18px; color: #555; line-height: 1.7; max-width: 780px; margin-bottom: 42px; }
-.p-section--dark p.lead { color: rgba(255,255,255,0.7); }
-
-.p-leaves { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
-.p-leaf { background: var(--white); border: 1px solid rgba(0,0,0,0.08); border-radius: 20px; padding: 32px 28px; display: flex; flex-direction: column; gap: 12px; transition: transform .25s var(--ease-out), box-shadow .25s, border-color .25s; }
-.p-leaf:hover { transform: translateY(-3px); box-shadow: 0 18px 44px rgba(0,0,0,0.08); border-color: rgba(201,28,29,0.4); }
-.p-leaf__num { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--red); }
-.p-leaf h3 { font-size: 22px; }
-.p-leaf p { font-size: 15px; color: #555; line-height: 1.6; }
-.p-leaf__cta { margin-top: 8px; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--red); }
-
-.p-two { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
-.p-two h2 { margin-bottom: 20px; }
-.p-two ul { list-style: none; display: flex; flex-direction: column; gap: 14px; }
-.p-two li { padding-left: 28px; position: relative; font-size: 16px; color: #333; line-height: 1.6; }
-.p-two li::before { content: ""; position: absolute; left: 0; top: 10px; width: 14px; height: 2px; background: var(--red); }
-
-.p-crosscut { background: linear-gradient(135deg, #1a1a1a 0%, #2a1518 100%); color: #fff; padding: 90px 0; }
-.p-crosscut h2 { margin-bottom: 18px; }
-.p-crosscut p { font-size: 17px; line-height: 1.65; color: rgba(255,255,255,0.72); max-width: 760px; margin-bottom: 24px; }
-
-.p-cta { background: var(--red); color: var(--white); padding: 100px 0; text-align: center; }
-.p-cta h2 { font-size: clamp(30px, 3.8vw, 48px); color: var(--white); margin-bottom: 18px; }
-.p-cta p { font-size: 17px; color: rgba(255,255,255,0.85); max-width: 620px; margin: 0 auto 32px; }
-.p-cta .btn--white { background: var(--white); color: var(--red); }
-.p-cta .btn--white:hover { background: var(--charcoal); color: var(--white); }
-
-@media (max-width: 780px) {
-  .p-two { grid-template-columns: 1fr; gap: 32px; }
-  .p-hero { padding: 130px 0 72px; }
-}
 </style>
 <!-- RA-NAV-FOOTER-CSS:start -->
 <link rel="stylesheet" href="/assets/css/ra-nav-footer.css">
@@ -122,6 +81,173 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <!-- /RA-REFRESH-2026:favicons -->
 <link rel="stylesheet" href="/assets/css/ra-premium-brand-2026.css?v=20260820a">
+<link rel="stylesheet" href="/assets/css/service-story.css">
+<link rel="stylesheet" href="/assets/css/brand-identity-story.css">
+<script src="/assets/js/service-story.js" defer></script>
+<style>
+/* Websites page shell. The build and walkthrough run in service-story.css. */
+.ra-scroll-progress { display: none; }
+.svc { background: var(--ra-paper-bright); text-align: center; }
+.svc > section:not(.svc-hero) { padding-block: min(var(--ra-section-y), 48px); }
+.svc > .svc-includes { min-height: auto; }
+.svc .container { width: 100%; }
+.svc h1, .svc h2 { letter-spacing: .005em; line-height: .98; text-wrap: balance; }
+.svc h2 { font-size: clamp(44px, 5.4vw, 78px); }
+.svc p { text-wrap: pretty; font-size: clamp(17px, 1.45vw, 20px); max-width: 60ch; margin: 22px auto 0; }
+.svc-actions { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 32px; }
+.svc .btn { justify-content: center; padding: 16px 28px; font-size: 13px; }
+.svc .btn--primary { background: var(--ra-red) !important; }
+.svc .btn--ghost-dark { background: #171717b3 !important; border-color: #ffffff80 !important; }
+.svc .btn--ghost-dark:hover { background: white !important; color: var(--ra-ink); }
+
+.svc-hero {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  padding-block: 136px 60px;
+  color: white;
+  background: var(--ra-ink);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.svc-hero__video:not([src]) { display: none; }
+.svc-hero picture, .svc-hero__video, .svc-hero::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  object-fit: cover;
+}
+.svc-hero__still { width: 100%; height: 100%; object-fit: cover; object-position: center 60%; }
+@media (prefers-reduced-motion: no-preference) {
+  .svc-hero__still { animation: svc-hero-drift 18s ease-in-out infinite alternate; transform-origin: 70% 50%; }
+}
+@keyframes svc-hero-drift { from { transform: scale(1); } to { transform: scale(1.06) translateX(-1%); } }
+.svc-hero::after {
+  content: "";
+  background: linear-gradient(90deg, #121212 5%, #121212eb 30%, #121212b0 49%, transparent 67%);
+}
+.svc-hero .eyebrow { display: flex; align-items: center; gap: 12px; color: #fffbf6; }
+.svc-hero .eyebrow::before { content: ""; width: 38px; height: 3px; background: var(--ra-red-bright); }
+.svc-hero h1 { max-width: 54%; font-size: clamp(54px, 5.85vw, 84px); }
+.svc-hero p { margin-inline: 0; max-width: min(48%, 46ch); color: #f3eee9; }
+.svc-video { background: var(--ra-ink); color: white; }
+.svc-video figure { margin: 32px auto 0; max-width: 960px; }
+.svc-video img { width: 100%; height: auto; border-radius: var(--ra-radius-md); border: 1px solid #fff3; }
+.svc-video figcaption { margin-top: 18px; font-size: 15px; color: #e5dfdb; }
+
+@media (min-width: 901px) {
+  .svc-hero picture {
+    inset: auto 0 0;
+    height: auto;
+    max-height: 100%;
+    aspect-ratio: 16/9;
+    mask-image: linear-gradient(transparent, black 13%);
+  }
+  /* Fit five steps to the shared desktop track. */
+  .svc-walk[data-state] ol { grid-template-columns: repeat(5, 1fr); }
+  .svc-walk[data-state] li:not(:last-child)::before,
+  .svc-walk[data-state] li:not(:last-child)::after { width: 20%; }
+}
+#work { background: var(--ra-paper); scroll-margin-top: 94px; overflow: clip; }
+#work .btn { margin-top: 42px; }
+.svc-pause {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--ra-ink);
+  background: white;
+  border: 1px solid var(--ra-line);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.svc-pause[hidden] { display: none; }
+.svc-pause::after { content: ""; width: 10px; height: 14px; border-inline: 3px solid; }
+.svc-pause[aria-pressed="true"]::after {
+  width: 0;
+  height: 0;
+  border: 7px solid transparent;
+  border-left: 11px solid;
+  border-right: none;
+}
+.brand-gallery {
+  max-width: 1080px;
+  margin: 36px auto 0;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(310px, 1fr);
+  align-items: center;
+  gap: clamp(26px, 4vw, 60px);
+  text-align: left;
+}
+.brand-frame {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16/10;
+  border-radius: var(--ra-radius-sm);
+  background: linear-gradient(125deg, #333131, #181818);
+  box-shadow: var(--ra-shadow-sm);
+  padding: 3%;
+  cursor: zoom-in;
+}
+.brand-frame img { grid-area: 1/1; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.brand-gallery figcaption { display: flex; align-items: center; gap: 12px; justify-content: space-between; margin-top: 14px; font-weight: 600; }
+.brand-gallery .svc-pause { flex: none; }
+.brand-index { display: grid; gap: 20px; }
+.brand-index h3 { font: 700 clamp(24px, 2vw, 30px)/1.1 var(--ra-display); letter-spacing: .01em; }
+.brand-index h3 a:hover { color: var(--ra-red); }
+.brand-pieces { margin-top: 10px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.brand-pieces a { border-radius: 6px; background: white; overflow: hidden; box-shadow: 0 0 0 1px var(--ra-line); }
+.brand-pieces a[aria-current], .brand-pieces a:hover { outline: 2px solid var(--ra-red); outline-offset: 2px; }
+.brand-pieces img { width: 100%; height: clamp(44px, 4.1vw, 64px); object-fit: cover; object-position: top; }
+@media (max-width: 900px) {
+  .brand-gallery { max-width: 600px; grid-template-columns: 100%; margin-top: 26px; }
+  .brand-index { gap: 16px; }
+  .brand-pieces { grid-template-columns: repeat(5, minmax(0, 78px)); }
+  .brand-pieces img { height: clamp(44px, 13vw, 56px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .brand-frame img + img { animation: brand-fade .85s ease both; }
+  .brand-frame img:has(+ img) { animation: brand-fade .85s ease reverse both; }
+}
+@keyframes brand-fade { from { opacity: 0; } to { opacity: 1; } }
+.svc-close { background: linear-gradient(120deg, var(--ra-red), #980e14); color: white; }
+.svc-close .btn { margin-top: 30px; color: var(--ra-red-deep); }
+.svc-close .btn:hover { color: white; }
+.svc-close small { display: block; margin-top: 20px; font-size: 16px; }
+.svc-close small a, .svc-local a { text-decoration: underline; text-underline-offset: 5px; }
+.svc-local .svc-actions { justify-content: center; gap: 38px; margin-top: 22px; }
+.svc-local a { color: var(--ra-red); font-size: 18px; font-weight: bold; padding-block: 8px; }
+
+@media (max-width: 900px) {
+  .svc-hero { flex-direction: column; justify-content: center; padding-block: 108px 12px; background: #151516; }
+  .svc-hero::after { background: radial-gradient(ellipse at 85% 8%, #c91c1d33, transparent 53%); }
+  .svc-hero picture { position: relative; order: 1; max-width: 600px; height: auto; margin-top: 12px; mask-image: linear-gradient(transparent, black 9% 94%, transparent); }
+  .svc-hero__still { height: auto; transform-origin: center; }
+  .svc-hero h1 { max-width: 650px; font-size: clamp(44px, 12.5vw, 74px); }
+  .svc-hero p { max-width: 54ch; }
+}
+@media (max-width: 600px) {
+  .svc .container { padding-inline: 22px; }
+  .svc-hero { padding-block: 98px 8px; }
+  .svc-hero p { line-height: 1.45; margin-top: 16px; }
+  .svc-hero .eyebrow { font-size: 10px; letter-spacing: .13em; }
+  .svc-hero .eyebrow::before { width: 24px; }
+  .svc .btn { font-size: 12px; padding-inline: 18px; }
+  .svc-hero .btn { width: 100%; }
+  .svc-actions { gap: 12px; margin-top: 20px; }
+  .svc-video img { border-radius: var(--ra-radius-sm); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .svc .btn:hover { transform: none !important; }
+  .svc .btn::before { display: none; }
+  .svc-pause { display: none; }
+}
+</style>
 </head>
 <body data-ra-service="brand-strategy-identity" data-ra-visual="branding">
 
@@ -226,88 +352,236 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
 </nav>
 <!-- RA-NAV-CANONICAL-END -->
 
-<section class="p-hero ra-service-hero" data-service-code="B3">
-  <div class="container">
-    <div class="p-hero__inner fade-up">
-      <div class="eyebrow" style="color:rgba(255,255,255,0.62);">Branding Service</div>
-      <h1>Brand Identity</h1>
-      <p class="lead">A clear identity people recognize, remember, and trust.</p>
-      <div class="p-hero__cta">
-        <a href="/booking" class="btn btn--primary" data-cta="primary" data-cta-placement="leaf-hero" data-booking-open="1">Start a Conversation <i class="fa-solid fa-arrow-right"></i></a>
-        <a href="/services/branding" class="btn btn--ghost-dark">See all Branding services</a>
+<main class="svc">
+  <section class="svc-hero" data-service-code="B3">
+    <!-- Keep the real work in place until the Flow clip is approved. -->
+    <picture>
+      <source media="(max-width: 900px)" srcset="/assets/img/services/brand-identity/real-work-poster.webp">
+      <img class="svc-hero__still" src="/assets/img/services/brand-identity/real-work-hero.webp"
+        alt="" width="2400" height="1350" fetchpriority="high" decoding="async">
+    </picture>
+    <video class="svc-hero__video" aria-hidden="true" muted playsinline preload="none"></video>
+    <div class="container">
+      <div class="p-hero__inner">
+        <div class="eyebrow">We help with marketing and sales</div>
+        <h1>A brand people recognize, remember and trust.</h1>
+        <p>Your logo, colors, lettering, voice and the simple rules that keep you looking like one company everywhere, from a phone screen to a truck, a sign or a proposal.</p>
+        <div class="svc-actions">
+          <a href="/booking" class="btn btn--primary" data-cta="primary" data-cta-placement="leaf-hero" data-booking-open="1">Book a strategy session</a>
+          <a href="#work" class="btn btn--ghost-dark">See the work</a>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="p-section ra-service-intro">
-  <div class="container">
-    <div class="ra-service-intro__lede fade-up">
-      <div class="eyebrow">What It Is</div>
-      <h2>Brand Identity, explained plainly.</h2>
-      <p class="lead">We shape the story, logo, color, typography, and rules that make your company look and sound consistent. The system is built to work everywhere—from a phone screen to a truck, sign, proposal, or video.</p>
-    </div>
-    <div class="p-two">
-      <div class="fade-up fade-up-d1"><div class="eyebrow">What We Do</div><h2>Included in the work.</h2><ul><li>Positioning and brand story</li><li>Logo and supporting marks</li><li>Color, typography, and visual direction</li><li>Voice and messaging foundations</li><li>Practical brand guidelines and source files</li></ul></div>
-      <div class="fade-up fade-up-d2"><div class="eyebrow">How We Work</div><h2>Clear and accountable.</h2><ul><li>Understand the business before drawing the mark</li><li>Present focused directions with clear reasoning</li><li>Test the identity in real-world applications</li><li>Deliver usable rules, files, and ownership</li></ul></div>
-    </div>
-  </div>
-</section>
-
-<section class="p-section p-section--grey ra-service-proof-section">
-  <div class="container">
-    <div class="ra-service-proof-heading fade-up"><div class="eyebrow">Related Work</div><h2>See Brand Identity in real projects.</h2><p class="lead">These are real client engagements. Generated concept art is never presented as client proof.</p></div>
-    <div class="ra-service-proof-grid">
-      <a class="ra-service-proof fade-up fade-up-d1" href="/portfolio/case-studies/ams-energy-solutions">
-        <img src="/assets/img/portfolio/ams-energy-solutions/thumbnail.png" alt="AMS Energy Solutions case study" loading="lazy" width="1600" height="900">
-        <span>Related work</span>
-        <strong>AMS Energy Solutions</strong>
-        <p>Brand identity, website, and visual system.</p>
-      </a>
-      <a class="ra-service-proof fade-up fade-up-d2" href="/portfolio/case-studies/ivory-pools">
-        <img src="/assets/img/portfolio/ivory-pools/thumbnail.png" alt="Ivory Pool Services case study" loading="lazy" width="1600" height="900">
-        <span>Related work</span>
-        <strong>Ivory Pool Services</strong>
-        <p>Brand identity, website, design, signage, and bilingual video.</p>
-      </a>
-      <a class="ra-service-proof fade-up fade-up-d3" href="/portfolio/case-studies/trust-energy">
-        <img src="/assets/img/portfolio/trust-energy/thumbnail.png" alt="Trust Energy case study" loading="lazy" width="1600" height="900">
-        <span>Related work</span>
-        <strong>Trust Energy</strong>
-        <p>Brand, video, social, paid media, CRM, and sales tools.</p>
-      </a>
-    </div>
-    <div class="ra-service-proof-more fade-up"><a href="/portfolio" class="btn btn--outline">Explore the full portfolio <i class="fa-solid fa-arrow-right"></i></a></div>
-  </div>
-</section>
-
-<!-- RA-LOCAL-SERVICE-LINKS-START -->
-<section class="p-section p-section--grey" aria-labelledby="local-branding-heading">
-  <div class="container">
-    <div class="ra-service-intro__lede fade-up">
-      <div class="eyebrow">Local Service Areas</div>
-      <h2 id="local-branding-heading">Branding in Fresno and Clovis.</h2>
-      <p class="lead">Meet with our Clovis-based team and see how this service applies in each local market.</p>
-    </div>
-    <div class="p-two">
-      <div class="fade-up fade-up-d1">
-        <div class="eyebrow">Clovis Service</div>
-        <h3><a href="/locations/clovis-ca/branding">Clovis Branding</a></h3>
-        <p>See the local approach, scope, process, proof, and common questions for Clovis businesses.</p>
-      </div>
-      <div class="fade-up fade-up-d2">
-        <div class="eyebrow">Fresno Service</div>
-        <h3><a href="/locations/fresno-ca/branding">Fresno Branding</a></h3>
-        <p>See the local approach, scope, process, proof, and common questions for Fresno businesses.</p>
+  <section class="svc-includes" aria-labelledby="includes-title">
+    <svg class="svc-symbols" aria-hidden="true" width="0" height="0">
+      <defs>
+        <symbol id="svc-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+        <symbol id="svc-again" viewBox="0 0 24 24"><path d="M4 10a8.2 8.2 0 1 1 1 7M4 4v6h6"/></symbol>
+        <symbol id="svc-doc" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM14 3v5h5M9 12h6m-6 4h6"/></symbol>
+        <symbol id="svc-folder" viewBox="0 0 24 24"><path d="M3 18V6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></symbol>
+      </defs>
+    </svg>
+    <div class="svc-build" data-name="brand build" data-done="brand-places">
+      <h2 id="includes-title">What you get</h2>
+      <ul>
+        <li>Your story and what makes you different, in plain words</li>
+        <li>A logo and the supporting marks</li>
+        <li>Colors, lettering and a clear visual direction</li>
+        <li>How you sound when you write and speak</li>
+        <li>A brand guide you'll actually use, and all the source files</li>
+      </ul>
+      <button type="button" class="svc-control" aria-label="Pause brand build" hidden>
+        <svg aria-hidden="true"><use href="#svc-again"/></svg>
+      </button>
+      <div class="svc-demo" role="img" aria-label="Business notes lead to three marks from Ivory Pool Services’ guide. The emblem settles onto the guide, followed by colors, lettering, a sidewalk sign, shirts and business cards.">
+        <div class="brand-notes">
+          <b>Business notes</b>
+          <span>Who you help</span>
+          <span>What sets you apart</span>
+          <span>How you sound</span>
+        </div>
+        <div class="brand-directions">
+          <span class="brand-wordmark"></span>
+          <span></span>
+          <span class="brand-monogram"></span>
+        </div>
+        <img class="brand-sheet" src="/assets/img/portfolio/ivory-pools/brand-guide.png" width="1920" height="1072" alt="" loading="lazy" decoding="async">
+        <div class="brand-emblem"></div>
+        <div class="brand-swatches"><span>Aa</span><i></i><i></i></div>
+        <div class="brand-places">
+          <img src="/assets/img/portfolio/ivory-pools/signage.jpg" width="1376" height="768" alt="" loading="lazy" decoding="async">
+          <img src="/assets/img/portfolio/ivory-pools/apparel.jpg" width="1376" height="768" alt="" loading="lazy" decoding="async">
+          <img src="/assets/img/portfolio/ivory-pools/business-cards.jpg" width="1376" height="768" alt="" loading="lazy" decoding="async">
+        </div>
       </div>
     </div>
-  </div>
-</section>
-<!-- RA-LOCAL-SERVICE-LINKS-END -->
+  </section>
 
-<section class="p-cta">
-  <div class="container fade-up"><h2>Need Brand Identity?</h2><p>Tell us what you are trying to improve. We will ask a few direct questions, explain the right next step, and be honest about fit.</p><a href="/booking" class="btn btn--white" data-booking-open="1">Start a Conversation <i class="fa-solid fa-arrow-right"></i></a></div>
-</section>
+  <section class="svc-process" aria-labelledby="process-title">
+    <div class="svc-walk">
+      <div class="walk-heading">
+        <h2 id="process-title">How it goes</h2>
+        <button type="button" class="svc-control" aria-label="Pause walkthrough" hidden>
+          <svg aria-hidden="true"><use href="#svc-again"/></svg>
+          <span>Play it again</span>
+        </button>
+      </div>
+      <ol>
+        <li>
+          <button type="button" class="walk-step" disabled>We learn your business and set the direction.</button>
+          <div class="walk-panel" aria-hidden="true">
+            <div class="walk-scene">
+              <div class="brand-notes">
+                <b>Business notes</b>
+                <span>Who you help</span>
+                <span>What sets you apart</span>
+                <span>How you sound</span>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li>
+          <button type="button" class="walk-step" disabled>You see the full look in one place.</button>
+          <div class="walk-panel" aria-hidden="true">
+            <div class="walk-scene">
+              <img class="brand-sheet" src="/assets/img/portfolio/ivory-pools/brand-guide.png" width="1920" height="1072" alt="" loading="lazy" decoding="async">
+            </div>
+          </div>
+        </li>
+        <li>
+          <button type="button" class="walk-step" disabled>You get every file and a simple guide.</button>
+          <div class="walk-panel" aria-hidden="true">
+            <div class="walk-scene brand-kit">
+              <img class="brand-sheet" src="/assets/img/portfolio/ivory-pools/brand-guide.png" width="1920" height="1072" alt="" loading="lazy" decoding="async">
+              <div>
+                <span><svg><use href="#svc-folder"/></svg>Logo files</span>
+                <span><svg><use href="#svc-folder"/></svg>Colors &amp; type</span>
+                <span><svg><use href="#svc-doc"/></svg>Brand guide</span>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li>
+          <button type="button" class="walk-step" disabled>You approve it, we hand it over.</button>
+          <div class="walk-panel" aria-hidden="true">
+            <div class="walk-scene brand-delivery">
+              <div class="brand-folder">
+                <span>Brand files</span>
+              </div>
+              <strong><svg><use href="#svc-check"/></svg>Approved</strong>
+            </div>
+          </div>
+        </li>
+        <li>
+          <button type="button" class="walk-step" disabled>We put it on your site, signs, socials and print.</button>
+          <div class="walk-panel" aria-hidden="true">
+            <div class="walk-scene">
+              <img class="brand-sheet" src="/assets/img/portfolio/ivory-pools/brand-mockups.png" width="1920" height="1072" alt="" loading="lazy" decoding="async">
+            </div>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="svc-video">
+    <div class="container">
+      <h2>Brand Identity in 60 seconds.</h2>
+      <figure>
+        <img loading="lazy" decoding="async" src="/assets/img/services/brand-identity/real-work-poster.webp"
+          width="1600" height="900" alt="Ivory Pool Services brand guide, sidewalk sign and apparel">
+        <figcaption>Video coming soon</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="work" class="ra-service-proof-section">
+    <div class="container">
+      <h2>Real clients, real work.</h2>
+      <p>Every name here is a real client. Example sites we built to show a trade are kept separate and always labelled.</p>
+      <div class="brand-gallery">
+        <figure>
+          <a class="brand-frame" href="/assets/img/portfolio/ivory-pools/brand-guide.png">
+            <img src="/assets/img/portfolio/ivory-pools/brand-guide.png" width="1920" height="1072" alt="Ivory Pool Services brand guide" loading="lazy" decoding="async">
+          </a>
+          <figcaption>
+            <span>Ivory Pool Services · Brand guide</span>
+            <button type="button" class="svc-pause" aria-label="Pause brand gallery" aria-pressed="false" hidden></button>
+          </figcaption>
+        </figure>
+        <div class="brand-index">
+          <div>
+            <h3><a href="/portfolio/case-studies/ivory-pools">Ivory Pool Services</a></h3>
+            <div class="brand-pieces">
+              <a href="/assets/img/portfolio/ivory-pools/brand-guide.png" aria-current="true">
+                <img loading="lazy" decoding="async" src="/assets/img/portfolio/ivory-pools/brand-guide.png" alt="Ivory Pool Services · Brand guide" width="1920" height="1072">
+              </a>
+              <a href="/assets/img/portfolio/ivory-pools/brand-mockups.png">
+                <img loading="lazy" decoding="async" src="/assets/img/portfolio/ivory-pools/brand-mockups.png" alt="Ivory Pool Services · Brand mockups" width="1920" height="1072">
+              </a>
+              <a href="/assets/img/portfolio/ivory-pools/signage.jpg">
+                <img loading="lazy" decoding="async" src="/assets/img/portfolio/ivory-pools/signage.jpg" alt="Ivory Pool Services · Sidewalk sign" width="1376" height="768">
+              </a>
+              <a href="/assets/img/portfolio/ivory-pools/apparel.jpg">
+                <img loading="lazy" decoding="async" src="/assets/img/portfolio/ivory-pools/apparel.jpg" alt="Ivory Pool Services · Apparel" width="1376" height="768">
+              </a>
+              <a href="/assets/img/portfolio/ivory-pools/hat.jpg">
+                <img loading="lazy" decoding="async" src="/assets/img/portfolio/ivory-pools/hat.jpg" alt="Ivory Pool Services · Embroidered hat" width="1376" height="768">
+              </a>
+            </div>
+          </div>
+          <div>
+            <h3><a href="/portfolio/case-studies/ams-energy-solutions">AMS Energy Solutions</a></h3>
+            <div class="brand-pieces">
+              <a href="/assets/img/portfolio/ams-energy-solutions/brand-guide.jpg">
+                <img loading="lazy" decoding="async" src="/assets/img/portfolio/ams-energy-solutions/brand-guide.jpg" alt="AMS Energy Solutions · Brand guide" width="1200" height="896">
+              </a>
+              <a href="/assets/img/portfolio/ams-energy-solutions/business-card-front.png">
+                <img loading="lazy" decoding="async" src="/assets/img/portfolio/ams-energy-solutions/business-card-front.png" alt="AMS Energy Solutions · Business card front" width="1050" height="600">
+              </a>
+              <a href="/assets/img/portfolio/ams-energy-solutions/business-card-back.png">
+                <img loading="lazy" decoding="async" src="/assets/img/portfolio/ams-energy-solutions/business-card-back.png" alt="AMS Energy Solutions · Business card back" width="1050" height="600">
+              </a>
+            </div>
+          </div>
+          <div>
+            <h3><a href="/portfolio/case-studies/trust-energy">Trust Energy</a></h3>
+            <div class="brand-pieces">
+              <a href="/assets/img/portfolio/trust-energy/brand-guide.png">
+                <img loading="lazy" decoding="async" src="/assets/img/portfolio/trust-energy/brand-guide.png" alt="Trust Energy · Brand guide" width="1138" height="1920">
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <a class="btn btn--primary" href="/portfolio">See the full portfolio</a>
+    </div>
+  </section>
+
+  <section class="svc-close">
+    <div class="container">
+      <h2>Tell us what isn't working.</h2>
+      <p>Book a 30-minute strategy session. We'll look at where things stand and tell you what we would fix first and why. If we're not the right fit, we'll say so.</p>
+      <a href="/booking" class="btn btn--white" data-cta="primary" data-cta-placement="leaf-close" data-booking-open="1">Book a strategy session</a>
+      <small>Rather call? <a href="tel:+15592017039">(559) 201-7039</a>.</small>
+    </div>
+  </section>
+
+  <!-- RA-LOCAL-SERVICE-LINKS-START -->
+  <section class="svc-local" aria-labelledby="local-branding-heading">
+    <div class="container">
+      <h2 id="local-branding-heading">Brand Identity in Clovis and Fresno.</h2>
+      <p>We're based in Clovis and work with owners across the Central Valley and around the country.</p>
+      <div class="svc-actions">
+        <a href="/locations/clovis-ca/branding">Clovis</a>
+        <a href="/locations/fresno-ca/branding">Fresno</a>
+      </div>
+    </div>
+  </section>
+  <!-- RA-LOCAL-SERVICE-LINKS-END -->
+</main>
 
 <!-- RA-FOOTER-CANONICAL-START -->
 <footer class="ra-footer">
@@ -392,8 +666,67 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
 </footer>
 <!-- RA-FOOTER-CANONICAL-END -->
 
-<script src="../../assets/js/analytics-events.js" defer></script>
+<script src="/assets/js/analytics-events.js" defer></script>
 <!-- RA-REFRESH-2026:js -->
 <script src="/assets/js/ra-refresh-2026.js?v=20260817g" defer></script>
+<script>
+  // The thumbnails remain links to the originals without JavaScript.
+  (() => {
+    const gallery = document.querySelector('.brand-gallery');
+    const frame = gallery.querySelector('.brand-frame');
+    const caption = gallery.querySelector('figcaption span');
+    const pause = gallery.querySelector('.svc-pause');
+    const pieces = [...gallery.querySelectorAll('.brand-pieces a')];
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    let current = 0;
+    let visible = false;
+    let timer;
+
+    function show(index) {
+      const piece = pieces[index];
+      const image = piece.querySelector('img').cloneNode();
+      pieces[current].removeAttribute('aria-current');
+      current = index;
+      piece.setAttribute('aria-current', 'true');
+      caption.textContent = image.alt;
+      frame.href = piece.href;
+      const previous = frame.lastElementChild;
+      if (!reduced.matches) {
+        previous.alt = '';
+        image.addEventListener('animationend', () => previous.remove(), { once: true });
+        frame.replaceChildren(previous, image);
+      } else {
+        frame.replaceChildren(image);
+      }
+    }
+
+    function update() {
+      clearInterval(timer);
+      if (!visible || reduced.matches || pause.getAttribute('aria-pressed') === 'true') return;
+      timer = setInterval(() => show((current + 1) % pieces.length), 4200);
+    }
+
+    pieces.forEach((piece, index) => {
+      piece.addEventListener('click', event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        pause.setAttribute('aria-pressed', 'true');
+        update();
+        if (index !== current) show(index);
+      });
+    });
+    if (!('IntersectionObserver' in window)) return;
+    pause.hidden = false;
+    pause.addEventListener('click', () => {
+      pause.setAttribute('aria-pressed', String(pause.getAttribute('aria-pressed') !== 'true'));
+      update();
+    });
+    reduced.addEventListener('change', update);
+    new IntersectionObserver(([entry]) => {
+      visible = entry.intersectionRatio >= .35;
+      update();
+    }, { threshold: .35 }).observe(frame);
+  })();
+</script>
 </body>
 </html>
