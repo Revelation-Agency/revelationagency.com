@@ -38,6 +38,10 @@
   font-style: normal;
   font-display: swap;
 }
+
+/* Idea > plan > done animation (replaces the circling diagram, Dec 2026) */
+.ra-flow{position:relative;width:100%;max-width:640px;margin:0 auto;aspect-ratio:688/608}
+.ra-flow__frame{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;display:block}
 </style>
 <style>
 /* =============================================
@@ -3625,31 +3629,8 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
       </div>
 
       <div class="ra-hero__visual">
-        <div class="ra-orbit" role="group" aria-label="Branding, Marketing, and Sales Systems connected as one growth system">
-          <div class="ra-orbit__frame">
-            <svg class="ra-orbit__routes" viewBox="0 0 620 620" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-              <path class="ra-orbit__route ra-orbit__route--branding" d="M310 310 C310 250 310 196 310 142"></path>
-              <path class="ra-orbit__route ra-orbit__route--marketing" d="M310 310 C252 342 202 395 146 464"></path>
-              <path class="ra-orbit__route ra-orbit__route--sales" d="M310 310 C368 342 418 395 474 464"></path>
-            </svg>
-            <div class="ra-orbit__track ra-orbit__track--outer" aria-hidden="true"><i></i></div>
-            <a class="ra-orbit__node ra-orbit__node--branding" href="/services/branding">
-              <span>01 /</span>
-              <strong>Branding</strong>
-            </a>
-            <a class="ra-orbit__node ra-orbit__node--marketing" href="/services/marketing">
-              <span>02 /</span>
-              <strong>Marketing</strong>
-            </a>
-            <a class="ra-orbit__node ra-orbit__node--sales" href="/services/sales">
-              <span>03 /</span>
-              <strong>Sales Systems</strong>
-            </a>
-            <div class="ra-orbit__core">
-              <img src="/assets/brand/current/ra-mark-red.png" alt="" width="116" height="116">
-            </div>
-          </div>
-          <p class="ra-orbit__summary">Branding makes you clear. Marketing earns attention. Sales Systems turn that attention into revenue.</p>
+        <div class="ra-flow" role="img" aria-label="From idea, to plan, to done: an idea becomes a brand, marketing and sales plan, then a live website, social posts, ads, booked calls and growth.">
+          <iframe class="ra-flow__frame" src="/assets/motion/idea-plan-done/" title="From idea to plan to done" loading="lazy" scrolling="no" tabindex="-1" aria-hidden="true"></iframe>
         </div>
       </div>
 
