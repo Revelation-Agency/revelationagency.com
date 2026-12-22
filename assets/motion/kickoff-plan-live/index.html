@@ -93,14 +93,14 @@ const steps=['01 Meeting','02 Plan','03 Live'].map((n,i)=>{const s=el('step','<i
 
 /* scene 1: the kickoff meeting */
 const invite=el('panel invite',`<div class="date"><b>TUE</b><span>14</span></div>
- <div class="what"><h4>Kickoff call &middot; Mason Street Wealth</h4><p>10:00 AM &middot; 45 min &middot; Video call</p></div>
- <div class="ppl"><i>RA</i><i>MS</i></div>`);
+ <div class="what"><h4>New website kickoff</h4><p>10:00 AM &middot; 45 min &middot; Video call</p></div>
+ <div class="ppl"><i>RA</i><i>You</i></div>`);
 const notes=el('panel notes','<h5>Meeting notes</h5>');
-const NOTE=[['Goal','More booked retirement reviews'],['Who','Families planning retirement'],['Idea','A new website, then local ads']];
+const NOTE=[['Goal','More calls from the website'],['Who','Local customers nearby'],['Idea','A new website, then local ads']];
 const lines=NOTE.map(([k,v])=>{const d=el('ln',`<span class="hl"></span><em>${k}</em><span class="tx"></span><span class="caret"></span>`,notes);return {d,v,tx:d.querySelector('.tx'),car:d.querySelector('.caret'),hl:d.querySelector('.hl')};});
 
 /* scene 2: the plan */
-const plan=el('panel plan',`<div class="head"><h4>Mason Street Wealth &middot; the plan</h4><span>4 weeks</span></div>`);
+const plan=el('panel plan',`<div class="head"><h4>New website &middot; the plan</h4><span>4 weeks</span></div>`);
 const X0=150, WW=92; /* week columns inside the plan panel */
 ['Week 1','Week 2','Week 3','Week 4'].forEach((w,i)=>{const d=el('wk',w,plan);set(d,{left:(X0+i*WW)+'px',width:WW+'px'});const g=el('gl','',plan);set(g,{left:(X0+i*WW)+'px'});});
 const g4=el('gl','',plan);set(g4,{left:(X0+4*WW)+'px'});
@@ -117,7 +117,7 @@ const today=el('today','',plan);
 const laptop=el('laptop','<div class="screen"><div class="glass"></div></div><div class="base"></div>');
 const phone=el('phone','<div class="glass"></div>');
 const lg=laptop.querySelector('.glass'), pg=phone.querySelector('.glass');
-const SITES=[['mason','Mason Street Wealth'],['wholevine','Whole Vine'],['ivory','Ivory Pool Services']];
+const SITES=[['shepherd','Shepherd Cleaning'],['wholevine','Whole Vine'],['ivory','Ivory Pool Services']];
 const shots=SITES.map(([s])=>{
   const c=document.createElement('img');c.src=A+s+'-computer.webp';c.alt='';lg.appendChild(c);
   const p=document.createElement('img');p.src=A+s+'-phone.webp';p.alt='';pg.appendChild(p);
