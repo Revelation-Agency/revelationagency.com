@@ -79,146 +79,11 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <!-- /RA-REFRESH-2026:favicons -->
 <link rel="stylesheet" href="/assets/css/ra-premium-brand-2026.css?v=20260820a">
-<link rel="stylesheet" href="/assets/css/service-story.css">
-<style>
-.ra-scroll-progress { display: none; }
-.svc { background: var(--ra-paper-bright); text-align: center; }
-.svc section { padding-block: min(var(--ra-section-y), 48px); }
-.svc .svc-includes { min-height: auto; padding-block: 36px; }
-.svc .svc-process { padding-block: 44px; }
-.svc .container { width: 100%; }
-.svc section:last-child { padding-bottom: 36px; }
-.svc h1, .svc h2 { letter-spacing: .005em; line-height: .98; text-wrap: balance; }
-.svc h2 { font-size: clamp(44px, 5.4vw, 78px); }
-.svc p { text-wrap: pretty; font-size: clamp(17px, 1.45vw, 20px); max-width: 60ch; margin: 22px auto 0; }
-.svc-actions { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 32px; }
-.svc .btn { justify-content: center; padding: 16px 28px; font-size: 13px; }
-.svc .btn--primary { background: var(--ra-red) !important; }
-.svc .btn--ghost-dark { background: #171717b3 !important; border-color: #ffffff80 !important; }
-.svc .btn--ghost-dark:hover { background: white !important; color: var(--ra-ink); }
-
-.svc .svc-hero {
-  min-height: 100vh;
-  min-height: 100svh;
-  display: flex;
-  align-items: center;
-  text-align: left;
-  padding-block: 132px min(8svh, 70px);
-  color: white;
-  background: radial-gradient(ellipse at 85% 50%, #822224, transparent 54%), #121212;
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-}
-.svc-hero__video:not([src]) { display: none; }
-.svc-hero__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; }
-.svc-hero__still {
-  position: absolute;
-  right: max(-2%, 50% - 820px);
-  width: min(52%, 790px);
-  height: auto;
-  margin-top: 7%;
-  z-index: -1;
-}
-.svc-hero .eyebrow { display: flex; align-items: center; gap: 12px; color: #fffbf6; }
-.svc-hero .eyebrow::before { content: ""; width: 38px; height: 3px; background: var(--ra-red-bright); }
-.svc-hero h1 { max-width: 51%; font-size: clamp(52px, 5.65vw, 80px); }
-.svc-hero p { margin-inline: 0; max-width: min(46%, 47ch); color: #f3eee9; }
-
-/* The shared walk defaults to six stops. Design has five. */
-@media (min-width: 901px) {
-  .svc-hero .container { align-self: flex-end; }
-  .svc-walk[data-state] ol { grid-template-columns: repeat(5, 1fr); }
-  .svc-walk[data-state] li:not(:last-child)::before,
-  .svc-walk[data-state] li:not(:last-child)::after { width: 20%; }
-}
-.svc-video { background: var(--ra-ink); color: white; }
-.svc-video figure { margin: 32px auto 0; max-width: 960px; }
-.svc-video img {
-  width: 100%;
-  height: auto;
-  border-radius: var(--ra-radius-md);
-  border: 1px solid #fff3;
-  background: radial-gradient(ellipse at 75% 42%, #792326, transparent 70%), #121212;
-}
-.svc-video figcaption { margin-top: 16px; font-size: 15px; color: #e5dfdb; }
-
-#work { background: var(--ra-paper); scroll-margin-top: 98px; }
-.work-gallery { max-width: 960px; margin: 36px auto 0; }
-.work-gallery__slides { display: grid; gap: 32px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); }
-.work-frame {
-  position: relative;
-  container-type: inline-size;
-  aspect-ratio: 16/9;
-  overflow: hidden;
-  border-radius: var(--ra-radius-md);
-  background: linear-gradient(140deg, #363535, #171719 65%, #422121);
-  box-shadow: var(--ra-shadow-sm);
-}
-.work-gallery figcaption { margin-top: 22px; line-height: 1.35; }
-.work-gallery strong { display: block; font: 700 clamp(25px, 3vw, 42px)/1.1 var(--ra-display); }
-.work-gallery figcaption a { display: inline-block; color: var(--ra-red); text-decoration: underline; text-underline-offset: 4px; padding: 6px; }
-.work-gallery__nav { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 16px; }
-.work-gallery__nav[hidden] { display: none; }
-.work-gallery__nav button {
-  height: 44px;
-  min-width: 44px;
-  border-radius: 50%;
-  border: 1px solid #17171740;
-  background: transparent;
-  cursor: pointer;
-  font: 22px/1 var(--ra-body);
-  color: var(--ra-ink);
-}
-.work-gallery__nav button:hover { background: white; }
-.work-gallery__nav .work-stop { border: none; border-radius: 22px; font-size: 15px; padding-inline: 12px; }
-#work .btn { margin-top: 32px; }
-.svc-close { background: linear-gradient(120deg, var(--ra-red), #980e14); color: white; }
-.svc-close .btn { margin-top: 30px; color: var(--ra-red-deep); }
-.svc-close .btn:hover { color: white; }
-.svc-close small { display: block; margin-top: 20px; font-size: 16px; }
-.svc-close small a { text-decoration: underline; text-underline-offset: 5px; }
-
-@media (max-width: 900px) {
-  .svc .svc-hero {
-    flex-direction: column;
-    justify-content: center;
-    padding-block: 116px 32px;
-    background: radial-gradient(ellipse at 85% 78%, #6b1e22, transparent 54%), #121212;
-  }
-  .svc-hero__still { position: static; order: 1; width: min(100%, 630px); margin-top: 14px; }
-  .svc-hero .container { max-width: 640px; }
-  .svc-hero h1 { max-width: none; font-size: clamp(39px, 11.1vw, 72px); }
-  .svc-hero p { max-width: none; margin-top: 16px; }
-  .svc-actions { margin-top: 24px; }
-}
-@media (max-width: 600px) {
-  .svc .container { padding-inline: 22px; }
-  .svc .svc-hero { padding-block: 102px 24px; }
-  .svc-hero .eyebrow { font-size: 10px; letter-spacing: .13em; }
-  .svc-hero .eyebrow::before { width: 24px; }
-  .svc .btn { font-size: 12px; padding-inline: 18px; }
-  .svc-hero .btn { width: 100%; padding-block: 14px; }
-  .svc-hero p { line-height: 1.5; }
-  .svc-actions { gap: 12px; }
-  .svc-video img, .work-frame { border-radius: var(--ra-radius-sm); }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .svc-hero__still { animation: svc-hero-drift 18s ease-in-out both; }
-  .work-gallery__slides.is-ready { grid-template-columns: 1fr; gap: 0; }
-  .work-gallery__slides.is-ready figure { grid-area: 1 / 1; }
-  .work-gallery__slides.is-ready .work-frame { transition: opacity .85s; }
-  .work-gallery__slides.is-ready figcaption { transition: opacity .32s .32s; }
-  .work-gallery__slides.is-ready figure[inert] > * { opacity: 0; transition-delay: 0s; }
-}
-@keyframes svc-hero-drift { from { transform: scale(.97); } to { transform: scale(1.03); } }
-@media (prefers-reduced-motion: reduce) {
-  .svc .btn:hover { transform: none !important; }
-  .svc .btn::before { display: none; }
-}
-</style>
-<link rel="stylesheet" href="/assets/css/design-story.css">
-<script src="/assets/js/service-story.js" defer></script>
+<!-- SVC-MOTION:start -->
+<script>document.documentElement.classList.add('sm-wait');setTimeout(function(){document.documentElement.classList.remove('sm-wait')},2500)</script>
+<link rel="stylesheet" href="/assets/css/svc-motion.css?v=20261222a">
+<script src="/assets/js/svc-motion.js?v=20261222a" defer></script>
+<!-- SVC-MOTION:end -->
 </head>
 <body data-ra-service="design" data-ra-visual="branding">
 
@@ -323,200 +188,35 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
 </nav>
 <!-- RA-NAV-CANONICAL-END -->
 
-<main class="svc">
-  <section class="svc-hero" data-service-code="B4">
-    <!-- Empty Google Flow slot. The poster stays in place until the clip is approved. -->
-    <img class="svc-hero__still" src="/assets/img/services/design/real-work.webp" alt="" width="1920" height="1080" fetchpriority="high" decoding="async">
-    <video class="svc-hero__video" aria-hidden="true" muted playsinline preload="none"></video>
-    <div class="container">
-      <div class="eyebrow">We help with marketing and sales</div>
-      <h1>Professional design for everything your customers and team see.</h1>
-      <p>Decks, proposals, signs, print, apparel, ads and social templates, all made from your brand so every piece looks like it came from the same company. We can handle the printing too.</p>
-      <div class="svc-actions">
-        <a href="/booking" class="btn btn--primary" data-cta="primary" data-cta-placement="leaf-hero" data-booking-open="1">Book a strategy session</a>
-        <a href="#work" class="btn btn--ghost-dark">See the work</a>
-      </div>
-    </div>
-  </section>
+<main class="sm">
+<section class="sm-hero is-white ">
+<div class="sm-hero__words"><div class="sm-hero__name">Design</div>
+<h1><span data-a="in 200 500 lit">Professional design</span> <span data-a="in 2200 500 lit">for everything</span> <span data-a="in 3000 500 lit" class="tred">your customers</span> <span data-a="in 4200 500 lit">and team see.</span></h1>
+<p>Decks, proposals, signs, print, apparel, ads and social templates, all made from your brand so every piece looks like it came from the same company. We can handle the printing too.</p>
+<div class="sm-acts"><a href="/booking" class="btn btn--primary" data-cta="primary" data-cta-placement="leaf-hero" data-booking-open="1">Book a strategy session</a><a href="#work" class="sm-ghost">See the work</a></div></div>
+<div class="sm-scene " data-scene data-with=".sm-hero h1" role="img" aria-label="Four ink colors slide into line and become a real printed ad, then brochures and business cards land around it."><div class="sm-cv" style="--w:1000;--h:900"><div class="b" style="--x:60;--y:110;--bw:700;--bh:587;background:#fff;box-shadow:0 0 0 1px #0002"></div><div class="b multiply" data-a="in 0 300 fade;mv 0 1500 -150,44" style="--x:60;--y:110;--bw:700;--bh:587"><img src="/assets/img/services/motion/plate-y.webp" alt="" loading="eager" decoding="async"></div><div class="b multiply" data-a="in 0 300 fade;mv 0 1750 130,-60" style="--x:60;--y:110;--bw:700;--bh:587"><img src="/assets/img/services/motion/plate-m.webp" alt="" loading="eager" decoding="async"></div><div class="b multiply" data-a="in 0 300 fade;mv 0 2000 -80,-70" style="--x:60;--y:110;--bw:700;--bh:587"><img src="/assets/img/services/motion/plate-c.webp" alt="" loading="eager" decoding="async"></div><div class="b multiply" data-a="in 0 300 fade;mv 0 2250 90,80" style="--x:60;--y:110;--bw:700;--bh:587"><img src="/assets/img/services/motion/plate-k.webp" alt="" loading="eager" decoding="async"></div><div class="b" data-a="in 2150 260 fade" style="--x:60;--y:110;--bw:700;--bh:587"><img src="/assets/img/services/motion/hvac-ad.webp" alt="" loading="eager" decoding="async"></div><svg class="" viewBox="0 0 1000 900" aria-hidden="true"><path class="ln " pathLength="1" d="M60 60v34M26 110h-34M760 60v34M794 110h34M60 713v34M26 697h-34M760 713v34M794 697h34" data-a="in 200 900 draw" style="stroke-width:3"/></svg><div class="b" data-a="in 300 400 pop" style="--x:290;--y:734;--bw:48;--bh:48;background:#00a0e1;border-radius:50%"></div><div class="b" data-a="in 420 400 pop" style="--x:352;--y:734;--bw:48;--bh:48;background:#e10078;border-radius:50%"></div><div class="b" data-a="in 540 400 pop" style="--x:414;--y:734;--bw:48;--bh:48;background:#ffde00;border-radius:50%"></div><div class="b" data-a="in 660 400 pop" style="--x:476;--y:734;--bw:48;--bh:48;background:#191818;border-radius:50%"></div><div class="b card ph" data-a="in 2700 800 right" style="--x:620;--y:60;--bw:350;--bh:270;rotate:5deg;border-radius:4px"><img src="/assets/img/services/motion/infinite-bifold.webp" alt="" loading="eager" decoding="async"></div><div class="b card ph" data-a="in 3300 800 right" style="--x:560;--y:560;--bw:420;--bh:272;rotate:-4deg;border-radius:4px"><img src="/assets/img/services/motion/hope-trifold.webp" alt="" loading="eager" decoding="async"></div><div class="b card ph" data-a="in 3900 800 right" style="--x:690;--y:350;--bw:290;--bh:166;rotate:3deg;border-radius:6px"><img src="/assets/img/services/motion/ams-card-back.webp" alt="" loading="eager" decoding="async"></div><div class="b card ph" data-a="in 4400 800 left" style="--x:30;--y:640;--bw:330;--bh:189;rotate:-6deg;border-radius:6px"><img src="/assets/img/services/motion/ams-card-front.webp" alt="" loading="eager" decoding="async"></div></div></div>
+<button type="button" class="sm-again " data-again hidden>Play it again</button></section>
 
-  <section class="svc-includes" aria-labelledby="includes-title">
-    <svg class="svc-symbols" aria-hidden="true" width="0" height="0">
-      <defs>
-        <symbol id="svc-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
-        <symbol id="svc-again" viewBox="0 0 24 24"><path d="M4 10a8.2 8.2 0 1 1 1 7M4 4v6h6"/></symbol>
-      </defs>
-    </svg>
-    <div class="svc-build" data-name="design build" data-done="design-done">
-      <h2 id="includes-title">What you get</h2>
-      <div class="svc-demo" role="img" aria-label="A blank proposal takes on our branding. An Infinite Roofing Solutions brochure unfolds beside an Infinite Heating &amp; Cooling ad, followed by a print-ready check.">
-        <div class="proposal">
-          <div class="proposal-cover">
-            <img loading="lazy" src="/assets/brand/current/ra-mark-red.png" width="640" height="640" alt="">
-            <b>Proposal</b>
-          </div>
-        </div>
-        <div class="press-fold"><i></i><i></i><i></i></div>
-        <div class="press-ad"><img loading="lazy" decoding="async" src="/assets/img/portfolio/infinite-heating-cooling/hvac-ad.png" width="940" height="788" alt=""></div>
-        <div class="press-ready"><svg aria-hidden="true"><use href="#svc-check"/></svg>Files ready for the printer</div>
-      </div>
-      <ul>
-        <li>Sales decks, proposals and presentations</li>
-        <li>Print, signs, apparel and event materials</li>
-        <li>Ad and campaign designs</li>
-        <li>Social media templates and graphics</li>
-        <li>Templates you can reuse, and files ready for the printer</li>
-      </ul>
-      <button type="button" class="svc-control" aria-label="Pause design build" hidden>
-        <svg aria-hidden="true"><use href="#svc-again"/></svg>
-      </button>
-    </div>
-  </section>
+<section class="sm-film sm-hold" aria-label="Design in 60 seconds, coming soon"><div class="sm-scene sm-soon is-cover" data-scene aria-hidden="true"><div class="sm-cv" style="--w:1600;--h:900"><div class="b ph" data-a="mv 0 7000 0,0,1.1" style="--x:0;--y:0;--bw:1600;--bh:900"><img src="/assets/img/services/motion/hope-trifold.webp" alt="" loading="lazy" decoding="async"></div></div></div><div class="sm-hold__words"><h2>Design<br>in 60 seconds.</h2><span>Video coming soon</span></div></section>
 
-  <section class="svc-process" aria-labelledby="process-title">
-    <div class="svc-walk">
-      <div class="walk-heading">
-        <h2 id="process-title">How it goes</h2>
-        <button type="button" class="svc-control" aria-label="Pause walkthrough" hidden>
-          <svg aria-hidden="true"><use href="#svc-again"/></svg>
-          <span>Play it again</span>
-        </button>
-      </div>
-      <ol>
-        <li>
-          <button type="button" class="walk-step" disabled>We learn your business and set the direction.</button>
-          <div class="walk-panel" aria-hidden="true">
-            <div class="walk-scene design-direction">
-              <div class="design-sheet">
-                <b>Design direction</b>
-                <span>Who will see it?</span>
-                <span>Where will it go?</span>
-                <span>How should it feel?</span>
-              </div>
-              <div class="design-chips"><i></i><i></i><i></i></div>
-            </div>
-          </div>
-        </li>
-        <li>
-          <button type="button" class="walk-step" disabled>You see the full look in one place.</button>
-          <div class="walk-panel" aria-hidden="true">
-            <div class="walk-scene design-look">
-              <img loading="lazy" decoding="async" src="/assets/img/portfolio/ivory-pools/brand-guide.png" width="1920" height="1072" alt="">
-            </div>
-          </div>
-        </li>
-        <li>
-          <button type="button" class="walk-step" disabled>You get every file and a simple guide.</button>
-          <div class="walk-panel" aria-hidden="true">
-            <div class="walk-scene design-kit">
-              <img loading="lazy" decoding="async" src="/assets/img/portfolio/ivory-pools/brand-guide.png" width="1920" height="1072" alt="">
-              <div class="design-sheet">
-                <b>Design files</b>
-                <span><svg aria-hidden="true"><use href="#svc-check"/></svg>Artwork</span>
-                <span><svg aria-hidden="true"><use href="#svc-check"/></svg>Print files</span>
-                <span><svg aria-hidden="true"><use href="#svc-check"/></svg>Brand guide</span>
-              </div>
-            </div>
-          </div>
-        </li>
-        <li>
-          <button type="button" class="walk-step" disabled>You approve it, we hand it over.</button>
-          <div class="walk-panel" aria-hidden="true">
-            <div class="walk-scene design-proof">
-              <img loading="lazy" decoding="async" src="/assets/img/portfolio/ams-energy-solutions/business-card-front.png" width="1050" height="600" alt="">
-              <span><svg aria-hidden="true"><use href="#svc-check"/></svg>Ready for your approval</span>
-            </div>
-          </div>
-        </li>
-        <li>
-          <button type="button" class="walk-step" disabled>We put it on your site, signs, socials and print.</button>
-          <div class="walk-panel" aria-hidden="true">
-            <div class="walk-scene design-rollout">
-              <img loading="lazy" decoding="async" src="/assets/img/portfolio/ivory-pools/signage.jpg" width="1376" height="768" alt="">
-              <img loading="lazy" decoding="async" src="/assets/img/portfolio/ivory-pools/apparel.jpg" width="1376" height="768" alt="">
-              <img loading="lazy" decoding="async" src="/assets/img/portfolio/ivory-pools/business-cards.jpg" width="1376" height="768" alt="">
-            </div>
-          </div>
-        </li>
-      </ol>
-    </div>
-  </section>
+<div class="sm-band is-red is-back" data-band aria-hidden="true"><div><span>Decks</span><span>Proposals</span><span>Signs</span><span>Print</span><span>Apparel</span><span>Ads</span><span>Templates</span><span>Decks</span><span>Proposals</span><span>Signs</span><span>Print</span><span>Apparel</span><span>Ads</span><span>Templates</span><span>Decks</span><span>Proposals</span><span>Signs</span><span>Print</span><span>Apparel</span><span>Ads</span><span>Templates</span><span>Decks</span><span>Proposals</span><span>Signs</span><span>Print</span><span>Apparel</span><span>Ads</span><span>Templates</span><span>Decks</span><span>Proposals</span><span>Signs</span><span>Print</span><span>Apparel</span><span>Ads</span><span>Templates</span><span>Decks</span><span>Proposals</span><span>Signs</span><span>Print</span><span>Apparel</span><span>Ads</span><span>Templates</span><span>Decks</span><span>Proposals</span><span>Signs</span><span>Print</span><span>Apparel</span><span>Ads</span><span>Templates</span><span>Decks</span><span>Proposals</span><span>Signs</span><span>Print</span><span>Apparel</span><span>Ads</span><span>Templates</span></div></div>
 
-  <section class="svc-video">
-    <div class="container">
-      <h2>Design in 60 seconds.</h2>
-      <figure>
-        <img loading="lazy" decoding="async" src="/assets/img/services/design/real-work.webp"
-          width="1920" height="1080" alt="Infinite Roofing Solutions brochures and a campaign ad">
-        <figcaption>Video coming soon</figcaption>
-      </figure>
-    </div>
-  </section>
+<section class="sm-how is-bare is-white " aria-labelledby="how-title"><div class="sm-how__top sm-in"><h2 id="how-title">How it goes</h2></div><ol class="sm-rows"><li class="sm-step is-white"><div class="sm-in sm-row"><div><span class="sm-step__n">1</span><h3>We learn your business and set the direction.</h3><p>We make the list of every piece you need, who will hold it and where they will see it. Then two or three looks to choose from.</p></div><div class="sm-scene sm-pic on-red" data-scene role="img" aria-label="A list of the pieces needed, written out one by one."><div class="sm-cv" style="--w:1000;--h:700"><div class="b t big" data-a="in 150 800 wipe" style="--x:90;--y:50;--fs:118">Sales deck</div><svg class="" viewBox="0 0 1000 700" aria-hidden="true"><path class="ln " pathLength="1" d="M90 162H910" data-a="in 250 800 draw" style="stroke-width:3;opacity:.35"/></svg><div class="b" data-a="in 2000 450 pop" style="--x:840;--y:62;--bw:72;--bh:72;border-radius:50%;background:#fff;"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="ln" pathLength="1" d="M11 21l6 6 12-14" style="stroke:#c91c1d;stroke-width:4.5"/></svg></div><div class="b t big" data-a="in 480 800 wipe" style="--x:90;--y:172;--fs:118">Proposal</div><svg class="" viewBox="0 0 1000 700" aria-hidden="true"><path class="ln " pathLength="1" d="M90 284H910" data-a="in 580 800 draw" style="stroke-width:3;opacity:.35"/></svg><div class="b" data-a="in 2160 450 pop" style="--x:840;--y:184;--bw:72;--bh:72;border-radius:50%;background:#fff;"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="ln" pathLength="1" d="M11 21l6 6 12-14" style="stroke:#c91c1d;stroke-width:4.5"/></svg></div><div class="b t big" data-a="in 810 800 wipe" style="--x:90;--y:294;--fs:118">Yard signs</div><svg class="" viewBox="0 0 1000 700" aria-hidden="true"><path class="ln " pathLength="1" d="M90 406H910" data-a="in 910 800 draw" style="stroke-width:3;opacity:.35"/></svg><div class="b" data-a="in 2320 450 pop" style="--x:840;--y:306;--bw:72;--bh:72;border-radius:50%;background:#fff;"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="ln" pathLength="1" d="M11 21l6 6 12-14" style="stroke:#c91c1d;stroke-width:4.5"/></svg></div><div class="b t big" data-a="in 1140 800 wipe" style="--x:90;--y:416;--fs:118">Shirts</div><svg class="" viewBox="0 0 1000 700" aria-hidden="true"><path class="ln " pathLength="1" d="M90 528H910" data-a="in 1240 800 draw" style="stroke-width:3;opacity:.35"/></svg><div class="b" data-a="in 2480 450 pop" style="--x:840;--y:428;--bw:72;--bh:72;border-radius:50%;background:#fff;"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="ln" pathLength="1" d="M11 21l6 6 12-14" style="stroke:#c91c1d;stroke-width:4.5"/></svg></div><div class="b t big" data-a="in 1470 800 wipe" style="--x:90;--y:538;--fs:118">Flyer</div><svg class="" viewBox="0 0 1000 700" aria-hidden="true"><path class="ln " pathLength="1" d="M90 650H910" data-a="in 1570 800 draw" style="stroke-width:3;opacity:.35"/></svg><div class="b" data-a="in 2640 450 pop" style="--x:840;--y:550;--bw:72;--bh:72;border-radius:50%;background:#fff;"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="ln" pathLength="1" d="M11 21l6 6 12-14" style="stroke:#c91c1d;stroke-width:4.5"/></svg></div></div></div></div></li>
+<li class="sm-step is-paper"><div class="sm-in sm-row"><div><span class="sm-step__n">2</span><h3>You see the full look in one place.</h3><p>Every piece laid out together, with at least two or three versions of each, so you can tell it is all one company.</p></div><div class="sm-scene sm-pic " data-scene role="img" aria-label="Three versions of a flyer side by side. One is picked."><div class="sm-cv" style="--w:1000;--h:700"><div class="b card" data-a="in 100 700 up" style="--x:50;--y:90;--bw:280;--bh:440;overflow:hidden;border-radius:4px"><div class="b red" style="--x:0;--y:0;--bw:280;--bh:200"></div><div class="b t big" style="--x:24;--y:60;--fs:66;color:#fff">Your<br>message</div><div class="b bar" style="--x:24;--y:240;--bw:220;--bh:14;transform-origin:left"></div><div class="b bar" style="--x:24;--y:274;--bw:180;--bh:14;transform-origin:left"></div><div class="b bar" style="--x:24;--y:308;--bw:200;--bh:14;transform-origin:left"></div><div class="b pill red" style="--x:24;--y:360;--bw:150;--bh:48;--fs:22">Call today</div></div><div class="b card" data-a="in 300 700 up" style="--x:360;--y:90;--bw:280;--bh:440;overflow:hidden;border-radius:4px"><div class="b ph" style="--x:0;--y:0;--bw:280;--bh:440"><img src="/assets/img/services/motion/excel-shop.webp" alt="" loading="lazy" decoding="async"></div><div class="b" style="--x:0;--y:0;--bw:280;--bh:440;background:linear-gradient(#0000 30%,#000d)"></div><div class="b t big" style="--x:24;--y:250;--fs:66;color:#fff">Your<br>message</div><div class="b pill red" style="--x:24;--y:372;--bw:150;--bh:48;--fs:22">Call today</div></div><div class="b card" data-a="in 500 700 up" style="--x:670;--y:90;--bw:280;--bh:440;overflow:hidden;border-radius:4px"><div class="b dark" style="--x:0;--y:0;--bw:280;--bh:440"></div><div class="b t big is-mid" style="--x:140;--y:90;--fs:110;color:#fff">Your</div><div class="b t big is-mid tred" style="--x:140;--y:186;--fs:76">message</div><div class="b pill" style="--x:50;--y:340;--bw:180;--bh:52;--fs:24;background:#fff;color:#111">Call today</div></div><div class="b" data-a="in 1700 500 pop" style="--x:346;--y:76;--bw:308;--bh:468;border:calc(8*var(--u)) solid var(--bright);border-radius:calc(14*var(--u))"></div><div class="b t big is-mid tred" data-a="in 1900 500 up" style="--x:500;--y:580;--fs:74">This one</div></div></div></div></li>
+<li class="sm-step is-ink"><div class="sm-in sm-row"><div><span class="sm-step__n">3</span><h3>You get every file and a simple guide.</h3><p>Finished files in the right format and size, plus templates your team can reuse without starting from scratch.</p></div><div class="sm-scene sm-pic on-ink" data-scene role="img" aria-label="A finished brochure with trim lines, checked and ready for the printer."><div class="sm-cv" style="--w:1000;--h:700"><div class="b card ph" data-a="in 100 900 wipe" style="--x:150;--y:90;--bw:700;--bh:452;border-radius:3px;"><img src="/assets/img/services/motion/hope-trifold.webp" alt="" loading="lazy" decoding="async"></div><svg class="" viewBox="0 0 1000 700" aria-hidden="true"><path class="ln " pathLength="1" d="M150 40v34M850 40v34M150 558v34M850 558v34M100 90h34M866 90h34M100 542h34M866 542h34" data-a="in 900 800 draw" style="stroke-width:4;color:#fff"/><path class="ln " pathLength="1" d="M383 90v452M617 90v452" data-a="in 1400 800 draw" style="stroke-width:3;color:#fff;opacity:.6"/></svg><div class="b pill red" data-a="in 2200 600 pop" style="--x:290;--y:612;--bw:420;--bh:68;--fs:33">Ready for the printer</div></div></div></div></li>
+<li class="sm-step is-red"><div class="sm-in sm-row"><div><span class="sm-step__n">4</span><h3>You approve it, we hand it over.</h3><p>You see a proof before anything prints. Mark it up, we fix it, and it goes when you say yes.</p></div><div class="sm-scene sm-pic " data-scene role="img" aria-label="A proof of a real business card gets approved."><div class="sm-cv" style="--w:1000;--h:700"><div class="b card ph" data-a="in 100 800 up" style="--x:170;--y:80;--bw:660;--bh:377;border-radius:3px;"><img src="/assets/img/services/motion/ams-card-front.webp" alt="" loading="lazy" decoding="async"></div><svg class="" viewBox="0 0 1000 700" aria-hidden="true"><path class="ln tmp" pathLength="1" d="M420 100c-190-20-250 120-90 170s330 10 330-90-120-90-240-80z" data-a="tmp 800 2200 draw" style="stroke:#c91c1d;stroke-width:9"/></svg><div class="b" data-a="in 2500 420 stamp" style="--x:330;--y:470;--bw:400;--bh:150;background:#fff;color:var(--red);border:calc(10*var(--u)) solid var(--red);border-radius:calc(16*var(--u));rotate:-6deg"><div class="b t big is-mid" style="--x:190;--y:24;--fs:98">Approved</div></div></div></div></div></li>
+<li class="sm-step is-white"><div class="sm-in sm-row"><div><span class="sm-step__n">5</span><h3>We put it on signs, socials and print.</h3><p>We can handle the printing too: paper, signs, vehicle graphics and apparel, delivered on set dates.</p></div><div class="sm-scene sm-pic " data-scene role="img" aria-label="Real finished pieces: truck graphics, a sidewalk sign, shirts and a printed ad."><div class="sm-cv" style="--w:1000;--h:700"><div class="b card ph" data-a="in 100 700 left" style="--x:30;--y:30;--bw:560;--bh:312;border-radius:3px;"><img src="/assets/img/services/motion/ivory-truck-mockup.webp" alt="" loading="lazy" decoding="async"></div><div class="b card ph" data-a="in 350 700 right" style="--x:610;--y:30;--bw:360;--bh:312;border-radius:3px;"><img src="/assets/img/services/motion/ivory-signage.webp" alt="" loading="lazy" decoding="async"></div><div class="b card ph" data-a="in 600 700 left" style="--x:30;--y:362;--bw:360;--bh:308;border-radius:3px;"><img src="/assets/img/services/motion/hvac-ad.webp" alt="" loading="lazy" decoding="async"></div><div class="b card ph" data-a="in 850 700 right" style="--x:410;--y:362;--bw:560;--bh:308;border-radius:3px;"><img src="/assets/img/services/motion/ivory-apparel.webp" alt="" loading="lazy" decoding="async"></div></div></div></div></li></ol></section>
 
-  <section id="work" aria-labelledby="work-title">
-    <div class="container">
-      <h2 id="work-title">Real clients, real work.</h2>
-      <p>Every name here is a real client. Example sites we built to show a trade are kept separate and always labelled.</p>
-      <div class="work-gallery">
-        <div class="work-gallery__slides">
-          <figure>
-            <div class="work-frame roof-print" aria-hidden="true">
-              <img loading="lazy" decoding="async" src="/assets/img/portfolio/infinite-roofing-solutions/bifold-brochure.png" width="1056" height="816" alt="">
-              <img loading="lazy" decoding="async" src="/assets/img/portfolio/infinite-roofing-solutions/trifold-brochure.png" width="1123" height="794" alt="">
-            </div>
-            <figcaption><strong>Infinite Roofing Solutions</strong>Bifold and trifold brochures</figcaption>
-          </figure>
-          <figure>
-            <div class="work-frame roof-campaign" aria-hidden="true">
-              <img loading="lazy" decoding="async" src="/assets/img/portfolio/infinite-roofing-solutions/ads-campaign.png" width="300" height="250" alt="">
-            </div>
-            <figcaption><strong>Infinite Roofing Solutions</strong>Campaign ad</figcaption>
-          </figure>
-          <figure>
-            <div class="work-frame hope-print" aria-hidden="true">
-              <img loading="lazy" decoding="async" src="/assets/img/portfolio/hope-now-for-youth/trifold-brochure.png" width="1600" height="1035" alt="">
-            </div>
-            <figcaption><strong>Hope Now for Youth</strong>Trifold brochure</figcaption>
-          </figure>
-          <figure>
-            <div class="work-frame vine-print" aria-hidden="true">
-              <div>
-                <img loading="lazy" decoding="async" src="/assets/img/portfolio/the-whole-vine/event-collateral.png" width="1600" height="900" alt="">
-              </div>
-            </div>
-            <figcaption><strong>The Whole Vine Festival</strong>Event collateral</figcaption>
-          </figure>
-          <figure>
-            <div class="work-frame ams-print" aria-hidden="true">
-              <img loading="lazy" decoding="async" src="/assets/img/portfolio/ams-energy-solutions/business-card-front.png" width="1050" height="600" alt="">
-              <img loading="lazy" decoding="async" src="/assets/img/portfolio/ams-energy-solutions/business-card-back.png" width="1050" height="600" alt="">
-            </div>
-            <figcaption><strong>AMS Energy Solutions</strong>Business cards</figcaption>
-          </figure>
-          <figure>
-            <div class="work-frame ivory-print" aria-hidden="true">
-              <img loading="lazy" decoding="async" src="/assets/img/portfolio/ivory-pools/business-cards.jpg" width="1376" height="768" alt="">
-            </div>
-            <figcaption><strong>Ivory Pool Services</strong>Business cards</figcaption>
-          </figure>
-        </div>
-        <div class="work-gallery__nav" hidden>
-          <button type="button" aria-label="Previous piece">←</button>
-          <button type="button" class="work-stop">Pause gallery</button>
-          <button type="button" aria-label="Next piece">→</button>
-        </div>
-      </div>
-      <a class="btn btn--primary" href="/portfolio">See the full portfolio</a>
-    </div>
-  </section>
+<section id="work" class="sm-work is-paper" aria-labelledby="work-title"><div class="sm-in"><div class="sm-work__top"><h2 id="work-title">Real clients, real work.</h2><p>Every name here is a real client. Example sites we built to show a trade are kept separate and always labelled.</p></div><div class="sm-mosaic"><figure style="--c:7;--cm:6;--ar:1600/1035"><div class="sm-m"><img src="/assets/img/services/motion/hope-trifold.webp" alt="Hope Now trifold brochure" loading="lazy" decoding="async"></div><figcaption>Hope Now For Youth · Trifold brochure</figcaption></figure>
+<figure style="--c:5;--cm:6;--ar:1000/908;--fit:contain;--bg:#fff"><div class="sm-m"><img src="/assets/img/services/motion/hvac-ad.webp" alt="Infinite Heating and Cooling ad" loading="lazy" decoding="async"></div><figcaption>Infinite Heating &amp; Cooling · Ad</figcaption></figure>
+<figure style="--c:5;--cm:6;--ar:1056/816"><div class="sm-m"><img src="/assets/img/services/motion/infinite-bifold.webp" alt="Infinite Roofing Solutions bifold brochure" loading="lazy" decoding="async"></div><figcaption>Infinite Roofing Solutions · Bifold brochure</figcaption></figure>
+<figure style="--c:7;--cm:6;--ar:1600/866"><div class="sm-m"><img src="/assets/img/services/motion/ams-card-back.webp" alt="AMS Energy Solutions business card" loading="lazy" decoding="async"></div><figcaption>AMS Energy Solutions · Business card</figcaption></figure>
+<figure style="--c:6;--cm:3;--ar:4/3"><div class="sm-m"><img src="/assets/img/services/motion/ivory-signage.webp" alt="Ivory Pool Services sidewalk sign" loading="lazy" decoding="async"></div><figcaption>Ivory Pool Services · Sidewalk sign</figcaption></figure>
+<figure style="--c:6;--cm:3;--ar:4/3"><div class="sm-m"><img src="/assets/img/services/motion/ivory-apparel.webp" alt="Ivory Pool Services shirts" loading="lazy" decoding="async"></div><figcaption>Ivory Pool Services · Shirts</figcaption></figure></div><a class="btn btn--primary" href="/portfolio">See the full portfolio</a></div></section>
 
-  <section class="svc-close">
-    <div class="container">
-      <h2>Tell us what isn't working.</h2>
-      <p>Book a 30-minute strategy session. We'll look at where things stand and tell you what we would fix first and why. If we're not the right fit, we'll say so.</p>
-      <a href="/booking" class="btn btn--white" data-cta="primary" data-cta-placement="leaf-close" data-booking-open="1">Book a strategy session</a>
-      <small>Rather call? <a href="tel:+15592017039">(559) 201-7039</a>.</small>
-    </div>
-  </section>
+<section class="sm-get is-ink " aria-labelledby="get-title"><div class="sm-in"><h2 id="get-title">What you get</h2><ul><li><span>Sales decks, proposals and presentations</span></li><li><span>Print, signs, apparel and event materials</span></li><li><span>Ad and campaign designs</span></li><li><span>Social media templates and graphics</span></li><li><span>Templates you can reuse, and files ready for the printer</span></li></ul></div></section>
+
+<section class="sm-close"><div class="sm-in"><h2>Tell us what isn't working.</h2><div><p>Book a 30-minute strategy session. We'll look at where things stand and tell you what we would fix first and why. If we're not the right fit, we'll say so.</p><a href="/booking" class="btn btn--white" data-cta="primary" data-cta-placement="leaf-close" data-booking-open="1">Book a strategy session</a><small>Rather call? <a href="tel:+15592017039">(559) 201-7039</a>.</small></div></div></section>
 </main>
 
 <!-- RA-FOOTER-CANONICAL-START -->
@@ -605,53 +305,5 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
 <script src="/assets/js/analytics-events.js" defer></script>
 <!-- RA-REFRESH-2026:js -->
 <script src="/assets/js/ra-refresh-2026.js?v=20260817g" defer></script>
-<script>
-// Keep every piece visible until the gallery can advance on its own.
-if ('IntersectionObserver' in window && 'inert' in HTMLElement.prototype) {
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const slides = document.querySelector('.work-gallery__slides');
-  const controls = document.querySelector('.work-gallery__nav');
-  const [back, pause, next] = controls.children;
-  let current = 0;
-  let timer;
-
-  function show(index) {
-    current = (index + slides.children.length) % slides.children.length;
-    Array.from(slides.children).forEach((piece, i) => {
-      piece.inert = !reduced.matches && i !== current;
-    });
-  }
-
-  function rotate(on) {
-    clearInterval(timer);
-    timer = on ? setInterval(() => show(current + 1), 4500) : null;
-    pause.textContent = on ? 'Pause gallery' : 'Resume gallery';
-    slides.setAttribute('aria-live', on ? 'off' : 'polite');
-  }
-
-  const entrance = new IntersectionObserver(entries => {
-    if (entries.some(entry => entry.intersectionRatio >= .35)) {
-      entrance.disconnect();
-      if (!reduced.matches) rotate(true);
-    }
-  }, { threshold: .35 });
-
-  function setup() {
-    entrance.disconnect();
-    rotate(false);
-    controls.hidden = reduced.matches;
-    slides.classList.toggle('is-ready', !reduced.matches);
-    show(0);
-    if (!reduced.matches) entrance.observe(slides);
-  }
-
-  back.addEventListener('click', () => { rotate(false); show(current - 1); });
-  next.addEventListener('click', () => { rotate(false); show(current + 1); });
-  pause.addEventListener('click', () => rotate(!timer));
-  slides.addEventListener('focusin', () => rotate(false));
-  reduced.addEventListener('change', setup);
-  setup();
-}
-</script>
 </body>
 </html>

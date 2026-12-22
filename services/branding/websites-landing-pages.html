@@ -79,146 +79,11 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <!-- /RA-REFRESH-2026:favicons -->
 <link rel="stylesheet" href="/assets/css/ra-premium-brand-2026.css?v=20260820a">
-<link rel="stylesheet" href="/samples/excel.css">
-<style>
-.ra-scroll-progress { display: none; }
-.svc { background: var(--ra-paper-bright); text-align: center; }
-.svc { --ra-section-y: clamp(56px, 6vw, 88px); }
-.svc section { padding-block: var(--ra-section-y); }
-.svc .container { width: 100%; }
-.svc h1, .svc h2 { letter-spacing: .005em; line-height: .98; text-wrap: balance; }
-.svc h2 { font-size: clamp(44px, 5.4vw, 78px); }
-.svc p { text-wrap: pretty; font-size: clamp(17px, 1.45vw, 20px); max-width: 60ch; margin: 22px auto 0; }
-.svc-actions { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 32px; }
-.svc .btn { justify-content: center; padding: 16px 28px; font-size: 13px; }
-.svc .btn--primary { background: var(--ra-red) !important; }
-.svc .btn--ghost-dark { background: #171717b3 !important; border-color: #ffffff80 !important; }
-.svc .btn--ghost-dark:hover { background: white !important; color: var(--ra-ink); }
-
-.svc .svc-hero {
-  min-height: 100vh;
-  min-height: 100svh;
-  display: flex;
-  align-items: center;
-  text-align: left;
-  padding-block: 136px 60px;
-  color: white;
-  background: var(--ra-ink);
-  position: relative;
-  isolation: isolate;
-}
-.svc-hero__video:not([src]) { display: none; }
-.svc-hero__still, .svc-hero__video, .svc-hero::after {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: -1;
-  object-fit: cover;
-  object-position: 62% center;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .svc-hero__still { animation: svc-hero-drift 18s ease-in-out infinite alternate; transform-origin: 70% 50%; }
-}
-@keyframes svc-hero-drift { from { transform: scale(1); } to { transform: scale(1.07) translateX(-1.2%); } }
-.svc-hero { overflow: hidden; }
-/* The Flow film plays once over the moving still, only when the browser lets it
-   autoplay. It holds on its last frame. No play button, nothing waits on it. */
-.svc-hero__video { opacity: 0; transition: opacity .9s ease; }
-.svc-hero__video.is-playing { opacity: 1; }
-@media (min-width: 861px) {
-  /* On computers the film sits on the right so the headline stays on plain dark. */
-  .svc-hero__video { left: 48%; width: 52%; object-position: 58% center; -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%); mask-image: linear-gradient(90deg, transparent, #000 22%); }
-  .svc-hero.has-film .svc-hero__still { opacity: 0; transition: opacity .9s ease; }
-}
-@media (max-width: 860px) {
-  .svc-hero__video { object-position: center top; }
-  .svc .svc-hero.has-film { align-items: flex-end; }
-  .svc-hero.has-film::after { background: linear-gradient(180deg, transparent 32%, #0b0b0bcc 52%, #0b0b0b 66%); }
-}
-.svc-hero::after {
-  content: "";
-  background: radial-gradient(ellipse at 85% 5%, #c91c1d42, transparent 54%),
-              linear-gradient(90deg, #121212 5%, #121212ed 30%, #121212b8 50%, #12121214 81%);
-}
-.svc-hero .eyebrow { display: flex; align-items: center; gap: 12px; color: #fffbf6; }
-.svc-hero .eyebrow::before { content: ""; width: 38px; height: 3px; background: var(--ra-red-bright); }
-.svc-hero h1 { max-width: 65%; font-size: clamp(54px, 5.85vw, 84px); }
-@media (min-width: 861px) { .svc-hero h1 span { display: block; } }
-.svc-hero p { margin-inline: 0; max-width: 48ch; color: #f3eee9; }
-.svc-video { background: var(--ra-ink); color: white; }
-.svc-video figure { margin: 36px auto 0; max-width: 960px; }
-.svc-video img { width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; border-radius: var(--ra-radius-md); border: 1px solid #fff3; }
-.svc-video figcaption { margin-top: 18px; font-size: 15px; color: #e5dfdb; }
-#work { background: var(--ra-paper); scroll-margin-top: 80px; overflow: clip; }
-#work figure { position: relative; max-width: 1040px; margin: clamp(42px, 5vw, 72px) auto 0; padding-top: 28px; border-top: 1px solid var(--ra-line); }
-#work figcaption { font: 700 clamp(29px, 3vw, 44px)/1.1 var(--ra-display); margin-bottom: 28px; }
-.svc-pause {
-  display: none;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  position: absolute;
-  top: 24px;
-  right: 0;
-  width: 40px;
-  height: 40px;
-  background: white;
-  color: var(--ra-ink);
-  border: 1px solid var(--ra-line);
-  border-radius: 50%;
-}
-.svc-pause::after { content: ""; width: 10px; height: 14px; border-inline: 3px solid; }
-.svc-pause[aria-pressed="true"]::after {
-  width: 0;
-  height: 0;
-  border: 7px solid transparent;
-  border-left: 11px solid;
-  border-right: none;
-}
-#work .paused .screen img { animation-play-state: paused; }
-#work .btn { margin-top: clamp(42px, 5vw, 72px); }
-.svc-close { background: linear-gradient(120deg, var(--ra-red), #980e14); color: white; }
-.svc-close .btn { margin-top: 30px; color: var(--ra-red-deep); }
-.svc-close .btn:hover { color: white; }
-.svc-close small { display: block; margin-top: 20px; font-size: 16px; }
-.svc-close small a, .svc-local a { text-decoration: underline; text-underline-offset: 5px; }
-.svc-local .svc-actions { justify-content: center; gap: 38px; margin-top: 22px; }
-.svc-local a { color: var(--ra-red); font-size: 18px; font-weight: bold; padding-block: 8px; }
-
-@media (max-width: 860px) {
-  .svc-hero h1 { width: 100%; max-width: 590px; font-size: clamp(46px, 12.5vw, 74px); }
-  .svc-hero::after {
-    background: radial-gradient(ellipse at 90% 14%, #c91c1d30, transparent 50%),
-                linear-gradient(90deg, #121212f5, #121212aa), linear-gradient(0deg, #12121260, transparent);
-  }
-}
-@media (max-width: 600px) {
-  .svc .container { padding-inline: 22px; }
-  .svc .svc-hero { padding-block: 112px 44px; }
-  .svc-hero .eyebrow { font-size: 10px; letter-spacing: .13em; }
-  .svc-hero .eyebrow::before { width: 24px; }
-  .svc .btn { font-size: 12px; padding-inline: 18px; }
-  .svc-hero .btn { width: 100%; }
-  .svc-actions { gap: 12px; }
-  .svc-video img { border-radius: var(--ra-radius-sm); }
-  #work figcaption { font-size: clamp(22px, 6.8vw, 29px); }
-  .svc-pause { top: 21px; }
-}
-
-/* The portfolio devices stay still without motion or script. */
-@media (prefers-reduced-motion: no-preference) {
-  .playing .svc-pause { display: flex; }
-  #work figcaption { padding-inline: 44px; }
-  #work .waiting .devices { opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .svc .btn:hover { transform: none !important; }
-  .svc .btn::before { display: none; }
-}
-</style>
-<link rel="stylesheet" href="/assets/css/websites-story.css">
-<script src="/assets/js/websites-story.js" defer></script>
+<!-- SVC-MOTION:start -->
+<script>document.documentElement.classList.add('sm-wait');setTimeout(function(){document.documentElement.classList.remove('sm-wait')},2500)</script>
+<link rel="stylesheet" href="/assets/css/svc-motion.css?v=20261222a">
+<script src="/assets/js/svc-motion.js?v=20261222a" defer></script>
+<!-- SVC-MOTION:end -->
 </head>
 <body data-ra-service="websites-landing-pages" data-ra-visual="branding">
 
@@ -323,282 +188,42 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
 </nav>
 <!-- RA-NAV-CANONICAL-END -->
 
-<main class="svc">
-  <section class="svc-hero" data-service-code="B1">
-    <!-- Google Flow film (W1): wide on computers, tall on phones. Plays once if autoplay is allowed. -->
-    <!-- Real client work (Excel, Whole Vine, Ivory). It moves on its own, so nothing waits on video autoplay. -->
-    <img class="svc-hero__still" src="/assets/img/services/websites/real-work-hero.webp" alt="" width="2400" height="1350" fetchpriority="high" decoding="async">
-    <video class="svc-hero__video" aria-hidden="true" muted playsinline preload="none" data-wide="/assets/video/flow/websites-w1-wide.mp4" data-tall="/assets/video/flow/websites-w1-tall.mp4"></video>
-    <div class="container">
-      <div class="eyebrow">We help with marketing and sales</div>
-      <h1><span>A website that tells</span> <span>people what you do</span> <span>and gets them to call.</span></h1>
-      <p>We plan, write, design and build your site around the questions your customers actually ask. It's fast, easy to use on a phone, and built so you own it.</p>
-      <div class="svc-actions">
-        <a href="/booking" class="btn btn--primary" data-cta="primary" data-cta-placement="leaf-hero" data-booking-open="1">Book a strategy session</a>
-        <a href="#work" class="btn btn--ghost-dark">See the work</a>
-      </div>
-    </div>
-  </section>
+<main class="sm">
+<section class="sm-hero is-ink ">
+<div class="sm-hero__words"><div class="sm-hero__name">Websites</div>
+<h1><span data-a="in 100 500 lit">A website that</span> <span data-a="in 1500 500 lit">tells people what you do</span> <span data-a="in 3300 500 lit">and gets them</span> <span data-a="in 5200 400 lit" class="tred">to call.</span></h1>
+<p>We plan, write, design and build your site around the questions your customers actually ask. It's fast, easy to use on a phone, and built so you own it.</p>
+<div class="sm-acts"><a href="/booking" class="btn btn--primary" data-cta="primary" data-cta-placement="leaf-hero" data-booking-open="1">Book a strategy session</a><a href="#work" class="sm-ghost">See the work</a></div></div>
+<div class="sm-scene " data-scene data-with=".sm-hero h1" role="img" aria-label="A sketched page turns into real websites we built, one after another in the same frame. Then the phone rings with a new customer."><div class="sm-cv" style="--w:1000;--h:900"><div class="b browser " style="--x:40;--y:70;--bw:860;--bh:644"><div class="b wire" style="--x:0;--y:34;--bw:860;--bh:610"><svg class="" viewBox="0 0 860 610" aria-hidden="true" style="color:#2b2828"><path class="ln " pathLength="1" d="M34.4 61h137.6" data-a="in 100 620 draw" style="stroke-width:13"/><path class="ln " pathLength="1" d="M481.6 61h77.39999999999999M602 61h77.39999999999999M722.4 61h94.6" data-a="in 230 620 draw"/><path class="ln " pathLength="1" d="M51.6 195.20000000000002h361.2" data-a="in 360 620 draw" style="stroke-width:26"/><path class="ln " pathLength="1" d="M51.6 256.2h292.40000000000003" data-a="in 490 620 draw" style="stroke-width:26"/><path class="ln " pathLength="1" d="M51.6 323.3h326.8M51.6 353.79999999999995h258" data-a="in 620 620 draw"/><path class="ln " pathLength="1" d="M51.6 408.70000000000005h172v54.9h-172z" data-a="in 750 620 draw" style="stroke:#c91c1d;stroke-width:6"/><path class="ln " pathLength="1" d="M481.6 152.5h326.8v305h-326.8z" data-a="in 490 620 draw"/><path class="ln " pathLength="1" d="M481.6 457.5l111.8-146.4 77.39999999999999 79.3 51.6-42.7 86 109.8" data-a="in 880 620 draw"/><path class="ln " pathLength="1" d="M51.6 524.6h232.20000000000002v122h-232.20000000000002zM313.9 524.6h232.20000000000002v122h-232.20000000000002zM576.1999999999999 524.6h232.20000000000002v122h-232.20000000000002z" data-a="in 880 620 draw"/></svg></div><div class="b" style="--x:0;--y:34;--bw:860;--bh:610"><div class="ph b" data-a="in 1500 700 wipedown" style="--x:0;--y:0;--bw:860;--bh:610"><img src="/assets/img/services/motion/sites/net-metering-systems-computer.webp" alt="" loading="eager" decoding="async" style="object-position:top;"></div></div><div class="b" style="--x:0;--y:34;--bw:860;--bh:610"><div class="ph b" data-a="in 2500 700 wipe" style="--x:0;--y:0;--bw:860;--bh:610"><img src="/assets/img/services/motion/sites/excel-sign-company-computer.webp" alt="" loading="eager" decoding="async" style="object-position:top;"></div></div><div class="b" style="--x:0;--y:34;--bw:860;--bh:610"><div class="ph b" data-a="in 3300 700 wipeup" style="--x:0;--y:0;--bw:860;--bh:610"><img src="/assets/img/services/motion/sites/whole-vine-computer.webp" alt="" loading="eager" decoding="async" style="object-position:top;"></div></div><div class="b" style="--x:0;--y:34;--bw:860;--bh:610"><div class="ph b" data-a="in 4100 700 wipe" style="--x:0;--y:0;--bw:860;--bh:610"><img src="/assets/img/services/motion/sites/ivory-pool-services-computer.webp" alt="" loading="eager" decoding="async" style="object-position:top;"></div></div></div><div class="b phone " style="--x:740;--y:340;--bw:236;--bh:500;z-index:4"><div class="glass"><div class="b wire" style="--x:0;--y:0;--bw:216;--bh:480"><svg class="" viewBox="0 0 216 480" aria-hidden="true" style="color:#2b2828"><path class="ln " pathLength="1" d="M18 34h60M150 34h44" data-a="in 700 500 draw" style="stroke-width:8"/><path class="ln " pathLength="1" d="M18 96h170M18 128h130" data-a="in 850 500 draw" style="stroke-width:16"/><path class="ln " pathLength="1" d="M18 170h170M18 190h120" data-a="in 950 500 draw"/><path class="ln " pathLength="1" d="M18 224h180v44h-180z" data-a="in 1050 500 draw" style="stroke:#c91c1d"/><path class="ln " pathLength="1" d="M18 296h180v150h-180z" data-a="in 1150 500 draw"/></svg></div><div class="b" style="--x:0;--y:0;--bw:216;--bh:480"><div class="ph b" data-a="in 1620 700 wipedown" style="--x:0;--y:0;--bw:216;--bh:480"><img src="/assets/img/services/motion/sites/net-metering-systems-phone.webp" alt="" loading="eager" decoding="async" style="object-position:top;"></div></div><div class="b" style="--x:0;--y:0;--bw:216;--bh:480"><div class="ph b" data-a="in 2620 700 wipe" style="--x:0;--y:0;--bw:216;--bh:480"><img src="/assets/img/services/motion/sites/excel-sign-company-phone.webp" alt="" loading="eager" decoding="async" style="object-position:top;"></div></div><div class="b" style="--x:0;--y:0;--bw:216;--bh:480"><div class="ph b" data-a="in 3420 700 wipeup" style="--x:0;--y:0;--bw:216;--bh:480"><img src="/assets/img/services/motion/sites/whole-vine-phone.webp" alt="" loading="eager" decoding="async" style="object-position:top;"></div></div><div class="b" style="--x:0;--y:0;--bw:216;--bh:480"><div class="ph b" data-a="in 4220 700 wipe" style="--x:0;--y:0;--bw:216;--bh:480"><img src="/assets/img/services/motion/sites/ivory-pool-services-phone.webp" alt="" loading="eager" decoding="async" style="object-position:top;"></div></div><div class="b" data-a="in 5200 700 wipeup" style="--x:0;--y:0;--bw:216;--bh:480;background:linear-gradient(#2a2727,#111);color:#fff"><div class="b t is-mid" style="--x:108;--y:66;--fs:21;opacity:.75">Incoming call</div><div class="b t big is-mid" style="--x:108;--y:98;--fs:54">New<br>customer</div><div class="b" data-a="in 5700 600 pop" style="--x:68;--y:248;--bw:80;--bh:80;border-radius:50%;background:#1fae5b"><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path class="ln " pathLength="1" d="M26 25c-6 26 24 55 50 49l3-13-15-8-8 7c-7-3-12-9-15-16l7-8-8-14z" style="fill:#fff;stroke:none"/></svg></div><div class="b t is-mid" style="--x:108;--y:352;--fs:24">Answer</div></div></div></div></div></div>
+<button type="button" class="sm-again " data-again hidden>Play it again</button></section>
 
-  <section class="svc-includes" aria-labelledby="includes-title">
-    <svg class="svc-symbols" aria-hidden="true" width="0" height="0">
-      <defs>
-        <symbol id="svc-handset" viewBox="0 0 24 24">
-          <path fill="currentColor" stroke="none" d="M5 2h3l2 5-3 2a16 16 0 0 0 8 8l2-3 5 2v3q0 3-4 3A20 20 0 0 1 2 6q0-4 3-4"/>
-        </symbol>
-        <symbol id="svc-lock" viewBox="0 0 24 24">
-          <rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>
-        </symbol>
-        <symbol id="svc-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
-        <symbol id="svc-again" viewBox="0 0 24 24"><path d="M4 10a8.2 8.2 0 1 1 1 7M4 4v6h6"/></symbol>
-      </defs>
-    </svg>
-    <div class="svc-build">
-      <h2 id="includes-title">What you get</h2>
-      <div class="svc-demo" role="img" aria-label="A page plan becomes Excel Sign Company’s website. A thumb taps Call now on the mobile site and a new call comes in.">
-        <div class="build-browser">
-          <div class="build-bar">
-            <span class="build-address"><svg><use href="#svc-lock"/></svg>excelsigncompany.com</span>
-            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
-          </div>
-          <div class="build-page">
-            <div class="build-plan">
-              <svg viewBox="0 0 1440 896" fill="none" stroke="#797d83" stroke-width="4">
-                <rect pathLength="1" x="68" y="38" width="205" height="55" rx="8"/>
-                <path pathLength="1" d="M555 65h126m47 0h126m47 0h126"/>
-                <rect pathLength="1" x="1180" y="38" width="190" height="55" rx="27"/>
-                <rect pathLength="1" x="68" y="134" width="1302" height="668" rx="15"/>
-                <rect pathLength="1" x="115" y="189" width="1208" height="276" rx="6" stroke="#c91c1d"/>
-                <path pathLength="1" d="M117 532h621M117 579h730M117 626h485" stroke-width="13" stroke-linecap="round"/>
-                <path pathLength="1" d="M986 510h336v240H986zM986 510l336 240m0-240L986 750"/>
-                <rect pathLength="1" x="117" y="683" width="230" height="68" rx="34"/>
-                <rect pathLength="1" x="370" y="683" width="185" height="68" rx="34"/>
-              </svg>
-              <div class="build-title">
-                <span>Sign company for Clovis,</span>
-                <span>Fresno, Madera and the Central</span>
-                <span>Valley</span>
-              </div>
-            </div>
-            <img loading="lazy" decoding="async" src="/samples/excel-computer.jpg" alt="" width="1440" height="5683">
-          </div>
-        </div>
-        <div class="build-phone">
-          <div class="build-glass">
-            <img loading="lazy" decoding="async" src="/samples/excel-phone.jpg" alt="" width="585" height="12728">
-            <span class="build-dial"><svg><use href="#svc-handset"/></svg>Call now</span>
-          </div>
-        </div>
-        <svg class="build-thumb" viewBox="0 0 185 230" fill="none">
-          <defs>
-            <linearGradient id="skin" x1="0" x2=".85" y1=".5" y2="0">
-              <stop stop-color="#793625"/><stop offset=".3" stop-color="#c47755"/>
-              <stop offset=".55" stop-color="#f1b38f"/><stop offset=".84" stop-color="#ffdcc2"/>
-              <stop offset="1" stop-color="#d68667"/>
-            </linearGradient>
-            <linearGradient id="nail" x2=".6" y2="1">
-              <stop stop-color="#fff3de"/><stop offset=".35" stop-color="#efb9a5"/>
-              <stop offset="1" stop-color="#e59882"/>
-            </linearGradient>
-          </defs>
-          <path fill="url(#skin)" d="M179 228c-35 4-80-4-99-38-11-20-15-46-25-61C43 110 35 97 33 77 29 60 2 43 5 22 7 4 25-3 43 11c17 13 26 30 38 39 19 14 24 28 39 40s43 20 65 56z"/>
-          <path fill="url(#nail)" stroke="#af6454" stroke-opacity=".55" d="M13 22Q13 13 24 10q14-3 31 25c4 8-11 23-21 17Q16 40 13 22Z"/>
-          <path stroke="#fff5df" stroke-width="3" stroke-linecap="round" opacity=".66" d="M22 15q8-6 20 6"/>
-          <path stroke="#924331" opacity=".3" stroke-width="2" d="M44 76q13-3 21-15m-17 20q15-5 20-14m-15 19q6-1 10-6"/>
-        </svg>
-        <div class="build-call">
-          <span><svg><use href="#svc-handset"/></svg></span>New call
-          <svg viewBox="0 0 32 24"><path d="M2 10v4m5-9v14m5-17v20m5-15v10m5-13v16m5-12v8m5-6v4"/></svg>
-        </div>
-      </div>
-      <ul>
-        <li>A plan for every page before anything is designed</li>
-        <li>The words written for you, in plain language</li>
-        <li>A custom design that works on any phone</li>
-        <li>Landing pages for ads and special offers</li>
-        <li>Forms, tracking and search basics set up at launch</li>
-      </ul>
-      <button type="button" class="svc-control" aria-label="Pause website build" hidden>
-        <svg aria-hidden="true"><use href="#svc-again"/></svg>
-      </button>
-    </div>
-  </section>
+<section class="sm-film" aria-label="Websites in 60 seconds"><div class="sm-film__box" data-film>
+<video playsinline muted loop preload="none" data-wide="/assets/video/services/websites-wide.mp4" data-tall="/assets/video/services/websites-tall.mp4" data-poster-wide="/assets/video/services/websites-wide.jpg" data-poster-tall="/assets/video/services/websites-tall.jpg" poster="/assets/video/services/websites-wide.jpg"></video>
+</div><div class="sm-in sm-film__row"><h2>Websites in 60 seconds.</h2><button type="button"><i aria-hidden="true"></i>Watch with sound</button></div></section>
 
-  <section class="svc-process" aria-labelledby="process-title">
-    <div class="svc-walk">
-      <div class="walk-heading">
-        <h2 id="process-title">How it goes</h2>
-        <button type="button" class="svc-control" aria-label="Pause walkthrough" hidden>
-          <svg aria-hidden="true"><use href="#svc-again"/></svg>
-          <span>Play it again</span>
-        </button>
-      </div>
-      <ol>
-        <li>
-          <button type="button" class="walk-step" disabled>We plan every page first.</button>
-          <div class="walk-panel" aria-hidden="true">
-            <div class="walk-scene walk-map">
-              <svg class="map-links" viewBox="0 0 1000 562.5" preserveAspectRatio="none">
-                <path pathLength="1" d="M500 210v147M500 280H209q-16 0-16 16v61m307-77h291q16 0 16 16v61"/>
-              </svg>
-              <span><svg viewBox="0 0 24 24"><path d="m3 11 9-8 9 8v10h-6v-7H9v7H3z"/></svg>Home</span>
-              <span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></svg>About</span>
-              <span><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/></svg>Services</span>
-              <span><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Contact</span>
-            </div>
-          </div>
-        </li>
-        <li>
-          <button type="button" class="walk-step" disabled>You see the whole look before we build.</button>
-          <div class="walk-panel" aria-hidden="true">
-            <div class="walk-scene walk-look">
-              <img class="walk-site" loading="lazy" decoding="async" src="/samples/excel-computer.jpg" alt="" width="1440" height="5683">
-              <div class="look-type"><b>Aa</b> Montserrat</div>
-              <div class="look-palette"><i></i><i></i><i></i><i></i></div>
-            </div>
-          </div>
-        </li>
-        <li>
-          <button type="button" class="walk-step" disabled>We build it and hook up forms, calls and tracking.</button>
-          <div class="walk-panel" aria-hidden="true">
-            <div class="walk-scene walk-connect">
-              <img loading="lazy" decoding="async" src="/samples/excel-phone.jpg" alt="" width="585" height="12728">
-              <svg viewBox="0 0 1000 562.5" class="form-wire">
-                <path pathLength="1" d="M370 234h38q22 0 22 22v120q0 22 22 22h38"/>
-                <circle cx="370" cy="234" r="9"/><circle cx="490" cy="398" r="9"/>
-              </svg>
-              <div class="walk-form">
-                Contact Us
-                <span><svg viewBox="0 0 24 24"><path d="M4 21V3h12v18M16 9h5v12H2M8 7h4m-4 5h4m-4 5h4"/></svg><span>Excel Sign Company</span></span>
-                <span><svg viewBox="0 0 24 24"><path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0"/><circle cx="12" cy="10" r="2.5"/></svg><span>Clovis</span></span>
-                <b><svg><use href="#svc-handset"/></svg>Call</b>
-              </div>
-            </div>
-          </div>
-        </li>
-        <li>
-          <button type="button" class="walk-step" disabled>We set it up to be found and shared.</button>
-          <div class="walk-panel" aria-hidden="true">
-            <div class="walk-scene walk-find">
-              <div class="find-result">
-                <div><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m16 16 5 5"/></svg>excelsigncompany.com</div>
-                <b>Excel Sign Company</b>
-                Fresno &amp; Clovis Sign Company
-              </div>
-              <div class="find-link">
-                <img loading="lazy" decoding="async" src="/samples/excel-computer.jpg" alt="" width="1440" height="5683">
-                <div><b>Excel Sign Company</b>excelsigncompany.com</div>
-                <svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8 11 7-5M8 13l7 5"/></svg>
-              </div>
-            </div>
-          </div>
-        </li>
-        <li>
-          <button type="button" class="walk-step" disabled>You check it, then it goes live.</button>
-          <div class="walk-panel" aria-hidden="true">
-            <div class="walk-scene walk-launch">
-              <div class="launch-site">
-                <div><svg><use href="#svc-lock"/></svg>excelsigncompany.com
-                  <span><svg><use href="#svc-check"/></svg>Live</span>
-                </div>
-                <img class="walk-site" loading="lazy" decoding="async" src="/samples/excel-computer.jpg" alt="" width="1440" height="5683">
-              </div>
-            </div>
-          </div>
-        </li>
-        <li>
-          <button type="button" class="walk-step" disabled>We keep it fast, safe and up to date.</button>
-          <div class="walk-panel" aria-hidden="true">
-            <div class="walk-scene walk-care">
-              <div class="care-status">
-                <div class="care-site">
-                  <img loading="lazy" decoding="async" src="/assets/img/portfolio/excel-sign-company/logo.png" alt="" width="1920" height="490">
-                  excelsigncompany.com
-                </div>
-                <div>
-                  <svg viewBox="0 0 24 24"><path d="M3.5 19a10 10 0 1 1 17 0zM12 5v2m-7 2 1.6 1.6M19 9l-1.6 1.6M12 15l3-6"/><circle cx="12" cy="15" r="1"/></svg>
-                  Fast <svg><use href="#svc-check"/></svg>
-                </div>
-                <div>
-                  <svg viewBox="0 0 24 24"><path d="M12 2 3.5 5v6q0 7 8.5 11 8.5-4 8.5-11V5zM8.5 12l2.5 2.5 5-5"/></svg>
-                  Safe <svg><use href="#svc-check"/></svg>
-                </div>
-                <div>
-                  <svg viewBox="0 0 24 24"><path d="M3 5v6h6m12 8v-6h-6M3 11a9 9 0 0 1 16.5-4M21 13a9 9 0 0 1-16.5 4"/></svg>
-                  Up to date <svg><use href="#svc-check"/></svg>
-                </div>
-              </div>
-            </div>
-          </div>
-        </li>
-      </ol>
-    </div>
-  </section>
+<section class="sm-how is-paper " aria-labelledby="how-title"><div class="sm-in"><div class="sm-how__top"><h2 id="how-title">How it goes</h2></div><div class="sm-steady" data-steady><ol><li class="sm-step"><button type="button" aria-expanded="false"><span class="sm-step__n">1</span><span>We plan every page first</span></button><p>A map of the whole site and a short written brief for each page: who it is for, what it says and what someone should do next.</p><div class="sm-scene sm-pic " data-scene role="img" aria-label="A map of the pages, with a short brief for each one."><div class="sm-cv" style="--w:1000;--h:700"><svg class="" viewBox="0 0 1000 700" aria-hidden="true"><path class="ln " pathLength="1" d="M500 170v90M170 330v-70h660v70M500 260v70" data-a="in 500 900 draw" style="color:#c91c1d"/></svg><div class="b red" data-a="in 100 600 pop" style="--x:370;--y:60;--bw:260;--bh:110;border-radius:calc(14*var(--u))"><div class="b t big is-mid" style="--x:130;--y:32;--fs:54">Home</div></div><div class="b card" data-a="in 1100 700 up" style="--x:50;--y:330;--bw:240;--bh:300"><div class="b t big" style="--x:26;--y:26;--fs:48">Services</div><div class="b t tred" data-a="in 1700 600 fade" style="--x:26;--y:92;--fs:24">What do you do?</div><div class="b bar" data-a="in 1900 600 grow" style="--x:26;--y:148;--bw:188;--bh:13;transform-origin:left"></div><div class="b bar" data-a="in 1990 600 grow" style="--x:26;--y:180;--bw:170;--bh:13;transform-origin:left"></div><div class="b bar" data-a="in 2080 600 grow" style="--x:26;--y:212;--bw:188;--bh:13;transform-origin:left"></div><div class="b bar" data-a="in 2170 600 grow" style="--x:26;--y:244;--bw:120;--bh:13;transform-origin:left"></div></div><div class="b card" data-a="in 1320 700 up" style="--x:380;--y:330;--bw:240;--bh:300"><div class="b t big" style="--x:26;--y:26;--fs:48">Our work</div><div class="b t tred" data-a="in 2000 600 fade" style="--x:26;--y:92;--fs:24">Is it any good?</div><div class="b bar" data-a="in 2200 600 grow" style="--x:26;--y:148;--bw:188;--bh:13;transform-origin:left"></div><div class="b bar" data-a="in 2290 600 grow" style="--x:26;--y:180;--bw:170;--bh:13;transform-origin:left"></div><div class="b bar" data-a="in 2380 600 grow" style="--x:26;--y:212;--bw:188;--bh:13;transform-origin:left"></div><div class="b bar" data-a="in 2470 600 grow" style="--x:26;--y:244;--bw:120;--bh:13;transform-origin:left"></div></div><div class="b card" data-a="in 1540 700 up" style="--x:710;--y:330;--bw:240;--bh:300"><div class="b t big" style="--x:26;--y:26;--fs:48">Contact</div><div class="b t tred" data-a="in 2300 600 fade" style="--x:26;--y:92;--fs:24">How do I call?</div><div class="b bar" data-a="in 2500 600 grow" style="--x:26;--y:148;--bw:188;--bh:13;transform-origin:left"></div><div class="b bar" data-a="in 2590 600 grow" style="--x:26;--y:180;--bw:170;--bh:13;transform-origin:left"></div><div class="b bar" data-a="in 2680 600 grow" style="--x:26;--y:212;--bw:188;--bh:13;transform-origin:left"></div><div class="b bar" data-a="in 2770 600 grow" style="--x:26;--y:244;--bw:120;--bh:13;transform-origin:left"></div></div></div></div></li>
+<li class="sm-step"><button type="button" aria-expanded="false"><span class="sm-step__n">2</span><span>You see the real thing early</span></button><p>Not a flat picture. A working page you can open on your phone and your computer, with the motion in and the buttons working.</p><div class="sm-scene sm-pic on-red" data-scene role="img" aria-label="A sketch of a page turns into the real Net Metering Systems page."><div class="sm-cv" style="--w:1000;--h:700"><div class="b browser " style="--x:70;--y:50;--bw:860;--bh:600"><div class="b wire" style="--x:0;--y:34;--bw:860;--bh:566"><svg class="" viewBox="0 0 860 566" aria-hidden="true" style="color:#2b2828"><path class="ln " pathLength="1" d="M34.4 56.6h137.6" data-a="in 0 620 draw" style="stroke-width:13"/><path class="ln " pathLength="1" d="M481.6 56.6h77.39999999999999M602 56.6h77.39999999999999M722.4 56.6h94.6" data-a="in 90 620 draw"/><path class="ln " pathLength="1" d="M51.6 181.12h361.2" data-a="in 180 620 draw" style="stroke-width:26"/><path class="ln " pathLength="1" d="M51.6 237.72h292.40000000000003" data-a="in 270 620 draw" style="stroke-width:26"/><path class="ln " pathLength="1" d="M51.6 299.98h326.8M51.6 328.28h258" data-a="in 360 620 draw"/><path class="ln " pathLength="1" d="M51.6 379.22h172v50.94h-172z" data-a="in 450 620 draw" style="stroke:#c91c1d;stroke-width:6"/><path class="ln " pathLength="1" d="M481.6 141.5h326.8v283h-326.8z" data-a="in 270 620 draw"/><path class="ln " pathLength="1" d="M481.6 424.5l111.8-135.84 77.39999999999999 73.58 51.6-39.620000000000005 86 101.88" data-a="in 540 620 draw"/><path class="ln " pathLength="1" d="M51.6 486.76h232.20000000000002v113.2h-232.20000000000002zM313.9 486.76h232.20000000000002v113.2h-232.20000000000002zM576.1999999999999 486.76h232.20000000000002v113.2h-232.20000000000002z" data-a="in 540 620 draw"/></svg></div><div class="b" style="--x:0;--y:34;--bw:860;--bh:566"><div class="ph b" data-a="in 1400 1000 wipe" style="--x:0;--y:0;--bw:860;--bh:566"><img src="/assets/img/services/motion/sites/net-metering-systems-computer.webp" alt="" loading="lazy" decoding="async" style="object-position:top;"></div></div></div><div class="b phone " data-a="in 2300 800 up" style="--x:745;--y:210;--bw:200;--bh:420"><div class="glass"><div class="b" style="--x:0;--y:0;--bw:180;--bh:400"><div class="ph b" style="--x:0;--y:0;--bw:180;--bh:400"><img src="/assets/img/services/motion/sites/net-metering-systems-phone.webp" alt="" loading="lazy" decoding="async" style="object-position:top;"></div></div></div></div><div class="b" data-a="path 2600 1500 380,170|0,0|0,0" style="--x:300;--y:470;--bw:58;--bh:72;z-index:9;filter:drop-shadow(0 6px 10px #0005)"><svg viewBox="0 0 29 36" aria-hidden="true"><path d="M2 2l21 17-9.500 1.300 5.800 11.200-4.600 2.300-5.700-11.300L2 29z" fill="#111" stroke="#fff" stroke-width="2.200" stroke-linejoin="round"/></svg></div></div></div></li>
+<li class="sm-step"><button type="button" aria-expanded="false"><span class="sm-step__n">3</span><span>We hook everything up</span></button><p>Forms, chat, booking and call tracking each get connected, then tested one at a time so nothing goes missing.</p><div class="sm-scene sm-pic " data-scene role="img" aria-label="A form, a chat, a booking calendar and call tracking each get checked."><div class="sm-cv" style="--w:1000;--h:700"><div class="b card" data-a="in 100 600 right" style="--x:90;--y:60;--bw:820;--bh:128"><div class="b t big" style="--x:40;--y:34;--fs:60">Contact form</div><div class="b t mut" data-a="in 1500 400 fade" style="--x:610;--y:48;--fs:30">Works</div><div class="b" data-a="in 1400 500 pop" style="--x:720;--y:30;--bw:68;--bh:68;border-radius:50%;background:#1b8f4d;"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="ln" pathLength="1" d="M11 21l6 6 12-14" style="stroke:#fff;stroke-width:4.5"/></svg></div></div><div class="b card" data-a="in 260 600 right" style="--x:90;--y:210;--bw:820;--bh:128"><div class="b t big" style="--x:40;--y:34;--fs:60">Chat</div><div class="b t mut" data-a="in 1980 400 fade" style="--x:610;--y:48;--fs:30">Works</div><div class="b" data-a="in 1880 500 pop" style="--x:720;--y:30;--bw:68;--bh:68;border-radius:50%;background:#1b8f4d;"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="ln" pathLength="1" d="M11 21l6 6 12-14" style="stroke:#fff;stroke-width:4.5"/></svg></div></div><div class="b card" data-a="in 420 600 right" style="--x:90;--y:360;--bw:820;--bh:128"><div class="b t big" style="--x:40;--y:34;--fs:60">Booking calendar</div><div class="b t mut" data-a="in 2460 400 fade" style="--x:610;--y:48;--fs:30">Works</div><div class="b" data-a="in 2360 500 pop" style="--x:720;--y:30;--bw:68;--bh:68;border-radius:50%;background:#1b8f4d;"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="ln" pathLength="1" d="M11 21l6 6 12-14" style="stroke:#fff;stroke-width:4.5"/></svg></div></div><div class="b card" data-a="in 580 600 right" style="--x:90;--y:510;--bw:820;--bh:128"><div class="b t big" style="--x:40;--y:34;--fs:60">Call tracking</div><div class="b t mut" data-a="in 2940 400 fade" style="--x:610;--y:48;--fs:30">Works</div><div class="b" data-a="in 2840 500 pop" style="--x:720;--y:30;--bw:68;--bh:68;border-radius:50%;background:#1b8f4d;"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="ln" pathLength="1" d="M11 21l6 6 12-14" style="stroke:#fff;stroke-width:4.5"/></svg></div></div></div></div></li>
+<li class="sm-step"><button type="button" aria-expanded="false"><span class="sm-step__n">4</span><span>We set up search and sharing</span></button><p>The title people see in search, the picture that shows when someone texts your link, and the little icon in the tab.</p><div class="sm-scene sm-pic on-ink" data-scene role="img" aria-label="How the site looks when a link is texted, using the real Excel Sign Company site."><div class="sm-cv" style="--w:1000;--h:700"><div class="b phone " style="--x:300;--y:30;--bw:400;--bh:780"><div class="glass"><div class="b t is-mid mut" style="--x:190;--y:40;--fs:26">Messages</div><div class="b chat" data-a="in 200 600 left" style="--x:24;--y:100;--bw:270;--bh:70;background:#ece8e2;box-shadow:none"><div class="b t" style="--x:22;--y:20;--fs:26;font-weight:500">Who did your sign?</div></div><div class="b card" data-a="in 1000 800 up" style="--x:56;--y:196;--bw:304;--bh:296;overflow:hidden"><div class="b" style="--x:0;--y:0;--bw:304;--bh:190"><div class="ph b" style="--x:0;--y:0;--bw:304;--bh:190"><img src="/assets/img/services/motion/sites/excel-sign-company-computer.webp" alt="" loading="lazy" decoding="async" style="object-position:top;"></div></div><div class="b t" style="--x:20;--y:208;--fs:27">Excel Sign Company</div><div class="b t mut" style="--x:20;--y:246;--fs:21">excelsigncompany.com</div></div><div class="b chat" data-a="in 2000 600 left" style="--x:24;--y:516;--bw:210;--bh:70;background:#ece8e2;box-shadow:none"><div class="b t" style="--x:22;--y:20;--fs:26;font-weight:500">Calling now</div></div></div></div></div></div></li>
+<li class="sm-step"><button type="button" aria-expanded="false"><span class="sm-step__n">5</span><span>You check it in private</span></button><p>You get a link nobody else sees. Leave notes right on the page. When it is close, a coming soon page holds your address.</p><div class="sm-scene sm-pic " data-scene role="img" aria-label="Notes are left on a private copy of the page and get checked off."><div class="sm-cv" style="--w:1000;--h:700"><div class="b browser " style="--x:70;--y:50;--bw:860;--bh:600"><div class="b" style="--x:0;--y:34;--bw:860;--bh:566"><div class="ph b" style="--x:0;--y:0;--bw:860;--bh:566"><img src="/assets/img/services/motion/sites/shepherd-cleaning-computer.webp" alt="" loading="lazy" decoding="async" style="object-position:top;"></div></div></div><div class="b pill dark" data-a="in 200 600 down" style="--x:330;--y:24;--bw:340;--bh:58;--fs:27">Only you can see this</div><div class="b red" data-a="in 900 500 pop" style="--x:180;--y:250;--bw:74;--bh:74;border-radius:50% 50% 50% 6%;border:calc(5*var(--u)) solid #fff"><div class="b t big is-mid" style="--x:32;--y:8;--fs:48">1</div></div><div class="b" data-a="in 2700 450 pop" style="--x:180;--y:250;--bw:74;--bh:74;border-radius:50%;background:#1b8f4d;border:calc(5*var(--u)) solid #fff"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="ln" pathLength="1" d="M11 21l6 6 12-14" style="stroke:#fff;stroke-width:4.5"/></svg></div><div class="b red" data-a="in 1400 500 pop" style="--x:640;--y:180;--bw:74;--bh:74;border-radius:50% 50% 50% 6%;border:calc(5*var(--u)) solid #fff"><div class="b t big is-mid" style="--x:32;--y:8;--fs:48">2</div></div><div class="b" data-a="in 3000 450 pop" style="--x:640;--y:180;--bw:74;--bh:74;border-radius:50%;background:#1b8f4d;border:calc(5*var(--u)) solid #fff"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="ln" pathLength="1" d="M11 21l6 6 12-14" style="stroke:#fff;stroke-width:4.5"/></svg></div><div class="b red" data-a="in 1900 500 pop" style="--x:420;--y:470;--bw:74;--bh:74;border-radius:50% 50% 50% 6%;border:calc(5*var(--u)) solid #fff"><div class="b t big is-mid" style="--x:32;--y:8;--fs:48">3</div></div><div class="b" data-a="in 3300 450 pop" style="--x:420;--y:470;--bw:74;--bh:74;border-radius:50%;background:#1b8f4d;border:calc(5*var(--u)) solid #fff"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="ln" pathLength="1" d="M11 21l6 6 12-14" style="stroke:#fff;stroke-width:4.5"/></svg></div></div></div></li>
+<li class="sm-step"><button type="button" aria-expanded="false"><span class="sm-step__n">6</span><span>You say yes, it goes live</span></button><p>Nothing goes up without your yes. We check every button on the real address that day, then again about a week later.</p><div class="sm-scene sm-pic on-ink" data-scene role="img" aria-label="A switch moves to live and the site goes up."><div class="sm-cv" style="--w:1000;--h:700"><div class="b browser " style="--x:70;--y:50;--bw:860;--bh:600"><div class="b" style="--x:0;--y:34;--bw:860;--bh:566"><div class="ph b" style="--x:0;--y:0;--bw:860;--bh:566"><img src="/assets/img/services/motion/sites/risen-sun-computer.webp" alt="" loading="lazy" decoding="async" style="object-position:top;"></div></div><div class="b tmp" data-a="tmp 0 1500 fade" style="--x:0;--y:34;--bw:860;--bh:566;background:#141313"><div class="b t big is-mid" style="--x:430;--y:210;--fs:130;color:#fff">Coming soon</div></div></div><div class="b red" style="--x:370;--y:560;--bw:260;--bh:116;border-radius:99em;border:calc(8*var(--u)) solid #fff;box-shadow:0 calc(14*var(--u)) calc(40*var(--u)) #0006"><div class="b t big" style="--x:38;--y:26;--fs:60">Live</div><div class="b" data-a="mv 900 600 -144,0" style="--x:152;--y:8;--bw:84;--bh:84;border-radius:50%;background:#fff"></div></div></div></div></li>
+<li class="sm-step"><button type="button" aria-expanded="false"><span class="sm-step__n">7</span><span>We keep it up to date</span></button><p>Regular upkeep and care after launch, so it stays fast, safe and correct. You own the site, and we tell you where it lives.</p><div class="sm-scene sm-pic " data-scene role="img" aria-label="Regular upkeep: updates, backups, new words and photos."><div class="sm-cv" style="--w:1000;--h:700"><svg class="" viewBox="0 0 1000 700" aria-hidden="true"><path class="ln " pathLength="1" d="M500 110a240 240 0 1 1-206 118" data-a="in 100 1600 draw" style="color:#c91c1d;stroke-width:16"/><path class="ln " pathLength="1" d="M262 196l30 38 46-20" data-a="in 1500 400 draw" style="color:#c91c1d;stroke-width:16"/></svg><div class="b pill dark" data-a="in 500 600 pop" style="--x:690;--y:130;--bw:250;--bh:84;--fs:36">Updates</div><div class="b pill dark" data-a="in 850 600 pop" style="--x:690;--y:500;--bw:250;--bh:84;--fs:36">Backups</div><div class="b pill dark" data-a="in 1200 600 pop" style="--x:60;--y:500;--bw:250;--bh:84;--fs:36">New photos</div><div class="b pill dark" data-a="in 1550 600 pop" style="--x:90;--y:130;--bw:250;--bh:84;--fs:36">Fixes</div><div class="b t big is-mid" data-a="in 1700 700 up" style="--x:500;--y:290;--fs:104">You<br>own it.</div></div></div></li></ol></div></div></section>
 
-  <section class="svc-video">
-    <div class="container">
-      <h2>Websites in 60 seconds.</h2>
-      <figure>
-        <img loading="lazy" decoding="async" src="/assets/img/services/websites/real-work-poster.webp"
-          width="1600" height="900" alt="Websites we built for Excel Sign Company, The Whole Vine Festival and Ivory Pool Services on a laptop and phones">
-        <figcaption>Video coming soon</figcaption>
-      </figure>
-    </div>
-  </section>
+<div class="sm-band is-red" data-band aria-hidden="true"><div><span>Planned</span><span>Written</span><span>Designed</span><span>Built</span><span>Yours</span><span>Planned</span><span>Written</span><span>Designed</span><span>Built</span><span>Yours</span><span>Planned</span><span>Written</span><span>Designed</span><span>Built</span><span>Yours</span><span>Planned</span><span>Written</span><span>Designed</span><span>Built</span><span>Yours</span><span>Planned</span><span>Written</span><span>Designed</span><span>Built</span><span>Yours</span><span>Planned</span><span>Written</span><span>Designed</span><span>Built</span><span>Yours</span><span>Planned</span><span>Written</span><span>Designed</span><span>Built</span><span>Yours</span><span>Planned</span><span>Written</span><span>Designed</span><span>Built</span><span>Yours</span></div></div>
 
-  <section id="work">
-    <div class="container">
-      <h2>Real clients, real work.</h2>
-      <p>Every name here is a real client. Example sites we built to show a trade are kept separate and always labelled.</p>
-      <figure data-reveal>
-        <figcaption>Excel Sign Company</figcaption>
-        <button type="button" class="svc-pause" aria-label="Pause website scrolling" aria-pressed="false"></button>
-        <div class="devices">
-          <div class="laptop">
-            <div class="screen"><img loading="lazy" decoding="async" src="/samples/excel-computer.jpg" alt="Excel Sign Company homepage on a laptop" width="1440" height="5683"></div>
-          </div>
-          <div class="phone">
-            <div class="screen"><img loading="lazy" decoding="async" src="/samples/excel-phone.jpg" alt="Excel Sign Company homepage on a phone" width="585" height="12728"></div>
-          </div>
-        </div>
-      </figure>
-      <figure data-reveal>
-        <figcaption>The Whole Vine Festival</figcaption>
-        <button type="button" class="svc-pause" aria-label="Pause website scrolling" aria-pressed="false"></button>
-        <div class="devices">
-          <div class="laptop">
-            <div class="screen"><img loading="lazy" decoding="async" src="/assets/img/portfolio/the-whole-vine/desktop.png" alt="The Whole Vine Festival homepage on a laptop" width="1440" height="900"></div>
-          </div>
-          <div class="phone">
-            <div class="screen"><img loading="lazy" decoding="async" src="/assets/img/portfolio/the-whole-vine/mobile.png" alt="The Whole Vine Festival homepage on a phone" width="390" height="844"></div>
-          </div>
-        </div>
-      </figure>
-      <a class="btn btn--primary" href="/portfolio">See the full portfolio</a>
-    </div>
-  </section>
+<section id="work" class="sm-work is-ink" aria-labelledby="work-title"><div class="sm-in"><div class="sm-work__top"><h2 id="work-title">Real clients, real work.</h2><p>Every name here is a real client. Example sites we built to show a trade are kept separate and always labelled.</p></div><div class="sm-tours is-side"><figure class="sm-tour" data-tour style="--sec:26s"><figcaption class="sm-name"><a href="/portfolio/case-studies/net-metering-systems">Net Metering Systems</a></figcaption>
+<div class="sm-tour__set"><div class="sm-lap"><img src="/assets/img/services/motion/sites/net-metering-systems-computer.webp" alt="Net Metering Systems on a computer" loading="lazy" decoding="async"></div><div class="sm-cell"><img src="/assets/img/services/motion/sites/net-metering-systems-phone.webp" alt="Net Metering Systems on a phone" loading="lazy" decoding="async"></div></div></figure><figure class="sm-tour" data-tour style="--sec:22s"><figcaption class="sm-name">Excel Sign Company</figcaption>
+<div class="sm-tour__set"><div class="sm-lap"><img src="/assets/img/services/motion/sites/excel-sign-company-computer.webp" alt="Excel Sign Company on a computer" loading="lazy" decoding="async"></div><div class="sm-cell"><img src="/assets/img/services/motion/sites/excel-sign-company-phone.webp" alt="Excel Sign Company on a phone" loading="lazy" decoding="async"></div></div></figure><figure class="sm-tour" data-tour style="--sec:26s"><figcaption class="sm-name">The Whole Vine Festival</figcaption>
+<div class="sm-tour__set"><div class="sm-lap"><img src="/assets/img/services/motion/sites/whole-vine-computer.webp" alt="The Whole Vine Festival on a computer" loading="lazy" decoding="async"></div><div class="sm-cell"><img src="/assets/img/services/motion/sites/whole-vine-phone.webp" alt="The Whole Vine Festival on a phone" loading="lazy" decoding="async"></div></div></figure><figure class="sm-tour" data-tour style="--sec:26s"><figcaption class="sm-name"><a href="/portfolio/case-studies/ivory-pools">Ivory Pool Services</a></figcaption>
+<div class="sm-tour__set"><div class="sm-lap"><img src="/assets/img/services/motion/sites/ivory-pool-services-computer.webp" alt="Ivory Pool Services on a computer" loading="lazy" decoding="async"></div><div class="sm-cell"><img src="/assets/img/services/motion/sites/ivory-pool-services-phone.webp" alt="Ivory Pool Services on a phone" loading="lazy" decoding="async"></div></div></figure></div><a class="btn btn--primary" href="/portfolio">See the full portfolio</a></div></section>
 
-  <section class="svc-close">
-    <div class="container">
-      <h2>Tell us what isn't working.</h2>
-      <p>Book a 30-minute strategy session. We'll look at where things stand and tell you what we would fix first and why. If we're not the right fit, we'll say so.</p>
-      <a href="/booking" class="btn btn--white" data-cta="primary" data-cta-placement="leaf-close" data-booking-open="1">Book a strategy session</a>
-      <small>Rather call? <a href="tel:+15592017039">(559) 201-7039</a>.</small>
-    </div>
-  </section>
+<section class="sm-get is-paper is-tiles" aria-labelledby="get-title"><div class="sm-in"><h2 id="get-title">What you get</h2><ul><li><span>A plan for every page before anything is designed</span></li><li><span>The words written for you, in plain language</span></li><li><span>A custom design that works on any phone</span></li><li><span>Landing pages for ads and special offers</span></li><li><span>Forms, tracking and search basics set up at launch</span></li></ul></div></section>
 
-  <!-- RA-LOCAL-SERVICE-LINKS-START -->
-  <section class="svc-local" aria-labelledby="local-web-design-heading">
-    <div class="container">
-      <h2 id="local-web-design-heading">Websites in Clovis and Fresno.</h2>
-      <p>We're based in Clovis and work with owners across the Central Valley and around the country.</p>
-      <div class="svc-actions">
-        <a href="/locations/clovis-ca/web-design">Clovis</a>
-        <a href="/locations/fresno-ca/web-design">Fresno</a>
-      </div>
-    </div>
-  </section>
-  <!-- RA-LOCAL-SERVICE-LINKS-END -->
+<section class="sm-close"><div class="sm-in"><h2>Tell us what isn't working.</h2><div><p>Book a 30-minute strategy session. We'll look at where things stand and tell you what we would fix first and why. If we're not the right fit, we'll say so.</p><a href="/booking" class="btn btn--white" data-cta="primary" data-cta-placement="leaf-close" data-booking-open="1">Book a strategy session</a><small>Rather call? <a href="tel:+15592017039">(559) 201-7039</a>.</small></div></div></section>
+
+<!-- RA-LOCAL-SERVICE-LINKS-START -->
+<section class="sm-local" aria-labelledby="local-title"><div class="sm-in"><div><h2 id="local-title">Websites in Clovis and Fresno.</h2><p>We're based in Clovis and work with owners across the Central Valley and around the country.</p></div><nav aria-label="Websites by city"><a href="/locations/clovis-ca/web-design">Clovis</a><a href="/locations/fresno-ca/web-design">Fresno</a></nav></div></section>
+<!-- RA-LOCAL-SERVICE-LINKS-END -->
 </main>
 
 <!-- RA-FOOTER-CANONICAL-START -->
@@ -687,46 +312,5 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
 <script src="/assets/js/analytics-events.js" defer></script>
 <!-- RA-REFRESH-2026:js -->
 <script src="/assets/js/ra-refresh-2026.js?v=20260817g" defer></script>
-<script>
-  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    document.querySelectorAll('.svc-pause').forEach(button => {
-      button.addEventListener('click', () => {
-        const paused = button.closest('figure').classList.toggle('paused');
-        button.setAttribute('aria-pressed', String(paused));
-      });
-    });
-
-    const entrance = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (entry.intersectionRatio < .35) continue;
-        const panel = entry.target;
-        entrance.unobserve(panel);
-        const show = () => panel.classList.replace('waiting', 'playing');
-        const screens = panel.querySelectorAll('.screen img');
-        if (screens.length) {
-          Promise.allSettled(Array.from(screens, image => image.decode())).then(show);
-        } else {
-          show();
-        }
-      }
-    }, { threshold: .35 });
-
-    document.querySelectorAll('[data-reveal]').forEach(panel => {
-      panel.classList.add('waiting');
-      entrance.observe(panel);
-    });
-  }
-</script>
-<script>
-(() => {
-  const v = document.querySelector('.svc-hero__video[data-wide]');
-  if (!v || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  v.muted = true;
-  v.src = matchMedia('(max-width: 860px)').matches ? v.dataset.tall : v.dataset.wide;
-  v.addEventListener('playing', () => { v.classList.add('is-playing'); v.closest('.svc-hero').classList.add('has-film'); }, { once: true });
-  const p = v.play();
-  if (p && p.catch) p.catch(() => v.removeAttribute('src'));
-})();
-</script>
 </body>
 </html>

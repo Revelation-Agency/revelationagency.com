@@ -79,148 +79,11 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <!-- /RA-REFRESH-2026:favicons -->
 <link rel="stylesheet" href="/assets/css/ra-premium-brand-2026.css?v=20260820a">
-<link rel="stylesheet" href="/samples/excel.css">
-<style>
-.ra-scroll-progress { display: none; }
-.svc { background: var(--ra-paper-bright); text-align: center; }
-/* Bound the combined space on either side of each section break. */
-.svc section:not(.svc-hero) { padding-block: min(var(--ra-section-y), 44px); }
-.svc section.svc-includes { min-height: auto; }
-.svc section.svc-local { padding-bottom: 24px; }
-.svc .container { width: 100%; }
-.svc h1, .svc h2 { letter-spacing: .005em; line-height: .98; text-wrap: balance; }
-.svc h2 { font-size: clamp(44px, 5.4vw, 78px); }
-.svc p { text-wrap: pretty; font-size: clamp(17px, 1.45vw, 20px); max-width: 60ch; margin: 22px auto 0; }
-.svc-actions { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 32px; }
-.svc .btn { justify-content: center; padding: 16px 28px; font-size: 13px; }
-.svc .btn--primary { background: var(--ra-red) !important; }
-.svc .btn--ghost-dark { background: #171717b3 !important; border-color: #ffffff80 !important; }
-.svc .btn--ghost-dark:hover { background: white !important; color: var(--ra-ink); }
-
-.svc .svc-hero {
-  min-height: 100vh;
-  min-height: 100svh;
-  display: flex;
-  align-items: center;
-  text-align: left;
-  padding-block: 136px 56px;
-  color: white;
-  background: #151515;
-  position: relative;
-  isolation: isolate;
-}
-.svc-hero__video:not([src]) { display: none; }
-.svc-hero__still, .svc-hero__video, .svc-hero::after {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: -1;
-  object-fit: cover;
-  object-position: right center;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .svc-hero__still { animation: svc-hero-drift 18s ease-in-out infinite alternate; transform-origin: 70% 50%; }
-}
-@keyframes svc-hero-drift { from { transform: scale(1); } to { transform: scale(1.07) translateX(-1.2%); } }
-.svc-hero { overflow: hidden; }
-.svc-hero::after {
-  content: "";
-  background: linear-gradient(90deg, #121212 5%, #121212ed 30%, transparent 56%);
-}
-.svc-hero .eyebrow { display: flex; align-items: center; gap: 12px; color: #fffbf6; }
-.svc-hero .eyebrow::before { content: ""; width: 38px; height: 3px; background: var(--ra-red-bright); }
-.svc-hero h1 { max-width: 50%; font-size: clamp(46px, 5.3vw, 78px); }
-.svc-hero p { margin-inline: 0; max-width: min(41ch, 47%); color: #f3eee9; }
-.svc-video { background: var(--ra-ink); color: white; }
-.svc-video figure { margin: 36px auto 0; max-width: 960px; }
-.svc-video img { width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; border-radius: var(--ra-radius-md); border: 1px solid #fff3; }
-.svc-video figcaption { margin-top: 18px; font-size: 15px; color: #e5dfdb; }
-#work { background: var(--ra-paper); scroll-margin-top: 80px; overflow: clip; }
-#work figure { position: relative; max-width: 1040px; margin: clamp(42px, 5vw, 72px) auto 0; padding-top: 28px; border-top: 1px solid var(--ra-line); }
-#work figcaption { font: 700 clamp(29px, 3vw, 44px)/1.1 var(--ra-display); margin-bottom: 28px; }
-.svc-pause {
-  display: none;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  position: absolute;
-  top: 24px;
-  right: 0;
-  width: 40px;
-  height: 40px;
-  background: white;
-  color: var(--ra-ink);
-  border: 1px solid var(--ra-line);
-  border-radius: 50%;
-}
-.svc-pause::after { content: ""; width: 10px; height: 14px; border-inline: 3px solid; }
-.svc-pause[aria-pressed="true"]::after {
-  width: 0;
-  height: 0;
-  border: 7px solid transparent;
-  border-left: 11px solid;
-  border-right: none;
-}
-#work .paused .screen img { animation-play-state: paused; }
-#work .btn { margin-top: clamp(42px, 5vw, 72px); }
-.svc-close { background: linear-gradient(120deg, var(--ra-red), #980e14); color: white; }
-.svc-close .btn { margin-top: 30px; color: var(--ra-red-deep); }
-.svc-close .btn:hover { color: white; }
-.svc-close small { display: block; margin-top: 20px; font-size: 16px; }
-.svc-close small a, .svc-local a { text-decoration: underline; text-underline-offset: 5px; }
-.svc-local .svc-actions { justify-content: center; gap: 38px; margin-top: 22px; }
-.svc-local a { color: var(--ra-red); font-size: 18px; font-weight: bold; padding-block: 8px; }
-
-/* Keep the whole composition visible and away from the headline on narrow screens. */
-.svc-hero__still { object-fit: contain; mask-image: linear-gradient(transparent, black 12% 88%, transparent); }
-@media (min-width: 861px) {
-  .svc .svc-hero { align-items: flex-end; }
-  .svc .svc-hero .container {
-    display: grid;
-    align-content: space-between;
-    min-height: min(69svh, 52vw);
-    width: min(94%, 1360px);
-    max-width: none;
-  }
-  .svc-hero h1 span { display: block; }
-  .svc-hero__still { top: 59%; height: auto; max-height: 110%; translate: 0 -50%; }
-}
-@media (max-width: 860px) {
-  .svc .svc-hero { flex-direction: column-reverse; justify-content: center; padding-block: 108px 0; }
-  .svc-hero h1 { width: 100%; max-width: 610px; font-size: clamp(40px, 11.5vw, 68px); }
-  .svc-hero p { max-width: 54ch; margin-top: 15px; }
-  .svc-hero .svc-actions { margin-top: 22px; }
-  .svc-hero picture { width: min(115%, 600px); }
-  .svc-hero__still { position: static; height: auto; transform-origin: center; }
-  .svc-hero::after { background: none; }
-}
-@media (max-width: 600px) {
-  .svc .container { padding-inline: 22px; }
-  .svc .svc-hero { padding-top: 98px; }
-  .svc-hero .eyebrow { font-size: 10px; letter-spacing: .13em; }
-  .svc-hero .eyebrow::before { width: 24px; }
-  .svc .btn { font-size: 12px; padding-inline: 18px; }
-  .svc-hero .btn { width: 100%; }
-  .svc-actions { gap: 12px; }
-  .svc-video img { border-radius: var(--ra-radius-sm); }
-  #work figcaption { font-size: clamp(22px, 6.8vw, 29px); }
-  .svc-pause { top: 21px; }
-}
-
-/* The portfolio devices stay still without motion or script. */
-@media (prefers-reduced-motion: no-preference) {
-  .playing .svc-pause { display: flex; }
-  #work figcaption { padding-inline: 44px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .svc .btn:hover { transform: none !important; }
-  .svc .btn::before { display: none; }
-}
-</style>
-<link rel="stylesheet" href="/assets/css/service-story.css">
-<link rel="stylesheet" href="/assets/css/seo-ai-visibility-story.css">
-<script src="/assets/js/service-story.js" defer></script>
+<!-- SVC-MOTION:start -->
+<script>document.documentElement.classList.add('sm-wait');setTimeout(function(){document.documentElement.classList.remove('sm-wait')},2500)</script>
+<link rel="stylesheet" href="/assets/css/svc-motion.css?v=20261222a">
+<script src="/assets/js/svc-motion.js?v=20261222a" defer></script>
+<!-- SVC-MOTION:end -->
 </head>
 <body data-ra-service="seo-ai-visibility" data-ra-visual="marketing">
 
@@ -325,226 +188,36 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
 </nav>
 <!-- RA-NAV-CANONICAL-END -->
 
-<main class="svc">
-  <section class="svc-hero" data-service-code="M1">
-    <!-- Empty Google Flow slot. The poster stays in place until the clip is approved. -->
-    <picture>
-      <source media="(max-width: 860px)" srcset="/assets/img/services/seo-ai-visibility/real-work-poster.webp">
-      <img class="svc-hero__still" src="/assets/img/services/seo-ai-visibility/real-work-hero.webp" alt="" width="2400" height="1350" fetchpriority="high" decoding="async">
-    </picture>
-    <video class="svc-hero__video" aria-hidden="true" muted playsinline preload="none"></video>
-    <div class="container">
-      <div class="eyebrow">We help with marketing and sales</div>
-      <h1><span>Show up when people</span> <span>search for what you do,</span> <span>and when they ask</span> <span>AI who to call.</span></h1>
-      <p>We fix the behind-the-scenes setup, the pages and the content so Google and AI assistants understand your business and point the right people to you.</p>
-      <div class="svc-actions">
-        <a href="/booking" class="btn btn--primary" data-cta="primary" data-cta-placement="leaf-hero" data-booking-open="1">Book a strategy session</a>
-        <a href="#work" class="btn btn--ghost-dark">See the work</a>
-      </div>
-    </div>
-  </section>
+<main class="sm">
+<section class="sm-hero is-paper is-flip">
+<div class="sm-hero__words"><div class="sm-hero__name">SEO / AI Answers</div>
+<h1><span data-a="in 1700 500 lit" class="tred">Show up</span> <span data-a="in 200 600 lit">when people search for what you do,</span> <span data-a="in 3300 600 lit">and when they</span> <span data-a="in 5300 500 lit" class="tred">ask AI who to call.</span></h1>
+<p>We fix the behind-the-scenes setup, the pages and the content so Google and AI assistants understand your business and point the right people to you.</p>
+<div class="sm-acts"><a href="/booking" class="btn btn--primary" data-cta="primary" data-cta-placement="leaf-hero" data-booking-open="1">Book a strategy session</a><a href="#work" class="sm-ghost">See the work</a></div></div>
+<div class="sm-scene " data-scene data-with=".sm-hero h1" role="img" aria-label="Someone searches for pool cleaning and finds your business. Then they ask an AI the same thing and it names your business."><div class="sm-cv" style="--w:1000;--h:900"><div class="b card" style="--x:40;--y:50;--bw:920;--bh:116;border-radius:99em"><div class="b" style="--x:34;--y:32;--bw:52;--bh:52"><svg class="" viewBox="0 0 40 40" aria-hidden="true"><path class="ln " pathLength="1" d="M17 7a10 10 0 1 1-.1 0M25 25l9 9" style="stroke-width:4;stroke:#c91c1d"/></svg></div><div class="b t tmp" data-a="tmp 200 3000 fade" style="--x:112;--y:34;--fs:46">pool cleaning near me</div></div><div class="b" style="--x:152;--y:78;--bw:700;--bh:70"><div class="b t" data-a="in 3300 1100 type" style="--x:0;--y:8;--fs:42">Who should I call to clean my pool?</div></div><div class="b tmp" data-a="tmp 900 2950 fade" style="--x:0;--y:190;--bw:1000;--bh:700"><div class="b" data-a="in 950 500 fade" style="--x:60;--y:40;--bw:880;--bh:104"><div class="b bar" style="--x:0;--y:6;--bw:60;--bh:60;border-radius:calc(12*var(--u))"></div><div class="b bar" style="--x:84;--y:8;--bw:420;--bh:24"></div><div class="b bar" style="--x:84;--y:50;--bw:567;--bh:14;opacity:.6"></div></div><div class="b" data-a="in 1050 500 fade" style="--x:60;--y:160;--bw:880;--bh:104"><div class="b bar" style="--x:0;--y:6;--bw:60;--bh:60;border-radius:calc(12*var(--u))"></div><div class="b bar" style="--x:84;--y:8;--bw:360;--bh:24"></div><div class="b bar" style="--x:84;--y:50;--bw:486.00000000000006;--bh:14;opacity:.6"></div></div><div class="b" data-a="in 1150 500 fade" style="--x:60;--y:480;--bw:880;--bh:104"><div class="b bar" style="--x:0;--y:6;--bw:60;--bh:60;border-radius:calc(12*var(--u))"></div><div class="b bar" style="--x:84;--y:8;--bw:400;--bh:24"></div><div class="b bar" style="--x:84;--y:50;--bw:540;--bh:14;opacity:.6"></div></div><div class="b" data-a="in 1250 500 fade" style="--x:60;--y:600;--bw:880;--bh:104"><div class="b bar" style="--x:0;--y:6;--bw:60;--bh:60;border-radius:calc(12*var(--u))"></div><div class="b bar" style="--x:84;--y:8;--bw:330;--bh:24"></div><div class="b bar" style="--x:84;--y:50;--bw:445.50000000000006;--bh:14;opacity:.6"></div></div></div><div class="b card tmp" data-a="tmp 1700 2950 zoom" style="--x:40;--y:440;--bw:920;--bh:190;border:calc(7*var(--u)) solid var(--bright)"><div class="b red" style="--x:28;--y:30;--bw:116;--bh:116;border-radius:calc(22*var(--u))"><div class="b t big is-mid" style="--x:58;--y:20;--fs:74">You</div></div><div class="b t big" style="--x:176;--y:30;--fs:76">Your business</div><div class="b t mut" style="--x:178;--y:112;--fs:31">Hours, photos, reviews and a number to call</div></div><div class="b dark" data-a="in 4500 700 up" style="--x:40;--y:230;--bw:920;--bh:580;border-radius:calc(30*var(--u))"><div class="b" style="--x:44;--y:42;--bw:60;--bh:60"><svg class="" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2l5 13 13 5-13 5-5 13-5-13-13-5 13-5z" fill="#ed2a31"/></svg></div><div class="b t" style="--x:122;--y:52;--fs:36;opacity:.75">AI answer</div><div class="b t" data-a="in 4900 600 fade" style="--x:46;--y:136;--fs:46;font-weight:500;line-height:1.35">For pool cleaning in your area,<br>you could call</div><div class="b t big tred" data-a="in 5400 700 wipe" style="--x:46;--y:284;--fs:128">Your business.</div><div class="b t" data-a="in 5900 600 fade" style="--x:46;--y:432;--fs:36;font-weight:500;line-height:1.35;opacity:.85">They clean pools near you, answer the<br>questions you asked, and list a number.</div></div></div></div>
+<button type="button" class="sm-again " data-again hidden>Play it again</button></section>
 
-  <section class="svc-includes" aria-labelledby="includes-title">
-    <svg class="svc-symbols" aria-hidden="true" width="0" height="0">
-      <defs>
-        <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
-        <symbol id="again" viewBox="0 0 24 24"><path d="M4 10a8.2 8.2 0 1 1 1 7M4 4v6h6"/></symbol>
-        <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
-        <symbol id="star" viewBox="0 0 24 24"><path d="M10 4q0 9 9 9-9 0-9 9 0-9-8-9 8 0 8-9ZM19 2v6m-3-3h6"/></symbol>
-        <symbol id="map" viewBox="0 0 24 24"><path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
-        <symbol id="file" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 5h4"/></symbol>
-        <symbol id="edit" viewBox="0 0 24 24"><path d="m4 15 13-13 5 5L9 20l-6 1zM14 5l5 5"/></symbol>
-        <symbol id="chat" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-13 8l-6 2 2-6a9 9 0 1 1 17-4Z"/></symbol>
-      </defs>
-    </svg>
-    <div class="svc-build" data-name="search walkthrough" data-done="search-checked">
-      <h2 id="includes-title">What you get</h2>
-      <div class="svc-demo" role="img" aria-label="A phone search for solar company near me, a Net Metering Systems result and an illustrative AI answer. A heading and FAQ are added, then checked again.">
-        <div class="search-phone">
-          <div class="search-query"><svg aria-hidden="true"><use href="#search"/></svg><span>solar company near me</span></div>
-          <div class="search-result">
-            <small>netmeteringsystems.com</small>
-            <b>Net Metering Systems</b>
-            <div class="search-preview"><img loading="lazy" decoding="async" src="/assets/img/portfolio/devices/net-metering-systems-computer.jpg" width="1440" height="9000" alt=""></div>
-          </div>
-        </div>
-        <div class="search-answer">
-          <small><svg aria-hidden="true"><use href="#star"/></svg>AI answer preview</small>
-          <b>Net Metering Systems</b> offers commercial solar in the Central Valley.
-        </div>
-        <div class="search-edit">
-          <small><svg aria-hidden="true"><use href="#edit"/></svg>Page edits</small>
-          <b>Commercial solar</b>
-          <span>FAQ</span>
-          <div>How does net metering work?</div>
-        </div>
-        <div class="search-done"><svg aria-hidden="true"><use href="#check"/></svg>Checked again</div>
-      </div>
-      <ul>
-        <li>Technical and page-by-page search fixes</li>
-        <li>Local search, Google profile and service-area pages</li>
-        <li>Content that answers what customers actually ask</li>
-        <li>Setup that helps AI assistants name you</li>
-        <li>Plain reports and a clear list of what's next</li>
-      </ul>
-      <button type="button" class="svc-control" aria-label="Pause search walkthrough" hidden>
-        <svg aria-hidden="true"><use href="#again"/></svg>
-      </button>
-    </div>
-  </section>
+<section class="sm-film" aria-label="SEO and AI Answers in 60 seconds"><div class="sm-film__box" data-film>
+<video playsinline muted loop preload="none" data-wide="/assets/video/services/seo-wide.mp4" data-tall="/assets/video/services/seo-tall.mp4" data-poster-wide="/assets/video/services/seo-wide.jpg" data-poster-tall="/assets/video/services/seo-tall.jpg" poster="/assets/video/services/seo-wide.jpg"></video>
+</div><div class="sm-in sm-film__row"><h2>SEO and AI Answers in 60 seconds.</h2><button type="button"><i aria-hidden="true"></i>Watch with sound</button></div></section>
 
-  <section class="svc-process" aria-labelledby="process-title">
-    <div class="svc-walk">
-      <div class="walk-heading">
-        <h2 id="process-title">How it goes</h2>
-        <button type="button" class="svc-control" aria-label="Pause walkthrough" hidden>
-          <svg aria-hidden="true"><use href="#again"/></svg>
-          <span>Play it again</span>
-        </button>
-      </div>
-      <ol>
-        <li>
-          <button type="button" class="walk-step" disabled>We check where you show up today.</button>
-          <div class="walk-panel" aria-hidden="true">
-            <div class="walk-scene">
-              <div class="search-review">
-                <div class="search-query"><svg aria-hidden="true"><use href="#search"/></svg><span>solar company near me</span></div>
-                <div><svg aria-hidden="true"><use href="#search"/></svg>Search</div>
-                <div><svg aria-hidden="true"><use href="#star"/></svg>AI answers</div>
-              </div>
-            </div>
-          </div>
-        </li>
-        <li>
-          <button type="button" class="walk-step" disabled>You see the plan.</button>
-          <div class="walk-panel" aria-hidden="true">
-            <div class="walk-scene">
-              <div class="search-sheet">
-                <b>Search plan</b>
-                <div><svg aria-hidden="true"><use href="#map"/></svg>Service areas</div>
-                <div><svg aria-hidden="true"><use href="#file"/></svg>Pages to update</div>
-                <div><svg aria-hidden="true"><use href="#chat"/></svg>Customer questions</div>
-              </div>
-            </div>
-          </div>
-        </li>
-        <li>
-          <button type="button" class="walk-step" disabled>We write and fix pages in batches.</button>
-          <div class="walk-panel" aria-hidden="true">
-            <div class="walk-scene">
-              <div class="search-pages">
-                <span><svg aria-hidden="true"><use href="#file"/></svg>Services</span>
-                <span><svg aria-hidden="true"><use href="#file"/></svg>Locations</span>
-                <span><svg aria-hidden="true"><use href="#edit"/></svg>FAQs</span>
-              </div>
-            </div>
-          </div>
-        </li>
-        <li>
-          <button type="button" class="walk-step" disabled>You check the facts.</button>
-          <div class="walk-panel" aria-hidden="true">
-            <div class="walk-scene">
-              <div class="search-sheet">
-                <b>Check the details</b>
-                <div><svg aria-hidden="true"><use href="#check"/></svg>Business name</div>
-                <div><svg aria-hidden="true"><use href="#check"/></svg>Services</div>
-                <div><svg aria-hidden="true"><use href="#check"/></svg>Service area</div>
-              </div>
-            </div>
-          </div>
-        </li>
-        <li>
-          <button type="button" class="walk-step" disabled>It goes live.</button>
-          <div class="walk-panel" aria-hidden="true">
-            <div class="walk-scene">
-              <div class="search-live">
-                <div>netmeteringsystems.com <span class="seal"><svg aria-hidden="true"><use href="#check"/></svg>Live</span></div>
-                <img loading="lazy" decoding="async" src="/assets/img/portfolio/devices/net-metering-systems-computer.jpg" width="1440" height="9000" alt="">
-              </div>
-            </div>
-          </div>
-        </li>
-        <li>
-          <button type="button" class="walk-step" disabled>We check again and report.</button>
-          <div class="walk-panel" aria-hidden="true">
-            <div class="walk-scene">
-              <div class="search-sheet">
-                <b>Search report</b>
-                <div><svg aria-hidden="true"><use href="#search"/></svg>Search visibility</div>
-                <div><svg aria-hidden="true"><use href="#star"/></svg>AI answers</div>
-                <div><svg aria-hidden="true"><use href="#edit"/></svg>What’s next</div>
-              </div>
-            </div>
-          </div>
-        </li>
-      </ol>
-    </div>
-  </section>
+<section class="sm-how is-bare is-white " aria-labelledby="how-title"><div class="sm-how__top sm-in"><h2 id="how-title">How it goes</h2></div><ol class="sm-rows"><li class="sm-step is-white"><div class="sm-in sm-row"><div><span class="sm-step__n">1</span><h3>We check where you show up today.</h3><p>Google, the map and the AI assistants, written down before we touch anything. That is the starting line we measure against.</p></div><div class="sm-scene sm-pic " data-scene role="img" aria-label="Google, the map and AI answers are each checked."><div class="sm-cv" style="--w:1000;--h:700"><div class="b card" data-a="in 100 700 up" style="--x:60;--y:50;--bw:880;--bh:180"><div class="b t big" style="--x:44;--y:42;--fs:104">Google</div><svg class="" viewBox="0 0 880 180" aria-hidden="true"><path class="ln " pathLength="1" d="M640 118h180" data-a="in 1100 600 draw" style="stroke-width:10;stroke:#c91c1d"/></svg><div class="b t mut" data-a="in 1200 500 fade" style="--x:640;--y:58;--fs:30">Starting line</div></div><div class="b card" data-a="in 300 700 up" style="--x:60;--y:255;--bw:880;--bh:180"><div class="b t big" style="--x:44;--y:42;--fs:104">The map</div><svg class="" viewBox="0 0 880 180" aria-hidden="true"><path class="ln " pathLength="1" d="M640 118h180" data-a="in 1400 600 draw" style="stroke-width:10;stroke:#c91c1d"/></svg><div class="b t mut" data-a="in 1500 500 fade" style="--x:640;--y:58;--fs:30">Starting line</div></div><div class="b card" data-a="in 500 700 up" style="--x:60;--y:460;--bw:880;--bh:180"><div class="b t big" style="--x:44;--y:42;--fs:104">AI answers</div><svg class="" viewBox="0 0 880 180" aria-hidden="true"><path class="ln " pathLength="1" d="M640 118h180" data-a="in 1700 600 draw" style="stroke-width:10;stroke:#c91c1d"/></svg><div class="b t mut" data-a="in 1800 500 fade" style="--x:640;--y:58;--fs:30">Starting line</div></div></div></div></div></li>
+<li class="sm-step is-ink"><div class="sm-in sm-row"><div><span class="sm-step__n">2</span><h3>You see the whole plan.</h3><p>The topics people ask about, the pages to write, the fixes to your site, your listings, links from other sites and reviews.</p></div><div class="sm-scene sm-pic on-paper" data-scene role="img" aria-label="Every part of the plan laid out as one board."><div class="sm-cv" style="--w:1000;--h:700"><div class="b red" data-a="in 100 600 pop" style="--x:40;--y:60;--bw:296;--bh:280;border-radius:calc(20*var(--u)) 0 calc(20*var(--u)) calc(20*var(--u))"><div class="b t big" style="--x:28;--y:180;--fs:70">Topics</div><div class="b bar" data-a="in 700 600 grow" style="--x:30;--y:36;--bw:170;--bh:12;transform-origin:left;background:#ffffff55"></div><div class="b bar" data-a="in 790 600 grow" style="--x:30;--y:66;--bw:210;--bh:12;transform-origin:left;background:#ffffff55"></div><div class="b bar" data-a="in 880 600 grow" style="--x:30;--y:96;--bw:120;--bh:12;transform-origin:left;background:#ffffff55"></div></div><div class="b dark" data-a="in 260 600 pop" style="--x:352;--y:60;--bw:296;--bh:280;border-radius:calc(20*var(--u)) 0 calc(20*var(--u)) calc(20*var(--u))"><div class="b t big" style="--x:28;--y:180;--fs:70">Pages</div><div class="b bar" data-a="in 860 600 grow" style="--x:30;--y:36;--bw:170;--bh:12;transform-origin:left;background:#ffffff55"></div><div class="b bar" data-a="in 950 600 grow" style="--x:30;--y:66;--bw:210;--bh:12;transform-origin:left;background:#ffffff55"></div><div class="b bar" data-a="in 1040 600 grow" style="--x:30;--y:96;--bw:120;--bh:12;transform-origin:left;background:#ffffff55"></div></div><div class="b dark" data-a="in 420 600 pop" style="--x:664;--y:60;--bw:296;--bh:280;border-radius:calc(20*var(--u)) 0 calc(20*var(--u)) calc(20*var(--u))"><div class="b t big" style="--x:28;--y:180;--fs:70">Site fixes</div><div class="b bar" data-a="in 1020 600 grow" style="--x:30;--y:36;--bw:170;--bh:12;transform-origin:left;background:#ffffff55"></div><div class="b bar" data-a="in 1110 600 grow" style="--x:30;--y:66;--bw:210;--bh:12;transform-origin:left;background:#ffffff55"></div><div class="b bar" data-a="in 1200 600 grow" style="--x:30;--y:96;--bw:120;--bh:12;transform-origin:left;background:#ffffff55"></div></div><div class="b dark" data-a="in 580 600 pop" style="--x:40;--y:360;--bw:296;--bh:280;border-radius:calc(20*var(--u)) 0 calc(20*var(--u)) calc(20*var(--u))"><div class="b t big" style="--x:28;--y:180;--fs:70">Listings</div><div class="b bar" data-a="in 1180 600 grow" style="--x:30;--y:36;--bw:170;--bh:12;transform-origin:left;background:#ffffff55"></div><div class="b bar" data-a="in 1270 600 grow" style="--x:30;--y:66;--bw:210;--bh:12;transform-origin:left;background:#ffffff55"></div><div class="b bar" data-a="in 1360 600 grow" style="--x:30;--y:96;--bw:120;--bh:12;transform-origin:left;background:#ffffff55"></div></div><div class="b red" data-a="in 740 600 pop" style="--x:352;--y:360;--bw:296;--bh:280;border-radius:calc(20*var(--u)) 0 calc(20*var(--u)) calc(20*var(--u))"><div class="b t big" style="--x:28;--y:180;--fs:70">Links</div><div class="b bar" data-a="in 1340 600 grow" style="--x:30;--y:36;--bw:170;--bh:12;transform-origin:left;background:#ffffff55"></div><div class="b bar" data-a="in 1430 600 grow" style="--x:30;--y:66;--bw:210;--bh:12;transform-origin:left;background:#ffffff55"></div><div class="b bar" data-a="in 1520 600 grow" style="--x:30;--y:96;--bw:120;--bh:12;transform-origin:left;background:#ffffff55"></div></div><div class="b dark" data-a="in 900 600 pop" style="--x:664;--y:360;--bw:296;--bh:280;border-radius:calc(20*var(--u)) 0 calc(20*var(--u)) calc(20*var(--u))"><div class="b t big" style="--x:28;--y:180;--fs:70">Reviews</div><div class="b bar" data-a="in 1500 600 grow" style="--x:30;--y:36;--bw:170;--bh:12;transform-origin:left;background:#ffffff55"></div><div class="b bar" data-a="in 1590 600 grow" style="--x:30;--y:66;--bw:210;--bh:12;transform-origin:left;background:#ffffff55"></div><div class="b bar" data-a="in 1680 600 grow" style="--x:30;--y:96;--bw:120;--bh:12;transform-origin:left;background:#ffffff55"></div></div></div></div></div></li>
+<li class="sm-step is-paper"><div class="sm-in sm-row"><div><span class="sm-step__n">3</span><h3>We write and fix pages in batches.</h3><p>Clear, useful answers to what your customers ask, a batch at a time, along with the fixes behind the scenes.</p></div><div class="sm-scene sm-pic on-red" data-scene role="img" aria-label="A page gets a clear heading and answers added."><div class="sm-cv" style="--w:1000;--h:700"><div class="b browser " style="--x:80;--y:40;--bw:840;--bh:620"><div class="b wire" style="--x:0;--y:34;--bw:840;--bh:586"></div><div class="b t big" data-a="in 200 900 wipe" style="--x:50;--y:80;--fs:84">How often should a<br>pool be cleaned?</div><div class="b bar" data-a="in 900 600 grow" style="--x:52;--y:276;--bw:720;--bh:14;transform-origin:left"></div><div class="b bar" data-a="in 990 600 grow" style="--x:52;--y:310;--bw:690;--bh:14;transform-origin:left"></div><div class="b bar" data-a="in 1080 600 grow" style="--x:52;--y:344;--bw:730;--bh:14;transform-origin:left"></div><div class="b bar" data-a="in 1170 600 grow" style="--x:52;--y:378;--bw:420;--bh:14;transform-origin:left"></div><div class="b t big tred" data-a="in 1600 500 fade" style="--x:50;--y:440;--fs:44">More answers</div><div class="b" data-a="in 1800 600 up" style="--x:50;--y:496;--bw:740;--bh:50;background:#eee8df;border-radius:8px"><div class="b t" style="--x:18;--y:9;--fs:28">What does it cost?</div></div><div class="b" data-a="in 2060 600 up" style="--x:50;--y:554;--bw:740;--bh:50;background:#eee8df;border-radius:8px"><div class="b t" style="--x:18;--y:9;--fs:28">Do you fix pumps?</div></div></div></div></div></div></li>
+<li class="sm-step is-red"><div class="sm-in sm-row"><div><span class="sm-step__n">4</span><h3>You check the facts.</h3><p>You know your work better than we do, so nothing goes up until you say it is right.</p></div><div class="sm-scene sm-pic " data-scene role="img" aria-label="A wrong word is crossed out and fixed."><div class="sm-cv" style="--w:1000;--h:700"><div class="b card" style="--x:80;--y:70;--bw:840;--bh:560"><div class="b t big" style="--x:60;--y:60;--fs:80">We service</div><div class="b t big" style="--x:60;--y:156;--fs:110;opacity:.35">Fresno only</div><svg class="" viewBox="0 0 840 560" aria-hidden="true"><path class="ln " pathLength="1" d="M54 212H470" data-a="in 700 500 draw" style="stroke:#c91c1d;stroke-width:14"/></svg><div class="b t big tred" data-a="in 1200 900 wipe" style="--x:60;--y:288;--fs:78">Fresno, Clovis and Madera</div></div><div class="b red" data-a="in 2400 420 stamp" style="--x:560;--y:470;--bw:330;--bh:120;rotate:-6deg;border-radius:calc(14*var(--u))"><div class="b t big is-mid" style="--x:165;--y:22;--fs:78">That's right</div></div></div></div></div></li>
+<li class="sm-step is-white"><div class="sm-in sm-row"><div><span class="sm-step__n">5</span><h3>It goes live. Then we check again.</h3><p>We take the same reading the same way and lay it beside the starting line, so you see what changed and what is next.</p></div><div class="sm-scene sm-pic on-ink" data-scene role="img" aria-label="The same check is done again and laid beside the first one."><div class="sm-cv" style="--w:1000;--h:700"><div class="b t" data-a="in 100 500 fade" style="--x:70;--y:60;--fs:40">Starting line</div><div class="b t is-end" data-a="in 900 500 fade" style="--x:930;--y:60;--fs:40">Today</div><div class="b" data-a="in 200 600 left" style="--x:60;--y:140;--bw:400;--bh:156;border:calc(4*var(--u)) solid #ffffff66;border-radius:calc(16*var(--u))"><div class="b t big" style="--x:30;--y:48;--fs:62">Google</div></div><div class="b" data-a="in 1000 600 right" style="--x:540;--y:140;--bw:400;--bh:156;background:#fff;color:#141313;border-radius:calc(16*var(--u))"><div class="b t big" style="--x:30;--y:48;--fs:62">Google</div><div class="b" data-a="in 1500 450 pop" style="--x:300;--y:42;--bw:72;--bh:72;border-radius:50%;background:var(--red);"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="ln" pathLength="1" d="M11 21l6 6 12-14" style="stroke:#fff;stroke-width:4.5"/></svg></div></div><div class="b" data-a="in 340 600 left" style="--x:60;--y:320;--bw:400;--bh:156;border:calc(4*var(--u)) solid #ffffff66;border-radius:calc(16*var(--u))"><div class="b t big" style="--x:30;--y:48;--fs:62">The map</div></div><div class="b" data-a="in 1300 600 right" style="--x:540;--y:320;--bw:400;--bh:156;background:#fff;color:#141313;border-radius:calc(16*var(--u))"><div class="b t big" style="--x:30;--y:48;--fs:62">The map</div><div class="b" data-a="in 1800 450 pop" style="--x:300;--y:42;--bw:72;--bh:72;border-radius:50%;background:var(--red);"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="ln" pathLength="1" d="M11 21l6 6 12-14" style="stroke:#fff;stroke-width:4.5"/></svg></div></div><div class="b" data-a="in 480 600 left" style="--x:60;--y:500;--bw:400;--bh:156;border:calc(4*var(--u)) solid #ffffff66;border-radius:calc(16*var(--u))"><div class="b t big" style="--x:30;--y:48;--fs:62">AI answers</div></div><div class="b" data-a="in 1600 600 right" style="--x:540;--y:500;--bw:400;--bh:156;background:#fff;color:#141313;border-radius:calc(16*var(--u))"><div class="b t big" style="--x:30;--y:48;--fs:62">AI answers</div><div class="b" data-a="in 2100 450 pop" style="--x:300;--y:42;--bw:72;--bh:72;border-radius:50%;background:var(--red);"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="ln" pathLength="1" d="M11 21l6 6 12-14" style="stroke:#fff;stroke-width:4.5"/></svg></div></div></div></div></div></li></ol></section>
 
-  <section class="svc-video">
-    <div class="container">
-      <h2>SEO / AI Answers in 60 seconds.</h2>
-      <figure>
-        <img loading="lazy" decoding="async" src="/assets/img/services/seo-ai-visibility/real-work-poster.webp"
-          width="1600" height="900" alt="Net Metering Systems on a laptop next to a phone showing a solar search">
-        <figcaption>Video coming soon</figcaption>
-      </figure>
-    </div>
-  </section>
+<section class="sm-get is-ink " aria-labelledby="get-title"><div class="sm-in"><h2 id="get-title">What you get</h2><ul><li><span>Technical and page-by-page search fixes</span></li><li><span>Local search, Google profile and service-area pages</span></li><li><span>Content that answers what customers actually ask</span></li><li><span>Setup that helps AI assistants name you</span></li><li><span>Plain reports and a clear list of what's next</span></li></ul></div></section>
 
-  <section id="work">
-    <div class="container">
-      <h2>Real clients, real work.</h2>
-      <p>Every name here is a real client. Example sites we built to show a trade are kept separate and always labelled.</p>
-      <figure data-reveal>
-        <figcaption>Shepherd Cleaning Solutions</figcaption>
-        <button type="button" class="svc-pause" aria-label="Pause Shepherd Cleaning Solutions website scrolling" aria-pressed="false"></button>
-        <div class="devices">
-          <div class="laptop">
-            <div class="screen"><img loading="lazy" decoding="async" src="/assets/img/portfolio/devices/shepherd-cleaning-computer.jpg" width="1440" height="8166" alt="Shepherd Cleaning Solutions homepage on a laptop"></div>
-          </div>
-          <div class="phone">
-            <div class="screen"><img loading="lazy" decoding="async" src="/assets/img/portfolio/devices/shepherd-cleaning-phone.jpg" width="780" height="15200" alt="Shepherd Cleaning Solutions homepage on a phone"></div>
-          </div>
-        </div>
-      </figure>
-      <figure data-reveal>
-        <figcaption>Net Metering Systems</figcaption>
-        <button type="button" class="svc-pause" aria-label="Pause Net Metering Systems website scrolling" aria-pressed="false"></button>
-        <div class="devices">
-          <div class="laptop">
-            <div class="screen"><img loading="lazy" decoding="async" src="/assets/img/portfolio/devices/net-metering-systems-computer.jpg" width="1440" height="9000" alt="Net Metering Systems homepage on a laptop"></div>
-          </div>
-          <div class="phone">
-            <div class="screen"><img loading="lazy" decoding="async" src="/assets/img/portfolio/devices/net-metering-systems-phone.jpg" width="780" height="15200" alt="Net Metering Systems homepage on a phone"></div>
-          </div>
-        </div>
-      </figure>
-      <a class="btn btn--primary" href="/portfolio">See the full portfolio</a>
-    </div>
-  </section>
+<section id="work" class="sm-work is-paper" aria-labelledby="work-title"><div class="sm-in"><div class="sm-work__top"><h2 id="work-title">Real clients, real work.</h2><p>Every name here is a real client. Example sites we built to show a trade are kept separate and always labelled.</p></div><div class="sm-tours is-pair"><figure class="sm-tour" data-tour style="--sec:26s"><figcaption class="sm-name"><a href="/portfolio/case-studies/net-metering-systems">Net Metering Systems</a></figcaption>
+<div class="sm-tour__set"><div class="sm-lap"><img src="/assets/img/services/motion/sites/net-metering-systems-computer.webp" alt="Net Metering Systems on a computer" loading="lazy" decoding="async"></div><div class="sm-cell"><img src="/assets/img/services/motion/sites/net-metering-systems-phone.webp" alt="Net Metering Systems on a phone" loading="lazy" decoding="async"></div></div></figure><figure class="sm-tour" data-tour style="--sec:22s"><figcaption class="sm-name">Excel Sign Company</figcaption>
+<div class="sm-tour__set"><div class="sm-lap"><img src="/assets/img/services/motion/sites/excel-sign-company-computer.webp" alt="Excel Sign Company on a computer" loading="lazy" decoding="async"></div><div class="sm-cell"><img src="/assets/img/services/motion/sites/excel-sign-company-phone.webp" alt="Excel Sign Company on a phone" loading="lazy" decoding="async"></div></div></figure></div><a class="btn btn--primary" href="/portfolio">See the full portfolio</a></div></section>
 
-  <section class="svc-close">
-    <div class="container">
-      <h2>Tell us what isn't working.</h2>
-      <p>Book a 30-minute strategy session. We'll look at where things stand and tell you what we would fix first and why. If we're not the right fit, we'll say so.</p>
-      <a href="/booking" class="btn btn--white" data-cta="primary" data-cta-placement="leaf-close" data-booking-open="1">Book a strategy session</a>
-      <small>Rather call? <a href="tel:+15592017039">(559) 201-7039</a>.</small>
-    </div>
-  </section>
+<section class="sm-close"><div class="sm-in"><h2>Tell us what isn't working.</h2><div><p>Book a 30-minute strategy session. We'll look at where things stand and tell you what we would fix first and why. If we're not the right fit, we'll say so.</p><a href="/booking" class="btn btn--white" data-cta="primary" data-cta-placement="leaf-close" data-booking-open="1">Book a strategy session</a><small>Rather call? <a href="tel:+15592017039">(559) 201-7039</a>.</small></div></div></section>
 
-  <!-- RA-LOCAL-SERVICE-LINKS-START -->
-  <section class="svc-local" aria-labelledby="local-seo-heading">
-    <div class="container">
-      <h2 id="local-seo-heading">SEO / AI Answers in Clovis and Fresno.</h2>
-      <p>We're based in Clovis and work with owners across the Central Valley and around the country.</p>
-      <div class="svc-actions">
-        <a href="/locations/clovis-ca/seo">Clovis</a>
-        <a href="/locations/fresno-ca/seo">Fresno</a>
-      </div>
-    </div>
-  </section>
-  <!-- RA-LOCAL-SERVICE-LINKS-END -->
+<!-- RA-LOCAL-SERVICE-LINKS-START -->
+<section class="sm-local" aria-labelledby="local-title"><div class="sm-in"><div><h2 id="local-title">SEO / AI Answers in Clovis and Fresno.</h2><p>We're based in Clovis and work with owners across the Central Valley and around the country.</p></div><nav aria-label="SEO / AI Answers by city"><a href="/locations/clovis-ca/seo">Clovis</a><a href="/locations/fresno-ca/seo">Fresno</a></nav></div></section>
+<!-- RA-LOCAL-SERVICE-LINKS-END -->
 </main>
 
 <!-- RA-FOOTER-CANONICAL-START -->
@@ -633,35 +306,5 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
 <script src="/assets/js/analytics-events.js" defer></script>
 <!-- RA-REFRESH-2026:js -->
 <script src="/assets/js/ra-refresh-2026.js?v=20260817g" defer></script>
-<script>
-  if ('IntersectionObserver' in window) {
-    document.querySelectorAll('.svc-pause').forEach(button => {
-      button.addEventListener('click', () => {
-        const paused = button.closest('figure').classList.toggle('paused');
-        button.setAttribute('aria-pressed', String(paused));
-      });
-    });
-
-    const entrance = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (entry.intersectionRatio < .35) continue;
-        const panel = entry.target;
-        entrance.unobserve(panel);
-        const show = () => panel.classList.replace('waiting', 'playing');
-        const screens = panel.querySelectorAll('.screen img');
-        if (screens.length) {
-          Promise.allSettled(Array.from(screens, image => image.decode())).then(show);
-        } else {
-          show();
-        }
-      }
-    }, { threshold: .35 });
-
-    document.querySelectorAll('[data-reveal]').forEach(panel => {
-      panel.classList.add('waiting');
-      entrance.observe(panel);
-    });
-  }
-</script>
 </body>
 </html>

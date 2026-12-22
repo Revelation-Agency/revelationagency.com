@@ -79,146 +79,11 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <!-- /RA-REFRESH-2026:favicons -->
 <link rel="stylesheet" href="/assets/css/ra-premium-brand-2026.css?v=20260820a">
-<link rel="stylesheet" href="/samples/excel.css">
-<style>
-.ra-scroll-progress { display: none; }
-.svc { background: var(--ra-paper-bright); text-align: center; }
-.svc section { padding-block: var(--ra-section-y); }
-.svc .container { width: 100%; }
-.svc h1, .svc h2 { letter-spacing: .005em; line-height: .98; text-wrap: balance; }
-.svc h2 { font-size: clamp(44px, 5.4vw, 78px); }
-.svc p { text-wrap: pretty; font-size: clamp(17px, 1.45vw, 20px); max-width: 60ch; margin: 22px auto 0; }
-.svc-actions { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 32px; }
-.svc .btn { justify-content: center; padding: 16px 28px; font-size: 13px; }
-.svc .btn--primary { background: var(--ra-red) !important; }
-.svc .btn--ghost-dark { background: #171717b3 !important; border-color: #ffffff80 !important; }
-.svc .btn--ghost-dark:hover { background: white !important; color: var(--ra-ink); }
-
-/* Keep long headlines within their columns while the display font loads. */
-.svc h1, .svc h2 { font-size-adjust: ch-width .4; overflow-wrap: anywhere; }
-.svc .svc-hero {
-  min-height: 100vh;
-  min-height: 100svh;
-  display: grid;
-  grid-template-columns: minmax(0, 635px) minmax(0, 605px);
-  align-items: center;
-  justify-content: center;
-  gap: 2vw;
-  padding: 150px 5% 40px;
-  text-align: left;
-  color: white;
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  background:
-    radial-gradient(ellipse at 86% 44%, #a41b2080, transparent 47%),
-    linear-gradient(115deg, #111112 30%, #211a1b 76%, #100e0f);
-}
-.svc-hero .container { padding: 0; }
-.svc-hero__video:not([src]) { display: none; }
-.svc-hero__video, .svc-hero::after {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.svc-hero::after {
-  content: "";
-  background: linear-gradient(90deg, #121212e6, #12121299 40%, transparent 70%);
-}
-.svc-hero__still { pointer-events: none; }
-@media (prefers-reduced-motion: no-preference) {
-  .svc-hero__still { animation: svc-hero-drift 18s ease-in-out infinite alternate; }
-}
-@keyframes svc-hero-drift { to { transform: scale(1.055); } }
-.svc-hero .eyebrow { display: flex; align-items: center; gap: 12px; color: #fffbf6; }
-.svc-hero .eyebrow::before { content: ""; width: 38px; height: 3px; background: var(--ra-red-bright); }
-.svc-hero h1 { font-size: clamp(48px, 5.65vw, 84px); }
-.svc-hero p { margin-inline: 0; max-width: 48ch; color: #f3eee9; }
-.svc-video { background: var(--ra-ink); color: white; }
-.svc-video figure { margin: 36px auto 0; max-width: 960px; }
-.svc-poster {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 16/9;
-  border: 1px solid #fff3;
-  border-radius: var(--ra-radius-md);
-  overflow: hidden;
-  background: radial-gradient(ellipse at 78% 48%, #8d2226, transparent 60%), linear-gradient(125deg, #292626, #100f10);
-}
-.svc-video figcaption { margin-top: 18px; font-size: 15px; color: #e5dfdb; }
-#work { background: var(--ra-paper); scroll-margin-top: 80px; overflow: clip; }
-#work .btn { margin-top: clamp(32px, 4vw, 60px); }
-.svc-close { background: linear-gradient(120deg, var(--ra-red), #980e14); color: white; }
-.svc-close .btn { margin-top: 30px; color: var(--ra-red-deep); }
-.svc-close .btn:hover { color: white; }
-.svc-close small { display: block; margin-top: 20px; font-size: 16px; }
-.svc-close small a { text-decoration: underline; text-underline-offset: 5px; }
-
-@media (max-width: 900px) {
-  .svc .svc-hero { grid-template-columns: minmax(0, 580px); padding-block: 112px 36px; gap: 28px; }
-  .svc-hero h1 { font-size: clamp(40px, 11.25vw, 74px); }
-  .svc-hero__still { width: min(100%, 480px); justify-self: center; }
-}
-@media (max-width: 600px) {
-  .svc .container { padding-inline: 22px; }
-  .svc .svc-hero { padding: 100px 0 16px; gap: 16px; }
-  .svc-hero .eyebrow { font-size: 10px; letter-spacing: .13em; margin-bottom: 12px; }
-  .svc-hero .eyebrow::before { width: 24px; }
-  .svc-hero p { margin-top: 16px; line-height: 1.5; }
-  .svc-hero__still { width: min(80%, 380px); }
-  .svc .btn { font-size: 12px; padding-inline: 18px; }
-  .svc-hero .btn { width: 100%; }
-  .svc-actions { gap: 12px; margin-top: 22px; }
-  .svc-poster { border-radius: var(--ra-radius-sm); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .svc .btn:hover { transform: none !important; }
-  .svc .btn::before { display: none; }
-}
-@media (min-width: 901px) { .svc-hero h1 { max-width: 7em; } }
-#work figure { position: relative; max-width: 1040px; margin: clamp(42px, 5vw, 72px) auto 0; padding-top: 28px; border-top: 1px solid var(--ra-line); }
-#work figcaption { font: 700 clamp(29px, 3vw, 44px)/1.1 var(--ra-display); margin-bottom: 28px; }
-.svc-pause {
-  display: none;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  position: absolute;
-  top: 24px;
-  right: 0;
-  width: 40px;
-  height: 40px;
-  background: white;
-  color: var(--ra-ink);
-  border: 1px solid var(--ra-line);
-  border-radius: 50%;
-}
-.svc-pause::after { content: ""; width: 10px; height: 14px; border-inline: 3px solid; }
-.svc-pause[aria-pressed="true"]::after {
-  width: 0;
-  height: 0;
-  border: 7px solid transparent;
-  border-left: 11px solid;
-  border-right: none;
-}
-#work .paused .screen img { animation-play-state: paused; }
-
-#work figcaption { font-size-adjust: ch-width .4; }
-@media (max-width: 600px) {
-  #work figcaption { font-size: clamp(22px, 6.8vw, 29px); }
-  .svc-pause { top: 21px; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .playing .svc-pause { display: flex; }
-  #work figcaption { padding-inline: 44px; }
-}
-</style>
-<link rel="stylesheet" href="/assets/css/service-story.css">
-<link rel="stylesheet" href="/assets/css/lead-gen-ads-story.css">
-<script src="/assets/js/service-story.js" defer></script>
+<!-- SVC-MOTION:start -->
+<script>document.documentElement.classList.add('sm-wait');setTimeout(function(){document.documentElement.classList.remove('sm-wait')},2500)</script>
+<link rel="stylesheet" href="/assets/css/svc-motion.css?v=20261222a">
+<script src="/assets/js/svc-motion.js?v=20261222a" defer></script>
+<!-- SVC-MOTION:end -->
 </head>
 <body data-ra-service="lead-gen-ads" data-ra-visual="sales">
 
@@ -323,228 +188,33 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
 </nav>
 <!-- RA-NAV-CANONICAL-END -->
 
-<main class="svc">
-  <svg class="svc-symbols" aria-hidden="true" width="0" height="0">
-    <defs>
-      <symbol id="svc-again" viewBox="0 0 24 24"><path d="M4 10a8.2 8.2 0 1 1 1 7M4 4v6h6"/></symbol>
-      <symbol id="svc-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
-      <symbol id="svc-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></symbol>
-      <symbol id="svc-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4M8 15h1m3 0h1m3 0h1"/></symbol>
-      <symbol id="svc-arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
-      <symbol id="svc-call" viewBox="0 0 24 24"><path d="M5 2h3l2 5-3 2a16 16 0 0 0 8 8l2-3 5 2v3q0 3-4 3A20 20 0 0 1 2 6q0-4 3-4"/></symbol>
-      <symbol id="svc-doc" viewBox="0 0 24 24"><path d="M5 2h10l5 5v15H5zM14 2v6h6M9 12h7m-7 4h5"/></symbol>
-      <symbol id="svc-home" viewBox="0 0 24 24"><path d="m2 11 10-9 10 9M5 9v12h5v-7h4v7h5V9"/></symbol>
-    </defs>
-  </svg>
-  <section class="svc-hero" data-service-code="S2">
-    <!-- The still stays in place until the Flow clip is approved. -->
-    <video class="svc-hero__video" aria-hidden="true" muted playsinline preload="none"></video>
-    <div class="container">
-      <div class="eyebrow">We help with marketing and sales</div>
-      <h1>Ads built to bring in calls, forms and booked appointments.</h1>
-      <p>We connect your ads to a clear offer, a simple form or page, and instant follow-up, so every lead reaches the right person fast and nothing sits.</p>
-      <div class="svc-actions">
-        <a href="/booking" class="btn btn--primary" data-cta="primary" data-cta-placement="leaf-hero" data-booking-open="1">Book a strategy session</a>
-        <a href="#work" class="btn btn--ghost-dark">See the work</a>
-      </div>
-    </div>
-    <div class="svc-hero__still" aria-hidden="true">
-      <div class="ad-still">
-        <div class="ad-proof"><img class="ad-roof" fetchpriority="high" decoding="async" src="/assets/img/portfolio/infinite-roofing-solutions/ads-campaign.png" width="300" height="250" alt=""></div>
-        <div class="ad-proof"><img class="ad-hvac" fetchpriority="high" decoding="async" src="/assets/img/portfolio/infinite-heating-cooling/hvac-ad.png" width="940" height="788" alt=""></div>
-        <div class="ad-form">
-          <svg aria-hidden="true"><use href="#svc-call"/></svg>
-          <b>Request a call</b>
-          <span>Your name</span>
-          <span>Phone number</span>
-          <span>Best time to call</span>
-          <strong>Send request <svg aria-hidden="true"><use href="#svc-arrow"/></svg></strong>
-        </div>
-      </div>
-    </div>
-  </section>
+<main class="sm">
+<section class="sm-hero is-paper ">
+<div class="sm-hero__words"><div class="sm-hero__name">Lead Gen Ads</div>
+<h1><span data-a="in 200 500 lit">Ads built to bring in</span> <span data-a="in 1900 400 lit" class="tred">calls,</span> <span data-a="in 2800 400 lit" class="tred">forms</span> <span data-a="in 4000 500 lit">and booked appointments.</span></h1>
+<p>We connect your ads to a clear offer, a simple form or page, and instant follow-up, so every lead reaches the right person fast and nothing sits.</p>
+<div class="sm-acts"><a href="/booking" class="btn btn--primary" data-cta="primary" data-cta-placement="leaf-hero" data-booking-open="1">Book a strategy session</a><a href="#work" class="sm-ghost">See the work</a></div></div>
+<div class="sm-scene " data-scene data-with=".sm-hero h1" role="img" aria-label="Leads drop from your ad through a board. Real people land in calls, forms and booked. Junk rolls off the side."><div class="sm-cv" style="--w:1000;--h:900"><svg class="" viewBox="0 0 1000 900" aria-hidden="true"><circle cx="80" cy="190" r="9" fill="#141313"/><circle cx="220" cy="190" r="9" fill="#141313"/><circle cx="360" cy="190" r="9" fill="#141313"/><circle cx="500" cy="190" r="9" fill="#141313"/><circle cx="640" cy="190" r="9" fill="#141313"/><circle cx="780" cy="190" r="9" fill="#141313"/><circle cx="920" cy="190" r="9" fill="#141313"/><circle cx="150" cy="282" r="9" fill="#141313"/><circle cx="290" cy="282" r="9" fill="#141313"/><circle cx="430" cy="282" r="9" fill="#141313"/><circle cx="570" cy="282" r="9" fill="#141313"/><circle cx="710" cy="282" r="9" fill="#141313"/><circle cx="850" cy="282" r="9" fill="#141313"/><circle cx="80" cy="374" r="9" fill="#141313"/><circle cx="220" cy="374" r="9" fill="#141313"/><circle cx="360" cy="374" r="9" fill="#141313"/><circle cx="500" cy="374" r="9" fill="#141313"/><circle cx="640" cy="374" r="9" fill="#141313"/><circle cx="780" cy="374" r="9" fill="#141313"/><circle cx="920" cy="374" r="9" fill="#141313"/><circle cx="150" cy="466" r="9" fill="#141313"/><circle cx="290" cy="466" r="9" fill="#141313"/><circle cx="430" cy="466" r="9" fill="#141313"/><circle cx="570" cy="466" r="9" fill="#141313"/><circle cx="710" cy="466" r="9" fill="#141313"/><circle cx="850" cy="466" r="9" fill="#141313"/><circle cx="80" cy="558" r="9" fill="#141313"/><circle cx="220" cy="558" r="9" fill="#141313"/><circle cx="360" cy="558" r="9" fill="#141313"/><circle cx="500" cy="558" r="9" fill="#141313"/><circle cx="640" cy="558" r="9" fill="#141313"/><circle cx="780" cy="558" r="9" fill="#141313"/><circle cx="920" cy="558" r="9" fill="#141313"/></svg><div class="b" style="--x:40;--y:612;--bw:300;--bh:262;background:#fff;border-radius:0 0 calc(24*var(--u)) calc(24*var(--u));box-shadow:inset 0 calc(-7*var(--u)) 0 #c91c1d"><div class="b t big is-mid" style="--x:150;--y:176;--fs:78">Calls</div></div><div class="b" style="--x:350;--y:612;--bw:300;--bh:262;background:#fff;border-radius:0 0 calc(24*var(--u)) calc(24*var(--u));box-shadow:inset 0 calc(-7*var(--u)) 0 #c91c1d"><div class="b t big is-mid" style="--x:150;--y:176;--fs:78">Forms</div></div><div class="b" style="--x:660;--y:612;--bw:300;--bh:262;background:#fff;border-radius:0 0 calc(24*var(--u)) calc(24*var(--u));box-shadow:inset 0 calc(-7*var(--u)) 0 #c91c1d"><div class="b t big is-mid" style="--x:150;--y:176;--fs:78">Booked</div></div><div class="b pill tmp" data-a="tmp 300 2200 fade;path 300 1900 0,0|-60,110|80,210|180,300|420,420|700,560" style="--x:420;--y:60;--bw:176;--bh:72;--fs:34;background:#b9b0a4;color:#141313">Asdf</div><div class="b pill red" data-a="in 700 160 fade;path 700 1500 278,-660|322,-550|234,-450|183,-350|51.9,-240|0,-100|0,0" style="--x:102;--y:700;--bw:176;--bh:72;--fs:34">Maria</div><div class="b pill red" data-a="in 1500 160 fade;path 1500 1500 48,-660|-2,-550|98,-450|-26,-350|32,-240|0,-100|0,0" style="--x:412;--y:700;--bw:176;--bh:72;--fs:34">Sam</div><div class="b pill tmp" data-a="tmp 2100 4000 fade;path 2100 1900 0,0|70,110|-60,210|-200,300|-420,420|-760,560" style="--x:400;--y:60;--bw:176;--bh:72;--fs:34;background:#b9b0a4;color:#141313">555-000</div><div class="b pill red" data-a="in 2700 160 fade;path 2700 1500 -302,-660|-256,-550|-348,-450|-105,-350|-93.9,-240|0,-100|0,0" style="--x:722;--y:700;--bw:176;--bh:72;--fs:34">Luis</div><div class="b pill red" data-a="in 3400 160 fade;path 3400 1400 338,-584|298,-474|378,-374|129,-274|100.5,-164|0,-24|0,0" style="--x:102;--y:624;--bw:176;--bh:72;--fs:34">Priya</div><div class="b pill red" data-a="in 4000 160 fade;path 4000 1400 -242,-584|-202,-474|-282,-374|-81,-274|-76.5,-164|0,-24|0,0" style="--x:722;--y:624;--bw:176;--bh:72;--fs:34">Tom</div><div class="b pill red" data-a="in 4500 160 fade;path 4500 1300 28,-584|64,-474|-8,-374|50,-274|-7.4,-164|0,-24|0,0" style="--x:412;--y:624;--bw:176;--bh:72;--fs:34">Dee</div><div class="b dark" style="--x:330;--y:0;--bw:340;--bh:118;border-radius:0 0 calc(26*var(--u)) calc(26*var(--u));z-index:4"><div class="b t big is-mid" style="--x:170;--y:24;--fs:78">Your ad</div></div></div></div>
+<button type="button" class="sm-again " data-again hidden>Play it again</button></section>
 
-  <section class="svc-includes" aria-labelledby="includes-title">
-    <div class="svc-build" data-name="campaign setup" data-done="ad-arrival">
-      <h2 id="includes-title">What you get</h2>
-      <div class="svc-demo" role="img" aria-label="Choose an audience, connect a landing page, review the ads and turn on the campaign. A new lead arrives in the sales pipeline.">
-        <div class="ad-audience"><svg aria-hidden="true"><use href="#svc-home"/></svg><span>Who we reach<b>Property owners</b></span></div>
-        <div class="ad-landing"><img loading="lazy" decoding="async" src="/assets/img/portfolio/devices/net-metering-systems-phone.jpg" alt="" width="780" height="15200"></div>
-        <div class="ad-pair">
-          <div class="ad-proof"><img class="ad-roof" loading="lazy" decoding="async" src="/assets/img/portfolio/infinite-roofing-solutions/ads-campaign.png" width="300" height="250" alt=""></div>
-          <div class="ad-proof"><img class="ad-hvac" loading="lazy" decoding="async" src="/assets/img/portfolio/infinite-heating-cooling/hvac-ad.png" width="940" height="788" alt=""></div>
-        </div>
-        <div class="ad-switch">Campaign<b>On</b><i></i></div>
-        <div class="ad-pipeline">
-          <b>Sales pipeline</b>
-          <span><svg aria-hidden="true"><use href="#svc-person"/></svg>New lead</span>
-          <svg aria-hidden="true"><use href="#svc-arrow"/></svg>Follow-up
-        </div>
-      </div>
-      <ul>
-        <li>An offer and campaign plan built to get leads</li>
-        <li>Lead forms and landing pages</li>
-        <li>A few questions that sort good leads from tire-kickers</li>
-        <li>Instant alerts and a CRM connection</li>
-        <li>Reports from first click to closed sale</li>
-      </ul>
-      <button type="button" class="svc-control" aria-label="Pause campaign setup" hidden>
-        <svg aria-hidden="true"><use href="#svc-again"/></svg>
-      </button>
-    </div>
-  </section>
+<section class="sm-film" aria-label="Lead Gen Ads in 60 seconds"><div class="sm-film__box" data-film>
+<video playsinline muted loop preload="none" data-wide="/assets/video/services/lead-gen-wide.mp4" data-tall="/assets/video/services/lead-gen-tall.mp4" data-poster-wide="/assets/video/services/lead-gen-wide.jpg" data-poster-tall="/assets/video/services/lead-gen-tall.jpg" poster="/assets/video/services/lead-gen-wide.jpg"></video>
+</div><div class="sm-in sm-film__row"><h2>Lead Gen Ads in 60 seconds.</h2><button type="button"><i aria-hidden="true"></i>Watch with sound</button></div></section>
 
-  <section class="svc-process" aria-labelledby="process-title">
-    <div class="svc-walk">
-      <div class="walk-heading">
-        <h2 id="process-title">How it goes</h2>
-        <button type="button" class="svc-control" aria-label="Pause walkthrough" hidden>
-          <svg aria-hidden="true"><use href="#svc-again"/></svg>
-          <span>Play it again</span>
-        </button>
-      </div>
-      <ol>
-        <li>
-          <button type="button" class="walk-step" disabled>We plan who to reach and where they land.</button>
-          <div class="walk-panel" aria-hidden="true">
-            <div class="walk-scene ad-plan">
-              <div class="ad-audience"><svg aria-hidden="true"><use href="#svc-home"/></svg><span>Who we reach<b>Property owners</b></span></div>
-              <svg aria-hidden="true"><use href="#svc-arrow"/></svg>
-              <div class="ad-landing"><img loading="lazy" decoding="async" src="/assets/img/portfolio/devices/net-metering-systems-phone.jpg" alt="" width="780" height="15200"></div>
-            </div>
-          </div>
-        </li>
-        <li>
-          <button type="button" class="walk-step" disabled>You see every ad first.</button>
-          <div class="walk-panel" aria-hidden="true">
-            <div class="walk-scene ad-review">
-              <div class="ad-pair">
-                <div class="ad-proof"><img class="ad-roof" loading="lazy" decoding="async" src="/assets/img/portfolio/infinite-roofing-solutions/ads-campaign.png" width="300" height="250" alt=""></div>
-                <div class="ad-proof"><img class="ad-hvac" loading="lazy" decoding="async" src="/assets/img/portfolio/infinite-heating-cooling/hvac-ad.png" width="940" height="788" alt=""></div>
-              </div>
-            </div>
-          </div>
-        </li>
-        <li>
-          <button type="button" class="walk-step" disabled>We build it ready to go.</button>
-          <div class="walk-panel" aria-hidden="true">
-            <div class="walk-scene ad-build">
-              <div class="ad-sheet">
-                <div class="ad-switch">Campaign<b>Off</b><i></i></div>
-                <span>Lead form<svg aria-hidden="true"><use href="#svc-check"/></svg></span>
-                <span>Team alerts<svg aria-hidden="true"><use href="#svc-check"/></svg></span>
-              </div>
-            </div>
-          </div>
-        </li>
-        <li>
-          <button type="button" class="walk-step" disabled>It starts when you say go.</button>
-          <div class="walk-panel" aria-hidden="true">
-            <div class="walk-scene ad-launch">
-              <div class="ad-sheet">
-                <b><svg aria-hidden="true"><use href="#svc-check"/></svg>Approved to start</b>
-                <div class="ad-switch">Campaign<b>On</b><i></i></div>
-              </div>
-            </div>
-          </div>
-        </li>
-        <li>
-          <button type="button" class="walk-step" disabled>We watch it every day.</button>
-          <div class="walk-panel" aria-hidden="true">
-            <div class="walk-scene ad-check">
-              <div class="ad-sheet">
-                <b><svg aria-hidden="true"><use href="#svc-calendar"/></svg>Daily check</b>
-                <span>Ads running<svg aria-hidden="true"><use href="#svc-check"/></svg></span>
-                <span>Form working<svg aria-hidden="true"><use href="#svc-check"/></svg></span>
-                <span>Alerts connected<svg aria-hidden="true"><use href="#svc-check"/></svg></span>
-              </div>
-            </div>
-          </div>
-        </li>
-        <li>
-          <button type="button" class="walk-step" disabled>You get a wrap-up.</button>
-          <div class="walk-panel" aria-hidden="true">
-            <div class="walk-scene ad-report">
-              <div class="ad-sheet">
-                <b><svg aria-hidden="true"><use href="#svc-doc"/></svg>Campaign wrap-up</b>
-                <span><svg aria-hidden="true"><use href="#svc-call"/></svg>Calls and forms</span>
-                <span><svg aria-hidden="true"><use href="#svc-person"/></svg>Lead quality</span>
-                <span><svg aria-hidden="true"><use href="#svc-arrow"/></svg>Next steps</span>
-              </div>
-            </div>
-          </div>
-        </li>
-      </ol>
-    </div>
-  </section>
+<section class="sm-get is-red " aria-labelledby="get-title"><div class="sm-in"><h2 id="get-title">What you get</h2><ul><li><span>An offer and campaign plan built to get leads</span></li><li><span>Lead forms and landing pages</span></li><li><span>A few questions that sort good leads from tire-kickers</span></li><li><span>Instant alerts and a CRM connection</span></li><li><span>Reports from first click to closed sale</span></li></ul></div></section>
 
-  <section class="svc-video">
-    <div class="container">
-      <h2>Lead Gen Ads in 60 seconds.</h2>
-      <figure>
-        <div class="svc-poster" role="img" aria-label="Roofing and HVAC ads alongside an example request form on a phone.">
-          <div class="ad-still">
-            <div class="ad-proof"><img class="ad-roof" loading="lazy" decoding="async" src="/assets/img/portfolio/infinite-roofing-solutions/ads-campaign.png" width="300" height="250" alt=""></div>
-            <div class="ad-proof"><img class="ad-hvac" loading="lazy" decoding="async" src="/assets/img/portfolio/infinite-heating-cooling/hvac-ad.png" width="940" height="788" alt=""></div>
-            <div class="ad-form">
-              <svg aria-hidden="true"><use href="#svc-call"/></svg>
-              <b>Request a call</b>
-              <span>Your name</span>
-              <span>Phone number</span>
-              <span>Best time to call</span>
-              <strong>Send request <svg aria-hidden="true"><use href="#svc-arrow"/></svg></strong>
-            </div>
-          </div>
-        </div>
-        <figcaption>Video coming soon</figcaption>
-      </figure>
-    </div>
-  </section>
+<section class="sm-how is-white " aria-labelledby="how-title"><div class="sm-in"><div class="sm-how__top"><h2 id="how-title">How it goes</h2></div><div class="sm-strip" style="--n:3"><ol><li class="sm-step"><div class="sm-scene sm-pic " data-scene role="img" aria-label="A good lead has a real name, a real need and lives nearby."><div class="sm-cv" style="--w:1000;--h:700"><div class="b card" data-a="in 100 700 up" style="--x:250;--y:40;--bw:500;--bh:620"><div class="b red" style="--x:180;--y:40;--bw:140;--bh:140;border-radius:50%"><svg class="" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="15" r="7" fill="#fff"/><path d="M7 34c0-17 26-17 26 0z" fill="#fff"/></svg></div><div class="b t big is-mid" style="--x:250;--y:206;--fs:74">A good lead</div><div class="b" data-a="in 800 450 pop" style="--x:60;--y:316;--bw:60;--bh:60;border-radius:50%;background:#1b8f4d;"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="ln" pathLength="1" d="M11 21l6 6 12-14" style="stroke:#fff;stroke-width:4.5"/></svg></div><div class="b t" style="--x:146;--y:324;--fs:42">Real name</div><div class="b" data-a="in 1150 450 pop" style="--x:60;--y:410;--bw:60;--bh:60;border-radius:50%;background:#1b8f4d;"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="ln" pathLength="1" d="M11 21l6 6 12-14" style="stroke:#fff;stroke-width:4.5"/></svg></div><div class="b t" style="--x:146;--y:418;--fs:42">Real need</div><div class="b" data-a="in 1500 450 pop" style="--x:60;--y:504;--bw:60;--bh:60;border-radius:50%;background:#1b8f4d;"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="ln" pathLength="1" d="M11 21l6 6 12-14" style="stroke:#fff;stroke-width:4.5"/></svg></div><div class="b t" style="--x:146;--y:512;--fs:42">Close by</div></div></div></div><h3><span class="sm-step__n">1</span><span>We agree on what a good lead is.</span></h3><p>Who counts, who doesn't, and the offer that gets them to raise a hand. We plan the page and the follow-up behind it too.</p></li>
+<li class="sm-step"><div class="sm-scene sm-pic on-red" data-scene role="img" aria-label="A real ad we made leads to a short form."><div class="sm-cv" style="--w:1000;--h:700"><div class="b card ph" data-a="in 100 700 left" style="--x:40;--y:120;--bw:460;--bh:386"><img src="/assets/img/services/motion/hvac-ad.webp" alt="" loading="lazy" decoding="async"></div><svg class="" viewBox="0 0 1000 700" aria-hidden="true"><path class="ln " pathLength="1" d="M520 320h110M596 284l36 36-36 36" data-a="in 800 600 draw" style="stroke:#fff;stroke-width:9"/></svg><div class="b card" data-a="in 1100 700 right" style="--x:660;--y:70;--bw:300;--bh:520"><div class="b t big" style="--x:26;--y:28;--fs:62">Book a<br>tune-up</div><div class="b" style="--x:26;--y:180;--bw:248;--bh:62;background:#f0ebe3;border-radius:8px"><div class="b t mut" style="--x:16;--y:18;--fs:24">Your name</div></div><div class="b" style="--x:26;--y:258;--bw:248;--bh:62;background:#f0ebe3;border-radius:8px"><div class="b t mut" style="--x:16;--y:18;--fs:24">Your phone</div></div><div class="b" style="--x:26;--y:336;--bw:248;--bh:62;background:#f0ebe3;border-radius:8px"><div class="b t mut" style="--x:16;--y:18;--fs:24">What's wrong?</div></div><div class="b pill red" style="--x:26;--y:430;--bw:248;--bh:62;--fs:30">Send</div></div></div></div><h3><span class="sm-step__n">2</span><span>You see every ad and page first.</span></h3><p>The ad, the form and the page laid out together, so it feels like one path from the first click.</p></li>
+<li class="sm-step"><div class="sm-scene sm-pic " data-scene role="img" aria-label="A pretend lead goes through every stop and passes."><div class="sm-cv" style="--w:1000;--h:700"><svg class="" viewBox="0 0 1000 700" aria-hidden="true"><path class="ln " pathLength="1" d="M130 350H870" style="stroke-width:8;opacity:.25"/><path class="ln " pathLength="1" d="M130 350H870" data-a="in 400 2400 draw" style="stroke:#c91c1d;stroke-width:10"/></svg><div class="b card" style="--x:40;--y:262;--bw:180;--bh:176;border-radius:50%"><div class="b t big is-mid" style="--x:90;--y:58;--fs:62">Ad</div></div><div class="b" data-a="in 700 450 pop" style="--x:150;--y:244;--bw:66;--bh:66;border-radius:50%;background:#1b8f4d;"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="ln" pathLength="1" d="M11 21l6 6 12-14" style="stroke:#fff;stroke-width:4.5"/></svg></div><div class="b card" style="--x:286;--y:262;--bw:180;--bh:176;border-radius:50%"><div class="b t big is-mid" style="--x:90;--y:58;--fs:62">Form</div></div><div class="b" data-a="in 1400 450 pop" style="--x:396;--y:244;--bw:66;--bh:66;border-radius:50%;background:#1b8f4d;"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="ln" pathLength="1" d="M11 21l6 6 12-14" style="stroke:#fff;stroke-width:4.5"/></svg></div><div class="b card" style="--x:532;--y:262;--bw:180;--bh:176;border-radius:50%"><div class="b t big is-mid" style="--x:90;--y:58;--fs:62">List</div></div><div class="b" data-a="in 2100 450 pop" style="--x:642;--y:244;--bw:66;--bh:66;border-radius:50%;background:#1b8f4d;"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="ln" pathLength="1" d="M11 21l6 6 12-14" style="stroke:#fff;stroke-width:4.5"/></svg></div><div class="b card" style="--x:778;--y:262;--bw:180;--bh:176;border-radius:50%"><div class="b t big is-mid" style="--x:90;--y:58;--fs:62">Alert</div></div><div class="b" data-a="in 2800 450 pop" style="--x:888;--y:244;--bw:66;--bh:66;border-radius:50%;background:#1b8f4d;"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="ln" pathLength="1" d="M11 21l6 6 12-14" style="stroke:#fff;stroke-width:4.5"/></svg></div><div class="b t big is-mid" style="--x:500;--y:90;--fs:76">Pretend lead</div><div class="b t big is-mid tred" data-a="in 3300 500 up" style="--x:500;--y:530;--fs:76">Money still off</div></div></div><h3><span class="sm-step__n">3</span><span>We build it switched off, then test it.</span></h3><p>Tracking, forms and phone numbers all get checked with a pretend lead before your money is on the line.</p></li>
+<li class="sm-step"><div class="sm-scene sm-pic on-ink" data-scene role="img" aria-label="You press go."><div class="sm-cv" style="--w:1000;--h:700"><div class="b red" data-a="hit 1200" style="--x:320;--y:130;--bw:360;--bh:360;border-radius:50%;box-shadow:0 0 0 calc(22*var(--u)) #ffffff1c,0 0 0 calc(60*var(--u)) #ffffff0d"><div class="b t big is-mid" style="--x:180;--y:88;--fs:210">Go</div></div><div class="b" data-a="path 200 1000 260,220|0,0" style="--x:610;--y:400;--bw:58;--bh:72;z-index:9;filter:drop-shadow(0 6px 10px #0005)"><svg viewBox="0 0 29 36" aria-hidden="true"><path d="M2 2l21 17-9.500 1.300 5.800 11.200-4.600 2.300-5.700-11.300L2 29z" fill="#111" stroke="#fff" stroke-width="2.200" stroke-linejoin="round"/></svg></div></div></div><h3><span class="sm-step__n">4</span><span>It starts when you say go.</span></h3><p>You approve the start date, the daily spend and the account. That yes is what turns it on.</p></li>
+<li class="sm-step"><div class="sm-scene sm-pic " data-scene role="img" aria-label="A new lead pops up on a phone and somebody claims it."><div class="sm-cv" style="--w:1000;--h:700"><div class="b phone " style="--x:330;--y:24;--bw:340;--bh:660"><div class="glass"><div class="b" data-a="in 400 600 down" style="--x:16;--y:90;--bw:288;--bh:170;background:#f0ebe3;border-radius:22px"><div class="b t tred" style="--x:20;--y:20;--fs:26">New lead</div><div class="b t" style="--x:20;--y:60;--fs:31">Maria needs a<br>tune-up today</div></div><div class="b pill red" data-a="in 1100 500 up;hit 2100" style="--x:16;--y:288;--bw:288;--bh:76;--fs:34">I've got it</div><div class="b t big is-mid" data-a="in 2600 500 up" style="--x:160;--y:420;--fs:90">Calling</div></div></div><div class="b" data-a="path 1300 800 240,220|0,0" style="--x:600;--y:330;--bw:58;--bh:72;z-index:9;filter:drop-shadow(0 6px 10px #0005)"><svg viewBox="0 0 29 36" aria-hidden="true"><path d="M2 2l21 17-9.500 1.300 5.800 11.200-4.600 2.300-5.700-11.300L2 29z" fill="#111" stroke="#fff" stroke-width="2.200" stroke-linejoin="round"/></svg></div></div></div><h3><span class="sm-step__n">5</span><span>Every lead reaches a person fast.</span></h3><p>An alert goes out right away, a few questions sort the good ones, and each lead lands on your list with an owner.</p></li>
+<li class="sm-step"><div class="sm-scene sm-pic " data-scene role="img" aria-label="What to keep, what to change and what to stop."><div class="sm-cv" style="--w:1000;--h:700"><div class="b red" data-a="in 200 700 left" style="--x:60;--y:60;--bw:880;--bh:176;border-radius:calc(18*var(--u))"><div class="b t big" style="--x:30;--y:54;--fs:66">Keep the tune-up ad</div></div><div class="b dark" data-a="in 700 700 left" style="--x:60;--y:262;--bw:880;--bh:176;border-radius:calc(18*var(--u))"><div class="b t big" style="--x:30;--y:54;--fs:66">Change the evening hours</div></div><div class="b" data-a="in 1200 700 left" style="--x:60;--y:464;--bw:880;--bh:176;border:calc(4*var(--u)) solid #b9b0a4;border-radius:calc(18*var(--u));color:#78716b"><div class="b t big" style="--x:30;--y:50;--fs:66">Stop the one bringing Asdf</div></div></div></div><h3><span class="sm-step__n">6</span><span>We watch it daily and wrap it up.</span></h3><p>Cost, lead quality, speed and sales side by side. A plain note tells you what to keep, change or stop.</p></li></ol></div></div></section>
 
-  <section id="work">
-    <div class="container">
-      <h2>Real clients, real work.</h2>
-      <p>Every name here is a real client. Example sites we built to show a trade are kept separate and always labelled.</p>
-      <div class="ad-gallery" data-reveal>
-        <button type="button" class="svc-pause" aria-label="Pause ad gallery" aria-pressed="false"></button>
-        <figure>
-          <figcaption>Infinite Roofing Solutions<small>Roof inspection ad</small></figcaption>
-          <div class="ad-mat">
-            <img class="ad-roof" loading="lazy" decoding="async" src="/assets/img/portfolio/infinite-roofing-solutions/ads-campaign.png" width="300" height="250" alt="Roof inspection ad showing signs of roof damage">
-          </div>
-        </figure>
-        <figure>
-          <figcaption>Infinite Heating &amp; Cooling<small>HVAC tune-up ad</small></figcaption>
-          <div class="ad-mat">
-            <img class="ad-hvac" loading="lazy" decoding="async" src="/assets/img/portfolio/infinite-heating-cooling/hvac-ad.png" width="940" height="788" alt="Detail of the HVAC tune-up ad with a technician servicing an air conditioner">
-          </div>
-        </figure>
-      </div>
-      <p><a class="ad-case" href="/portfolio/case-studies/trust-energy-marketing">Trust Energy advertising case study</a></p>
-      <figure data-reveal>
-        <figcaption>Net Metering Systems</figcaption>
-        <button type="button" class="svc-pause" aria-label="Pause website scrolling" aria-pressed="false"></button>
-        <div class="devices">
-          <div class="laptop">
-            <div class="screen"><img loading="lazy" decoding="async" src="/assets/img/portfolio/devices/net-metering-systems-computer.jpg" alt="Net Metering Systems homepage on a laptop" width="1440" height="9000"></div>
-          </div>
-          <div class="phone">
-            <div class="screen"><img loading="lazy" decoding="async" src="/assets/img/portfolio/devices/net-metering-systems-phone.jpg" alt="Net Metering Systems homepage on a phone" width="780" height="15200"></div>
-          </div>
-        </div>
-      </figure>
-      <a class="btn btn--primary" href="/portfolio">See the full portfolio</a>
-    </div>
-  </section>
+<section id="work" class="sm-work is-ink" aria-labelledby="work-title"><div class="sm-in"><div class="sm-work__top"><h2 id="work-title">Real clients, real work.</h2><p>Every name here is a real client. Example sites we built to show a trade are kept separate and always labelled.</p></div><div class="sm-tours is-side"><figure class="sm-tour" data-tour style="--sec:26s"><figcaption class="sm-name"><a href="/portfolio/case-studies/net-metering-systems">Net Metering Systems</a></figcaption>
+<div class="sm-tour__set"><div class="sm-lap"><img src="/assets/img/services/motion/sites/net-metering-systems-computer.webp" alt="Net Metering Systems on a computer" loading="lazy" decoding="async"></div><div class="sm-cell"><img src="/assets/img/services/motion/sites/net-metering-systems-phone.webp" alt="Net Metering Systems on a phone" loading="lazy" decoding="async"></div></div></figure></div><div style="height:clamp(40px,5vw,80px)"></div><div class="sm-mosaic"><figure style="--c:6;--cm:6;--ar:940/788"><div class="sm-m"><img src="/assets/img/services/motion/hvac-ad.webp" alt="Infinite Heating and Cooling ad" loading="lazy" decoding="async"></div><figcaption>Infinite Heating &amp; Cooling · Ad</figcaption></figure>
+<figure style="--c:6;--cm:6;--ar:940/788"><div class="sm-m"><img src="/assets/img/services/motion/infinite-bifold.webp" alt="Infinite Roofing Solutions brochure" loading="lazy" decoding="async"></div><figcaption>Infinite Roofing Solutions · Brochure</figcaption></figure></div><p class="sm-house">Case study: <a href="/portfolio/case-studies/trust-energy-marketing">Trust Energy advertising</a></p><a class="btn btn--primary" href="/portfolio">See the full portfolio</a></div></section>
 
-  <section class="svc-close">
-    <div class="container">
-      <h2>Tell us what isn't working.</h2>
-      <p>Book a 30-minute strategy session. We'll look at where things stand and tell you what we would fix first and why. If we're not the right fit, we'll say so.</p>
-      <a href="/booking" class="btn btn--white" data-cta="primary" data-cta-placement="leaf-close" data-booking-open="1">Book a strategy session</a>
-      <small>Rather call? <a href="tel:+15592017039">(559) 201-7039</a>.</small>
-    </div>
-  </section>
+<section class="sm-close"><div class="sm-in"><h2>Tell us what isn't working.</h2><div><p>Book a 30-minute strategy session. We'll look at where things stand and tell you what we would fix first and why. If we're not the right fit, we'll say so.</p><a href="/booking" class="btn btn--white" data-cta="primary" data-cta-placement="leaf-close" data-booking-open="1">Book a strategy session</a><small>Rather call? <a href="tel:+15592017039">(559) 201-7039</a>.</small></div></div></section>
 </main>
 
 <!-- RA-FOOTER-CANONICAL-START -->
@@ -633,35 +303,5 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
 <script src="/assets/js/analytics-events.js" defer></script>
 <!-- RA-REFRESH-2026:js -->
 <script src="/assets/js/ra-refresh-2026.js?v=20260817g" defer></script>
-<script>
-  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    document.querySelectorAll('.svc-pause').forEach(button => {
-      button.addEventListener('click', () => {
-        const paused = button.closest('[data-reveal]').classList.toggle('paused');
-        button.setAttribute('aria-pressed', String(paused));
-      });
-    });
-
-    const entrance = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (entry.intersectionRatio < .35) continue;
-        const panel = entry.target;
-        entrance.unobserve(panel);
-        const show = () => panel.classList.replace('waiting', 'playing');
-        const screens = panel.querySelectorAll('img');
-        if (screens.length) {
-          Promise.allSettled(Array.from(screens, image => image.decode())).then(show);
-        } else {
-          show();
-        }
-      }
-    }, { threshold: .35 });
-
-    document.querySelectorAll('[data-reveal]').forEach(panel => {
-      panel.classList.add('waiting');
-      entrance.observe(panel);
-    });
-  }
-</script>
 </body>
 </html>

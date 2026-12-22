@@ -81,160 +81,11 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <!-- /RA-REFRESH-2026:favicons -->
 <link rel="stylesheet" href="/assets/css/ra-premium-brand-2026.css?v=20260820a">
-<link rel="stylesheet" href="/samples/excel.css">
-<link rel="stylesheet" href="/assets/css/service-story.css">
-<link rel="stylesheet" href="/assets/css/apps-story.css">
-<script src="/assets/js/service-story.js" defer></script>
-<style>
-/* Websites page shell. The build and walkthrough run in service-story.css. */
-.ra-scroll-progress { display: none; }
-@font-face {
-  font-family: 'Service fallback';
-  src: local('Arial Bold'), local('Liberation Sans Bold'), local('DejaVu Sans Bold');
-  size-adjust: 67%;
-  font-weight: 700;
-}
-.svc { --ra-display: 'Bebas Neue', Impact, 'Arial Narrow', 'Service fallback', sans-serif; background: var(--ra-paper-bright); text-align: center; }
-.svc > section:not(.svc-hero) { padding-block: min(var(--ra-section-y), 42px); }
-.svc > .svc-includes { min-height: auto; }
-.svc .container { width: 100%; }
-.svc + .ra-footer { padding-top: 48px; }
-.svc h1, .svc h2 { font-family: var(--ra-display); overflow-wrap: anywhere; letter-spacing: .005em; line-height: .98; text-wrap: balance; }
-.svc h2 { font-size: clamp(44px, 5.4vw, 78px); }
-.svc p { text-wrap: pretty; font-size: clamp(17px, 1.45vw, 20px); max-width: 60ch; margin: 22px auto 0; }
-.svc-actions { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 32px; }
-.svc .btn { justify-content: center; padding: 16px 28px; font-size: 13px; }
-.svc .btn--primary { background: var(--ra-red) !important; }
-.svc .btn--ghost-dark { background: #171717b3 !important; border-color: #ffffff80 !important; }
-.svc .btn--ghost-dark:hover { background: white !important; color: var(--ra-ink); }
-
-.svc-hero {
-  min-height: 100vh;
-  min-height: 100svh;
-  display: flex;
-  align-items: center;
-  text-align: left;
-  padding-block: 136px 60px;
-  color: white;
-  background: var(--ra-ink);
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-}
-.svc-hero__video:not([src]) { display: none; }
-.svc-hero picture, .svc-hero__video, .svc-hero::after {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: -1;
-  object-fit: cover;
-}
-.svc-hero__still { width: 100%; height: 100%; object-fit: cover; object-position: center 60%; }
-@media (prefers-reduced-motion: no-preference) {
-  .svc-hero__still { animation: svc-hero-drift 18s ease-in-out infinite alternate; transform-origin: 70% 50%; }
-}
-@keyframes svc-hero-drift { from { transform: scale(1); } to { transform: scale(1.06) translateX(-1%); } }
-.svc-hero::after {
-  content: "";
-  background: linear-gradient(90deg, #121212 5%, #121212eb 30%, #121212b0 49%, transparent 67%);
-}
-.svc-hero .eyebrow { display: flex; align-items: center; gap: 12px; color: #fffbf6; }
-.svc-hero .eyebrow::before { content: ""; width: 38px; height: 3px; background: var(--ra-red-bright); }
-.svc-hero h1 { max-width: 54%; font-size: clamp(54px, 5.85vw, 84px); }
-.svc-hero p { margin-inline: 0; max-width: min(48%, 46ch); color: #f3eee9; }
-.svc-video { background: var(--ra-ink); color: white; }
-.svc-video figure { margin: 32px auto 0; max-width: 960px; }
-.svc-video img { width: 100%; height: auto; border-radius: var(--ra-radius-md); border: 1px solid #fff3; }
-.svc-video figcaption { margin-top: 18px; font-size: 15px; color: #e5dfdb; }
-
-@media (min-width: 901px) {
-  .svc-hero { align-items: flex-start; padding-top: clamp(128px, 20svh, 180px); }
-  .svc-hero .svc-actions { max-width: 50%; }
-  .svc-hero picture {
-    inset: auto 0 0;
-    height: auto;
-    max-height: 100%;
-    aspect-ratio: 16/9;
-    mask-image: linear-gradient(transparent, black 13%);
-  }
-  /* Fit five steps to the shared desktop track. */
-  .svc-walk[data-state] ol { grid-template-columns: repeat(5, 1fr); }
-  .svc-walk[data-state] li:not(:last-child)::before,
-  .svc-walk[data-state] li:not(:last-child)::after { width: 20%; }
-}
-#work { background: var(--ra-paper); scroll-margin-top: 94px; overflow: clip; }
-#work .btn { margin-top: 42px; }
-.svc-pause {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  color: var(--ra-ink);
-  background: white;
-  border: 1px solid var(--ra-line);
-  border-radius: 50%;
-  cursor: pointer;
-}
-.svc-pause[hidden] { display: none; }
-.svc-pause::after { content: ""; width: 10px; height: 14px; border-inline: 3px solid; }
-.svc-pause[aria-pressed="true"]::after {
-  width: 0;
-  height: 0;
-  border: 7px solid transparent;
-  border-left: 11px solid;
-  border-right: none;
-}
-#work figure { position: relative; max-width: 1040px; margin: 42px auto 0; padding-top: 24px; border-top: 1px solid var(--ra-line); }
-#work figcaption { font: 700 clamp(24px, 3vw, 44px)/1.1 var(--ra-display); margin-bottom: 28px; padding-inline: 44px; }
-#work figcaption small { display: block; font: 600 15px/1.6 var(--ra-body); }
-#work figure p { margin-top: 32px; }
-#work figure a:hover, #work figure p a { color: var(--ra-red); text-decoration: underline; text-underline-offset: 4px; }
-#work .svc-pause { position: absolute; top: 30px; right: 0; }
-#work .paused .screen img { animation-play-state: paused; }
-#work .app-captures { align-items: center; }
-.app-captures .screen { width: 74%; box-shadow: var(--ra-shadow-sm); }
-.app-captures .screen + .screen { width: 21%; aspect-ratio: .55; }
-@media (prefers-reduced-motion: reduce) {
-  #work .screen { aspect-ratio: 1440 / 900; }
-  #work .phone .screen, #work .app-captures .screen + .screen { aspect-ratio: 390 / 844; }
-}
-.svc-close { background: linear-gradient(120deg, var(--ra-red), #980e14); color: white; }
-.svc-close .btn { margin-top: 30px; color: var(--ra-red-deep); }
-.svc-close .btn:hover { color: white; }
-.svc-close small { display: block; margin-top: 20px; font-size: 16px; }
-.svc-close small a, .svc-local a { text-decoration: underline; text-underline-offset: 5px; }
-.svc-local .svc-actions { justify-content: center; gap: 38px; margin-top: 22px; }
-.svc-local a { color: var(--ra-red); font-size: 18px; font-weight: bold; padding-block: 8px; }
-
-@media (min-width: 901px) and (max-width: 1050px) {
-  .svc-hero .btn { padding-inline: 16px; font-size: 12px; }
-}
-@media (max-width: 900px) {
-  .svc-hero { flex-direction: column; justify-content: center; padding-block: 108px 12px; background: #151516; }
-  .svc-hero::after { background: radial-gradient(ellipse at 85% 8%, #c91c1d33, transparent 53%); }
-  .svc-hero picture { position: relative; order: 1; max-width: 600px; height: auto; margin-top: 12px; mask-image: linear-gradient(transparent, black 9% 94%, transparent); }
-  .svc-hero__still { height: auto; transform-origin: center; }
-  .svc-hero h1 { max-width: 650px; font-size: clamp(44px, 12.5vw, 74px); }
-  .svc-hero p { max-width: 54ch; }
-}
-@media (max-width: 600px) {
-  .svc .container { padding-inline: 22px; }
-  .svc-hero { padding-block: 98px 8px; }
-  .svc-hero p { line-height: 1.45; margin-top: 16px; }
-  .svc-hero .eyebrow { font-size: 10px; letter-spacing: .13em; }
-  .svc-hero .eyebrow::before { width: 24px; }
-  .svc .btn { font-size: 12px; padding-inline: 18px; }
-  .svc-hero .btn { width: 100%; }
-  .svc-actions { gap: 12px; margin-top: 20px; }
-  .svc-video img { border-radius: var(--ra-radius-sm); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .svc .btn:hover { transform: none !important; }
-  .svc .btn::before { display: none; }
-  .svc-pause { display: none; }
-}
-</style>
+<!-- SVC-MOTION:start -->
+<script>document.documentElement.classList.add('sm-wait');setTimeout(function(){document.documentElement.classList.remove('sm-wait')},2500)</script>
+<link rel="stylesheet" href="/assets/css/svc-motion.css?v=20261222a">
+<script src="/assets/js/svc-motion.js?v=20261222a" defer></script>
+<!-- SVC-MOTION:end -->
 </head>
 <body data-ra-service="apps-digital-products" data-ra-visual="branding">
 
@@ -339,223 +190,30 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
 </nav>
 <!-- RA-NAV-CANONICAL-END -->
 
-<main class="svc">
-  <section class="svc-hero" data-service-code="B2">
-    <!-- Keep the real work in place until the Flow clip is approved. -->
-    <picture>
-      <source media="(max-width: 900px)" srcset="/assets/img/services/apps/real-work-poster.webp">
-      <img class="svc-hero__still" src="/assets/img/services/apps/real-work-hero.webp"
-        alt="" width="2400" height="1350" fetchpriority="high" decoding="async">
-    </picture>
-    <video class="svc-hero__video" aria-hidden="true" muted playsinline preload="none"></video>
-    <div class="container">
-      <div class="p-hero__inner">
-        <div class="eyebrow">We help with marketing and sales</div>
-        <h1>Custom apps and portals built around how your business really runs.</h1>
-        <p>When a website isn't enough, we build focused tools for your customers, your staff and your sales team. Simple to use, clear about who can see what, and easy to keep up.</p>
-        <div class="svc-actions">
-          <a href="/booking" class="btn btn--primary" data-cta="primary" data-cta-placement="leaf-hero" data-booking-open="1">Book a strategy session</a>
-          <a href="#work" class="btn btn--ghost-dark">See the work</a>
-        </div>
-      </div>
-    </div>
-  </section>
+<main class="sm">
+<section class="sm-hero is-red is-flip">
+<div class="sm-hero__words"><div class="sm-hero__name">Apps</div>
+<h1><span data-a="in 2400 500 lit">Custom apps and portals</span> <span data-a="in 3500 500 lit">built around</span> <span data-a="in 200 600 lit">how your business</span> <span data-a="in 4800 500 lit">really runs.</span></h1>
+<p>When a website isn't enough, we build focused tools for your customers, your staff and your sales team. Simple to use, clear about who can see what, and easy to keep up.</p>
+<div class="sm-acts"><a href="/booking" class="btn btn--primary" data-cta="primary" data-cta-placement="leaf-hero" data-booking-open="1">Book a strategy session</a><a href="#work" class="sm-ghost">See the work</a></div></div>
+<div class="sm-scene " data-scene data-with=".sm-hero h1" role="img" aria-label="A messy spreadsheet sorts itself into ReservWise, an app we built, on a computer and a phone."><div class="sm-cv" style="--w:1000;--h:900"><div class="b browser " style="--x:50;--y:80;--bw:900;--bh:634"><div class="b" style="--x:0;--y:34;--bw:900;--bh:600;background:#fff"><svg class="" viewBox="0 0 900 600" aria-hidden="true"><path class="ln " pathLength="1" d="M0 0V600M180 0V600M360 0V600M540 0V600M720 0V600M900 0V600M0 0H900M0 60H900M0 120H900M0 180H900M0 240H900M0 300H900M0 360H900M0 420H900M0 480H900M0 540H900M0 600H900" style="stroke:#d3cec6;stroke-width:2"/></svg></div><div class="b tmp" data-a="tmp 100 2600 pop;go 1750 750 60,56,.8" style="--x:0;--y:34;--bw:180;--bh:60;background:#ffd9d9"><div class="b t" style="--x:14;--y:14;--fs:28;color:#2a2727">Paid?</div></div><div class="b tmp" data-a="tmp 155 2600 pop;go 1750 750 -300,122,.8" style="--x:360;--y:34;--bw:180;--bh:60;background:#fff3b0"><div class="b t" style="--x:14;--y:14;--fs:28;color:#2a2727">ask Mike</div></div><div class="b tmp" data-a="tmp 210 2600 pop;go 1750 750 -660,188,.8" style="--x:720;--y:34;--bw:180;--bh:60;background:#ffd9d9"><div class="b t" style="--x:14;--y:14;--fs:28;color:#2a2727">???</div></div><div class="b tmp" data-a="tmp 265 2600 pop;go 1750 750 -120,194,.8" style="--x:180;--y:94;--bw:180;--bh:60;background:#d8ecff"><div class="b t" style="--x:14;--y:14;--fs:28;color:#2a2727">see text</div></div><div class="b tmp" data-a="tmp 320 2600 pop;go 1750 750 20,-4,.8" style="--x:540;--y:94;--bw:180;--bh:60;background:#e2e2e2"><div class="b t" style="--x:14;--y:14;--fs:28;color:#2a2727">OLD</div></div><div class="b tmp" data-a="tmp 375 2600 pop;go 1750 750 560,16,.8" style="--x:0;--y:154;--bw:180;--bh:60;background:#fff3b0"><div class="b t" style="--x:14;--y:14;--fs:28;color:#2a2727">call back</div></div><div class="b tmp" data-a="tmp 430 2600 pop;go 1750 750 90,46,.8" style="--x:540;--y:154;--bw:180;--bh:60;background:#ffd9d9"><div class="b t" style="--x:14;--y:14;--fs:28;color:#2a2727">due Fri</div></div><div class="b tmp" data-a="tmp 485 2600 pop;go 1750 750 520,-64,.8" style="--x:180;--y:214;--bw:180;--bh:60;background:#e2e2e2"><div class="b t" style="--x:14;--y:14;--fs:28;color:#2a2727">copy 2</div></div><div class="b tmp" data-a="tmp 540 2600 pop;go 1750 750 230,46,.8" style="--x:540;--y:214;--bw:180;--bh:60;background:#d8f5dd"><div class="b t" style="--x:14;--y:14;--fs:28;color:#2a2727">new one</div></div><div class="b tmp" data-a="tmp 595 2600 pop;go 1750 750 -120,146,.8" style="--x:180;--y:274;--bw:180;--bh:60;background:#ffd9d9"><div class="b t" style="--x:14;--y:14;--fs:28;color:#2a2727">Paid?</div></div><div class="b tmp" data-a="tmp 650 2600 pop;go 1750 750 -480,-184,.8" style="--x:540;--y:274;--bw:180;--bh:60;background:#fff3b0"><div class="b t" style="--x:14;--y:14;--fs:28;color:#2a2727">which?</div></div><div class="b tmp" data-a="tmp 705 2600 pop;go 1750 750 60,-178,.8" style="--x:0;--y:334;--bw:180;--bh:60;background:#d8ecff"><div class="b t" style="--x:14;--y:14;--fs:28;color:#2a2727">see text</div></div><div class="b tmp" data-a="tmp 760 2600 pop;go 1750 750 -300,-112,.8" style="--x:360;--y:334;--bw:180;--bh:60;background:#ffd9d9"><div class="b t" style="--x:14;--y:14;--fs:28;color:#2a2727">lost</div></div><div class="b tmp" data-a="tmp 815 2600 pop;go 1750 750 -120,-106,.8" style="--x:180;--y:394;--bw:180;--bh:60;background:#fff3b0"><div class="b t" style="--x:14;--y:14;--fs:28;color:#2a2727">ask Mike</div></div><div class="b tmp" data-a="tmp 870 2600 pop;go 1750 750 20,-304,.8" style="--x:540;--y:394;--bw:180;--bh:60;background:#e2e2e2"><div class="b t" style="--x:14;--y:14;--fs:28;color:#2a2727">FINAL 3</div></div><div class="b tmp" data-a="tmp 925 2600 pop;go 1750 750 380,-284,.8" style="--x:180;--y:454;--bw:180;--bh:60;background:#d8ecff"><div class="b t" style="--x:14;--y:14;--fs:28;color:#2a2727">call back</div></div><div class="b tmp" data-a="tmp 980 2600 pop;go 1750 750 -90,-254,.8" style="--x:720;--y:454;--bw:180;--bh:60;background:#ffd9d9"><div class="b t" style="--x:14;--y:14;--fs:28;color:#2a2727">due Fri</div></div><div class="b" style="--x:0;--y:34;--bw:900;--bh:600"><div class="ph b" data-a="in 2350 900 iris" style="--x:0;--y:0;--bw:900;--bh:600"><img src="/assets/img/services/motion/reservwise-page.webp" alt="" loading="eager" decoding="async" style="object-position:top;"></div></div><div class="b" style="--x:0;--y:34;--bw:900;--bh:600"><div class="ph b" data-a="in 3500 800 fade" style="--x:0;--y:0;--bw:900;--bh:600"><img src="/assets/img/services/motion/reservwise-split.webp" alt="" loading="eager" decoding="async" style="object-position:top;"></div></div></div><div class="b phone " data-a="in 4200 800 up" style="--x:740;--y:360;--bw:226;--bh:480"><div class="glass"><div class="b" style="--x:0;--y:0;--bw:206;--bh:460"><div class="ph b" style="--x:0;--y:0;--bw:206;--bh:460"><img src="/assets/img/services/motion/reservwise-phone.webp" alt="" loading="eager" decoding="async" style="object-position:top;"></div></div></div></div><div class="b pill" data-a="in 4900 500 pop" style="--x:40;--y:762;--bw:292;--bh:72;--fs:32;background:#fff;color:#141313">Your customers</div><div class="b pill" data-a="in 5100 500 pop" style="--x:348;--y:762;--bw:214;--bh:72;--fs:32;background:#fff;color:#141313">Your team</div><div class="b pill" data-a="in 5300 500 pop" style="--x:578;--y:762;--bw:128;--bh:72;--fs:32;background:#fff;color:#141313">You</div></div></div>
+<button type="button" class="sm-again " data-again hidden>Play it again</button></section>
 
-  <section class="svc-includes" aria-labelledby="includes-title">
-    <svg class="svc-symbols" aria-hidden="true" width="0" height="0">
-      <defs>
-        <symbol id="svc-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
-        <symbol id="svc-again" viewBox="0 0 24 24"><path d="M4 10a8.2 8.2 0 1 1 1 7M4 4v6h6"/></symbol>
-        <symbol id="svc-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M7 3v4M17 3v4M8 15l3 3 5-5"/></symbol>
-        <symbol id="svc-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></symbol>
-        <symbol id="svc-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></symbol>
-        <symbol id="svc-tools" viewBox="0 0 24 24"><path d="M21 7a6 6 0 0 1-8 6L6 20a2 2 0 0 1-3-3l7-7a6 6 0 0 1 7-8l-4 4 1 3 3 1 4-4z"/></symbol>
-      </defs>
-    </svg>
-    <div class="svc-build" data-name="app build" data-done="app-access">
-      <h2 id="includes-title">What you get</h2>
-      <ul>
-        <li>Customer and staff portals</li>
-        <li>Dashboards and in-house tools</li>
-        <li>Web apps that work well on a phone</li>
-        <li>Design, clickable samples and the build</li>
-        <li>Connections to your other tools, access rules, reports and launch help</li>
-      </ul>
-      <button type="button" class="svc-control" aria-label="Pause app build" hidden>
-        <svg aria-hidden="true"><use href="#svc-again"/></svg>
-      </button>
-      <div class="svc-demo" role="img" aria-label="A service visit starts as a note, then a three-screen booking sample. A tap completes the sample. ReservWise appears on a laptop, followed by different access rules for staff and guests.">
-        <div class="app-note"><svg><use href="#svc-check"/></svg>Book a service visit</div>
-        <div class="app-sample">
-          <div class="app-screen">
-            <svg><use href="#svc-tools"/></svg>
-            <b>Service visit</b>
-            <span>Choose a day</span>
-          </div>
-          <div class="app-screen">
-            <svg><use href="#svc-clock"/></svg>
-            <b>Morning</b>
-            <span>Pick a time</span>
-          </div>
-          <div class="app-screen">
-            <svg><use href="#svc-calendar"/></svg>
-            <b>Review visit</b>
-            <span>Confirm</span>
-            <div class="app-booked"><svg><use href="#svc-check"/></svg>Booked</div>
-          </div>
-        </div>
-        <div class="app-device">
-          <img src="/assets/img/portfolio/reservwise/desktop.png" width="1440" height="900" alt="" loading="lazy" decoding="async">
-        </div>
-        <div class="app-access">
-          <b>Reports</b>
-          <span><svg><use href="#svc-user"/></svg>Staff <strong>can see</strong></span>
-          <span><svg><use href="#svc-user"/></svg>Guest <strong>can't see</strong></span>
-        </div>
-      </div>
-    </div>
-  </section>
+<section class="sm-film sm-hold" aria-label="Apps in 60 seconds, coming soon"><div class="sm-scene sm-soon is-cover" data-scene aria-hidden="true"><div class="sm-cv" style="--w:1600;--h:900"><div class="b" style="--x:0;--y:0;--bw:1600;--bh:900;background:#0f3d22"></div><div class="b browser " data-a="mv 0 1200 120,0" style="--x:560;--y:90;--bw:1000;--bh:680"><div class="b" style="--x:0;--y:34;--bw:1000;--bh:646"><div class="ph b" style="--x:0;--y:0;--bw:1000;--bh:646"><img src="/assets/img/services/motion/reservwise-split.webp" alt="" loading="lazy" decoding="async" style="object-position:top;"></div></div></div><div class="b phone " data-a="mv 200 1200 0,160" style="--x:1300;--y:300;--bw:250;--bh:540"><div class="glass"><div class="b" style="--x:0;--y:0;--bw:230;--bh:520"><div class="ph b" style="--x:0;--y:0;--bw:230;--bh:520"><img src="/assets/img/services/motion/reservwise-phone.webp" alt="" loading="lazy" decoding="async" style="object-position:top;"></div></div></div></div></div></div><div class="sm-hold__words"><h2>Apps<br>in 60 seconds.</h2><span>Video coming soon</span></div></section>
 
-  <section class="svc-process" aria-labelledby="process-title">
-    <div class="svc-walk">
-      <div class="walk-heading">
-        <h2 id="process-title">How it goes</h2>
-        <button type="button" class="svc-control" aria-label="Pause walkthrough" hidden>
-          <svg aria-hidden="true"><use href="#svc-again"/></svg>
-          <span>Play it again</span>
-        </button>
-      </div>
-      <ol>
-        <li>
-          <button type="button" class="walk-step" disabled>We plan every screen first.</button>
-          <div class="walk-panel" aria-hidden="true">
-            <div class="walk-scene app-map">
-              <svg class="app-wire" viewBox="0 0 1000 562.5">
-                <path pathLength="1" d="M261 281H740"/>
-              </svg>
-              <span><svg><use href="#svc-tools"/></svg>Service</span>
-              <span><svg><use href="#svc-clock"/></svg>Time</span>
-              <span><svg><use href="#svc-calendar"/></svg>Review</span>
-            </div>
-          </div>
-        </li>
-        <li>
-          <button type="button" class="walk-step" disabled>You see the whole look before we build.</button>
-          <div class="walk-panel" aria-hidden="true">
-            <div class="walk-scene">
-              <div class="app-sample">
-                <div class="app-screen">
-                  <svg><use href="#svc-tools"/></svg>
-                  <b>Service visit</b>
-                  <span>Choose a day</span>
-                </div>
-                <div class="app-screen">
-                  <svg><use href="#svc-clock"/></svg>
-                  <b>Morning</b>
-                  <span>Pick a time</span>
-                </div>
-                <div class="app-screen">
-                  <svg><use href="#svc-calendar"/></svg>
-                  <b>Review visit</b>
-                  <span>Confirm</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </li>
-        <li>
-          <button type="button" class="walk-step" disabled>We build it and connect your tools.</button>
-          <div class="walk-panel" aria-hidden="true">
-            <div class="walk-scene app-connect">
-              <svg class="app-wire" viewBox="0 0 1000 562.5">
-                <path pathLength="1" d="M354 281H580M476 281v-99q0-30 30-30h74M476 281v99q0 30 30 30h74"/>
-              </svg>
-              <div class="app-screen">
-                <svg><use href="#svc-calendar"/></svg>
-                <b>Service visit</b>
-                <span>Booked</span>
-              </div>
-              <span><svg><use href="#svc-calendar"/></svg>Calendar</span>
-              <span><svg><use href="#svc-user"/></svg>Contacts</span>
-              <span><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Email</span>
-            </div>
-          </div>
-        </li>
-        <li>
-          <button type="button" class="walk-step" disabled>You check it, then it goes live.</button>
-          <div class="walk-panel" aria-hidden="true">
-            <div class="walk-scene app-launch">
-              <div>
-                <span><svg><use href="#svc-check"/></svg>Live</span>
-                <img src="/assets/img/portfolio/reservwise/desktop.png" width="1440" height="900" alt="" loading="lazy" decoding="async">
-              </div>
-            </div>
-          </div>
-        </li>
-        <li>
-          <button type="button" class="walk-step" disabled>We keep it fast, safe and up to date.</button>
-          <div class="walk-panel" aria-hidden="true">
-            <div class="walk-scene app-care">
-              <div>
-                <span><svg viewBox="0 0 24 24"><path d="M3.5 19a10 10 0 1 1 17 0zM12 5v2m-7 2 1.6 1.6M19 9l-1.6 1.6M12 15l3-6"/><circle cx="12" cy="15" r="1"/></svg>Fast<svg><use href="#svc-check"/></svg></span>
-                <span><svg viewBox="0 0 24 24"><path d="M12 2 3.5 5v6q0 7 8.5 11 8.5-4 8.5-11V5zM8.5 12l2.5 2.5 5-5"/></svg>Safe<svg><use href="#svc-check"/></svg></span>
-                <span><svg viewBox="0 0 24 24"><path d="M3 5v6h6m12 8v-6h-6M3 11a9 9 0 0 1 16.5-4M21 13a9 9 0 0 1-16.5 4"/></svg>Up to date<svg><use href="#svc-check"/></svg></span>
-              </div>
-            </div>
-          </div>
-        </li>
-      </ol>
-    </div>
-  </section>
+<section class="sm-how is-paper is-swap" aria-labelledby="how-title"><div class="sm-in"><div class="sm-how__top"><h2 id="how-title">How it goes</h2></div><div class="sm-steady" data-steady><ol><li class="sm-step"><button type="button" aria-expanded="false"><span class="sm-step__n">1</span><span>We start with the one job it has to do</span></button><p>One sentence on what it does, the three to five main screens, and what is in the first version. The rest can wait.</p><div class="sm-scene sm-pic " data-scene role="img" aria-label="One job is picked. The other ideas wait."><div class="sm-cv" style="--w:1000;--h:700"><div class="b red" data-a="in 100 700 up" style="--x:70;--y:60;--bw:860;--bh:230;border-radius:calc(20*var(--u))"><div class="b t" style="--x:46;--y:34;--fs:34;opacity:.8">The one job</div><div class="b t big" style="--x:46;--y:88;--fs:122">Book a service visit</div></div><div class="b t" data-a="in 900 500 fade" style="--x:74;--y:330;--fs:32">First version</div><div class="b pill dark" data-a="in 1000 600 pop" style="--x:70;--y:382;--bw:272;--bh:92;--fs:38">Pick a day</div><div class="b pill dark" data-a="in 1180 600 pop" style="--x:360;--y:382;--bw:272;--bh:92;--fs:38">Add photos</div><div class="b pill dark" data-a="in 1360 600 pop" style="--x:650;--y:382;--bw:272;--bh:92;--fs:38">Get a text</div><div class="b t mut" data-a="in 1700 500 fade" style="--x:74;--y:518;--fs:32">Later</div><div class="b dash" data-a="in 1800 600 fade" style="--x:70;--y:566;--bw:272;--bh:84"><div class="b t is-mid mut" style="--x:136;--y:22;--fs:36">Payments</div></div><div class="b dash" data-a="in 1960 600 fade" style="--x:360;--y:566;--bw:272;--bh:84"><div class="b t is-mid mut" style="--x:136;--y:22;--fs:36">Reports</div></div></div></div></li>
+<li class="sm-step"><button type="button" aria-expanded="false"><span class="sm-step__n">2</span><span>You click through the whole thing</span></button><p>Every screen, laid out and tappable, before we build it. We also settle who can open what.</p><div class="sm-scene sm-pic " data-scene role="img" aria-label="Three tappable screens for booking a visit."><div class="sm-cv" style="--w:1000;--h:700"><div class="b phone " data-a="in 100 700 up" style="--x:50;--y:40;--bw:280;--bh:620;--pr:40"><div class="glass"><div class="b t big" style="--x:24;--y:36;--fs:50">Pick a day</div><div class="b" style="--x:20;--y:130;--bw:38;--bh:50;background:#eee8df;border-radius:calc(8*var(--u))"></div><div class="b" style="--x:66;--y:130;--bw:38;--bh:50;background:#eee8df;border-radius:calc(8*var(--u))"></div><div class="b" style="--x:112;--y:130;--bw:38;--bh:50;background:#eee8df;border-radius:calc(8*var(--u))"></div><div class="b" style="--x:158;--y:130;--bw:38;--bh:50;background:#eee8df;border-radius:calc(8*var(--u))"></div><div class="b" style="--x:204;--y:130;--bw:38;--bh:50;background:#eee8df;border-radius:calc(8*var(--u))"></div><div class="b" style="--x:20;--y:196;--bw:38;--bh:50;background:#eee8df;border-radius:calc(8*var(--u))"></div><div class="b" style="--x:66;--y:196;--bw:38;--bh:50;background:#eee8df;border-radius:calc(8*var(--u))"></div><div class="b" style="--x:112;--y:196;--bw:38;--bh:50;background:#eee8df;border-radius:calc(8*var(--u))"></div><div class="b" style="--x:158;--y:196;--bw:38;--bh:50;background:#eee8df;border-radius:calc(8*var(--u))"></div><div class="b" style="--x:204;--y:196;--bw:38;--bh:50;background:#eee8df;border-radius:calc(8*var(--u))"></div><div class="b" style="--x:20;--y:262;--bw:38;--bh:50;background:#eee8df;border-radius:calc(8*var(--u))"></div><div class="b" style="--x:66;--y:262;--bw:38;--bh:50;background:var(--red);border-radius:calc(8*var(--u))"></div><div class="b" style="--x:112;--y:262;--bw:38;--bh:50;background:#eee8df;border-radius:calc(8*var(--u))"></div><div class="b" style="--x:158;--y:262;--bw:38;--bh:50;background:#eee8df;border-radius:calc(8*var(--u))"></div><div class="b" style="--x:204;--y:262;--bw:38;--bh:50;background:#eee8df;border-radius:calc(8*var(--u))"></div><div class="b" style="--x:20;--y:328;--bw:38;--bh:50;background:#eee8df;border-radius:calc(8*var(--u))"></div><div class="b" style="--x:66;--y:328;--bw:38;--bh:50;background:#eee8df;border-radius:calc(8*var(--u))"></div><div class="b" style="--x:112;--y:328;--bw:38;--bh:50;background:#eee8df;border-radius:calc(8*var(--u))"></div><div class="b" style="--x:158;--y:328;--bw:38;--bh:50;background:#eee8df;border-radius:calc(8*var(--u))"></div><div class="b" style="--x:204;--y:328;--bw:38;--bh:50;background:#eee8df;border-radius:calc(8*var(--u))"></div><div class="b pill red" style="--x:20;--y:500;--bw:220;--bh:66;--fs:32">Next</div></div></div><div class="b phone " data-a="in 300 700 up" style="--x:360;--y:40;--bw:280;--bh:620;--pr:40"><div class="glass"><div class="b t big" style="--x:24;--y:36;--fs:50">Add photos</div><div class="b ph" data-a="in 1700 600 pop" style="--x:20;--y:130;--bw:220;--bh:160"><img src="/assets/img/services/motion/ivory-truck-mockup.webp" alt="" loading="lazy" decoding="async"></div><div class="b dash" style="--x:20;--y:306;--bw:220;--bh:160"><div class="b t big is-mid mut" style="--x:110;--y:40;--fs:80">+</div></div><div class="b pill red" style="--x:20;--y:500;--bw:220;--bh:66;--fs:32">Next</div></div></div><div class="b phone " data-a="in 500 700 up" style="--x:670;--y:40;--bw:280;--bh:620;--pr:40"><div class="glass"><div class="b" data-a="in 3000 600 pop" style="--x:80;--y:130;--bw:96;--bh:96;border-radius:50%;background:var(--red);"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="ln" pathLength="1" d="M11 21l6 6 12-14" style="stroke:#fff;stroke-width:4.5"/></svg></div><div class="b t big is-mid" data-a="in 3200 600 up" style="--x:130;--y:260;--fs:84">You're<br>booked</div></div></div><div class="b" data-a="path 700 2400 -580,150|-590,150|-280,150|-280,150|0,0" style="--x:780;--y:420;--bw:58;--bh:72;z-index:9;filter:drop-shadow(0 6px 10px #0005)"><svg viewBox="0 0 29 36" aria-hidden="true"><path d="M2 2l21 17-9.500 1.300 5.800 11.200-4.600 2.300-5.700-11.300L2 29z" fill="#111" stroke="#fff" stroke-width="2.200" stroke-linejoin="round"/></svg></div></div></div></li>
+<li class="sm-step"><button type="button" aria-expanded="false"><span class="sm-step__n">3</span><span>We build it in pieces you can try</span></button><p>Each piece works before the next one starts. You try it as it goes, and a second reviewer checks every piece.</p><div class="sm-scene sm-pic " data-scene role="img" aria-label="Finished pieces stack up one at a time and each gets checked."><div class="sm-cv" style="--w:1000;--h:700"><div class="b red" data-a="mv 100 700 0,-420;in 100 200 fade" style="--x:110;--y:90;--bw:380;--bh:250;border-radius:calc(18*var(--u))"><div class="b t big" style="--x:34;--y:140;--fs:76">Booking</div><div class="b" data-a="in 700 450 pop" style="--x:280;--y:28;--bw:70;--bh:70;border-radius:50%;background:#fff;"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="ln" pathLength="1" d="M11 21l6 6 12-14" style="stroke:#141313;stroke-width:4.5"/></svg></div></div><div class="b dark" data-a="mv 800 700 0,-420;in 800 200 fade" style="--x:510;--y:90;--bw:380;--bh:250;border-radius:calc(18*var(--u))"><div class="b t big" style="--x:34;--y:140;--fs:76">Photos</div><div class="b" data-a="in 1400 450 pop" style="--x:280;--y:28;--bw:70;--bh:70;border-radius:50%;background:#fff;"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="ln" pathLength="1" d="M11 21l6 6 12-14" style="stroke:#141313;stroke-width:4.5"/></svg></div></div><div class="b dark" data-a="mv 1500 700 0,-420;in 1500 200 fade" style="--x:110;--y:360;--bw:380;--bh:250;border-radius:calc(18*var(--u))"><div class="b t big" style="--x:34;--y:140;--fs:76">Text alerts</div><div class="b" data-a="in 2100 450 pop" style="--x:280;--y:28;--bw:70;--bh:70;border-radius:50%;background:#fff;"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="ln" pathLength="1" d="M11 21l6 6 12-14" style="stroke:#141313;stroke-width:4.5"/></svg></div></div><div class="b red" data-a="mv 2200 700 0,-420;in 2200 200 fade" style="--x:510;--y:360;--bw:380;--bh:250;border-radius:calc(18*var(--u))"><div class="b t big" style="--x:34;--y:140;--fs:76">Staff view</div><div class="b" data-a="in 2800 450 pop" style="--x:280;--y:28;--bw:70;--bh:70;border-radius:50%;background:#fff;"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="ln" pathLength="1" d="M11 21l6 6 12-14" style="stroke:#141313;stroke-width:4.5"/></svg></div></div></div></div></li>
+<li class="sm-step"><button type="button" aria-expanded="false"><span class="sm-step__n">4</span><span>We connect it and test it</span></button><p>It gets hooked to your other tools and tested with made-up records, never with your real customers.</p><div class="sm-scene sm-pic on-red" data-scene role="img" aria-label="The app connects to your calendar, your CRM and your payments."><div class="sm-cv" style="--w:1000;--h:700"><svg class="" viewBox="0 0 1000 700" aria-hidden="true"><path class="ln " pathLength="1" d="M500 350L200 160M500 350L800 160M500 350L200 560M500 350L800 560" data-a="in 500 900 draw" style="color:#fff;stroke-width:6"/></svg><div class="b" data-a="in 100 600 pop" style="--x:380;--y:250;--bw:240;--bh:200;background:#fff;color:#141313;border-radius:calc(28*var(--u))"><div class="b t big is-mid" style="--x:120;--y:44;--fs:72">Your<br>app</div></div><div class="b pill dark" data-a="in 900 600 pop" style="--x:60;--y:110;--bw:270;--bh:100;--fs:38">Calendar</div><div class="b" data-a="in 2000 450 pop" style="--x:296;--y:88;--bw:58;--bh:58;border-radius:50%;background:#1b8f4d;"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="ln" pathLength="1" d="M11 21l6 6 12-14" style="stroke:#fff;stroke-width:4.5"/></svg></div><div class="b pill dark" data-a="in 1100 600 pop" style="--x:670;--y:110;--bw:270;--bh:100;--fs:38">Your CRM</div><div class="b" data-a="in 2260 450 pop" style="--x:906;--y:88;--bw:58;--bh:58;border-radius:50%;background:#1b8f4d;"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="ln" pathLength="1" d="M11 21l6 6 12-14" style="stroke:#fff;stroke-width:4.5"/></svg></div><div class="b pill dark" data-a="in 1300 600 pop" style="--x:60;--y:510;--bw:270;--bh:100;--fs:38">Text alerts</div><div class="b" data-a="in 2520 450 pop" style="--x:296;--y:488;--bw:58;--bh:58;border-radius:50%;background:#1b8f4d;"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="ln" pathLength="1" d="M11 21l6 6 12-14" style="stroke:#fff;stroke-width:4.5"/></svg></div><div class="b pill dark" data-a="in 1500 600 pop" style="--x:670;--y:510;--bw:270;--bh:100;--fs:38">Website</div><div class="b" data-a="in 2780 450 pop" style="--x:906;--y:488;--bw:58;--bh:58;border-radius:50%;background:#1b8f4d;"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="ln" pathLength="1" d="M11 21l6 6 12-14" style="stroke:#fff;stroke-width:4.5"/></svg></div></div></div></li>
+<li class="sm-step"><button type="button" aria-expanded="false"><span class="sm-step__n">5</span><span>You walk the finished app</span></button><p>We go through the finished thing together, screen by screen, before anyone else gets in.</p><div class="sm-scene sm-pic on-paper" data-scene role="img" aria-label="The finished ReservWise app on a phone, walked screen by screen."><div class="sm-cv" style="--w:1000;--h:700"><div class="b phone " style="--x:350;--y:26;--bw:300;--bh:648"><div class="glass"><div class="b" style="--x:0;--y:0;--bw:280;--bh:628"><div class="ph b" style="--x:0;--y:0;--bw:280;--bh:628"><img src="/assets/img/services/motion/reservwise-phone.webp" alt="" loading="lazy" decoding="async" style="object-position:top;"></div></div></div></div><div class="b" data-a="in 500 600 up" style="--x:60;--y:130;--bw:270;--bh:110"><div class="b" style="--x:0;--y:6;--bw:54;--bh:54;border-radius:50%;background:#1b8f4d;"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="ln" pathLength="1" d="M11 21l6 6 12-14" style="stroke:#fff;stroke-width:4.5"/></svg></div><div class="b t is-wrap" style="--x:70;--y:4;--fs:33;--bw:210">Works on a phone</div></div><div class="b" data-a="in 1100 600 up" style="--x:700;--y:260;--bw:270;--bh:110"><div class="b" style="--x:0;--y:6;--bw:54;--bh:54;border-radius:50%;background:#1b8f4d;"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="ln" pathLength="1" d="M11 21l6 6 12-14" style="stroke:#fff;stroke-width:4.5"/></svg></div><div class="b t is-wrap" style="--x:70;--y:4;--fs:33;--bw:210">Reads clearly</div></div><div class="b" data-a="in 1700 600 up" style="--x:24;--y:470;--bw:270;--bh:110"><div class="b" style="--x:0;--y:6;--bw:54;--bh:54;border-radius:50%;background:#1b8f4d;"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="ln" pathLength="1" d="M11 21l6 6 12-14" style="stroke:#fff;stroke-width:4.5"/></svg></div><div class="b t is-wrap" style="--x:70;--y:4;--fs:33;--bw:210">Buttons do what they say</div></div></div></div></li>
+<li class="sm-step"><button type="button" aria-expanded="false"><span class="sm-step__n">6</span><span>It goes live, and we look after it</span></button><p>It opens when you say yes. After that we keep it fast, safe and up to date, with a written way to undo any change.</p><div class="sm-scene sm-pic on-ink" data-scene role="img" aria-label="The app switches on."><div class="sm-cv" style="--w:1000;--h:700"><div class="b t big is-mid" data-a="in 900 500 zoom" style="--x:500;--y:110;--fs:330">On</div><div class="b red" style="--x:330;--y:440;--bw:340;--bh:160;border-radius:99em"><div class="b" data-a="mv 400 600 -182,0" style="--x:196;--y:14;--bw:132;--bh:132;border-radius:50%;background:#fff"></div></div></div></div></li></ol></div></div></section>
 
-  <section class="svc-video">
-    <div class="container">
-      <h2>Apps in 60 seconds.</h2>
-      <figure>
-        <img loading="lazy" decoding="async" src="/assets/img/services/apps/real-work-poster.webp"
-          width="1600" height="900" alt="ReservWise on a laptop and phone">
-        <figcaption>Video coming soon</figcaption>
-      </figure>
-    </div>
-  </section>
+<section class="sm-get is-ink is-side" aria-labelledby="get-title"><div class="sm-in"><h2 id="get-title">What you get</h2><ul><li><span>Customer and staff portals</span></li><li><span>Dashboards and in-house tools</span></li><li><span>Web apps that work well on a phone</span></li><li><span>Design, clickable samples and the build</span></li><li><span>Connections to your other tools, access rules, reports and launch help</span></li></ul></div></section>
 
-  <section id="work" class="ra-service-proof-section">
-    <div class="container">
-      <h2>Real clients, real work.</h2>
-      <!-- The saved Wealth Coach 360 screens show its app download page. Keep them in flat frames. -->
-      <figure data-reveal>
-        <figcaption>Wealth Coach 360 <small>App download page</small></figcaption>
-        <button type="button" class="svc-pause" aria-label="Pause Wealth Coach 360 tour" aria-pressed="false" hidden></button>
-        <div class="devices app-captures">
-          <div class="screen"><img loading="lazy" decoding="async" src="/assets/img/portfolio/wealth-coach-360/desktop.png" alt="Wealth Coach 360 app download page on a wide screen" width="1440" height="900"></div>
-          <div class="screen"><img loading="lazy" decoding="async" src="/assets/img/portfolio/wealth-coach-360/mobile.png" alt="Wealth Coach 360 app download page on a narrow screen" width="390" height="844"></div>
-        </div>
-      </figure>
-      <figure data-reveal>
-        <figcaption><small>Built in-house</small><a href="/portfolio/case-studies/reservwise">ReservWise</a></figcaption>
-        <button type="button" class="svc-pause" aria-label="Pause ReservWise tour" aria-pressed="false" hidden></button>
-        <div class="devices">
-          <div class="laptop">
-            <div class="screen"><img loading="lazy" decoding="async" src="/assets/img/portfolio/reservwise/desktop.png" alt="ReservWise budget overview on a laptop" width="1440" height="900"></div>
-          </div>
-          <div class="phone">
-            <div class="screen"><img loading="lazy" decoding="async" src="/assets/img/portfolio/reservwise/mobile.png" alt="ReservWise on a phone" width="390" height="844"></div>
-          </div>
-        </div>
-        <p>Built in-house &middot; <a href="/portfolio/case-studies/revelation-portal">Revelation Portal</a> &middot; <a href="/portfolio/case-studies/life-os">Life OS</a></p>
-      </figure>
-      <a class="btn btn--primary" href="/portfolio">See the full portfolio</a>
-    </div>
-  </section>
+<section id="work" class="sm-work is-white" aria-labelledby="work-title"><div class="sm-in"><div class="sm-work__top"><h2 id="work-title">Apps we run ourselves.</h2><p>These are our own products, built in-house. They are not client projects.</p></div><div class="sm-tours"><figure class="sm-tour" data-tour style="--sec:26s"><figcaption class="sm-name"><a href="/portfolio/case-studies/reservwise">ReservWise</a> <small>Built in-house</small></figcaption>
+<div class="sm-tour__set"><div class="sm-lap"><img src="/assets/img/services/motion/reservwise-split.webp" alt="ReservWise on a computer" loading="lazy" decoding="async"></div><div class="sm-cell"><img src="/assets/img/services/motion/reservwise-phone.webp" alt="ReservWise on a phone" loading="lazy" decoding="async"></div></div></figure></div><p class="sm-house">Also built in-house: <a href="/portfolio/case-studies/revelation-portal">Revelation Portal</a> and <a href="/portfolio/case-studies/life-os">Life OS</a></p><a class="btn btn--primary" href="/portfolio">See the full portfolio</a></div></section>
 
-  <section class="svc-close">
-    <div class="container">
-      <h2>Tell us what isn't working.</h2>
-      <p>Book a 30-minute strategy session. We'll look at where things stand and tell you what we would fix first and why. If we're not the right fit, we'll say so.</p>
-      <a href="/booking" class="btn btn--white" data-cta="primary" data-cta-placement="leaf-close" data-booking-open="1">Book a strategy session</a>
-      <small>Rather call? <a href="tel:+15592017039">(559) 201-7039</a>.</small>
-    </div>
-  </section>
+<section class="sm-close"><div class="sm-in"><h2>Tell us what isn't working.</h2><div><p>Book a 30-minute strategy session. We'll look at where things stand and tell you what we would fix first and why. If we're not the right fit, we'll say so.</p><a href="/booking" class="btn btn--white" data-cta="primary" data-cta-placement="leaf-close" data-booking-open="1">Book a strategy session</a><small>Rather call? <a href="tel:+15592017039">(559) 201-7039</a>.</small></div></div></section>
 </main>
 
 <!-- RA-FOOTER-CANONICAL-START -->
@@ -644,24 +302,5 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
 <script src="/assets/js/analytics-events.js" defer></script>
 <!-- RA-REFRESH-2026:js -->
 <script src="/assets/js/ra-refresh-2026.js?v=20260817g" defer></script>
-<script>
-  // Run the portfolio tours independently of the build and walkthrough.
-  if ('IntersectionObserver' in window) {
-    const entrance = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (entry.intersectionRatio < .35) continue;
-        const tour = entry.target;
-        entrance.unobserve(tour);
-        const pause = tour.querySelector('.svc-pause');
-        pause.addEventListener('click', () => {
-          pause.setAttribute('aria-pressed', String(tour.classList.toggle('paused')));
-        });
-        pause.hidden = false;
-        tour.classList.add('playing');
-      }
-    }, { threshold: .35 });
-    document.querySelectorAll('[data-reveal]').forEach(tour => entrance.observe(tour));
-  }
-</script>
 </body>
 </html>
