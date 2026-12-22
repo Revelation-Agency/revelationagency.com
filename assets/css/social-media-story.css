@@ -155,9 +155,26 @@
 .walk-scene .post-month { width: 77%; padding: 1.4cqw; border-radius: var(--card); box-shadow: var(--card-shadow); }
 .walk-scene .post-month i { height: 7.2cqw; }
 .walk-scene .post-month b { font-size: 2.6cqw; }
-.post-review { position: relative; width: 62%; }
-.post-review img { width: 100%; height: auto; border-radius: var(--card); border: 1cqw solid white; box-shadow: var(--card-shadow); }
-.post-review .post-approved { font-size: 4cqw; bottom: -8%; right: -10%; }
+.post-review {
+  position: relative;
+  width: 64%;
+  padding: 3.5cqw 4cqw 2cqw;
+  background: white;
+  box-shadow: var(--card-shadow);
+  border-radius: var(--card);
+  font-size: 3.8cqw;
+  text-align: left;
+}
+.post-review b { display: block; margin-bottom: 2cqw; }
+.post-review div {
+  display: flex;
+  gap: 2cqw;
+  align-items: center;
+  padding-block: 2.2cqw;
+  border-top: 1px solid var(--ra-line);
+}
+.post-review div svg { color: var(--green); background: var(--mint); border-radius: 50%; }
+.post-review .post-approved { font-size: 4cqw; bottom: 10%; right: -10%; }
 .post-inbox span { flex-direction: column; align-items: stretch; }
 .post-inbox i { width: 75%; height: 3.8cqw; background: #e6e4e1; border-radius: 4cqw; }
 .post-inbox i + i { width: 45%; margin-left: auto; background: #f5cdcb; }

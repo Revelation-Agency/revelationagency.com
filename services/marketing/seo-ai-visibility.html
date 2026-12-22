@@ -83,7 +83,10 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
 <style>
 .ra-scroll-progress { display: none; }
 .svc { background: var(--ra-paper-bright); text-align: center; }
-.svc section { padding-block: min(var(--ra-section-y), 50px); }
+/* Bound the combined space on either side of each section break. */
+.svc section:not(.svc-hero) { padding-block: min(var(--ra-section-y), 44px); }
+.svc section.svc-includes { min-height: auto; }
+.svc section.svc-local { padding-bottom: 24px; }
 .svc .container { width: 100%; }
 .svc h1, .svc h2 { letter-spacing: .005em; line-height: .98; text-wrap: balance; }
 .svc h2 { font-size: clamp(44px, 5.4vw, 78px); }
@@ -100,7 +103,7 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
   display: flex;
   align-items: center;
   text-align: left;
-  padding-block: 152px 32px;
+  padding-block: 136px 56px;
   color: white;
   background: #151515;
   position: relative;
@@ -127,9 +130,8 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
 }
 .svc-hero .eyebrow { display: flex; align-items: center; gap: 12px; color: #fffbf6; }
 .svc-hero .eyebrow::before { content: ""; width: 38px; height: 3px; background: var(--ra-red-bright); }
-.svc-hero h1 { max-width: 51%; font-size: clamp(46px, 5.4vw, 70px); }
-@media (min-width: 861px) { .svc-hero h1 span { display: block; } }
-.svc-hero p { margin-inline: 0; max-width: min(48ch, 47%); color: #f3eee9; }
+.svc-hero h1 { max-width: 50%; font-size: clamp(46px, 5.3vw, 78px); }
+.svc-hero p { margin-inline: 0; max-width: min(41ch, 47%); color: #f3eee9; }
 .svc-video { background: var(--ra-ink); color: white; }
 .svc-video figure { margin: 36px auto 0; max-width: 960px; }
 .svc-video img { width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; border-radius: var(--ra-radius-md); border: 1px solid #fff3; }
@@ -173,7 +175,16 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
 /* Keep the whole composition visible and away from the headline on narrow screens. */
 .svc-hero__still { object-fit: contain; mask-image: linear-gradient(transparent, black 12% 88%, transparent); }
 @media (min-width: 861px) {
-  .svc-hero__still { top: 54%; height: auto; translate: 0 -50%; }
+  .svc .svc-hero { align-items: flex-end; }
+  .svc .svc-hero .container {
+    display: grid;
+    align-content: space-between;
+    min-height: min(69svh, 52vw);
+    width: min(94%, 1360px);
+    max-width: none;
+  }
+  .svc-hero h1 span { display: block; }
+  .svc-hero__still { top: 59%; height: auto; max-height: 110%; translate: 0 -50%; }
 }
 @media (max-width: 860px) {
   .svc .svc-hero { flex-direction: column-reverse; justify-content: center; padding-block: 108px 0; }
@@ -181,7 +192,7 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
   .svc-hero p { max-width: 54ch; margin-top: 15px; }
   .svc-hero .svc-actions { margin-top: 22px; }
   .svc-hero picture { width: min(115%, 600px); }
-  .svc-hero__still { position: static; transform-origin: center; }
+  .svc-hero__still { position: static; height: auto; transform-origin: center; }
   .svc-hero::after { background: none; }
 }
 @media (max-width: 600px) {
@@ -623,7 +634,7 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
 <!-- RA-REFRESH-2026:js -->
 <script src="/assets/js/ra-refresh-2026.js?v=20260817g" defer></script>
 <script>
-  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if ('IntersectionObserver' in window) {
     document.querySelectorAll('.svc-pause').forEach(button => {
       button.addEventListener('click', () => {
         const paused = button.closest('figure').classList.toggle('paused');
