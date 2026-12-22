@@ -106,7 +106,8 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
   position: relative;
   isolation: isolate;
 }
-.svc-hero__video, .svc-hero::after {
+.svc-hero__video:not([src]) { display: none; }
+.svc-hero__still, .svc-hero__video, .svc-hero::after {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -115,6 +116,11 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
   object-fit: cover;
   object-position: 62% center;
 }
+@media (prefers-reduced-motion: no-preference) {
+  .svc-hero__still { animation: svc-hero-drift 18s ease-in-out infinite alternate; transform-origin: 70% 50%; }
+}
+@keyframes svc-hero-drift { from { transform: scale(1); } to { transform: scale(1.07) translateX(-1.2%); } }
+.svc-hero { overflow: hidden; }
 .svc-hero::after {
   content: "";
   background: radial-gradient(ellipse at 85% 5%, #c91c1d42, transparent 54%),
@@ -305,8 +311,9 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
 <main class="svc">
   <section class="svc-hero" data-service-code="B1">
     <!-- Empty Google Flow slot. The poster stays in place until the clip is approved. -->
-    <video class="svc-hero__video" aria-hidden="true" muted playsinline preload="none"
-      poster="/assets/brand/visuals/2026/service-v2/websites-responsive-system.webp"></video>
+    <!-- Real client work (Excel, Whole Vine, Ivory). It moves on its own, so nothing waits on video autoplay. -->
+    <img class="svc-hero__still" src="/assets/img/services/websites/real-work-hero.webp" alt="" width="2400" height="1350" fetchpriority="high" decoding="async">
+    <video class="svc-hero__video" aria-hidden="true" muted playsinline preload="none"></video>
     <div class="container">
       <div class="eyebrow">We help with marketing and sales</div>
       <h1><span>A website that tells</span> <span>people what you do</span> <span>and gets them to call.</span></h1>
@@ -517,8 +524,8 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
     <div class="container">
       <h2>Websites in 60 seconds.</h2>
       <figure>
-        <img loading="lazy" decoding="async" src="/assets/brand/visuals/2026/service-v2/websites-responsive-system.webp"
-          width="1672" height="941" alt="A website from initial sketches to desktop and phone layouts">
+        <img loading="lazy" decoding="async" src="/assets/img/services/websites/real-work-poster.webp"
+          width="1600" height="900" alt="Websites we built for Excel Sign Company, The Whole Vine Festival and Ivory Pool Services on a laptop and phones">
         <figcaption>Video coming soon</figcaption>
       </figure>
     </div>
