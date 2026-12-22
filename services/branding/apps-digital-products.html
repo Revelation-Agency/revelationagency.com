@@ -88,11 +88,18 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
 <style>
 /* Websites page shell. The build and walkthrough run in service-story.css. */
 .ra-scroll-progress { display: none; }
-.svc { background: var(--ra-paper-bright); text-align: center; }
-.svc > section:not(.svc-hero) { padding-block: min(var(--ra-section-y), 48px); }
+@font-face {
+  font-family: 'Service fallback';
+  src: local('Arial Bold'), local('Liberation Sans Bold'), local('DejaVu Sans Bold');
+  size-adjust: 67%;
+  font-weight: 700;
+}
+.svc { --ra-display: 'Bebas Neue', Impact, 'Arial Narrow', 'Service fallback', sans-serif; background: var(--ra-paper-bright); text-align: center; }
+.svc > section:not(.svc-hero) { padding-block: min(var(--ra-section-y), 42px); }
 .svc > .svc-includes { min-height: auto; }
 .svc .container { width: 100%; }
-.svc h1, .svc h2 { letter-spacing: .005em; line-height: .98; text-wrap: balance; }
+.svc + .ra-footer { padding-top: 48px; }
+.svc h1, .svc h2 { font-family: var(--ra-display); overflow-wrap: anywhere; letter-spacing: .005em; line-height: .98; text-wrap: balance; }
 .svc h2 { font-size: clamp(44px, 5.4vw, 78px); }
 .svc p { text-wrap: pretty; font-size: clamp(17px, 1.45vw, 20px); max-width: 60ch; margin: 22px auto 0; }
 .svc-actions { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 32px; }
@@ -142,6 +149,7 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
 .svc-video figcaption { margin-top: 18px; font-size: 15px; color: #e5dfdb; }
 
 @media (min-width: 901px) {
+  .svc-hero .svc-actions { max-width: 50%; }
   .svc-hero picture {
     inset: auto 0 0;
     height: auto;
@@ -198,6 +206,9 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
 .svc-local .svc-actions { justify-content: center; gap: 38px; margin-top: 22px; }
 .svc-local a { color: var(--ra-red); font-size: 18px; font-weight: bold; padding-block: 8px; }
 
+@media (min-width: 901px) and (max-width: 1050px) {
+  .svc-hero .btn { padding-inline: 16px; font-size: 12px; }
+}
 @media (max-width: 900px) {
   .svc-hero { flex-direction: column; justify-content: center; padding-block: 108px 12px; background: #151516; }
   .svc-hero::after { background: radial-gradient(ellipse at 85% 8%, #c91c1d33, transparent 53%); }
