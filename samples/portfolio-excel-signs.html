@@ -217,10 +217,10 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
   <div class="container">
     <div class="devices">
       <div class="laptop">
-        <div class="screen"><img src="/assets/img/portfolio/excel-sign-company/desktop.png" alt="Excel Sign Company homepage on a laptop" width="1440" height="900"></div>
+        <div class="screen"><img src="/samples/excel-computer.jpg" alt="Excel Sign Company homepage on a laptop" width="1440" height="5683"></div>
       </div>
       <div class="phone">
-        <div class="screen"><img src="/assets/img/portfolio/excel-sign-company/mobile.png" alt="Excel Sign Company homepage on a phone" width="390" height="844"></div>
+        <div class="screen"><img src="/samples/excel-phone.jpg" alt="Excel Sign Company homepage on a phone" width="585" height="12728"></div>
       </div>
     </div>
     <div class="story">
@@ -240,7 +240,9 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
     const entrance = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
       entrance.disconnect();
-      sample.classList.add('playing');
+      const screens = sample.querySelectorAll('.screen img');
+      Promise.allSettled(Array.from(screens, image => image.decode()))
+        .then(() => sample.classList.add('playing'));
     });
     entrance.observe(sample.querySelector('.devices'));
   }

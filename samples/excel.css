@@ -35,10 +35,9 @@
   box-shadow: inset 0 -.45cqw .4cqw #0005;
 }
 .phone { width: 20%; padding: .7%; border-radius: 3cqw; margin-bottom: -1.25%; }
-.screen { overflow: hidden; aspect-ratio: 1.92; border-radius: .6cqw; }
+.screen { container-type: size; overflow: hidden; aspect-ratio: 1.92; border-radius: .6cqw; }
 .phone .screen { aspect-ratio: .65; border-radius: 2.4cqw; }
 .screen img { width: 100%; height: auto; }
-.phone .screen img { width: 121%; max-width: none; }
 .story {
   margin: clamp(36px,6vh,70px) auto 0;
   padding-top: 26px;
@@ -68,12 +67,20 @@
   .playing .laptop { --start: -12%, 4%; }
   .playing .phone { --start: 40%, 5%; animation-delay: .14s; }
   .playing .story { --start: 0, 24px; animation-delay: 1.55s; }
-  .playing .screen img { animation: tour 7s 1s ease-in-out infinite; }
+  .playing .screen img { animation: tour 16s 1.5s infinite; }
 }
 @keyframes arrive {
   from { opacity: 0; transform: translate(var(--start)); }
 }
+/* Travel the image height minus its viewport. Hold the footer before returning. */
 @keyframes tour {
-  40%, 56% { transform: translateY(-5%); }
-  95%, 100% { transform: translateY(0); }
+  0% {
+    transform: translateY(0);
+    animation-timing-function: cubic-bezier(.18, 0, .82, 1);
+  }
+  75%, 85% {
+    transform: translateY(calc(100cqh - 100%));
+    animation-timing-function: ease-in-out;
+  }
+  100% { transform: translateY(0); }
 }
