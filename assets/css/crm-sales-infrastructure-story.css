@@ -229,8 +229,9 @@
 /* Show both pieces without motion. Keep the focused link visible during the fade. */
 .crm-gallery { display: grid; gap: 30px; }
 @media (prefers-reduced-motion: no-preference) {
-  .playing .crm-gallery a { grid-area: 1 / 1; }
-  .playing .crm-gallery:focus-within a:not(:focus) { opacity: 0; pointer-events: none; }
+  :is(.waiting, .playing) .crm-gallery a { grid-area: 1 / 1; }
+  .waiting .crm-gallery:not(:focus-within) a:last-child,
+  .crm-gallery:focus-within a:not(:focus) { opacity: 0; pointer-events: none; }
   .playing .crm-gallery:not(:focus-within) a { animation: crm-fade 12s infinite; }
   .playing .crm-gallery:not(:focus-within) a:last-child { animation-delay: -6s; }
   .playing.paused .crm-gallery:not(:focus-within) a { animation-play-state: paused; }

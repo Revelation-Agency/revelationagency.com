@@ -649,13 +649,14 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
         if (entry.intersectionRatio < .35) continue;
         const panel = entry.target;
         entrance.unobserve(panel);
-        const show = () => panel.classList.add('playing');
+        const show = () => panel.classList.replace('waiting', 'playing');
         const screens = panel.querySelectorAll('img');
         Promise.allSettled(Array.from(screens, image => image.decode())).then(show);
       }
     }, { threshold: .35 });
 
     document.querySelectorAll('[data-reveal]').forEach(panel => {
+      panel.classList.add('waiting');
       entrance.observe(panel);
     });
   }
