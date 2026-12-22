@@ -2242,3 +2242,14 @@ body[data-ra-visual^='reveal-'] .ar-hero__bg {
     transform: none !important;
   }
 }
+
+/* Footer: Let's Connect card fills the row when the footer stacks (Dec 21 2026) */
+@media (max-width: 1199px) {
+  .ra-footer__inner > .ra-footer__cta {
+    width: 100% !important;
+    max-width: 100% !important;
+    justify-self: stretch;
+    align-self: stretch;
+    box-sizing: border-box;
+  }
+}

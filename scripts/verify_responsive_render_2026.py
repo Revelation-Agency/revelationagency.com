@@ -453,7 +453,7 @@ def main() -> int:
                                 if outcome["left"] < minimum_gutter or width - outcome["right"] < minimum_gutter:
                                     failures.append(Failure(width, slug, f"outcomes gutter is too small: {outcome}"))
                         if slug == "home":
-                            tagline = "We help with Branding, Marketing & Sales Systems"
+                            tagline = "We help with Marketing & Sales"
                             intro = "Revelation Agency helps you run your Branding, Marketing, and Sales as one connected growth system — operator-led, deliberately scoped, and backed by receipts."
                             if tagline != data["heroTagline"]:
                                 failures.append(Failure(width, slug, "approved hero tagline is not rendered"))
