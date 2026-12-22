@@ -12,12 +12,13 @@ Do not change any live page. Build only the three new sample pages below, on thi
 - No prices, no made-up numbers, stats or client quotes. Use only words already on the site or in the Websites words copied at the bottom of this file.
 - Every sample page: `<meta name="robots" content="noindex,nofollow">`, not in the menu, not in sitemap.xml.
 - Motion must work on phone (390 wide) and computer (1440 wide), respect prefers-reduced-motion, and never cover text or put white text on white.
+- MOTION STYLE (Blaine, Dec 21 6:15 PM PT, his words): "a lot of these animations look very low quality, because when you scroll them slowly, it looks like junk. But if they were to play as an animation, it would actually look cool." So: NO animation tied to scroll position (no scrub). When a section comes into view, its animation plays through on its own at a set speed (about 0.6 to 1.6 seconds, smooth easing) and finishes even if the visitor stops scrolling. Device screens may auto-scroll on a timed loop. Aim: real and high quality, not sci-fi.
 - Plain HTML/CSS/JS like the rest of the site. GSAP/ScrollTrigger only if the site already loads it; otherwise small vanilla JS with IntersectionObserver.
 
 ## Sample 1: Homepage with the idea, plan, execution sequence
 File: `samples/home-flow.html` = an exact copy of the live `index.html` plus ONE new section.
 - Put the new section right after the hero (before the founder section).
-- Three steps that build as you scroll: 1 Idea (a rough sketch/notes card), 2 Plan (the same thing becomes a clean plan: steps, timeline), 3 Execution (it becomes the finished real thing: a website on a laptop and phone, a social post, an ad). One continuous object that transforms, not three separate cards.
+- Three steps that play in turn once the section comes into view: 1 Idea (a rough sketch/notes card), 2 Plan (the same thing becomes a clean plan: steps, timeline), 3 Execution (it becomes the finished real thing: a website on a laptop and phone, a social post, an ad). One continuous object that transforms, not three separate cards.
 - For the finished stage use a REAL client asset already in the repo (portfolio thumbnails in assets/img). Never a fake brand.
 - Short plain words for each step. Headline idea: "From idea to plan to done." Keep everything else on the page unchanged.
 
@@ -25,14 +26,14 @@ File: `samples/home-flow.html` = an exact copy of the live `index.html` plus ONE
 File: `samples/service-websites.html`, based on the live `services/branding/websites-landing-pages.html`.
 - Keep its nav, footer and look. Rebuild the body so the same idea, plan, execution motion runs through it:
   1. Idea: the problem in their words (from "You probably need this if").
-  2. Plan: "How it goes" steps that draw on as you scroll.
+  2. Plan: "How it goes" steps that draw on, played as a timed animation when they come into view.
   3. Execution: "What you get" shown as a finished real website (on a device), then the real work, then the call to action (30-minute strategy session, (559) 201-7039).
 - Words: use the Websites block from the service page words doc (copied at the bottom of this file).
 
 ## Sample 3: One portfolio entry, website side by side with a device
 File: `samples/portfolio-excel-signs.html`.
 - Excel Sign Company (real client). Left: the live website in a laptop frame that scrolls through the real homepage (a tall screenshot animating inside the screen). Right: the same site in a phone frame, scrolling in step. Short text: who they are, what we did, link to the live site.
-- Animate in as it scrolls into view: devices slide in, screens scroll, then the text.
+- When it comes into view, play once: devices slide in, then both screens scroll the site on a timed loop, then the text.
 - Get the real screenshot from the live site (excelsigns.com or the address on portfolio.html). If you cannot capture it, use the existing Excel image in assets/img and say so in the report.
 
 ## Done means
