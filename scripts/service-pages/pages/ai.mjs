@@ -29,7 +29,7 @@ export default {
     film('AI Automation Systems', 'ai'),
     how({ kind: 'rows', tone: 'is-paper', steps: steps.map((s, i) => ({ ...s, tone: ['is-paper', 'is-red', 'is-white', 'is-ink', 'is-paper'][i] })) }),
     get(['Fast first replies to new leads, and help sorting them', 'Automatic tasks and reminders', 'Leads sent to the right person and the pipeline kept up to date', 'Sales assistants, answer tools and reports', 'Approvals, a person for anything unusual, and monitoring'], 'is-red'),
-    work({ tone: 'is-white', body: `<div class="sm-tours is-pair">${tour('Net Metering Systems', 'net-metering-systems', { href: '/portfolio/case-studies/net-metering-systems' })}${tour('ReservWise', 'x', { href: '/portfolio/case-studies/reservwise-strategy', note: 'Built in-house', wide: `${M}/reservwise-split.webp`, tall: `${M}/reservwise-phone.webp` })}</div>` }),
+    work({ tone: 'is-white', h: 'A website and an app we built.', p: 'Net Metering Systems is a client website we built. ReservWise is our own app, built in-house.', body: `<div class="sm-tours is-pair">${tour('Net Metering Systems', 'net-metering-systems', { href: '/portfolio/case-studies/net-metering-systems' })}${tour('ReservWise', 'x', { href: '/portfolio/case-studies/reservwise-strategy', note: 'Built in-house', wide: `${M}/reservwise-split.webp`, tall: `${M}/reservwise-phone.webp` })}</div>` }),
     close,
   ],
 };

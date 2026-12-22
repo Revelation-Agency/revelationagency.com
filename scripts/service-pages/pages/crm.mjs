@@ -32,7 +32,7 @@ export default {
     film('CRMs and Sales Tools', 'crm'),
     how({ kind: 'steady', tone: 'is-paper', extra: 'is-swap', steps }),
     band(['One list', 'One owner', 'One next step'], 'is-red', true),
-    work({ tone: 'is-ink', body: `<div class="sm-tours is-pair">${tour('Net Metering Systems', 'net-metering-systems', { href: '/portfolio/case-studies/net-metering-systems' })}${tour('ReservWise', 'x', { href: '/portfolio/case-studies/reservwise-sales-infra', note: 'Built in-house', wide: `${M}/reservwise-split.webp`, tall: `${M}/reservwise-phone.webp` })}</div><p class="sm-house">Also built in-house: <a href="/portfolio/case-studies/revelation-portal">Revelation Portal</a></p>` }),
+    work({ tone: 'is-ink', h: 'Websites and apps we built.', p: 'Net Metering Systems is a client website we built. ReservWise is our own app, built in-house.', body: `<div class="sm-tours is-pair">${tour('Net Metering Systems', 'net-metering-systems', { href: '/portfolio/case-studies/net-metering-systems' })}${tour('ReservWise', 'x', { href: '/portfolio/case-studies/reservwise-sales-infra', note: 'Built in-house', wide: `${M}/reservwise-split.webp`, tall: `${M}/reservwise-phone.webp` })}</div><p class="sm-house">Also built in-house: <a href="/portfolio/case-studies/revelation-portal">Revelation Portal</a></p>` }),
     get(['Help picking a CRM, then setup or cleanup', 'Pipeline stages, owners and tasks', 'Forms, calendars, dashboards and reports', 'Connections to your website and marketing tools', 'Team training, how-to notes and simple rules'], 'is-white', 'is-side'),
     close,
   ],

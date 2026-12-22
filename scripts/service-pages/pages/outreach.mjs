@@ -31,14 +31,23 @@ const steps = [
 ];
 export default {
   path: 'sales/lead-generation-outreach',
+  css: `.ox-set{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,48px);align-items:stretch}.ox-plan{background:#141313;color:#fff;border-radius:20px;padding:clamp(26px,3vw,46px)}.ox-tag{display:inline-block;background:#c91c1d;border-radius:99px;padding:8px 16px;font-size:14px}.ox h3{font:400 clamp(27px,2.2vw,34px)/1 var(--display);text-transform:uppercase;margin:28px 0 10px}.ox-plan ul{list-style:none;margin:0;padding:0}.ox-plan li{padding:7px 0 7px 30px;position:relative}.ox-plan li::before{content:'';position:absolute;left:3px;top:11px;width:8px;height:13px;border:solid #3ccb7a;border-width:0 3px 3px 0;rotate:42deg}.ox-plan .is-no li::before{border:0;background:#ed2a31;width:16px;height:3px;top:20px;left:0;rotate:0deg}.ox-notes{list-style:none;margin:0;padding:0;display:grid;gap:18px}.ox-notes li{background:#fff;border-radius:20px;padding:clamp(22px,2.4vw,36px);box-shadow:0 10px 30px #1413131a}.ox-notes li:nth-child(2){margin-left:clamp(0px,3vw,48px)}.ox-notes b{font:400 clamp(30px,2.6vw,40px)/1 var(--display);text-transform:uppercase}.ox-notes i{font-style:normal;color:#c91c1d;margin-left:8px}.ox-notes p{margin-top:12px;font-size:18px;max-width:52ch}@media(max-width:900px){.ox-set{grid-template-columns:1fr}.ox-notes li:nth-child(2){margin-left:0}}`,
   main: [
     hero({ name: 'Outreach', tone: 'is-red', shape: 'is-wide', scene: open, h1: '<span data-a="in 4400 500 lit">Start real conversations</span> <span data-a="in 200 500 lit">with the customers</span> <span data-a="in 1300 500 lit">you want most.</span>',
-      p: 'We help you pick the right prospects, build the list, shape the offer and run personal outreach by email, phone and other channels. No spam, just credible conversations.' }).replace('<a href="#work" class="sm-ghost">See the work</a>', '<a href="#how-title" class="sm-ghost">See how it goes</a>'),
+      p: 'We help you pick the right prospects, build the list, shape the offer and run personal outreach by email, phone and other channels. No spam, just credible conversations.' }).replace('<a href="#work" class="sm-ghost">See the work</a>', '<a href="#work" class="sm-ghost">See an example</a>'),
     film('Outreach', 'outreach'),
     how({ kind: 'road', tone: 'is-white', steps }),
     band(['Right people', 'Real reason', 'Real replies'], 'is-red'),
     get(['A clear picture of who to reach, plus research on each', 'A clean, built list', 'Email, phone and other outreach', 'Messages, call scripts and offers, tested', 'Replies sorted and handed to your team in your CRM'], 'is-ink', 'is-side'),
-    work({ tone: 'is-paper', h: 'No case study yet.', p: 'And we won\'t dress up something else as one.', more: false, body: '<p class="sm-honest">We only call it outreach when we run the outreach ourselves.</p><p style="margin-top:24px;max-width:58ch">Ads, handling inbound leads and a client\'s own prospecting are different services. We\'ll add an Outreach case study here once we can show it.</p>' }),
+    `<section id="work" class="sm-work is-paper ox" aria-labelledby="work-title"><div class="sm-in"><div class="sm-work__top"><h2 id="work-title">See one before we send one.</h2><p>This is the kind of plan you read and approve first. It's an example for a made-up lighting repair company.</p></div>
+<div class="ox-set"><div class="ox-plan"><b class="ox-tag">Example plan</b>
+<h3>Who we write to</h3><ul><li>Property managers nearby</li><li>Buildings with outdoor lights</li></ul>
+<h3>Who we leave alone</h3><ul class="is-no"><li>Homeowners</li><li>Anyone who said no thanks</li></ul>
+<h3>Why they'd care</h3><p>A dark stairwell is a complaint waiting to happen.</p>
+<h3>Where replies go</h3><p>To the owner, the same day.</p></div>
+<ol class="ox-notes"><li><b>Day 1 <i>Email</i></b><p>Hi Dana, I saw you manage the building on Fourth. The back stairwell light is out. We fix those. Want me to take a look this week?</p></li>
+<li><b>Day 4 <i>Call</i></b><p>Hi Dana, it's Marcus. I sent a note about the stairwell light on Fourth. Is that one yours to handle, or should I ask somebody else?</p></li>
+<li><b>Day 9 <i>Email</i></b><p>Last note from me. If the light is handled, great. If it isn't, just reply and I'll come by. If you'd rather not hear from me, say so and I'll stop.</p></li></ol></div></div></section>`,
     close,
   ],
 };

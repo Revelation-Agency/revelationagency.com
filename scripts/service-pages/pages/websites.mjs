@@ -1,6 +1,6 @@
 import { B, T, P, pill, bars, svg, line, tick, hand, scene, pic, hero, film, band, how, get, work, tour, close, local, M, site, page, browser, phone } from '../lib.mjs';
 const W = 860, H = 610, PW = 236, PH = 500;
-const sites = [['net-metering-systems', 1500, 'wipedown'], ['excel-sign-company', 2500, 'wipe'], ['whole-vine', 3300, 'wipeup'], ['ivory-pool-services', 4100, 'wipe']];
+const sites = [['net-metering-systems', 1500, 'wipedown'], ['excel-sign-company', 2500, 'wipe'], ['shepherd-cleaning', 3300, 'wipeup'], ['ivory-pool-services', 4100, 'wipe']];
 const wire = (w, h, t = 0, gap = 130) => {
   const d = i => `in ${t + i * gap} 620 draw`;
   return svg([line(`M${w * .04} ${h * .1}h${w * .16}`, { a: d(0), st: 'stroke-width:13' }), line(`M${w * .56} ${h * .1}h${w * .09}M${w * .7} ${h * .1}h${w * .09}M${w * .84} ${h * .1}h${w * .11}`, { a: d(1) }),
@@ -56,7 +56,7 @@ export default {
     film('Websites', 'websites'),
     how({ kind: 'steady', tone: 'is-paper', steps }),
     band(['Planned', 'Written', 'Designed', 'Built', 'Yours'], 'is-red'),
-    work({ tone: 'is-ink', body: `<div class="sm-tours is-side">${tour('Net Metering Systems', 'net-metering-systems', { href: '/portfolio/case-studies/net-metering-systems' })}${tour('Excel Sign Company', 'excel-sign-company', { sec: 22 })}${tour('The Whole Vine Festival', 'whole-vine')}${tour('Ivory Pool Services', 'ivory-pool-services', { href: '/portfolio/case-studies/ivory-pools' })}</div>` }),
+    work({ tone: 'is-ink', body: `<div class="sm-tours is-side">${tour('Net Metering Systems', 'net-metering-systems', { href: '/portfolio/case-studies/net-metering-systems' })}${tour('Excel Sign Company', 'excel-sign-company', { sec: 22 })}${tour('Shepherd Cleaning Solutions', 'shepherd-cleaning')}${tour('Ivory Pool Services', 'ivory-pool-services', { href: '/portfolio/case-studies/ivory-pools' })}</div>` }),
     get(['A plan for every page before anything is designed', 'The words written for you, in plain language', 'A custom design that works on any phone', 'Landing pages for ads and special offers', 'Forms, tracking and search basics set up at launch'], 'is-paper', 'is-tiles'),
     close, local('Websites', 'web-design'),
   ],
