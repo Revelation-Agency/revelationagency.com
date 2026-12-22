@@ -208,8 +208,10 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
 @media (prefers-reduced-motion: no-preference) {
   .svc-hero__still { animation: svc-hero-drift 18s ease-in-out both; }
   .work-gallery__slides.is-ready { grid-template-columns: 1fr; gap: 0; }
-  .work-gallery__slides.is-ready figure { grid-area: 1 / 1; transition: opacity .85s; }
-  .work-gallery__slides.is-ready figure[inert] { opacity: 0; }
+  .work-gallery__slides.is-ready figure { grid-area: 1 / 1; }
+  .work-gallery__slides.is-ready .work-frame { transition: opacity .85s; }
+  .work-gallery__slides.is-ready figcaption { transition: opacity .32s .32s; }
+  .work-gallery__slides.is-ready figure[inert] > * { opacity: 0; transition-delay: 0s; }
 }
 @keyframes svc-hero-drift { from { transform: scale(.97); } to { transform: scale(1.03); } }
 @media (prefers-reduced-motion: reduce) {
@@ -470,19 +472,27 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
       <div class="work-gallery">
         <div class="work-gallery__slides">
           <figure>
-            <div class="work-frame film-still" aria-hidden="true"><img loading="lazy" decoding="async" src="/assets/img/portfolio/net-metering-systems/thumbnail-video.png" width="1600" height="900" alt=""></div>
+            <div class="work-frame film-still" aria-hidden="true">
+              <img loading="lazy" decoding="async" src="/assets/img/portfolio/net-metering-systems/thumbnail-video.png" width="1600" height="900" alt="">
+            </div>
             <figcaption><strong>Net Metering Systems</strong>Video <a href="https://www.youtube.com/watch?v=tb4I-g-KJ4o" aria-label="Watch on YouTube — Net Metering Systems">Watch on YouTube</a></figcaption>
           </figure>
           <figure>
-            <div class="work-frame film-still" aria-hidden="true"><img loading="lazy" decoding="async" src="/assets/img/portfolio/highlands-energy/thumbnail-video.png" width="1600" height="900" alt=""></div>
+            <div class="work-frame film-still" aria-hidden="true">
+              <img loading="lazy" decoding="async" src="/assets/img/portfolio/highlands-energy/thumbnail-video.png" width="1600" height="900" alt="">
+            </div>
             <figcaption><strong>Highlands Energy</strong>Video <a href="https://www.youtube.com/watch?v=gaZRJsMtmOE" aria-label="Watch on YouTube — Highlands Energy">Watch on YouTube</a></figcaption>
           </figure>
           <figure>
-            <div class="work-frame film-still" aria-hidden="true"><img loading="lazy" decoding="async" src="/assets/img/portfolio/the-whole-vine/thumbnail-video.png" width="1600" height="900" alt=""></div>
+            <div class="work-frame film-still" aria-hidden="true">
+              <img loading="lazy" decoding="async" src="/assets/img/portfolio/the-whole-vine/thumbnail-video.png" width="1600" height="900" alt="">
+            </div>
             <figcaption><strong>The Whole Vine Festival</strong>Video <a href="https://www.youtube.com/watch?v=BHHD9jxc0Yc" aria-label="Watch on YouTube — The Whole Vine Festival">Watch on YouTube</a></figcaption>
           </figure>
           <figure>
-            <div class="work-frame film-still" aria-hidden="true"><img loading="lazy" decoding="async" src="/assets/img/portfolio/trust-energy/thumbnail-video.png" width="1600" height="900" alt=""></div>
+            <div class="work-frame film-still" aria-hidden="true">
+              <img loading="lazy" decoding="async" src="/assets/img/portfolio/trust-energy/thumbnail-video.png" width="1600" height="900" alt="">
+            </div>
             <figcaption><strong>Trust Energy</strong>Video <a href="https://www.youtube.com/watch?v=Gad3_XYV46s" aria-label="Watch on YouTube — Trust Energy">Watch on YouTube</a></figcaption>
           </figure>
         </div>

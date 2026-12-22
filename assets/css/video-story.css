@@ -63,6 +63,8 @@
   position: relative;
   margin-top: 2cqw;
   padding-top: 2cqw;
+  max-height: 17cqw;
+  overflow: hidden;
   background: repeating-linear-gradient(90deg, #fff6 0 .1cqw, transparent .1cqw 2cqw) top / 100% .95cqw no-repeat;
 }
 .edit-timeline::before {
@@ -140,9 +142,9 @@
 
 /* Walkthrough artwork, including the audio mix and review cut. */
 .clapper {
-  width: 45cqw;
-  height: 29cqw;
-  transform: translate(-16cqw, -3cqw) rotate(-8deg);
+  width: 38cqw;
+  height: 24cqw;
+  transform: translate(-17cqw, 1cqw) rotate(-6deg);
   border-radius: 1.4cqw;
   background: #151515;
   box-shadow: var(--card-shadow);
@@ -154,7 +156,7 @@
   background: repeating-linear-gradient(120deg, #fff 0 4cqw, #181818 4cqw 8cqw);
   border-radius: .7cqw;
 }
-.clapper::before { position: absolute; bottom: 100%; width: 100%; transform: rotate(-14deg); transform-origin: bottom left; }
+.clapper::before { position: absolute; bottom: 100%; width: 100%; transform: rotate(-10deg); transform-origin: bottom left; }
 .clapper::after { transform: scaleX(-1); }
 .film-concept .film-idea { transform: translate(9cqw, 5cqw); }
 .cut-window { width: 66cqw; padding: 1.6cqw; }
@@ -187,17 +189,21 @@
   .is-running .edit-desk .film-board .shot, .is-running .is-current .film-board .shot {
     animation: walk-show .48s calc(var(--c2, .12s) + var(--delay, 0s)) var(--ease-out) both;
   }
-  .is-running .edit-timeline { animation: walk-show .45s var(--c3) var(--ease-out) both; }
+  .is-running .edit-timeline { animation: timeline-open .45s var(--c3) var(--ease-out) both; }
   .is-running .edit-timeline::before { animation: edit-scan .95s var(--c3) both; }
   .is-running .film-formats > div, .is-running .is-current .edit-music, .is-running .is-current .film-review span {
     animation: cut-in .58s calc(var(--c4, .18s) + var(--delay, 0s)) var(--ease-out) both;
   }
   .film-formats .square, .edit-music.voice { --delay: .16s; }
   .film-formats .wide { --delay: .32s; }
-  .is-running .svc-demo .film-formats span { animation: video-done 1s var(--c5) var(--ease-out) both; }
+  .is-running .svc-demo .film-formats span {
+    animation: cut-in .68s calc(var(--c5) + var(--delay, 0s)) var(--ease-out) both;
+  }
+  .is-running .svc-demo .wide span { animation-name: video-done; }
   .is-running .is-current .cut-position::after { animation: build-type 1.2s ease-in-out both; }
 }
 @keyframes cut-away { to { opacity: 0; transform: scale(.84); } }
+@keyframes timeline-open { from { opacity: 0; max-height: 0; margin-top: 0; padding-top: 0; } }
 @keyframes edit-scan { from { left: 3%; } }
 @keyframes cut-in { from { opacity: 0; translate: 0 4cqw; scale: .86; } }
 @keyframes video-done { from { opacity: 0; translate: 0 2cqw; } }

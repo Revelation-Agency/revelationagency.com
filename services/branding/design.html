@@ -206,8 +206,10 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
 @media (prefers-reduced-motion: no-preference) {
   .svc-hero__still { animation: svc-hero-drift 18s ease-in-out both; }
   .work-gallery__slides.is-ready { grid-template-columns: 1fr; gap: 0; }
-  .work-gallery__slides.is-ready figure { grid-area: 1 / 1; transition: opacity .85s; }
-  .work-gallery__slides.is-ready figure[inert] { opacity: 0; }
+  .work-gallery__slides.is-ready figure { grid-area: 1 / 1; }
+  .work-gallery__slides.is-ready .work-frame { transition: opacity .85s; }
+  .work-gallery__slides.is-ready figcaption { transition: opacity .32s .32s; }
+  .work-gallery__slides.is-ready figure[inert] > * { opacity: 0; transition-delay: 0s; }
 }
 @keyframes svc-hero-drift { from { transform: scale(.97); } to { transform: scale(1.03); } }
 @media (prefers-reduced-motion: reduce) {
@@ -457,27 +459,43 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
       <div class="work-gallery">
         <div class="work-gallery__slides">
           <figure>
-            <div class="work-frame roof-print" aria-hidden="true"><img loading="lazy" decoding="async" src="/assets/img/portfolio/infinite-roofing-solutions/bifold-brochure.png" width="1056" height="816" alt=""><img loading="lazy" decoding="async" src="/assets/img/portfolio/infinite-roofing-solutions/trifold-brochure.png" width="1123" height="794" alt=""></div>
+            <div class="work-frame roof-print" aria-hidden="true">
+              <img loading="lazy" decoding="async" src="/assets/img/portfolio/infinite-roofing-solutions/bifold-brochure.png" width="1056" height="816" alt="">
+              <img loading="lazy" decoding="async" src="/assets/img/portfolio/infinite-roofing-solutions/trifold-brochure.png" width="1123" height="794" alt="">
+            </div>
             <figcaption><strong>Infinite Roofing Solutions</strong>Bifold and trifold brochures</figcaption>
           </figure>
           <figure>
-            <div class="work-frame roof-campaign" aria-hidden="true"><img loading="lazy" decoding="async" src="/assets/img/portfolio/infinite-roofing-solutions/ads-campaign.png" width="300" height="250" alt=""></div>
+            <div class="work-frame roof-campaign" aria-hidden="true">
+              <img loading="lazy" decoding="async" src="/assets/img/portfolio/infinite-roofing-solutions/ads-campaign.png" width="300" height="250" alt="">
+            </div>
             <figcaption><strong>Infinite Roofing Solutions</strong>Campaign ad</figcaption>
           </figure>
           <figure>
-            <div class="work-frame hope-print" aria-hidden="true"><img loading="lazy" decoding="async" src="/assets/img/portfolio/hope-now-for-youth/trifold-brochure.png" width="1600" height="1035" alt=""></div>
+            <div class="work-frame hope-print" aria-hidden="true">
+              <img loading="lazy" decoding="async" src="/assets/img/portfolio/hope-now-for-youth/trifold-brochure.png" width="1600" height="1035" alt="">
+            </div>
             <figcaption><strong>Hope Now for Youth</strong>Trifold brochure</figcaption>
           </figure>
           <figure>
-            <div class="work-frame vine-print" aria-hidden="true"><div><img loading="lazy" decoding="async" src="/assets/img/portfolio/the-whole-vine/event-collateral.png" width="1600" height="900" alt=""></div></div>
+            <div class="work-frame vine-print" aria-hidden="true">
+              <div>
+                <img loading="lazy" decoding="async" src="/assets/img/portfolio/the-whole-vine/event-collateral.png" width="1600" height="900" alt="">
+              </div>
+            </div>
             <figcaption><strong>The Whole Vine Festival</strong>Event collateral</figcaption>
           </figure>
           <figure>
-            <div class="work-frame ams-print" aria-hidden="true"><img loading="lazy" decoding="async" src="/assets/img/portfolio/ams-energy-solutions/business-card-front.png" width="1050" height="600" alt=""><img loading="lazy" decoding="async" src="/assets/img/portfolio/ams-energy-solutions/business-card-back.png" width="1050" height="600" alt=""></div>
+            <div class="work-frame ams-print" aria-hidden="true">
+              <img loading="lazy" decoding="async" src="/assets/img/portfolio/ams-energy-solutions/business-card-front.png" width="1050" height="600" alt="">
+              <img loading="lazy" decoding="async" src="/assets/img/portfolio/ams-energy-solutions/business-card-back.png" width="1050" height="600" alt="">
+            </div>
             <figcaption><strong>AMS Energy Solutions</strong>Business cards</figcaption>
           </figure>
           <figure>
-            <div class="work-frame ivory-print" aria-hidden="true"><img loading="lazy" decoding="async" src="/assets/img/portfolio/ivory-pools/business-cards.jpg" width="1376" height="768" alt=""></div>
+            <div class="work-frame ivory-print" aria-hidden="true">
+              <img loading="lazy" decoding="async" src="/assets/img/portfolio/ivory-pools/business-cards.jpg" width="1376" height="768" alt="">
+            </div>
             <figcaption><strong>Ivory Pool Services</strong>Business cards</figcaption>
           </figure>
         </div>

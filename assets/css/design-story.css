@@ -17,7 +17,7 @@
   background: linear-gradient(165deg, transparent 57%, #eee 57% 61%, #232325 61% 87%, #c91c1d 87%);
 }
 .proposal-cover img { width: 11cqw; height: auto; }
-.proposal-cover b { display: block; margin-top: 4cqw; font: 700 7cqw/1 var(--ra-display); text-transform: uppercase; }
+.proposal-cover b { display: block; margin-top: 4cqw; font: 700 3.2cqw/1 var(--ra-body); transform-origin: left; }
 .press-fold {
   display: flex;
   width: 70cqw;
@@ -140,6 +140,7 @@
       design-settle .72s var(--c3) ease-in-out backwards;
   }
   .is-running .proposal-cover { animation: build-type .65s var(--c2) var(--ease-out) both; }
+  .is-running .proposal-cover b { animation: proposal-size .62s var(--c3) ease-in-out backwards; }
   .is-running .press-fold { animation: walk-show .65s var(--c3) var(--ease-out) both; }
   .is-running .press-fold i:first-child { animation: unfold .85s var(--c3) ease-out both; }
   .is-running .press-fold i:last-child { --angle: 94deg; animation: unfold .8s calc(var(--c3) + .2s) ease-out both; }
@@ -151,6 +152,7 @@
   .is-running .is-current :is(.design-kit span:nth-of-type(2), .design-rollout img:nth-child(2)) { animation-delay: .3s; }
   .is-running .is-current :is(.design-kit span:nth-of-type(3), .design-rollout img:nth-child(3)) { animation-delay: .45s; }
 }
+@keyframes proposal-size { from { transform: scale(1.85); } }
 @keyframes design-settle { from { transform: none; } }
 @keyframes unfold { from { transform: rotateY(var(--angle, -94deg)); filter: brightness(.48); } }
 @keyframes ad-arrive { from { transform: translate(30%, 30%) rotate(12deg); opacity: 0; } }
