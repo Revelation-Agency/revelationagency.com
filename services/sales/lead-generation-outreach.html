@@ -149,7 +149,41 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
 }
 .svc-video figcaption { margin-top: 18px; font-size: 15px; color: #e5dfdb; }
 #work { background: var(--ra-paper); scroll-margin-top: 80px; overflow: clip; }
-#work .btn { margin-top: clamp(32px, 4vw, 60px); }
+#work .container { max-width: 940px; container-type: inline-size; }
+#work .out-folder {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: auto;
+  margin-top: calc(4cqw + 28px);
+  padding: clamp(8px, 1.6cqw, 14px);
+  transform: none;
+  box-shadow: 0 3px #861113, 0 16px 32px -16px #41141366;
+}
+#work .out-plan {
+  transform: none;
+  padding: clamp(18px, 4cqw, 36px);
+  font-size: clamp(16px, 2.1cqw, 18px);
+  text-align: left;
+  box-shadow: 0 3px #d8d3cb, 0 5px #fffcf6;
+}
+#work .out-plan b { font-size: clamp(26px, 5.2cqw, 44px); margin-right: 12%; }
+#work ol { list-style: none; }
+#work li {
+  display: grid;
+  grid-template-columns: 12em 1fr;
+  gap: 1em;
+  padding-block: 1em;
+  border-top: 1px solid #26130b22;
+  line-height: 1.5;
+}
+#work li:last-child { padding-bottom: 0; }
+#work strong { display: flex; align-items: center; gap: .6em; align-self: start; }
+#work svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+#work p { font-size: inherit; margin: 0; }
+@media (max-width: 700px) {
+  #work li { grid-template-columns: 1fr; gap: .35em; }
+}
 .svc-close { background: linear-gradient(120deg, var(--ra-red), #980e14); color: white; }
 .svc-close .btn { margin-top: 30px; color: var(--ra-red-deep); }
 .svc-close .btn:hover { color: white; }
@@ -493,11 +527,28 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
     </div>
   </section>
 
-  <section id="work">
+  <section id="work" aria-labelledby="sample-title">
     <div class="container">
-      <h2>Real clients, real work.</h2>
-      <p>We only call it Outreach when we run the outreach ourselves. Ads, handling inbound leads and a client's own prospecting are different services. We'll add an Outreach case study here once we can show it.</p>
-      <a class="btn btn--primary" href="/portfolio">See the full portfolio</a>
+      <h2 id="sample-title">Sample outreach sequence</h2>
+      <div class="out-folder">
+        <div class="out-plan">
+          <b>Sign ideas for a new shop</b>
+          <ol>
+            <li>
+              <strong><svg aria-hidden="true"><use href="#svc-mail"/></svg>First email</strong>
+              <p>Congratulations on the new shop. Could I send a few sign ideas for your storefront?</p>
+            </li>
+            <li>
+              <strong><svg aria-hidden="true"><use href="#svc-calendar"/></svg>Follow-up</strong>
+              <p>A hanging sign could help people spot the shop from down the block. Would you like a sketch?</p>
+            </li>
+            <li>
+              <strong><svg aria-hidden="true"><use href="#svc-send"/></svg>Final note</strong>
+              <p>I'll leave it here. If you'd like that sketch later, just reply to this email.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
     </div>
   </section>
 
