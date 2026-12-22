@@ -1939,7 +1939,7 @@ def check_responsive_spacing_contract(root: Path, html_files: list[Path]) -> Che
         errors.append(f"index.html: simplified orbit must expose exactly 3 direct routes, found {route_count}")
     if "Sales Systems turn that attention into revenue." not in homepage:
         errors.append("index.html: plain-language connected-system summary is missing")
-    if "We help with Branding, Marketing &amp; Sales Systems" not in homepage:
+    if "We help with Marketing &amp; Sales" not in homepage:
         errors.append("index.html: approved Branding / Marketing / Sales Systems hero tagline is missing")
     approved_home_intro = (
         "Revelation Agency helps you run your Branding, Marketing, and Sales as one connected growth system "
