@@ -1,0 +1,254 @@
+/* Digital Advertising artwork. All measurements follow the illustration width. */
+.svc-demo svg {
+  width: 1em;
+  height: 1em;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ad-plan, .ad-audience, .ad-checks, .ad-console, .ad-report, .ad-preview > div {
+  background: #fff;
+  border-radius: 2.4cqw;
+  box-shadow: var(--card-shadow, 0 2cqw 5cqw #05010155);
+}
+.ad-plan {
+  position: absolute;
+  top: 4cqw;
+  left: 1cqw;
+  width: 66cqw;
+  height: 50cqw;
+  display: flex;
+  flex-direction: column;
+  font-size: 2.8cqw;
+}
+.ad-audience {
+  display: flex;
+  gap: 1.8cqw;
+  align-items: center;
+  padding: 2.6cqw;
+  font-weight: bold;
+}
+.ad-audience small {
+  display: block;
+  color: #655e59;
+  font-size: .82em;
+  font-weight: normal;
+  margin-bottom: .26em;
+}
+.ad-plan .ad-audience { box-shadow: none; }
+.ad-audience svg, .ad-console svg, .ad-report svg {
+  width: 2.1em;
+  height: 2.1em;
+  color: var(--ra-red);
+  background: #fbeae8;
+  border-radius: 50%;
+  padding: .44em;
+}
+.ad-review {
+  flex: 1;
+  display: grid;
+  align-content: center;
+  margin: 0 2.6cqw;
+  padding-top: 1cqw;
+  border-top: 1px solid #dfdbd7;
+}
+.ad-proofs {
+  display: grid;
+  grid-template-columns: 43% 54%;
+  align-items: center;
+  gap: 3%;
+  margin-top: 2cqw;
+}
+.ad-proofs img {
+  width: 100%;
+  height: auto;
+  border-radius: .8cqw;
+  box-shadow: 0 .6cqw 1.6cqw #0002, 0 0 0 .14cqw #0001;
+}
+/* Frame only the artwork above the historical price in the original ad. */
+img.ad-detail { aspect-ratio: 940/530; object-fit: cover; object-position: top; }
+.ad-phone {
+  width: 25.2cqw;
+  height: 50cqw;
+  padding: 1cqw;
+  background: #111;
+  border-radius: 4cqw;
+  box-shadow: inset 0 0 0 .25cqw #6d6867, 0 0 0 .17cqw #aba4a1, 0 2cqw 4cqw #03000080;
+}
+.ad-phone img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 3cqw;
+}
+.svc-demo .ad-phone { position: absolute; top: 4cqw; right: 2cqw; }
+.ad-switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5em;
+  border-radius: 10em;
+  font-size: .92em;
+  line-height: 1;
+  font-weight: bold;
+  padding: .32em .32em .32em .8em;
+  background: #11744a;
+  color: white;
+}
+.ad-switch::after {
+  content: "";
+  width: 1.35em;
+  height: 1.35em;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 .1em .25em #0003;
+}
+.ad-plan .ad-switch { position: absolute; top: 3cqw; right: 2.6cqw; }
+.ad-checks, .ad-checks span { display: flex; align-items: center; }
+.ad-checks { justify-content: space-between; gap: 1cqw; font-weight: 600; }
+.ad-checks span { gap: .45em; }
+.ad-checks svg {
+  width: 1.55em;
+  height: 1.55em;
+  color: #11744a;
+  background: #d7f6e4;
+  border-radius: 50%;
+  padding: .15em;
+  stroke-width: 3;
+}
+.svc-demo .ad-checks {
+  position: absolute;
+  top: 58cqw;
+  right: 2cqw;
+  width: 85cqw;
+  padding: 3.3cqw;
+  font-size: 2.85cqw;
+}
+
+/* Walkthrough illustrations */
+.ad-route .ad-audience {
+  justify-self: start;
+  margin-left: 6cqw;
+  padding: 3cqw;
+  font-size: 3.6cqw;
+}
+.ad-route .ad-phone { justify-self: end; margin-right: 9cqw; height: 46cqw; width: 23cqw; }
+.ad-route .ad-route-line {
+  width: 10.5cqw;
+  height: 4cqw;
+  margin-left: 21cqw;
+  color: #ff585d;
+  stroke-width: 5;
+  stroke-dasharray: 1;
+}
+.ad-preview > div { width: 81cqw; padding: 3.5cqw; font-size: 3.7cqw; text-align: left; }
+.ad-console, .ad-report {
+  width: 72cqw;
+  padding: 4cqw;
+  font-size: 4cqw;
+  font-weight: bold;
+}
+.ad-console > div:first-child, .ad-report div {
+  display: flex;
+  align-items: center;
+  gap: 2cqw;
+  padding-bottom: 3cqw;
+}
+.ad-console .ad-switch { margin-left: auto; }
+.ad-switch.ad-off { background: #605f61; flex-direction: row-reverse; padding-inline: .32em .8em; }
+.ad-console .ad-checks {
+  border-radius: 0;
+  box-shadow: none;
+  font-size: 2.65cqw;
+  border-top: 1px solid #dfdbd7;
+  padding-top: 3cqw;
+}
+.ad-watch .ad-checks, .ad-report { display: grid; grid-template-columns: 1fr; text-align: left; }
+.ad-watch .ad-checks { width: 58cqw; padding: 3cqw 4cqw; font-size: 4cqw; }
+.ad-watch b { padding-bottom: 1.6cqw; }
+.ad-watch span, .ad-report span {
+  border-top: 1px solid #dfdbd7;
+  padding-block: 1.9cqw;
+  font-size: 3.35cqw;
+  font-weight: 500;
+}
+
+/* The shared stage stops on the last check. The resting styles above are the finished picture. */
+@media (prefers-reduced-motion: no-preference) {
+  .is-running .ad-plan {
+    animation: walk-show .55s var(--c1) var(--ease-out) both, ad-unfold .5s var(--c3) var(--ease-out) backwards;
+  }
+  .is-running .svc-demo .ad-phone { animation: ad-arrive .82s var(--c2) var(--ease-out) both; }
+  .is-running .ad-review { animation: walk-show .44s var(--c3) both; }
+  .is-running .ad-review img { animation: ad-arrive .56s var(--c3) var(--ease-out) both; }
+  .is-running .ad-review img + img { animation-delay: calc(var(--c3) + .18s); }
+  .is-running .ad-plan .ad-switch { --start: var(--c4); }
+  .is-running .ad-plan .ad-switch, .is-running .is-current .ad-live .ad-switch {
+    animation: ad-enable .4s var(--start, .5s) both, walk-pulse .6s var(--start, .5s);
+  }
+  .is-running .ad-plan .ad-switch::after, .is-running .is-current .ad-live .ad-switch::after {
+    animation: ad-slide .4s var(--start, .5s) both;
+  }
+  .is-running .svc-demo .ad-checks { animation: walk-show .4s var(--c5) both; }
+  .is-running .svc-demo .ad-checks svg { animation: walk-show .34s calc(var(--c5) + .24s) both; }
+  .is-running .svc-demo .ad-checks span:nth-of-type(2) svg { animation-delay: calc(var(--c5) + .44s); }
+  .is-running .svc-demo .ad-checks span:last-child svg { animation: ad-last-check .36s calc(var(--c5) + .64s) both; }
+  .is-running .is-current .ad-route-line { animation: build-line .5s .2s both; }
+  .is-running .is-current .ad-phone { animation: ad-arrive .65s .45s var(--ease-out) both; }
+  .is-running .is-current :is(.ad-proofs img, .ad-checks span, .ad-report span) { animation: walk-show .46s .12s both; }
+  .is-running .is-current :is(.ad-proofs img, .ad-checks span, .ad-report span):nth-of-type(2) { animation-delay: .36s; }
+  .is-running .is-current :is(.ad-checks span, .ad-report span):nth-of-type(3) { animation-delay: .6s; }
+}
+@keyframes ad-unfold {
+  from { clip-path: inset(0 0 77% round 2.4cqw); translate: 0 19cqw; }
+  to { clip-path: inset(0 round 2.4cqw); translate: 0 0; }
+}
+@keyframes ad-arrive { from { opacity: 0; transform: translate(4cqw, 5cqw) rotate(6deg); } }
+@keyframes ad-enable { from { color: transparent; background: #646568; } }
+@keyframes ad-slide { from { transform: translateX(-1.95em); } }
+@keyframes ad-last-check {
+  from { opacity: 0; transform: scale(.3); }
+  70% { transform: scale(1.16); }
+}
+
+/* Label each real file. Without playback both framed pieces stay on the page. */
+.ad-frames {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  place-items: center;
+  gap: 24px;
+  padding: clamp(24px, 4vw, 48px) 18px;
+  background: linear-gradient(130deg, #242426, #171719 65%, #422023);
+  border-radius: var(--ra-radius-md);
+  color: white;
+}
+.ad-frames > div { display: grid; justify-items: center; align-content: center; gap: 22px; }
+.ad-frames img {
+  width: min(100%, 360px);
+  height: auto;
+  border: 6px solid #fff;
+  border-radius: 6px;
+  box-shadow: 0 12px 32px #0006;
+}
+.ad-frames .ad-detail { width: min(100%, 520px); }
+.ad-frames strong { font-size: clamp(18px, 2vw, 25px); line-height: 1.15; }
+.ad-gallery a {
+  display: inline-block;
+  margin-top: 22px;
+  color: var(--ra-red-deep);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-weight: bold;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ad-gallery:is(.waiting, .playing) .ad-frames { grid-template-columns: 1fr; }
+  .ad-gallery:is(.waiting, .playing) .ad-frames > div { grid-area: 1/1; }
+  .ad-gallery.waiting .ad-frames > div + div { opacity: 0; }
+  .ad-gallery.playing .ad-frames > div { animation: ad-fade 12s ease-in-out infinite; }
+  .ad-gallery.playing .ad-frames > div + div { animation-delay: -6s; }
+  .ad-gallery.playing.paused .ad-frames > div { animation-play-state: paused; }
+}
+@keyframes ad-fade { 0%, 41%, 100% { opacity: 1; } 50%, 91% { opacity: 0; } }
