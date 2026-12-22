@@ -28,7 +28,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Orbitron:wght@400;500;600;700;800;900&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <style>
-@font-face { font-family: 'Orbitron'; src: url('../../assets/webfonts/Orbitron-VF.woff2') format('woff2'); font-weight: 400 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Orbitron'; src: url('/assets/webfonts/Orbitron-VF.woff2') format('woff2'); font-weight: 400 900; font-style: normal; font-display: swap; }
 
 :root {
   --red: #C91C1D; --red-deep: #9E1115; --red-dark: #780A0E;
@@ -125,79 +125,6 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
 .svc-hero h1 { max-width: 65%; font-size: clamp(54px, 5.85vw, 84px); }
 @media (min-width: 861px) { .svc-hero h1 span { display: block; } }
 .svc-hero p { margin-inline: 0; max-width: 48ch; color: #f3eee9; }
-.svc-includes { background: var(--ra-paper); text-align: left; }
-.svc-includes .container { display: grid; grid-template-columns: .92fr 1.08fr; align-items: center; gap: 5%; }
-.svc-includes ul { margin-top: 26px; list-style: none; }
-.svc-includes li { display: flex; gap: 18px; align-items: baseline; padding-block: 15px; border-top: 1px solid var(--ra-line); font-size: clamp(16px, 1.35vw, 19px); }
-.svc-includes li::before { content: ""; width: 13px; height: 8px; border: solid var(--ra-red); border-width: 0 0 2px 2px; transform: translateY(-3px) rotate(-45deg); flex-shrink: 0; }
-.svc-demo {
-  overflow: hidden;
-  border: 1px solid var(--ra-line);
-  border-radius: var(--ra-radius-md);
-  background: radial-gradient(ellipse at 85% 27%, #c91c1d13, transparent 65%),
-              linear-gradient(#17171709 1px, transparent 1px) center / 34px 34px,
-              linear-gradient(90deg, #17171709 1px, transparent 1px) center / 34px 34px, white;
-  box-shadow: var(--ra-shadow-sm);
-}
-.svc-demo > svg { display: block; width: 100%; }
-.svc-browser, .svc-mobile, .svc-call { filter: drop-shadow(0 9px 12px #231a1424); }
-.svc-sketch, .svc-ripple { opacity: 0; }
-.svc-browser, .svc-ripple, .svc-tap { transform-box: fill-box; transform-origin: center; }
-.svc-browser { transform: translateX(-13px) scale(.92); }
-
-.svc-process ol {
-  --dot: 40px;
-  --gap: 12px;
-  position: relative;
-  list-style: none;
-  counter-reset: stage;
-  margin: 40px auto 0;
-  max-width: 760px;
-  padding-left: calc(var(--dot) + 24px);
-  display: grid;
-  gap: var(--gap);
-  grid-auto-rows: 1fr;
-}
-.svc-process ol::before {
-  content: "";
-  position: absolute;
-  width: 2px;
-  left: calc(var(--dot) / 2 - 1px);
-  /* Run from the first dot's center to the last across six equal rows. */
-  inset-block: calc((100% - 5 * var(--gap)) / 12);
-  background: var(--ra-red);
-  transform-origin: top;
-}
-.svc-process li {
-  counter-increment: stage;
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  padding: 20px 26px;
-  font-size: clamp(16px, 1.5vw, 21px);
-  font-weight: 600;
-  line-height: 1.35;
-  text-align: left;
-  border-radius: var(--ra-radius-sm);
-  background: white;
-  box-shadow: inset 0 0 0 1px var(--ra-line), 0 5px 20px #17171709;
-}
-.svc-process li::before {
-  content: counter(stage);
-  display: grid;
-  place-items: center;
-  position: absolute;
-  left: calc(-1 * var(--dot) - 24px);
-  width: var(--dot);
-  height: var(--dot);
-  background: var(--ra-red);
-  color: white;
-  border-radius: 50%;
-  font-size: 17px;
-}
-.svc-process svg { width: 30px; flex: none; fill: none; stroke: var(--ra-red); stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
-
 .svc-video { background: var(--ra-ink); color: white; }
 .svc-video figure { margin: 36px auto 0; max-width: 960px; }
 .svc-video img { width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; border-radius: var(--ra-radius-md); border: 1px solid #fff3; }
@@ -239,7 +166,6 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
 .svc-local a { color: var(--ra-red); font-size: 18px; font-weight: bold; padding-block: 8px; }
 
 @media (max-width: 860px) {
-  .svc-includes .container { grid-template-columns: 1fr; gap: 32px; max-width: 650px; }
   .svc-hero h1 { width: 100%; max-width: 590px; font-size: clamp(46px, 12.5vw, 74px); }
   .svc-hero::after {
     background: radial-gradient(ellipse at 90% 14%, #c91c1d30, transparent 50%),
@@ -254,55 +180,24 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
   .svc .btn { font-size: 12px; padding-inline: 18px; }
   .svc-hero .btn { width: 100%; }
   .svc-actions { gap: 12px; }
-  .svc-process ol { --dot: 32px; margin-top: 28px; padding-left: 46px; }
-  .svc-process li { gap: 12px; padding: 14px; }
-  .svc-process li::before { left: -46px; font-size: 15px; }
-  .svc-process svg { width: 23px; }
   .svc-video img { border-radius: var(--ra-radius-sm); }
   #work figcaption { font-size: clamp(22px, 6.8vw, 29px); }
   .svc-pause { top: 21px; }
 }
 
-/* Without motion or script, show the complete illustration and every step. */
+/* The portfolio devices stay still without motion or script. */
 @media (prefers-reduced-motion: no-preference) {
   .playing .svc-pause { display: flex; }
   #work figcaption { padding-inline: 44px; }
-  #work .waiting .devices,
-  .waiting .svc-layout, .waiting .svc-mobile, .waiting .svc-call,
-  .svc-process .waiting li, .svc-process .waiting::before { opacity: 0; }
-  .waiting .svc-sketch { opacity: 1; }
-  .waiting .svc-browser { transform: translateX(41px); }
-  .playing .svc-browser { animation: position-site 3.25s ease-in-out both; }
-  .playing .svc-sketch { animation: sketch 1.9s ease both; }
-  .playing .svc-layout { animation: lift .75s 1.35s both; }
-  .playing .svc-mobile { animation: lift .8s 2.55s var(--ease-out) both; }
-  .playing .svc-ripple { animation: tap .72s 3.52s ease-out both; }
-  .playing .svc-tap { animation: press .4s 3.68s ease-in-out; }
-  .playing .svc-call { animation: lift .7s 4.25s var(--ease-out) both; }
-  .svc-process .playing::before { animation: connect 3s .18s linear both; }
-  .svc-process .playing li { animation: lift .55s calc(.6s * var(--step)) var(--ease-out) both; }
+  #work .waiting .devices { opacity: 0; }
 }
-@keyframes position-site {
-  0%, 73% { transform: translateX(41px); }
-}
-@keyframes sketch {
-  0% { opacity: 1; stroke-dashoffset: 60; }
-  70% { opacity: 1; stroke-dashoffset: 0; }
-  100% { opacity: 0; }
-}
-@keyframes lift { from { opacity: 0; transform: translateY(24px); } }
-@keyframes press { 50% { transform: scale(.92); } }
-@keyframes tap {
-  0% { opacity: 0; transform: scale(.25); }
-  35% { opacity: 1; }
-  100% { opacity: 0; transform: scale(1.6); }
-}
-@keyframes connect { from { transform: scaleY(0); } }
 @media (prefers-reduced-motion: reduce) {
   .svc .btn:hover { transform: none !important; }
   .svc .btn::before { display: none; }
 }
 </style>
+<link rel="stylesheet" href="/assets/css/websites-story.css">
+<script src="/assets/js/websites-story.js" defer></script>
 </head>
 <body data-ra-service="websites-landing-pages" data-ra-visual="branding">
 
@@ -423,113 +318,196 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
     </div>
   </section>
 
-  <section class="svc-includes">
-    <div class="container">
-      <div>
-        <h2>What you get</h2>
-        <ul>
-          <li>A plan for every page before anything is designed</li>
-          <li>The words written for you, in plain language</li>
-          <li>A custom design that works on any phone</li>
-          <li>Landing pages for ads and special offers</li>
-          <li>Forms, tracking and search basics set up at launch</li>
-        </ul>
-      </div>
-      <div class="svc-demo" data-reveal>
-        <svg viewBox="0 0 600 470" role="img" aria-label="A page plan becomes a website. Someone taps Call now on a phone and a new call comes in.">
+  <section class="svc-includes" aria-labelledby="includes-title">
+    <svg class="svc-symbols" aria-hidden="true" width="0" height="0">
+      <defs>
+        <symbol id="svc-handset" viewBox="0 0 24 24">
+          <path fill="currentColor" stroke="none" d="M5 2h3l2 5-3 2a16 16 0 0 0 8 8l2-3 5 2v3q0 3-4 3A20 20 0 0 1 2 6q0-4 3-4"/>
+        </symbol>
+        <symbol id="svc-lock" viewBox="0 0 24 24">
+          <rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+        </symbol>
+        <symbol id="svc-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+        <symbol id="svc-again" viewBox="0 0 24 24"><path d="M4 10a8.2 8.2 0 1 1 1 7M4 4v6h6"/></symbol>
+      </defs>
+    </svg>
+    <div class="svc-build">
+      <h2 id="includes-title">What you get</h2>
+      <div class="svc-demo" role="img" aria-label="A page plan becomes Excel Sign Company’s website. A thumb taps Call now on the mobile site and a new call comes in.">
+        <div class="build-browser">
+          <div class="build-bar">
+            <span class="build-address"><svg><use href="#svc-lock"/></svg>excelsigncompany.com</span>
+            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          </div>
+          <div class="build-page">
+            <div class="build-plan">
+              <svg viewBox="0 0 1440 896" fill="none" stroke="#797d83" stroke-width="4">
+                <rect pathLength="1" x="68" y="38" width="205" height="55" rx="8"/>
+                <path pathLength="1" d="M555 65h126m47 0h126m47 0h126"/>
+                <rect pathLength="1" x="1180" y="38" width="190" height="55" rx="27"/>
+                <rect pathLength="1" x="68" y="134" width="1302" height="668" rx="15"/>
+                <rect pathLength="1" x="115" y="189" width="1208" height="276" rx="6" stroke="#c91c1d"/>
+                <path pathLength="1" d="M117 532h621M117 579h730M117 626h485" stroke-width="13" stroke-linecap="round"/>
+                <path pathLength="1" d="M986 510h336v240H986zM986 510l336 240m0-240L986 750"/>
+                <rect pathLength="1" x="117" y="683" width="230" height="68" rx="34"/>
+                <rect pathLength="1" x="370" y="683" width="185" height="68" rx="34"/>
+              </svg>
+              <div class="build-title">
+                <span>Sign company for Clovis,</span>
+                <span>Fresno, Madera and the Central</span>
+                <span>Valley</span>
+              </div>
+            </div>
+            <img loading="lazy" decoding="async" src="/samples/excel-computer.jpg" alt="" width="1440" height="5683">
+          </div>
+        </div>
+        <div class="build-phone">
+          <div class="build-glass">
+            <img loading="lazy" decoding="async" src="/samples/excel-phone.jpg" alt="" width="585" height="12728">
+            <span class="build-dial"><svg><use href="#svc-handset"/></svg>Call now</span>
+          </div>
+        </div>
+        <svg class="build-thumb" viewBox="0 0 185 230" fill="none">
           <defs>
-            <g id="svc-scene">
-              <path fill="#f4e4d7" d="M0 0h400v180H0z"/>
-              <circle cx="274" cy="69" r="45" fill="#C91C1D"/>
-              <path fill="#cfaa95" d="M0 109 100 58l81 50 56-21 50 16 113-63v140H0z"/>
-              <path fill="#976e62" d="M0 110 79 88l134 40L400 75v105H0z"/>
-              <path fill="#353233" d="M0 119 109 105l169 31 122-41v85H0z"/>
-              <path fill="#171717" d="M0 148 98 126l195 21 107-20v53H0z"/>
-              <path fill="#fffdfa" d="M108 145V69l110-23v99z"/>
-              <path fill="#272527" d="M218 46l72 34v65h-72z"/>
-              <path fill="#171717" d="M96 67l123-27 82 38-3 6-80-36-120 26zM123 84l80-13v54h-80z"/>
-              <path fill="#cc9271" d="M129 89l68-11v41h-68zM232 75l41 17v27h-41z"/>
-              <path stroke="#282526" stroke-width="4" d="M150 84v38m25-43v43m77-42v42"/>
-              <path fill="#e8d0bb" d="M92 123h208v9H92zM162 145h78l37 35H115z"/>
-              <path fill="#191919" d="M104 150 80 55l-24 95zm-32 4L52 84l-19 70zm280-5-23-103-23 103z"/>
-            </g>
-            <path id="svc-handset" d="M5 2h3l2 5-3 2a16 16 0 0 0 8 8l2-3 5 2v3q0 3-4 3A20 20 0 0 1 2 6q0-4 3-4" fill="white"/>
+            <linearGradient id="skin" x1="0" x2=".85" y1=".5" y2="0">
+              <stop stop-color="#793625"/><stop offset=".3" stop-color="#c47755"/>
+              <stop offset=".55" stop-color="#f1b38f"/><stop offset=".84" stop-color="#ffdcc2"/>
+              <stop offset="1" stop-color="#d68667"/>
+            </linearGradient>
+            <linearGradient id="nail" x2=".6" y2="1">
+              <stop stop-color="#fff3de"/><stop offset=".35" stop-color="#efb9a5"/>
+              <stop offset="1" stop-color="#e59882"/>
+            </linearGradient>
           </defs>
-          <g class="svc-browser">
-            <rect x="42" y="75" width="434" height="318" rx="17" fill="white" stroke="#ddd7d1"/>
-            <path stroke="#e9e5e2" d="M42 110h434"/>
-            <circle cx="63" cy="93" r="4" fill="#C91C1D"/>
-            <circle cx="77" cy="93" r="4" fill="#c6c2bf"/>
-            <circle cx="91" cy="93" r="4" fill="#c6c2bf"/>
-            <rect x="153" y="87" width="214" height="12" rx="6" fill="#f4f1ee"/>
-            <g class="svc-sketch" fill="none" stroke="#938b83" stroke-width="2" stroke-dasharray="6 4">
-              <rect x="59" y="125" width="400" height="180" rx="4"/>
-              <path d="m59 125 400 180m0-180L59 305M59 326h115v47H59zM201 326h115v47H201zM344 326h115v47H344z"/>
-            </g>
-            <g class="svc-layout">
-              <use href="#svc-scene" x="59" y="125"/>
-              <rect x="59" y="326" width="33" height="33" rx="7" fill="#C91C1D"/>
-              <path stroke="white" fill="none" stroke-width="3" d="m66 346 10-10 10 10"/>
-              <path stroke="#272727" stroke-width="9" d="M106 334h125"/>
-              <path stroke="#d5d0cd" stroke-width="6" d="M106 351h166m-166 14h104"/>
-              <rect x="330" y="324" width="129" height="40" rx="20" fill="#C91C1D"/>
-              <text x="394" y="350" fill="white" text-anchor="middle" font-size="17" font-weight="bold">Call now</text>
-            </g>
-          </g>
-          <g class="svc-mobile">
-            <rect x="316" y="84" width="200" height="365" rx="33" fill="white" stroke="#1c1c1c" stroke-width="10"/>
-            <rect x="388" y="96" width="56" height="10" rx="5" fill="#171717"/>
-            <svg x="321" y="124" width="190" height="158" viewBox="0 0 400 180" preserveAspectRatio="xMidYMid slice">
-              <use href="#svc-scene"/>
-            </svg>
-            <path stroke="#1c1c1c" stroke-width="11" d="M340 307h114"/>
-            <path stroke="#dcd6d0" stroke-width="6" d="M340 327h148m-148 13h93"/>
-            <g class="svc-tap">
-              <rect x="338" y="363" width="156" height="50" rx="25" fill="#C91C1D"/>
-              <use href="#svc-handset" x="356" y="375"/>
-              <text x="389" y="395" font-weight="bold" font-size="21" fill="white">Call now</text>
-            </g>
-            <circle class="svc-ripple" cx="454" cy="393" r="23" fill="#fff8" stroke="#C91C1D" stroke-width="3"/>
-            <path stroke="#222" stroke-linecap="round" stroke-width="5" d="M385 432h62"/>
-          </g>
-          <g class="svc-call">
-            <rect x="352" y="27" width="222" height="74" rx="20" fill="white" stroke="#e9e5e2"/>
-            <circle cx="392" cy="64" r="23" fill="#C91C1D"/>
-            <use href="#svc-handset" x="380" y="52"/>
-            <text x="430" y="72" font-weight="bold" font-size="25" fill="#171717">New call</text>
-          </g>
+          <path fill="url(#skin)" d="M179 228c-35 4-80-4-99-38-11-20-15-46-25-61C43 110 35 97 33 77 29 60 2 43 5 22 7 4 25-3 43 11c17 13 26 30 38 39 19 14 24 28 39 40s43 20 65 56z"/>
+          <path fill="url(#nail)" stroke="#af6454" stroke-opacity=".55" d="M13 22Q13 13 24 10q14-3 31 25c4 8-11 23-21 17Q16 40 13 22Z"/>
+          <path stroke="#fff5df" stroke-width="3" stroke-linecap="round" opacity=".66" d="M22 15q8-6 20 6"/>
+          <path stroke="#924331" opacity=".3" stroke-width="2" d="M44 76q13-3 21-15m-17 20q15-5 20-14m-15 19q6-1 10-6"/>
         </svg>
+        <div class="build-call">
+          <span><svg><use href="#svc-handset"/></svg></span>New call
+          <svg viewBox="0 0 32 24"><path d="M2 10v4m5-9v14m5-17v20m5-15v10m5-13v16m5-12v8m5-6v4"/></svg>
+        </div>
       </div>
+      <ul>
+        <li>A plan for every page before anything is designed</li>
+        <li>The words written for you, in plain language</li>
+        <li>A custom design that works on any phone</li>
+        <li>Landing pages for ads and special offers</li>
+        <li>Forms, tracking and search basics set up at launch</li>
+      </ul>
+      <button type="button" class="svc-control" aria-label="Pause website build" hidden>
+        <svg aria-hidden="true"><use href="#svc-again"/></svg>
+      </button>
     </div>
   </section>
 
-  <section class="svc-process">
-    <div class="container">
-      <h2>How it goes</h2>
-      <ol data-reveal>
-        <li style="--step:0">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M10 9v12"/></svg>
-          We plan every page first.
+  <section class="svc-process" aria-labelledby="process-title">
+    <div class="svc-walk">
+      <div class="walk-heading">
+        <h2 id="process-title">How it goes</h2>
+        <button type="button" class="svc-control" aria-label="Pause walkthrough" hidden>
+          <svg aria-hidden="true"><use href="#svc-again"/></svg>
+          <span>Play it again</span>
+        </button>
+      </div>
+      <ol>
+        <li>
+          <button type="button" class="walk-step" disabled>We plan every page first.</button>
+          <div class="walk-panel" aria-hidden="true">
+            <div class="walk-scene walk-map">
+              <svg class="map-links" viewBox="0 0 1000 562.5" preserveAspectRatio="none">
+                <path pathLength="1" d="M500 210v147M500 280H209q-16 0-16 16v61m307-77h291q16 0 16 16v61"/>
+              </svg>
+              <span><svg viewBox="0 0 24 24"><path d="m3 11 9-8 9 8v10h-6v-7H9v7H3z"/></svg>Home</span>
+              <span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></svg>About</span>
+              <span><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/></svg>Services</span>
+              <span><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Contact</span>
+            </div>
+          </div>
         </li>
-        <li style="--step:1">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12Q12-3 22 12 12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
-          You see the whole look before we build.
+        <li>
+          <button type="button" class="walk-step" disabled>You see the whole look before we build.</button>
+          <div class="walk-panel" aria-hidden="true">
+            <div class="walk-scene walk-look">
+              <img class="walk-site" loading="lazy" decoding="async" src="/samples/excel-computer.jpg" alt="" width="1440" height="5683">
+              <div class="look-type"><b>Aa</b> Montserrat</div>
+              <div class="look-palette"><i></i><i></i><i></i><i></i></div>
+            </div>
+          </div>
         </li>
-        <li style="--step:2">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>
-          We build it and hook up forms, calls and tracking.
+        <li>
+          <button type="button" class="walk-step" disabled>We build it and hook up forms, calls and tracking.</button>
+          <div class="walk-panel" aria-hidden="true">
+            <div class="walk-scene walk-connect">
+              <img loading="lazy" decoding="async" src="/samples/excel-phone.jpg" alt="" width="585" height="12728">
+              <svg viewBox="0 0 1000 562.5" class="form-wire">
+                <path pathLength="1" d="M370 234h38q22 0 22 22v120q0 22 22 22h38"/>
+                <circle cx="370" cy="234" r="9"/><circle cx="490" cy="398" r="9"/>
+              </svg>
+              <div class="walk-form">
+                Contact Us
+                <span><svg viewBox="0 0 24 24"><path d="M4 21V3h12v18M16 9h5v12H2M8 7h4m-4 5h4m-4 5h4"/></svg><span>Excel Sign Company</span></span>
+                <span><svg viewBox="0 0 24 24"><path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0"/><circle cx="12" cy="10" r="2.5"/></svg><span>Clovis</span></span>
+                <b><svg><use href="#svc-handset"/></svg>Call</b>
+              </div>
+            </div>
+          </div>
         </li>
-        <li style="--step:3">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-          We set it up to be found and shared.
+        <li>
+          <button type="button" class="walk-step" disabled>We set it up to be found and shared.</button>
+          <div class="walk-panel" aria-hidden="true">
+            <div class="walk-scene walk-find">
+              <div class="find-result">
+                <div><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m16 16 5 5"/></svg>excelsigncompany.com</div>
+                <b>Excel Sign Company</b>
+                Fresno &amp; Clovis Sign Company
+              </div>
+              <div class="find-link">
+                <img loading="lazy" decoding="async" src="/samples/excel-computer.jpg" alt="" width="1440" height="5683">
+                <div><b>Excel Sign Company</b>excelsigncompany.com</div>
+                <svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8 11 7-5M8 13l7 5"/></svg>
+              </div>
+            </div>
+          </div>
         </li>
-        <li style="--step:4">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m7 12 4 4 6-8"/></svg>
-          You check it, then it goes live.
+        <li>
+          <button type="button" class="walk-step" disabled>You check it, then it goes live.</button>
+          <div class="walk-panel" aria-hidden="true">
+            <div class="walk-scene walk-launch">
+              <div class="launch-site">
+                <div><svg><use href="#svc-lock"/></svg>excelsigncompany.com
+                  <span><svg><use href="#svc-check"/></svg>Live</span>
+                </div>
+                <img class="walk-site" loading="lazy" decoding="async" src="/samples/excel-computer.jpg" alt="" width="1440" height="5683">
+              </div>
+            </div>
+          </div>
         </li>
-        <li style="--step:5">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6Z M7 12h3l2-4 2 8 1-4h2"/></svg>
-          We keep it fast, safe and up to date.
+        <li>
+          <button type="button" class="walk-step" disabled>We keep it fast, safe and up to date.</button>
+          <div class="walk-panel" aria-hidden="true">
+            <div class="walk-scene walk-care">
+              <div class="care-status">
+                <div class="care-site">
+                  <img loading="lazy" decoding="async" src="/assets/img/portfolio/excel-sign-company/logo.png" alt="" width="1920" height="490">
+                  excelsigncompany.com
+                </div>
+                <div>
+                  <svg viewBox="0 0 24 24"><path d="M3.5 19a10 10 0 1 1 17 0zM12 5v2m-7 2 1.6 1.6M19 9l-1.6 1.6M12 15l3-6"/><circle cx="12" cy="15" r="1"/></svg>
+                  Fast <svg><use href="#svc-check"/></svg>
+                </div>
+                <div>
+                  <svg viewBox="0 0 24 24"><path d="M12 2 3.5 5v6q0 7 8.5 11 8.5-4 8.5-11V5zM8.5 12l2.5 2.5 5-5"/></svg>
+                  Safe <svg><use href="#svc-check"/></svg>
+                </div>
+                <div>
+                  <svg viewBox="0 0 24 24"><path d="M3 5v6h6m12 8v-6h-6M3 11a9 9 0 0 1 16.5-4M21 13a9 9 0 0 1-16.5 4"/></svg>
+                  Up to date <svg><use href="#svc-check"/></svg>
+                </div>
+              </div>
+            </div>
+          </div>
         </li>
       </ol>
     </div>
@@ -684,7 +662,7 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
 </footer>
 <!-- RA-FOOTER-CANONICAL-END -->
 
-<script src="../../assets/js/analytics-events.js" defer></script>
+<script src="/assets/js/analytics-events.js" defer></script>
 <!-- RA-REFRESH-2026:js -->
 <script src="/assets/js/ra-refresh-2026.js?v=20260817g" defer></script>
 <script>
