@@ -430,3 +430,6 @@
     animation: none !important;
   }
 }
+
+/* Tighter section spacing on service pages: no tall empty bands between sections. */
+.svc { --ra-section-y: clamp(56px, 6vw, 88px); }
