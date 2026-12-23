@@ -5681,6 +5681,9 @@ document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
   const st = f.querySelector('.ra-open__stage');
   let started = false;
   addEventListener('message', e => { if (e.data === 'ra-open-start' && !f.classList.contains('ra-open--stuck')) { started = true; st.classList.add('is-on'); } });
+  /* the opening can start before this page finishes loading (Safari), so its start message is missed: check it directly too */
+  const already = () => { try { return !!(st.contentWindow && st.contentWindow.__render); } catch (x) { return false; } };
+  if (already()) { started = true; st.classList.add('is-on'); } else st.addEventListener('load', () => { if (!started && already() && !f.classList.contains('ra-open--stuck')) { started = true; st.classList.add('is-on'); } });
   setTimeout(() => { if (!started) f.classList.add('ra-open--stuck'); }, 8000);
   /* the scroll-down arrow glides to the next section, below the sticky header */
   const dn = f.querySelector('.ra-open__down'), nx = document.getElementById('ra-next');
