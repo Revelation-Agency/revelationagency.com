@@ -24,7 +24,8 @@
 <link rel="preload" as="font" type="font/woff2" href="/assets/webfonts/Orbitron-VF.woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Orbitron:wght@400;500;600;700;800;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&display=swap">
+<style>@font-face{font-family:'Bebas Neue';src:url('/assets/motion/brand-open/bebas.woff2') format('woff2');font-display:swap}</style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
 <style>
@@ -139,6 +140,7 @@ h1,h2,h3,h4{font-family:var(--font-head);line-height:1.1;font-weight:700;letter-
 .pf-card:hover{transform:translateY(-6px);box-shadow:0 20px 48px rgba(0,0,0,0.1);}
 .pf-card::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(24,24,24,0.85) 100%);z-index:1;opacity:0.8;}
 .pf-card__bg{position:absolute;inset:0;opacity:0.22;}
+.pf-card__bg > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
 .pf-card__bg--a{background-image:radial-gradient(circle at 30% 25%,rgba(201,28,29,0.4) 0%,transparent 45%),radial-gradient(circle at 75% 75%,rgba(43,43,43,0.3) 0%,transparent 50%);}
 .pf-card__bg--b{background-image:radial-gradient(circle at 70% 30%,rgba(201,28,29,0.35) 0%,transparent 50%),radial-gradient(circle at 20% 70%,rgba(43,43,43,0.3) 0%,transparent 45%);}
 .pf-card__bg--c{background-image:radial-gradient(circle at 50% 40%,rgba(201,28,29,0.4) 0%,transparent 50%),radial-gradient(circle at 20% 85%,rgba(43,43,43,0.25) 0%,transparent 45%);}
@@ -1057,7 +1059,7 @@ h1, h2, h3, h4, h5, h6,
 </style>
 <link rel="stylesheet" href="/assets/css/portfolio-cards-v3.css">
 <!-- RA-REFRESH-2026:css -->
-<link rel="stylesheet" href="/assets/css/ra-refresh-2026.css?v=20261221a">
+<link rel="stylesheet" href="/assets/css/ra-refresh-2026.css?v=20261223a">
 <meta name="twitter:image" content="https://www.revelationagency.com/assets/brand/current/ra-social-card.png">
 <meta property="og:site_name" content="Revelation Agency">
 <meta property="og:image:width" content="1200">
@@ -1243,7 +1245,7 @@ h1, h2, h3, h4, h5, h6,
     </p>
     <div class="pf-grid" id="pf-grid">
         <a class="pf-card fade-up" data-cat="branding marketing" href="/portfolio/case-studies/shepherd-cleaning-solutions" data-pillars="branding marketing" data-disciplines="B1 B3 M1" data-ai="false">
-          <div class="pf-card__bg" style="background:url('/assets/img/portfolio/shepherd-cleaning-solutions/thumbnail.png') center/cover no-repeat;opacity:1;" data-taxonomy="BRANDING &middot; MARKETING"></div>
+          <div class="pf-card__bg" style="opacity:1;" data-taxonomy="BRANDING &middot; MARKETING"><img loading="lazy" src="/assets/img/portfolio/shepherd-cleaning-solutions/thumbnail.png" alt=""></div>
           <span class="pf-card__label">Branding &middot; Marketing</span>
           <span class="pf-card__status">Case Study</span>
           <div class="pf-card__body">
@@ -1252,7 +1254,7 @@ h1, h2, h3, h4, h5, h6,
           </div>
         </a>
         <a class="pf-card fade-up" data-cat="branding marketing sales" href="/portfolio/case-studies/wealth-coach-360" data-pillars="branding marketing sales" data-disciplines="B1 B2 B3 M4 S3 S4" data-ai="true">
-          <div class="pf-card__bg" style="background:url('/assets/img/portfolio/wealth-coach-360/thumbnail.png') center/cover no-repeat;opacity:1;" data-taxonomy="BRANDING · MARKETING · SALES SYSTEMS"></div>
+          <div class="pf-card__bg" style="opacity:1;" data-taxonomy="BRANDING · MARKETING · SALES SYSTEMS"><img loading="lazy" src="/assets/img/portfolio/wealth-coach-360/thumbnail.png" alt=""></div>
           <span class="pf-card__label">Branding · Marketing · Sales Systems</span>
           <span class="pf-card__status">Case Study</span>
           <div class="pf-card__body">
@@ -1261,7 +1263,7 @@ h1, h2, h3, h4, h5, h6,
           </div>
         </a>
         <a class="pf-card fade-up" data-cat="branding marketing sales" href="/portfolio/case-studies/trust-energy" data-pillars="branding marketing sales" data-disciplines="B2 B3 B5 M1 M2 M3 M4 S2 S3 S4" data-ai="true">
-          <div class="pf-card__bg" style="background:url('/assets/img/portfolio/trust-energy/thumbnail.png') center/cover no-repeat;opacity:1;" data-taxonomy="BRANDING · MARKETING · SALES SYSTEMS"></div>
+          <div class="pf-card__bg" style="opacity:1;" data-taxonomy="BRANDING · MARKETING · SALES SYSTEMS"><img loading="lazy" src="/assets/img/portfolio/trust-energy/thumbnail.png" alt=""></div>
           <span class="pf-card__label">Branding · Marketing · Sales Systems</span>
           <span class="pf-card__status">Case Study</span>
           <div class="pf-card__body">
@@ -1270,7 +1272,7 @@ h1, h2, h3, h4, h5, h6,
           </div>
         </a>
         <a class="pf-card fade-up" data-cat="branding marketing sales" href="/portfolio/case-studies/reservwise" data-pillars="branding marketing sales" data-disciplines="B1 B2 B3 M4 S3 S4" data-ai="true">
-          <div class="pf-card__bg" style="background:url('/assets/img/portfolio/reservwise/thumbnail.png') center/cover no-repeat;opacity:1;" data-taxonomy="BRANDING · MARKETING · SALES SYSTEMS"></div>
+          <div class="pf-card__bg" style="opacity:1;" data-taxonomy="BRANDING · MARKETING · SALES SYSTEMS"><img loading="lazy" src="/assets/img/portfolio/reservwise/thumbnail.png" alt=""></div>
           <span class="pf-card__label">Branding · Marketing · Sales Systems</span>
           <span class="pf-card__status">Case Study</span>
           <div class="pf-card__body">
@@ -1288,7 +1290,7 @@ h1, h2, h3, h4, h5, h6,
           </div>
         </a>
         <a class="pf-card fade-up" data-cat="branding" href="/portfolio/case-studies/life-os" data-pillars="branding" data-disciplines="B2" data-ai="true">
-          <div class="pf-card__bg" style="background:url('/assets/img/portfolio/life-os/thumbnail.png') center/cover no-repeat;opacity:1;" data-taxonomy="BRANDING"></div>
+          <div class="pf-card__bg" style="opacity:1;" data-taxonomy="BRANDING"><img loading="lazy" src="/assets/img/portfolio/life-os/thumbnail.png" alt=""></div>
           <span class="pf-card__label">Branding</span>
           <span class="pf-card__status">In-House</span>
           <div class="pf-card__body">
@@ -1297,7 +1299,7 @@ h1, h2, h3, h4, h5, h6,
           </div>
         </a>
         <a class="pf-card fade-up" data-cat="branding marketing sales" href="/portfolio/case-studies/the-whole-vine" data-pillars="branding marketing sales" data-disciplines="B1 B5 M2 M3 S2" data-ai="false">
-          <div class="pf-card__bg" style="background:url('/assets/img/portfolio/the-whole-vine/thumbnail.png') center/cover no-repeat;opacity:1;" data-taxonomy="BRANDING · MARKETING · SALES SYSTEMS"></div>
+          <div class="pf-card__bg" style="opacity:1;" data-taxonomy="BRANDING · MARKETING · SALES SYSTEMS"><img loading="lazy" src="/assets/img/portfolio/the-whole-vine/thumbnail.png" alt=""></div>
           <span class="pf-card__label">Branding · Marketing · Sales Systems</span>
           <span class="pf-card__status">Case Study</span>
           <div class="pf-card__body">
@@ -1306,7 +1308,7 @@ h1, h2, h3, h4, h5, h6,
           </div>
         </a>
         <a class="pf-card fade-up" data-cat="branding marketing sales" href="/portfolio/case-studies/highlands-energy" data-pillars="branding marketing sales" data-disciplines="B5 M1 M3 S2 S3" data-ai="false">
-          <div class="pf-card__bg" style="background:url('/assets/img/portfolio/highlands-energy/thumbnail.png') center/cover no-repeat;opacity:1;" data-taxonomy="BRANDING · MARKETING · SALES SYSTEMS"></div>
+          <div class="pf-card__bg" style="opacity:1;" data-taxonomy="BRANDING · MARKETING · SALES SYSTEMS"><img loading="lazy" src="/assets/img/portfolio/highlands-energy/thumbnail.png" alt=""></div>
           <span class="pf-card__label">Branding · Marketing · Sales Systems</span>
           <span class="pf-card__status">Case Study</span>
           <div class="pf-card__body">
@@ -1315,7 +1317,7 @@ h1, h2, h3, h4, h5, h6,
           </div>
         </a>
         <a class="pf-card fade-up" data-cat="branding marketing sales" href="/portfolio/case-studies/risen-sun-solar-roofing" data-pillars="branding marketing sales" data-disciplines="B1 B3 B4 M4 S2 S3 S4" data-ai="true">
-          <div class="pf-card__bg" style="background:url('/assets/img/portfolio/risen-sun-solar-roofing/thumbnail.png') center/cover no-repeat;opacity:1;" data-taxonomy="BRANDING · MARKETING · SALES SYSTEMS"></div>
+          <div class="pf-card__bg" style="opacity:1;" data-taxonomy="BRANDING · MARKETING · SALES SYSTEMS"><img loading="lazy" src="/assets/img/portfolio/risen-sun-solar-roofing/thumbnail.png" alt=""></div>
           <span class="pf-card__label">Branding · Marketing · Sales Systems</span>
           <span class="pf-card__status">Case Study</span>
           <div class="pf-card__body">
@@ -1324,7 +1326,7 @@ h1, h2, h3, h4, h5, h6,
           </div>
         </a>
         <a class="pf-card fade-up" data-cat="branding marketing sales" href="/portfolio/case-studies/evergreen-island" data-pillars="branding marketing sales" data-disciplines="B5 M3 M4 S2 S3 S4" data-ai="true">
-          <div class="pf-card__bg" style="background:url('/assets/img/portfolio/evergreen-island/thumbnail.png') center/cover no-repeat;opacity:1;" data-taxonomy="BRANDING · MARKETING · SALES SYSTEMS"></div>
+          <div class="pf-card__bg" style="opacity:1;" data-taxonomy="BRANDING · MARKETING · SALES SYSTEMS"><img loading="lazy" src="/assets/img/portfolio/evergreen-island/thumbnail.png" alt=""></div>
           <span class="pf-card__label">Branding · Marketing · Sales Systems</span>
           <span class="pf-card__status">Case Study</span>
           <div class="pf-card__body">
@@ -1333,7 +1335,7 @@ h1, h2, h3, h4, h5, h6,
           </div>
         </a>
         <a class="pf-card fade-up" data-cat="branding marketing sales" href="/portfolio/case-studies/el-camino-del-mar" data-pillars="branding marketing sales" data-disciplines="B5 M3 M4 S2 S3 S4" data-ai="true">
-          <div class="pf-card__bg" style="background:url('/assets/img/portfolio/el-camino-del-mar/thumbnail.png') center/cover no-repeat;opacity:1;" data-taxonomy="BRANDING · MARKETING · SALES SYSTEMS"></div>
+          <div class="pf-card__bg" style="opacity:1;" data-taxonomy="BRANDING · MARKETING · SALES SYSTEMS"><img loading="lazy" src="/assets/img/portfolio/el-camino-del-mar/thumbnail.png" alt=""></div>
           <span class="pf-card__label">Branding · Marketing · Sales Systems</span>
           <span class="pf-card__status">Case Study</span>
           <div class="pf-card__body">
@@ -1342,7 +1344,7 @@ h1, h2, h3, h4, h5, h6,
           </div>
         </a>
         <a class="pf-card fade-up" data-cat="branding marketing" href="/portfolio/case-studies/hope-now-for-youth" data-pillars="branding marketing" data-disciplines="B4 B5 M1" data-ai="false">
-          <div class="pf-card__bg" style="background:url('/assets/img/portfolio/hope-now-for-youth/thumbnail.png') center/cover no-repeat;opacity:1;" data-taxonomy="BRANDING · MARKETING"></div>
+          <div class="pf-card__bg" style="opacity:1;" data-taxonomy="BRANDING · MARKETING"><img loading="lazy" src="/assets/img/portfolio/hope-now-for-youth/thumbnail.png" alt=""></div>
           <span class="pf-card__label">Branding · Marketing</span>
           <span class="pf-card__status">Case Study</span>
           <div class="pf-card__body">
@@ -1351,7 +1353,7 @@ h1, h2, h3, h4, h5, h6,
           </div>
         </a>
         <a class="pf-card fade-up" data-cat="branding" href="/portfolio/case-studies/bill-gerard-coaching" data-pillars="branding" data-disciplines="B1 B3" data-ai="false">
-          <div class="pf-card__bg" style="background:url('/assets/img/portfolio/bill-gerard-coaching/thumbnail.png') center/cover no-repeat;opacity:1;" data-taxonomy="BRANDING"></div>
+          <div class="pf-card__bg" style="opacity:1;" data-taxonomy="BRANDING"><img loading="lazy" src="/assets/img/portfolio/bill-gerard-coaching/thumbnail.png" alt=""></div>
           <span class="pf-card__label">Branding</span>
           <span class="pf-card__status">Case Study</span>
           <div class="pf-card__body">
@@ -1360,7 +1362,7 @@ h1, h2, h3, h4, h5, h6,
           </div>
         </a>
         <a class="pf-card fade-up" data-cat="branding" href="/portfolio/case-studies/plan-grow-lead" data-pillars="branding" data-disciplines="B1 B3" data-ai="false">
-          <div class="pf-card__bg" style="background:url('/assets/img/portfolio/plan-grow-lead/thumbnail.png') center/cover no-repeat;opacity:1;" data-taxonomy="BRANDING"></div>
+          <div class="pf-card__bg" style="opacity:1;" data-taxonomy="BRANDING"><img loading="lazy" src="/assets/img/portfolio/plan-grow-lead/thumbnail.png" alt=""></div>
           <span class="pf-card__label">Branding</span>
           <span class="pf-card__status">Case Study</span>
           <div class="pf-card__body">
@@ -1369,7 +1371,7 @@ h1, h2, h3, h4, h5, h6,
           </div>
         </a>
         <a class="pf-card fade-up" data-cat="branding marketing" href="/portfolio/case-studies/fresno-financial-advisors" data-pillars="branding marketing" data-disciplines="B5 M1" data-ai="false">
-          <div class="pf-card__bg" style="background:url('/assets/img/portfolio/fresno-financial-advisors/thumbnail.png') center/cover no-repeat;opacity:1;" data-taxonomy="BRANDING · MARKETING"></div>
+          <div class="pf-card__bg" style="opacity:1;" data-taxonomy="BRANDING · MARKETING"><img loading="lazy" src="/assets/img/portfolio/fresno-financial-advisors/thumbnail.png" alt=""></div>
           <span class="pf-card__label">Branding · Marketing</span>
           <span class="pf-card__status">Case Study</span>
           <div class="pf-card__body">
@@ -1378,7 +1380,7 @@ h1, h2, h3, h4, h5, h6,
           </div>
         </a>
         <a class="pf-card fade-up" data-cat="branding" href="/portfolio/case-studies/four-cs-construction" data-pillars="branding" data-disciplines="B5" data-ai="false">
-          <div class="pf-card__bg" style="background:url('/assets/img/portfolio/four-cs-construction/thumbnail.png') center/cover no-repeat;opacity:1;" data-taxonomy="BRANDING"></div>
+          <div class="pf-card__bg" style="opacity:1;" data-taxonomy="BRANDING"><img loading="lazy" src="/assets/img/portfolio/four-cs-construction/thumbnail.png" alt=""></div>
           <span class="pf-card__label">Branding</span>
           <span class="pf-card__status">Case Study</span>
           <div class="pf-card__body">
@@ -1387,7 +1389,7 @@ h1, h2, h3, h4, h5, h6,
           </div>
         </a>
         <a class="pf-card fade-up" data-cat="branding" href="/portfolio/case-studies/excel-sign-company" data-pillars="branding" data-disciplines="B1" data-ai="false">
-          <div class="pf-card__bg" style="background:url('/assets/img/portfolio/excel-sign-company/thumbnail.png') center/cover no-repeat;opacity:1;" data-taxonomy="BRANDING"></div>
+          <div class="pf-card__bg" style="opacity:1;" data-taxonomy="BRANDING"><img loading="lazy" src="/assets/img/portfolio/excel-sign-company/thumbnail.png" alt=""></div>
           <span class="pf-card__label">Branding</span>
           <span class="pf-card__status">Case Study</span>
           <div class="pf-card__body">
@@ -1396,7 +1398,7 @@ h1, h2, h3, h4, h5, h6,
           </div>
         </a>
         <a class="pf-card fade-up" data-cat="branding marketing" href="/portfolio/case-studies/infinite-heating-cooling" data-pillars="branding marketing" data-disciplines="B1 B3 B4 M3" data-ai="false">
-          <div class="pf-card__bg" style="background:url('/assets/img/portfolio/infinite-heating-cooling/thumbnail.png') center/cover no-repeat;opacity:1;" data-taxonomy="BRANDING · MARKETING"></div>
+          <div class="pf-card__bg" style="opacity:1;" data-taxonomy="BRANDING · MARKETING"><img loading="lazy" src="/assets/img/portfolio/infinite-heating-cooling/thumbnail.png" alt=""></div>
           <span class="pf-card__label">Branding · Marketing</span>
           <span class="pf-card__status">Case Study</span>
           <div class="pf-card__body">
@@ -1405,7 +1407,7 @@ h1, h2, h3, h4, h5, h6,
           </div>
         </a>
         <a class="pf-card fade-up" data-cat="branding marketing sales" href="/portfolio/case-studies/infinite-roofing-solutions" data-pillars="branding marketing sales" data-disciplines="B1 B3 B4 B5 M1 M3 S2 S3" data-ai="false">
-          <div class="pf-card__bg" style="background:url('/assets/img/portfolio/infinite-roofing-solutions/thumbnail.png') center/cover no-repeat;opacity:1;" data-taxonomy="BRANDING · MARKETING · SALES SYSTEMS"></div>
+          <div class="pf-card__bg" style="opacity:1;" data-taxonomy="BRANDING · MARKETING · SALES SYSTEMS"><img loading="lazy" src="/assets/img/portfolio/infinite-roofing-solutions/thumbnail.png" alt=""></div>
           <span class="pf-card__label">Branding · Marketing · Sales Systems</span>
           <span class="pf-card__status">Case Study</span>
           <div class="pf-card__body">
@@ -1414,7 +1416,7 @@ h1, h2, h3, h4, h5, h6,
           </div>
         </a>
         <a class="pf-card fade-up" data-cat="branding" href="/portfolio/case-studies/ams-energy-solutions" data-pillars="branding" data-disciplines="B1 B3 B4 B5" data-ai="false">
-          <div class="pf-card__bg" style="background:url('/assets/img/portfolio/ams-energy-solutions/thumbnail.png') center/cover no-repeat;opacity:1;" data-taxonomy="BRANDING"></div>
+          <div class="pf-card__bg" style="opacity:1;" data-taxonomy="BRANDING"><img loading="lazy" src="/assets/img/portfolio/ams-energy-solutions/thumbnail.png" alt=""></div>
           <span class="pf-card__label">Branding</span>
           <span class="pf-card__status">Case Study</span>
           <div class="pf-card__body">
@@ -1423,7 +1425,7 @@ h1, h2, h3, h4, h5, h6,
           </div>
         </a>
       <a class="pf-card fade-up" data-cat="branding marketing sales" href="/portfolio/case-studies/net-metering-systems" data-pillars="branding marketing sales" data-disciplines="B1 B5 M1 M2 M3 M4 S2 S3 S4" data-ai="true">
-        <div class="pf-card__bg" style="background:url('/assets/img/portfolio/net-metering-systems/thumbnail.png') center/cover no-repeat;opacity:1;" data-taxonomy="BRANDING · MARKETING · SALES SYSTEMS"></div>
+        <div class="pf-card__bg" style="opacity:1;" data-taxonomy="BRANDING · MARKETING · SALES SYSTEMS"><img loading="lazy" src="/assets/img/portfolio/net-metering-systems/thumbnail.png" alt=""></div>
         <span class="pf-card__label">Branding · Marketing · Sales Systems</span>
         <span class="pf-card__status">Case Study</span>
         <div class="pf-card__body">
@@ -1433,7 +1435,7 @@ h1, h2, h3, h4, h5, h6,
       </a>
 
       <a class="pf-card fade-up" data-cat="branding" href="/portfolio/case-studies/ivory-pools" data-pillars="branding" data-disciplines="B1 B3 B4 B5" data-ai="false">
-        <div class="pf-card__bg" style="background:url('/assets/img/portfolio/ivory-pools/thumbnail.png') center/cover no-repeat;opacity:1;" data-taxonomy="BRANDING"></div>
+        <div class="pf-card__bg" style="opacity:1;" data-taxonomy="BRANDING"><img loading="lazy" src="/assets/img/portfolio/ivory-pools/thumbnail.png" alt=""></div>
         <span class="pf-card__label">Branding</span>
         <span class="pf-card__status">Case Study</span>
         <div class="pf-card__body">
@@ -1706,6 +1708,15 @@ h1, h2, h3, h4, h5, h6,
   const emptyState = document.getElementById('pf-empty-state');
   const emptyLabel = document.getElementById('pf-empty-label');
 
+  // Keep the badges in sync with the cards shown by each filter.
+  filterBtns.forEach(function(button) {
+    var filter = button.getAttribute('data-filter');
+    var matches = Array.from(cards).filter(function(card) {
+      return portfolioFilterMatches(card, filter);
+    });
+    button.querySelector('.pf-filter-count').textContent = matches.length;
+  });
+
   function findFilterButton(filter) {
     var match = null;
     filterBtns.forEach(function(button) {
@@ -1764,7 +1775,7 @@ h1, h2, h3, h4, h5, h6,
 
 </script>
 
-<script src="/assets/ra-chat.js" defer></script>
+<script src="/assets/ra-chat.js?v=20261223a" defer></script>
 
 <!-- RA-GOTO-TOP-START -->
 <button class="ra-goto-top" type="button" aria-label="Back to top" id="ra-goto-top">
@@ -1789,10 +1800,7 @@ h1, h2, h3, h4, h5, h6,
 })();</script>
 <!-- RA-GOTO-TOP-END -->
 <script src="assets/js/analytics-events.js" defer></script>
-<script src="assets/js/analytics-events.js" defer></script>
-<script src="assets/js/analytics-events.js" defer></script>
-<script src="assets/js/analytics-events.js" defer></script>
 <!-- RA-REFRESH-2026:js -->
-<script src="/assets/js/ra-refresh-2026.js?v=20260817g" defer></script>
+<script src="/assets/js/ra-refresh-2026.js?v=20261223a" defer></script>
 </body>
 </html>

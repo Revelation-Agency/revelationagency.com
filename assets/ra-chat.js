@@ -15,7 +15,8 @@
     '.rac-bubble{position:fixed;right:18px;bottom:88px;z-index:2147483000;max-width:260px;background:#fff;color:' + INK + ';border-radius:12px;padding:12px 34px 12px 14px;font:14px/1.45 Helvetica,Arial,sans-serif;box-shadow:0 10px 28px rgba(0,0,0,.18)}',
     '.rac-bubble button{position:absolute;top:6px;right:8px;border:0;background:none;font-size:18px;cursor:pointer;color:#777}',
     '.rac-panel{position:fixed;right:18px;bottom:88px;z-index:2147483001;width:340px;max-width:calc(100vw - 24px);background:#fff;color:' + INK + ';border-radius:14px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.3);font:15px/1.5 Helvetica,Arial,sans-serif;display:none}',
-    '.rac-panel.open{display:block}',
+    '.rac-panel.open{display:block;max-height:calc(100vh - 100px);max-height:calc(100dvh - 100px);overflow-y:auto;overscroll-behavior:contain}',
+    '.ra-mobile-nav-open .rac-btn,.ra-mobile-nav-open .rac-bubble,.ra-mobile-nav-open .rac-panel{display:none}',
     '.rac-head{background:' + INK + ';color:#fff;padding:16px 18px}',
     '.rac-head strong{display:block;font-size:16px}',
     '.rac-head span{font-size:13px;opacity:.75}',
@@ -78,7 +79,7 @@
       if (isOpen) panel.querySelector('#rac-name').focus();
     }
     btn.onclick = function () { toggle(); };
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && panel.classList.contains('open')) toggle(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && panel.classList.contains('open') && !document.body.classList.contains('ra-mobile-nav-open')) { toggle(false); btn.focus(); } });
 
     var form = panel.querySelector('form'), send = panel.querySelector('.rac-send'), msg = panel.querySelector('.rac-msg');
     form.addEventListener('submit', function (e) {

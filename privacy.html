@@ -18,7 +18,7 @@
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/assets/css/ra-refresh-2026.css?v=20261221a">
+  <link rel="stylesheet" href="/assets/css/ra-refresh-2026.css?v=20261223a">
   <style>
     @font-face{font-family:Orbitron;src:url('/assets/webfonts/Orbitron-VF.woff2') format('woff2');font-weight:400 900;font-style:normal;font-display:swap}
     :root{
@@ -57,17 +57,17 @@
     .hero__meta{border-left:2px solid var(--red);padding-left:24px;color:rgba(255,255,255,.7);font-size:15px}
     .hero__meta strong{display:block;color:#fff;font-family:var(--head);font-size:17px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
     .layout{max-width:1240px;margin:auto;padding:88px 28px 110px;display:grid;grid-template-columns:270px minmax(0,780px);gap:84px;align-items:start}
-    .toc{position:sticky;top:92px;border-top:3px solid var(--red);padding-top:22px}
+    .toc{position:sticky;top:205px;border-top:3px solid var(--red);padding-top:22px}
     .toc strong{font-family:var(--head);font-size:14px;letter-spacing:.13em;text-transform:uppercase}
     .toc ol{list-style:none;margin:18px 0 0;padding:0;counter-reset:item}
     .toc li{counter-increment:item;border-top:1px solid var(--line)}
     .toc a{display:grid;grid-template-columns:30px 1fr;gap:9px;padding:11px 0;text-decoration:none;color:var(--muted);font-size:14px;line-height:1.4}
     .toc a:before{content:counter(item,decimal-leading-zero);color:var(--red);font-family:var(--head);font-size:11px;padding-top:3px}
     .toc a:hover{color:var(--ink)}
-    .notice{background:var(--white);border:1px solid var(--line);box-shadow:0 24px 80px rgba(23,23,23,.06)}
+    .notice{overflow-wrap:anywhere;background:var(--white);border:1px solid var(--line);box-shadow:0 24px 80px rgba(23,23,23,.06)}
     .notice__intro{padding:54px 58px;border-bottom:1px solid var(--line);font-size:20px;line-height:1.65}
     .notice__intro p{margin:0}
-    .section{padding:52px 58px;border-bottom:1px solid var(--line);scroll-margin-top:105px}
+    .section{padding:52px 58px;border-bottom:1px solid var(--line);scroll-margin-top:205px}
     .section:last-child{border-bottom:0}
     .section__number{color:var(--red);font-family:var(--head);font-weight:800;font-size:12px;letter-spacing:.16em;margin-bottom:12px}
     h2{font-size:clamp(28px,4vw,43px);margin-bottom:25px}
@@ -108,6 +108,9 @@
       .plain-table td{padding-top:4px}
       .site-footer__inner{align-items:flex-start;flex-direction:column}
     }
+    @media(max-width:620px){.section{scroll-margin-top:167px}}
+    @media(max-height:800px){.toc{position:static}}
+    @media(max-height:500px){.topbar{position:static}.section{scroll-margin-top:10px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   </style>
 </head>
@@ -275,6 +278,6 @@
       <nav aria-label="Footer links"><a href="/privacy">Privacy</a><a href="/contact">Contact</a><a href="/">Home</a></nav>
     </div>
   </footer>
-  <script src="/assets/js/ra-refresh-2026.js?v=20260817g"></script>
+  <script src="/assets/js/ra-refresh-2026.js?v=20261223a"></script>
 </body>
 </html>

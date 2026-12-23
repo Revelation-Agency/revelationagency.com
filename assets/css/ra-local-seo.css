@@ -3,6 +3,13 @@
    these pages reuses the canonical service-leaf styles already loaded by
    ra-refresh-2026.css and the leaf template's inline block. */
 
+/* Keep the intended condensed headings even when the font CDN is unavailable. */
+@font-face {
+  font-family: 'Bebas Neue';
+  src: url('/assets/motion/brand-open/bebas.woff2') format('woff2');
+  font-display: swap;
+}
+
 .ra-loc-services {
   list-style: none;
   margin: clamp(28px, 4vw, 44px) 0 0;

@@ -73,6 +73,10 @@ html, body {
     opacity: 0; pointer-events: none; transform-origin: top left;
 }
 .slide.is-active { opacity: 1; pointer-events: auto; z-index: 2; }
+@media screen {
+    .deck:not(.overview) .slide.is-active { overflow-y: auto; }
+    .deck:not(.overview) .slide-body { flex: 1 0 auto; }
+}
 .slide.dark   { background: var(--off-black); color: var(--white); }
 .slide.light  { background: var(--grey-light); color: var(--off-black); }
 .slide.red    { background: var(--red); color: var(--white); }
@@ -318,6 +322,13 @@ html, body {
     background: var(--bar-color, var(--red));
 }
 .problem-bar.is-animated .problem-bar__fill { width: var(--target-pct, 100%); }
+/* Keep the label readable when the colored part is narrower than the text. */
+.problem-bar { container-type: inline-size; }
+@container (max-width: 480px) {
+    .problem-bar--short .problem-bar__fill { overflow: visible; }
+    .problem-bar--short .problem-bar__label { position: absolute; left: calc(100% + .75rem); color: var(--off-black); }
+    .problem-bar:not(.problem-bar--short) .problem-bar__label { white-space: normal; padding-right: 1rem; }
+}
 .problem-bar__fill::after {
     content: '';
     position: absolute; top: 14%; right: 0; bottom: 14%;
@@ -1259,7 +1270,7 @@ html, body {
 @media print{.ra-goto-top{display:none !important;}}
 </style>
 <!-- RA-REFRESH-2026:css -->
-<link rel="stylesheet" href="/assets/css/ra-refresh-2026.css?v=20261221a">
+<link rel="stylesheet" href="/assets/css/ra-refresh-2026.css?v=20261223a">
 <meta name="twitter:image" content="https://www.revelationagency.com/assets/brand/current/ra-social-card.png">
 <meta name="theme-color" content="#C91C1D">
 <!-- RA-REFRESH-2026:favicons -->
@@ -1345,7 +1356,7 @@ html, body {
                 <div class="problem-stack">
                     <div class="problem-stack__head">Where the day actually goes</div>
                     <div class="problem-bar-row">
-                        <div class="problem-bar" style="--target-pct:20%; --bar-color:var(--red);">
+                        <div class="problem-bar problem-bar--short" style="--target-pct:20%; --bar-color:var(--red);">
                             <div class="problem-bar__fill"><span class="problem-bar__label">Selling</span></div>
                         </div>
                         <span class="problem-bar-row__pct" data-target="20">0%</span>
@@ -2163,6 +2174,13 @@ class PresenterDeck {
                 if (e.key === 'Escape') { e.preventDefault(); this.toggleOverview(); }
                 return;
             }
+            const slide = this.slides[this.currentSlide];
+            if ((e.key === 'ArrowDown' && slide.scrollTop + slide.clientHeight < slide.scrollHeight - 1) ||
+                (e.key === 'ArrowUp' && slide.scrollTop > 0)) {
+                e.preventDefault();
+                slide.scrollTop += (e.key === 'ArrowDown' ? 1 : -1) * slide.clientHeight * 0.75;
+                return;
+            }
             switch (e.key) {
                 case 'ArrowRight': case 'ArrowDown': case ' ': case 'PageDown':
                     e.preventDefault(); this.next(); break;
@@ -2373,6 +2391,6 @@ document.addEventListener('DOMContentLoaded', () => {
 <!-- RA-GOTO-TOP-END -->
 
 <!-- RA-REFRESH-2026:js -->
-<script src="/assets/js/ra-refresh-2026.js?v=20260817g" defer></script>
+<script src="/assets/js/ra-refresh-2026.js?v=20261223a" defer></script>
 </body>
 </html>
