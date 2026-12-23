@@ -11,7 +11,7 @@
   const lerp = (a, b, x) => a + (b - a) * x;
   function rng(seed) { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
 
-  let mark = null;
+  let mark = null; const LOOP = 8;
   function load() {
     return Promise.all([
       new Promise(res => { const i = new Image(); i.onload = () => { mark = i; res(); }; i.onerror = res; i.src = (window.RA_OPENING_BASE || '') + 'ra-mark-red.png'; }),
@@ -217,7 +217,7 @@
       gloss = c;
     }
     buildMark();
-    const dots = []; { const r = rng(77); for (let i = 0; i < 46; i++) dots.push([r(), r(), 2 + r() * 9, r(), r() < .3]); }
+    let sheen = null; const dots = []; { const r = rng(77); for (let i = 0; i < 46; i++) dots.push([r(), r(), 2 + r() * 9, r(), r() < .3]); }
     const grain = []; { const r = rng(5); for (let i = 0; i < 260; i++) grain.push([r() * W, r() * H, r()]); }
 
     function label(x, y, n, word, k) {
@@ -281,6 +281,7 @@
       pop(L.idea[0] + 118, L.idea[1] - 122, kb, .78, () => icons.bulb(ctx), -.6);
     }
 
+    let ph = 0; const S = k => Math.sin((ph + (k || 0)) * Math.PI * 2);
     function drawCine(t, from) {
       const d = pr(t, 2.98, 3.4); if (d <= 0) return;
       const [mx, my, ms] = L.mark;
@@ -294,7 +295,7 @@
       ctx.globalCompositeOperation = 'lighter'; ctx.filter = 'blur(26px)';
       const sweep = eo(pr(t, 3.3, 5));
       for (let i = 0; i < 5; i++) {
-        ctx.save(); ctx.translate(mx + (i - 2) * ms * .26, -ms * .9); ctx.rotate(lerp(.5, .12, sweep) * (i - 2) * .5 + lerp(-.25, 0, sweep));
+        ctx.save(); ctx.translate(mx + (i - 2) * ms * .26, -ms * .9); ctx.rotate(lerp(.5, .12, sweep) * (i - 2) * .5 + lerp(-.25, 0, sweep) + .07 * S(i * .13) - .07 * Math.sin(i * .13 * Math.PI * 2));
         const lg = ctx.createLinearGradient(0, 0, 0, H * 1.1); lg.addColorStop(0, 'rgba(255,90,70,.11)'); lg.addColorStop(1, 'rgba(255,60,50,0)');
         ctx.fillStyle = lg; ctx.beginPath(); ctx.moveTo(-18, 0); ctx.lineTo(18, 0); ctx.lineTo(ms * .32, H * 1.1); ctx.lineTo(-ms * .32, H * 1.1); ctx.fill(); ctx.restore();
       }
@@ -306,10 +307,10 @@
         ctx.save(); ctx.globalAlpha = kb;
         let dg = ctx.createLinearGradient(mx - r, my - r, mx + r, my + r); dg.addColorStop(0, '#242424'); dg.addColorStop(1, '#0e0e0e');
         ctx.fillStyle = dg; ctx.beginPath(); ctx.arc(mx, my, r, 0, 7); ctx.fill();
-        ctx.lineCap = 'round'; ctx.shadowColor = RED; ctx.shadowBlur = 40; ctx.strokeStyle = RED; ctx.lineWidth = 7;
-        ctx.beginPath(); ctx.arc(mx, my, r, -2.3, -2.3 + 2.5 * kb); ctx.stroke(); ctx.shadowBlur = 0;
+        ctx.lineCap = 'round'; ctx.shadowColor = RED; ctx.shadowBlur = 40 + 30 * (1 - Math.cos(ph * Math.PI * 2)); ctx.strokeStyle = RED; ctx.lineWidth = 7;
+        ctx.beginPath(); ctx.arc(mx, my, r, -2.3 + ph * Math.PI * 2, -2.3 + 2.5 * kb + ph * Math.PI * 2); ctx.stroke(); ctx.shadowBlur = 0;
         ctx.strokeStyle = 'rgba(255,255,255,.10)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(mx, my, r * 1.22, 0, 7); ctx.stroke();
-        ctx.setLineDash([3, 22]); ctx.strokeStyle = 'rgba(255,255,255,.22)'; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(mx, my, r * 1.42, 1.2 - kb, 1.2 - kb + 3.3); ctx.stroke(); ctx.setLineDash([]);
+        ctx.setLineDash([3, 22]); ctx.strokeStyle = 'rgba(255,255,255,.22)'; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(mx, my, r * 1.42, 1.2 - kb - ph * Math.PI * 2, 1.2 - kb + 3.3 - ph * Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
         ctx.restore();
       }
       // floor
@@ -335,15 +336,22 @@
         // reflection
         ctx.save(); ctx.translate(mx, fy); ctx.scale(1, -1); ctx.globalAlpha = .2 * cl(km * 3) * a; ctx.filter = 'blur(6px)'; ctx.drawImage(gloss, -s / 2, -(fy - my) - s / 2 + s * .2, s, s); ctx.restore();
         g = ctx.createLinearGradient(0, fy, 0, fy + ms * .5); g.addColorStop(0, 'rgba(11,11,11,.25)'); g.addColorStop(1, 'rgba(11,11,11,1)'); ctx.fillStyle = g; ctx.fillRect(mx - ms, fy, ms * 2, ms * .6);
-        ctx.shadowColor = 'rgba(212,32,31,.75)'; ctx.shadowBlur = 90; ctx.drawImage(gloss, mx - s / 2, my - s / 2, s, s);
+        ctx.shadowColor = 'rgba(212,32,31,.75)'; ctx.shadowBlur = 90 + 40 * (1 - Math.cos(ph * Math.PI * 4)) / 2; ctx.drawImage(gloss, mx - s / 2, my - s / 2, s, s);
         ctx.shadowBlur = 0; ctx.restore();
+        if (ph > 0 && ph < .45) { // a light sweep across the mark, once per loop
+          const o = sheen || (sheen = document.createElement('canvas')); o.width = o.height = 640; const q = o.getContext('2d');
+          q.drawImage(gloss, 0, 0); q.globalCompositeOperation = 'source-in';
+          const bx = lerp(-260, 900, ph / .45), bg = q.createLinearGradient(bx - 130, 0, bx + 130, 120); bg.addColorStop(0, 'rgba(255,255,255,0)'); bg.addColorStop(.5, 'rgba(255,235,225,.75)'); bg.addColorStop(1, 'rgba(255,255,255,0)');
+          q.fillStyle = bg; q.fillRect(0, 0, 640, 640);
+          ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.drawImage(o, mx - s / 2, my - s / 2, s, s); ctx.restore();
+        }
       }
       // flash
       const fl = pr(t, 3.36, 3.5) * (1 - pr(t, 3.5, 3.95));
       if (fl > 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; g = ctx.createRadialGradient(mx, my, 0, mx, my, ms * 1.5); g.addColorStop(0, `rgba(255,235,225,${fl})`); g.addColorStop(.25, `rgba(255,80,60,${fl * .6})`); g.addColorStop(1, 'rgba(255,60,50,0)'); ctx.fillStyle = g; ctx.fillRect(-OX, -OY, CW, CH); ctx.restore(); }
       // bokeh, drifting to a stop
       ctx.save(); ctx.globalCompositeOperation = 'lighter'; const drift = eo(pr(t, 3.3, 5));
-      dots.forEach(p => { const x = p[0] * W + (p[3] - .5) * 160 * (1 - drift), y = p[1] * H - 120 * (1 - drift) * p[3]; if ((tall ? y > H * .58 : (x < W * .62 && y > H * .5)) || Math.hypot(x - mx, y - my) < ms * .78) return; ctx.globalAlpha = a * (.1 + p[3] * .3); ctx.fillStyle = p[4] ? '#ffd9d0' : RED; ctx.beginPath(); ctx.arc(x, y, p[2] * (p[4] ? .5 : 1.4), 0, 7); ctx.fill(); });
+      dots.forEach(p => { const x = p[0] * W + (p[3] - .5) * 160 * (1 - drift) + 26 * (S(p[3]) - Math.sin(p[3] * Math.PI * 2)), y = p[1] * H - 120 * (1 - drift) * p[3] - 34 * (S(p[0] + .25) - Math.sin((p[0] + .25) * Math.PI * 2)); if ((tall ? y > H * .58 : (x < W * .62 && y > H * .5)) || Math.hypot(x - mx, y - my) < ms * .78) return; ctx.globalAlpha = a * (.1 + p[3] * .3) * (1 + .5 * (S(p[1]) - Math.sin(p[1] * Math.PI * 2)) * .6); ctx.fillStyle = p[4] ? '#ffd9d0' : RED; ctx.beginPath(); ctx.arc(x, y, p[2] * (p[4] ? .5 : 1.4), 0, 7); ctx.fill(); });
       ctx.restore();
       // vignette
       ctx.save(); ctx.globalAlpha = a; g = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * .45, W / 2, H / 2, Math.max(W, H) * .75); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.6)'); ctx.fillStyle = g; ctx.fillRect(-OX, -OY, CW, CH); ctx.restore();
@@ -371,7 +379,7 @@
     }
 
     function render(t) {
-      t = cl(t, 0, 5);
+      ph = t > 5 ? ((t - 5) % LOOP) / LOOP : 0; t = cl(t, 0, 5);
       if (!gloss) buildMark();
       ctx.setTransform(1, 0, 0, 1, OX, OY); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; ctx.filter = 'none';
       ctx.fillStyle = PAPER; ctx.fillRect(-OX, -OY, CW, CH);
@@ -387,7 +395,7 @@
       ctx.restore();
       drawCine(t, L.done);
     }
-    return { render, duration: 5 };
+    return { render, duration: 5, loop: LOOP };
   }
   window.RAOpening = { load, create };
 })();

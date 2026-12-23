@@ -33,6 +33,9 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
     var cw=W, ch=H; if(a>W/H) cw=Math.round(H*a); else ch=Math.round(W/a);
     if(c.width!==cw||c.height!==ch||mode!==(tall?'t':'w')){c.width=cw;c.height=ch;mode=tall?'t':'w';o=RAOpening.create(c,{tall:tall,text:true})}
   }
+  /* after the opening, the last frame keeps a slow loop going; it pauses while the opening is off screen */
+  var paused=false, waiting=null;
+  addEventListener('message',function(e){if(e.data==='ra-open-pause')paused=true;if(e.data==='ra-open-play'){paused=false;if(waiting){var w=waiting;waiting=null;requestAnimationFrame(w)}}});
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   RAOpening.load().then(function(){
     size(); window.__render=function(t){T=t;o.render(t)};
@@ -40,10 +43,11 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
     if(reduce){T=END;o.render(END);tell('ra-open-start');tell('ra-open-settle');return}
     o.render(0);tell('ra-open-start');
     if(/[?&]film\b/.test(location.search))return;
-    var t0=null,told=false;
-    (function f(now){if(t0===null)t0=now;T=Math.min(END,(now-t0)/1000);o.render(T);
+    var t0=null,told=false,looped=false;
+    (function f(now){if(t0===null)t0=now;T=(now-t0)/1000;o.render(T);
       if(!told&&T>=SETTLE){told=true;tell('ra-open-settle')}
-      if(T<END)requestAnimationFrame(f);else loop()})(performance.now());
+      if(T<END||!paused)requestAnimationFrame(f);else{waiting=f}
+      if(T>=END&&!looped){looped=true;loop()}})(performance.now());
   });
   function loop(){
     var src=document.body.getAttribute('data-loop');if(!src)return;
