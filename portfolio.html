@@ -189,9 +189,9 @@ h1,h2,h3,h4{font-family:var(--font-head);line-height:1.1;font-weight:700;letter-
 .pf-numbers{padding:90px 0;background:var(--off-black);color:#fff;position:relative;overflow:hidden;}
 .pf-numbers__bg{position:absolute;inset:0;background-image:radial-gradient(circle at 15% 20%,rgba(201,28,29,0.12) 0%,transparent 45%),radial-gradient(circle at 85% 80%,rgba(201,28,29,0.08) 0%,transparent 45%);}
 .pf-numbers__inner{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;position:relative;z-index:1;text-align:center;}
-.pf-numbers__stat{padding:24px 18px;border-left:1px solid rgba(255,255,255,0.1);}
+.pf-numbers__stat{padding:24px 18px;border-left:1px solid rgba(255,255,255,0.1);container-type:inline-size;display:grid;grid-template-rows:1fr auto;align-items:center;}
 .pf-numbers__stat:first-child{border-left:0;}
-.pf-numbers__num{font-family:var(--font-head);font-size:clamp(36px,4.5vw,60px);color:var(--red);margin-bottom:6px;letter-spacing:0.04em;}
+.pf-numbers__num{font-family:var(--font-head);font-size:min(20cqi,clamp(36px,4.5vw,60px));line-height:1.15;color:var(--red);margin-bottom:6px;letter-spacing:0.04em;}
 .pf-numbers__label{font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.55);}
 
 .ra-cta{padding:120px 0;background:var(--red);position:relative;overflow:hidden;text-align:center;}
@@ -1069,6 +1069,7 @@ h1, h2, h3, h4, h5, h6,
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <!-- /RA-REFRESH-2026:favicons -->
 <link rel="stylesheet" href="/assets/css/ra-premium-brand-2026.css?v=20260820a">
+<link rel="stylesheet" href="/assets/css/portfolio-devices.css">
 </head>
 
 <body>
@@ -1190,18 +1191,18 @@ h1, h2, h3, h4, h5, h6,
   <div class="container">
     <div class="pf-filters__label">Filter by pillar</div>
     <div class="pf-filters__bar fade-up">
-      <button class="pf-filter-btn is-active" data-filter="all" aria-pressed="true">All Work <span class="pf-filter-count">21</span></button>
-<button class="pf-filter-btn" data-filter="branding" aria-pressed="false">Branding <span class="pf-filter-count">21</span></button>
-<button class="pf-filter-btn" data-filter="marketing" aria-pressed="false">Marketing <span class="pf-filter-count">13</span></button>
+      <button class="pf-filter-btn is-active" data-filter="all" aria-pressed="true">All Work <span class="pf-filter-count">22</span></button>
+<button class="pf-filter-btn" data-filter="branding" aria-pressed="false">Branding <span class="pf-filter-count">22</span></button>
+<button class="pf-filter-btn" data-filter="marketing" aria-pressed="false">Marketing <span class="pf-filter-count">14</span></button>
 <button class="pf-filter-btn" data-filter="sales" aria-pressed="false">Sales Systems <span class="pf-filter-count">11</span></button>
     </div>
     <div class="pf-service-filters" aria-label="Filter portfolio by service">
       <div class="pf-service-filter-group" data-service-pillar="branding">
         <div class="pf-service-filter-group__title">Branding</div>
         <div class="pf-service-filter-group__buttons">
-          <button class="pf-filter-btn pf-filter-btn--service" data-filter="b1" data-discipline="B1" aria-pressed="false">Websites <span class="pf-filter-count">12</span></button>
+          <button class="pf-filter-btn pf-filter-btn--service" data-filter="b1" data-discipline="B1" aria-pressed="false">Websites <span class="pf-filter-count">13</span></button>
           <button class="pf-filter-btn pf-filter-btn--service" data-filter="b2" data-discipline="B2" aria-pressed="false">Apps <span class="pf-filter-count">5</span></button>
-          <button class="pf-filter-btn pf-filter-btn--service" data-filter="b3" data-discipline="B3" aria-pressed="false">Brand Identity <span class="pf-filter-count">10</span></button>
+          <button class="pf-filter-btn pf-filter-btn--service" data-filter="b3" data-discipline="B3" aria-pressed="false">Brand Identity <span class="pf-filter-count">11</span></button>
           <button class="pf-filter-btn pf-filter-btn--service" data-filter="b4" data-discipline="B4" aria-pressed="false">Design <span class="pf-filter-count">6</span></button>
           <button class="pf-filter-btn pf-filter-btn--service" data-filter="b5" data-discipline="B5" aria-pressed="false">Video <span class="pf-filter-count">12</span></button>
         </div>
@@ -1209,7 +1210,7 @@ h1, h2, h3, h4, h5, h6,
 <div class="pf-service-filter-group" data-service-pillar="marketing">
         <div class="pf-service-filter-group__title">Marketing</div>
         <div class="pf-service-filter-group__buttons">
-          <button class="pf-filter-btn pf-filter-btn--service" data-filter="m1" data-discipline="M1" aria-pressed="false">SEO / AI Answers <span class="pf-filter-count">6</span></button>
+          <button class="pf-filter-btn pf-filter-btn--service" data-filter="m1" data-discipline="M1" aria-pressed="false">SEO / AI Answers <span class="pf-filter-count">7</span></button>
           <button class="pf-filter-btn pf-filter-btn--service" data-filter="m2" data-discipline="M2" aria-pressed="false">Social Media <span class="pf-filter-count">3</span></button>
           <button class="pf-filter-btn pf-filter-btn--service" data-filter="m3" data-discipline="M3" aria-pressed="false">Digital Advertising <span class="pf-filter-count">8</span></button>
           <button class="pf-filter-btn pf-filter-btn--service" data-filter="m4" data-discipline="M4" aria-pressed="false">Customer Nurture <span class="pf-filter-count">7</span></button>
@@ -1225,7 +1226,7 @@ h1, h2, h3, h4, h5, h6,
         </div>
       </div>
     </div>
-    <p class="pf-filter-status" id="pf-filter-status" aria-live="polite">Showing 21 projects</p>
+    <p class="pf-filter-status" id="pf-filter-status" aria-live="polite">Showing 22 projects</p>
     <div class="pf-empty-state" id="pf-empty-state" aria-live="polite" hidden>
       <span class="pf-empty-state__eyebrow">Proof inventory</span>
       <h2><span id="pf-empty-label">Selected service</span> work is not published yet.</h2>
@@ -1235,6 +1236,159 @@ h1, h2, h3, h4, h5, h6,
   </div>
 </section>
 
+<article class="pf-project" aria-labelledby="whole-vine">
+  <div class="container">
+    <div class="devices">
+      <div class="laptop">
+        <div class="screen"><img src="/assets/img/portfolio/devices/whole-vine-computer.jpg" alt="The Whole Vine Festival homepage on a laptop" width="1440" height="7467"></div>
+      </div>
+      <div class="phone">
+        <div class="screen"><img src="/assets/img/portfolio/devices/whole-vine-phone.jpg" alt="The Whole Vine Festival homepage on a phone" width="780" height="15200"></div>
+      </div>
+    </div>
+    <div class="story">
+      <a class="pf-card" data-cat="branding marketing sales" href="/portfolio/case-studies/the-whole-vine" data-pillars="branding marketing sales" data-disciplines="B1 B5 M2 M3 S2" data-ai="false" aria-label="The Whole Vine Festival case study">
+        <div class="pf-card__bg eyebrow" data-taxonomy="BRANDING · MARKETING · SALES SYSTEMS"><span class="pf-card__label">Branding · Marketing · Sales Systems</span></div>
+        <h2 id="whole-vine">The Whole Vine Festival</h2>
+        <p>Annual Fresno State festival &mdash; 2-year marketing partnership across website, video, paid ads, and social.</p>
+        <span class="case-link">Case Study <span aria-hidden="true">&rarr;</span></span>
+      </a>
+      <a class="btn btn--primary" href="https://thewholevine.com" target="_blank" rel="noopener">TheWholeVine.com <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 14 14 2M3 2h11v11"/></svg></a>
+    </div>
+  </div>
+</article>
+
+<article class="pf-project" aria-labelledby="net-metering-systems">
+  <div class="container">
+    <div class="devices">
+      <div class="laptop">
+        <div class="screen"><img src="/assets/img/portfolio/devices/net-metering-systems-computer.jpg" alt="Net Metering Systems homepage on a laptop" width="1440" height="9000"></div>
+      </div>
+      <div class="phone">
+        <div class="screen"><img src="/assets/img/portfolio/devices/net-metering-systems-phone.jpg" alt="Net Metering Systems homepage on a phone" width="780" height="15200"></div>
+      </div>
+    </div>
+    <div class="story">
+      <a class="pf-card" data-cat="branding marketing sales" href="/portfolio/case-studies/net-metering-systems" data-pillars="branding marketing sales" data-disciplines="B1 B5 M1 M2 M3 M4 S2 S3 S4" data-ai="true" aria-label="Net Metering Systems case study">
+        <div class="pf-card__bg eyebrow" data-taxonomy="BRANDING · MARKETING · SALES SYSTEMS"><span class="pf-card__label">Branding · Marketing · Sales Systems</span></div>
+        <h2 id="net-metering-systems">Net Metering Systems</h2>
+        <p>Full-stack growth system &mdash; website, video, ads &amp; automation for a Clovis solar company.</p>
+        <span class="case-link">Case Study <span aria-hidden="true">&rarr;</span></span>
+      </a>
+      <a class="btn btn--primary" href="https://netmeteringsystems.com" target="_blank" rel="noopener">NetMeteringSystems.com <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 14 14 2M3 2h11v11"/></svg></a>
+    </div>
+  </div>
+</article>
+
+<article class="pf-project" aria-labelledby="excel-sign-company">
+  <div class="container">
+    <div class="devices">
+      <div class="laptop">
+        <div class="screen"><img src="/assets/img/portfolio/devices/excel-sign-company-computer.jpg" alt="Excel Sign Company homepage on a laptop" width="1440" height="5683" loading="lazy"></div>
+      </div>
+      <div class="phone">
+        <div class="screen"><img src="/assets/img/portfolio/devices/excel-sign-company-phone.jpg" alt="Excel Sign Company homepage on a phone" width="780" height="15200" loading="lazy"></div>
+      </div>
+    </div>
+    <div class="story">
+      <a class="pf-card" data-cat="branding" href="/portfolio/case-studies/excel-sign-company" data-pillars="branding" data-disciplines="B1" data-ai="false" aria-label="Excel Sign Company case study">
+        <div class="pf-card__bg eyebrow" data-taxonomy="BRANDING"><span class="pf-card__label">Branding</span></div>
+        <h2 id="excel-sign-company">Excel Sign Company</h2>
+        <p>Custom website rebuild for a Clovis sign &amp; graphics company after the prior agency abandoned the project.</p>
+        <span class="case-link">Case Study <span aria-hidden="true">&rarr;</span></span>
+      </a>
+      <a class="btn btn--primary" href="https://excelsigncompany.com" target="_blank" rel="noopener">ExcelSignCompany.com <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 14 14 2M3 2h11v11"/></svg></a>
+    </div>
+  </div>
+</article>
+
+<article class="pf-project" aria-labelledby="ivory-pool-services">
+  <div class="container">
+    <div class="devices">
+      <div class="laptop">
+        <div class="screen"><img src="/assets/img/portfolio/devices/ivory-pool-services-computer.jpg" alt="Ivory Pool Services homepage on a laptop" width="1440" height="8184" loading="lazy"></div>
+      </div>
+      <div class="phone">
+        <div class="screen"><img src="/assets/img/portfolio/devices/ivory-pool-services-phone.jpg" alt="Ivory Pool Services homepage on a phone" width="780" height="15200" loading="lazy"></div>
+      </div>
+    </div>
+    <div class="story">
+      <a class="pf-card" data-cat="branding" href="/portfolio/case-studies/ivory-pools" data-pillars="branding" data-disciplines="B1 B3 B4 B5" data-ai="false" aria-label="Ivory Pool Services case study">
+        <div class="pf-card__bg eyebrow" data-taxonomy="BRANDING"><span class="pf-card__label">Branding</span></div>
+        <h2 id="ivory-pool-services">Ivory Pool Services</h2>
+        <p>Full rebrand &mdash; identity, website, apparel, signage &amp; bilingual video.</p>
+        <span class="case-link">Case Study <span aria-hidden="true">&rarr;</span></span>
+      </a>
+      <a class="btn btn--primary" href="https://ivorypoolservices.com" target="_blank" rel="noopener">IvoryPoolServices.com <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 14 14 2M3 2h11v11"/></svg></a>
+    </div>
+  </div>
+</article>
+
+<article class="pf-project" aria-labelledby="risen-sun">
+  <div class="container">
+    <div class="devices">
+      <div class="laptop">
+        <div class="screen"><img src="/assets/img/portfolio/devices/risen-sun-computer.jpg" alt="Risen Sun Solar &amp; Roofing homepage on a laptop" width="1440" height="6274" loading="lazy"></div>
+      </div>
+      <div class="phone">
+        <div class="screen"><img src="/assets/img/portfolio/devices/risen-sun-phone.jpg" alt="Risen Sun Solar &amp; Roofing homepage on a phone" width="780" height="15200" loading="lazy"></div>
+      </div>
+    </div>
+    <div class="story">
+      <a class="pf-card" data-cat="branding marketing sales" href="/portfolio/case-studies/risen-sun-solar-roofing" data-pillars="branding marketing sales" data-disciplines="B1 B3 B4 M4 S2 S3 S4" data-ai="true" aria-label="Risen Sun Solar &amp; Roofing case study">
+        <div class="pf-card__bg eyebrow" data-taxonomy="BRANDING · MARKETING · SALES SYSTEMS"><span class="pf-card__label">Branding · Marketing · Sales Systems</span></div>
+        <h2 id="risen-sun">Risen Sun Solar &amp; Roofing</h2>
+        <p>Revelation-built solar + roofing company &mdash; full brand identity, custom React/Vite site, and complete GHL stack.</p>
+        <span class="case-link">Case Study <span aria-hidden="true">&rarr;</span></span>
+      </a>
+      <a class="btn btn--primary" href="https://gorisensun.com" target="_blank" rel="noopener">GoRisenSun.com <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 14 14 2M3 2h11v11"/></svg></a>
+    </div>
+  </div>
+</article>
+
+<article class="pf-project" aria-labelledby="shepherd-cleaning">
+  <div class="container">
+    <div class="devices">
+      <div class="laptop">
+        <div class="screen"><img src="/assets/img/portfolio/devices/shepherd-cleaning-computer.jpg" alt="Shepherd Cleaning Solutions homepage on a laptop" width="1440" height="8166" loading="lazy"></div>
+      </div>
+      <div class="phone">
+        <div class="screen"><img src="/assets/img/portfolio/devices/shepherd-cleaning-phone.jpg" alt="Shepherd Cleaning Solutions homepage on a phone" width="780" height="15200" loading="lazy"></div>
+      </div>
+    </div>
+    <div class="story">
+      <a class="pf-card" data-cat="branding marketing" href="/portfolio/case-studies/shepherd-cleaning-solutions" data-pillars="branding marketing" data-disciplines="B1 B3 M1" data-ai="false" aria-label="Shepherd Cleaning Solutions case study">
+        <div class="pf-card__bg eyebrow" data-taxonomy="BRANDING &middot; MARKETING"><span class="pf-card__label">Branding &middot; Marketing</span></div>
+        <h2 id="shepherd-cleaning">Shepherd Cleaning Solutions</h2>
+        <p>Premium B2B commercial cleaning brand built from zero &mdash; identity, website, and the AI answer visibility that gets it named in Clovis.</p>
+        <span class="case-link">Case Study <span aria-hidden="true">&rarr;</span></span>
+      </a>
+      <a class="btn btn--primary" href="https://shepherdcleaningsolutions.com" target="_blank" rel="noopener">ShepherdCleaningSolutions.com <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 14 14 2M3 2h11v11"/></svg></a>
+    </div>
+  </div>
+</article>
+
+<article class="pf-project" aria-labelledby="plan-grow-lead">
+  <div class="container">
+    <div class="devices">
+      <div class="laptop">
+        <div class="screen"><img src="/assets/img/portfolio/devices/plan-grow-lead-computer.jpg" alt="Plan Grow Lead homepage on a laptop" width="1440" height="4220" loading="lazy"></div>
+      </div>
+      <div class="phone">
+        <div class="screen"><img src="/assets/img/portfolio/devices/plan-grow-lead-phone.jpg" alt="Plan Grow Lead homepage on a phone" width="780" height="13554" loading="lazy"></div>
+      </div>
+    </div>
+    <div class="story">
+      <a class="pf-card" data-cat="branding" href="/portfolio/case-studies/plan-grow-lead" data-pillars="branding" data-disciplines="B1 B3" data-ai="false" aria-label="Plan Grow Lead case study">
+        <div class="pf-card__bg eyebrow" data-taxonomy="BRANDING"><span class="pf-card__label">Branding</span></div>
+        <h2 id="plan-grow-lead">Plan Grow Lead</h2>
+        <p>Bill Gerard&rsquo;s coaching brand &mdash; logo, brand system, and custom website built around a three-pillar offer.</p>
+        <span class="case-link">Case Study <span aria-hidden="true">&rarr;</span></span>
+      </a>
+      <a class="btn btn--primary" href="https://plangrowlead.com" target="_blank" rel="noopener">PlanGrowLead.com <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 14 14 2M3 2h11v11"/></svg></a>
+    </div>
+  </div>
+</article>
 <section class="pf-grid-wrap">
   <div class="container">
     <p class="fade-up" style="max-width:720px;margin:0 auto 40px;color:var(--gray);font-size:14px;letter-spacing:0.02em;text-align:center;">
@@ -1242,15 +1396,6 @@ h1, h2, h3, h4, h5, h6,
       <span style="opacity:.85;"><em>Live Case</em> — public case study online. <em>Case Study</em> — detailed writeup available on request. <em>In Production</em> — active build or Revelation-branded rework; <a href="/contact#request-case-study" style="color:var(--red);text-decoration:underline;">request the interim deck</a>.</span>
     </p>
     <div class="pf-grid" id="pf-grid">
-        <a class="pf-card fade-up" data-cat="branding marketing" href="/portfolio/case-studies/shepherd-cleaning-solutions" data-pillars="branding marketing" data-disciplines="B1 B3 M1" data-ai="false">
-          <div class="pf-card__bg" style="background:url('/assets/img/portfolio/shepherd-cleaning-solutions/thumbnail.png') center/cover no-repeat;opacity:1;" data-taxonomy="BRANDING &middot; MARKETING"></div>
-          <span class="pf-card__label">Branding &middot; Marketing</span>
-          <span class="pf-card__status">Case Study</span>
-          <div class="pf-card__body">
-            <h3 class="pf-card__title">Shepherd Cleaning Solutions</h3>
-            <p class="pf-card__desc">Premium B2B commercial cleaning brand built from zero &mdash; identity, website, and the AI answer visibility that gets it named in Clovis.</p>
-          </div>
-        </a>
         <a class="pf-card fade-up" data-cat="branding marketing sales" href="/portfolio/case-studies/wealth-coach-360" data-pillars="branding marketing sales" data-disciplines="B1 B2 B3 M4 S3 S4" data-ai="true">
           <div class="pf-card__bg" style="background:url('/assets/img/portfolio/wealth-coach-360/thumbnail.png') center/cover no-repeat;opacity:1;" data-taxonomy="BRANDING · MARKETING · SALES SYSTEMS"></div>
           <span class="pf-card__label">Branding · Marketing · Sales Systems</span>
@@ -1296,33 +1441,6 @@ h1, h2, h3, h4, h5, h6,
             <p class="pf-card__desc">Single-user dashboard + capture surface + MCP gateway. Replaces Notion as the founder&rsquo;s personal operating system &mdash; PWA, voice capture, semantic search.</p>
           </div>
         </a>
-        <a class="pf-card fade-up" data-cat="branding marketing sales" href="/portfolio/case-studies/the-whole-vine" data-pillars="branding marketing sales" data-disciplines="B1 B5 M2 M3 S2" data-ai="false">
-          <div class="pf-card__bg" style="background:url('/assets/img/portfolio/the-whole-vine/thumbnail.png') center/cover no-repeat;opacity:1;" data-taxonomy="BRANDING · MARKETING · SALES SYSTEMS"></div>
-          <span class="pf-card__label">Branding · Marketing · Sales Systems</span>
-          <span class="pf-card__status">Case Study</span>
-          <div class="pf-card__body">
-            <h3 class="pf-card__title">The Whole Vine Festival</h3>
-            <p class="pf-card__desc">Annual Fresno State festival &mdash; 2-year marketing partnership across website, video, paid ads, and social.</p>
-          </div>
-        </a>
-        <a class="pf-card fade-up" data-cat="branding marketing sales" href="/portfolio/case-studies/highlands-energy" data-pillars="branding marketing sales" data-disciplines="B5 M1 M3 S2 S3" data-ai="false">
-          <div class="pf-card__bg" style="background:url('/assets/img/portfolio/highlands-energy/thumbnail.png') center/cover no-repeat;opacity:1;" data-taxonomy="BRANDING · MARKETING · SALES SYSTEMS"></div>
-          <span class="pf-card__label">Branding · Marketing · Sales Systems</span>
-          <span class="pf-card__status">Case Study</span>
-          <div class="pf-card__body">
-            <h3 class="pf-card__title">Highlands Energy</h3>
-            <p class="pf-card__desc">PG&amp;E ISA contractor &mdash; flagship authority video produced for Highlands, then run as an ad.</p>
-          </div>
-        </a>
-        <a class="pf-card fade-up" data-cat="branding marketing sales" href="/portfolio/case-studies/risen-sun-solar-roofing" data-pillars="branding marketing sales" data-disciplines="B1 B3 B4 M4 S2 S3 S4" data-ai="true">
-          <div class="pf-card__bg" style="background:url('/assets/img/portfolio/risen-sun-solar-roofing/thumbnail.png') center/cover no-repeat;opacity:1;" data-taxonomy="BRANDING · MARKETING · SALES SYSTEMS"></div>
-          <span class="pf-card__label">Branding · Marketing · Sales Systems</span>
-          <span class="pf-card__status">Case Study</span>
-          <div class="pf-card__body">
-            <h3 class="pf-card__title">Risen Sun Solar &amp; Roofing</h3>
-            <p class="pf-card__desc">Revelation-built solar + roofing company &mdash; full brand identity, custom React/Vite site, and complete GHL stack.</p>
-          </div>
-        </a>
         <a class="pf-card fade-up" data-cat="branding marketing sales" href="/portfolio/case-studies/evergreen-island" data-pillars="branding marketing sales" data-disciplines="B5 M3 M4 S2 S3 S4" data-ai="true">
           <div class="pf-card__bg" style="background:url('/assets/img/portfolio/evergreen-island/thumbnail.png') center/cover no-repeat;opacity:1;" data-taxonomy="BRANDING · MARKETING · SALES SYSTEMS"></div>
           <span class="pf-card__label">Branding · Marketing · Sales Systems</span>
@@ -1359,13 +1477,13 @@ h1, h2, h3, h4, h5, h6,
             <p class="pf-card__desc">BG monogram + brand system + custom website for an EOS-grounded B2B coaching practice.</p>
           </div>
         </a>
-        <a class="pf-card fade-up" data-cat="branding" href="/portfolio/case-studies/plan-grow-lead" data-pillars="branding" data-disciplines="B1 B3" data-ai="false">
-          <div class="pf-card__bg" style="background:url('/assets/img/portfolio/plan-grow-lead/thumbnail.png') center/cover no-repeat;opacity:1;" data-taxonomy="BRANDING"></div>
-          <span class="pf-card__label">Branding</span>
+        <a class="pf-card fade-up" data-cat="branding marketing sales" href="/portfolio/case-studies/highlands-energy" data-pillars="branding marketing sales" data-disciplines="B5 M1 M3 S2 S3" data-ai="false">
+          <div class="pf-card__bg" style="background:url('/assets/img/portfolio/highlands-energy/thumbnail.png') center/cover no-repeat;opacity:1;" data-taxonomy="BRANDING · MARKETING · SALES SYSTEMS"></div>
+          <span class="pf-card__label">Branding · Marketing · Sales Systems</span>
           <span class="pf-card__status">Case Study</span>
           <div class="pf-card__body">
-            <h3 class="pf-card__title">Plan Grow Lead</h3>
-            <p class="pf-card__desc">Bill Gerard&rsquo;s coaching brand &mdash; logo, brand system, and custom website built around a three-pillar offer.</p>
+            <h3 class="pf-card__title">Highlands Energy</h3>
+            <p class="pf-card__desc">PG&amp;E ISA contractor &mdash; flagship authority video produced for Highlands, then run as an ad.</p>
           </div>
         </a>
         <a class="pf-card fade-up" data-cat="branding marketing" href="/portfolio/case-studies/fresno-financial-advisors" data-pillars="branding marketing" data-disciplines="B5 M1" data-ai="false">
@@ -1384,15 +1502,6 @@ h1, h2, h3, h4, h5, h6,
           <div class="pf-card__body">
             <h3 class="pf-card__title">4 C&rsquo;s Trucking &amp; Excavation</h3>
             <p class="pf-card__desc">Two production-grade videos &mdash; training day and Christmas party &mdash; for a Central Valley construction crew.</p>
-          </div>
-        </a>
-        <a class="pf-card fade-up" data-cat="branding" href="/portfolio/case-studies/excel-sign-company" data-pillars="branding" data-disciplines="B1" data-ai="false">
-          <div class="pf-card__bg" style="background:url('/assets/img/portfolio/excel-sign-company/thumbnail.png') center/cover no-repeat;opacity:1;" data-taxonomy="BRANDING"></div>
-          <span class="pf-card__label">Branding</span>
-          <span class="pf-card__status">Case Study</span>
-          <div class="pf-card__body">
-            <h3 class="pf-card__title">Excel Sign Company</h3>
-            <p class="pf-card__desc">Custom website rebuild for a Clovis sign &amp; graphics company after the prior agency abandoned the project.</p>
           </div>
         </a>
         <a class="pf-card fade-up" data-cat="branding marketing" href="/portfolio/case-studies/infinite-heating-cooling" data-pillars="branding marketing" data-disciplines="B1 B3 B4 M3" data-ai="false">
@@ -1422,25 +1531,6 @@ h1, h2, h3, h4, h5, h6,
             <p class="pf-card__desc">Solar dealership &mdash; logo revamp, custom website rebuilt in 24 hours, business cards.</p>
           </div>
         </a>
-      <a class="pf-card fade-up" data-cat="branding marketing sales" href="/portfolio/case-studies/net-metering-systems" data-pillars="branding marketing sales" data-disciplines="B1 B5 M1 M2 M3 M4 S2 S3 S4" data-ai="true">
-        <div class="pf-card__bg" style="background:url('/assets/img/portfolio/net-metering-systems/thumbnail.png') center/cover no-repeat;opacity:1;" data-taxonomy="BRANDING · MARKETING · SALES SYSTEMS"></div>
-        <span class="pf-card__label">Branding · Marketing · Sales Systems</span>
-        <span class="pf-card__status">Case Study</span>
-        <div class="pf-card__body">
-          <h3>Net Metering Systems</h3>
-          <p>Full-stack growth system &mdash; website, video, ads &amp; automation for a Clovis solar company.</p>
-        </div>
-      </a>
-
-      <a class="pf-card fade-up" data-cat="branding" href="/portfolio/case-studies/ivory-pools" data-pillars="branding" data-disciplines="B1 B3 B4 B5" data-ai="false">
-        <div class="pf-card__bg" style="background:url('/assets/img/portfolio/ivory-pools/thumbnail.png') center/cover no-repeat;opacity:1;" data-taxonomy="BRANDING"></div>
-        <span class="pf-card__label">Branding</span>
-        <span class="pf-card__status">Case Study</span>
-        <div class="pf-card__body">
-          <h3>Ivory Pool Services</h3>
-          <p>Full rebrand &mdash; identity, website, apparel, signage &amp; bilingual video.</p>
-        </div>
-      </a>
 
       <!--
         PORTFOLIO GRID STRUCTURE
@@ -1758,6 +1848,32 @@ h1, h2, h3, h4, h5, h6,
     applyPortfolioFilter(target ? requested : 'all', false);
   })();
   // RA-PORTFOLIO-FILTERS:END
+
+  // Reveal each pair once. The tours run on their own clock while on screen.
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(({target, isIntersecting}) => {
+        const project = target.closest('.pf-project');
+        project.classList.toggle('in-view', isIntersecting);
+        if (!isIntersecting) {
+          project.classList.remove('entering');
+          return;
+        }
+        if (!project.classList.contains('pending')) return;
+
+        const images = Array.from(target.querySelectorAll('img'));
+        Promise.allSettled(images.map(image => image.decode())).then(() => {
+          if (!project.classList.contains('in-view')) return;
+          images.forEach(image => image.classList.toggle('tour', image.naturalHeight >= 1100));
+          project.classList.replace('pending', 'entering');
+        });
+      });
+    });
+    document.querySelectorAll('.pf-project').forEach(project => {
+      project.classList.add('pending');
+      observer.observe(project.querySelector('.container'));
+    });
+  }
 
 })();
 
