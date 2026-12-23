@@ -135,7 +135,11 @@
 
     document.querySelectorAll('[data-again]').forEach(button => {
       button.hidden = !moving;
-      button.addEventListener('click', () => play(button.closest('section').querySelector('[data-scene]'), true));
+      button.addEventListener('click', () => {
+        const scene = button.closest('section').querySelector('[data-scene]');
+        bring(scene);
+        play(scene, true);
+      });
     });
 
     document.querySelectorAll('[data-steady]').forEach(box => steady(box, moving));
@@ -148,6 +152,14 @@
       new IntersectionObserver(([e]) => band.classList.toggle('is-moving', e.isIntersecting && moving)).observe(band);
     });
     document.querySelectorAll('[data-wall]').forEach(wall);
+  }
+
+  /* On a short screen the button can sit below a picture that has scrolled away. Bring the picture back first. */
+  function bring(scene) {
+    const nav = document.getElementById('ra-nav'), top = nav ? Math.max(0, nav.getBoundingClientRect().bottom) : 0;
+    const box = scene.getBoundingClientRect(), room = innerHeight - top;
+    const shown = Math.min(box.bottom, innerHeight) - Math.max(box.top, top);
+    if (shown < Math.min(box.height, room) * .75) scrollBy({ top: box.top - top - Math.max(0, (room - box.height) / 2), behavior: 'smooth' });
   }
 
   /* One picture holds still while the steps change inside it (computer size).
@@ -178,6 +190,12 @@
     function mode() {
       clearTimeout(timer);
       box.classList.toggle('is-steady', wide.matches);
+      // On a phone every step is already open, so there is nothing to announce as closed.
+      steps.forEach((s, n) => {
+        const button = s.querySelector('button');
+        if (wide.matches) button.setAttribute('aria-expanded', String(n === Math.max(now, 0)));
+        else button.removeAttribute('aria-expanded');
+      });
       if (wide.matches) {
         if (now < 0 && (visible || !moving)) show(0); else if (now >= 0) show(now);
         else { steps[0].classList.add('is-on'); }
@@ -196,10 +214,21 @@
   function film(box) {
     const video = box.querySelector('video'), button = box.closest('section').querySelector('button');
     if (!video) return;
-    const tall = matchMedia('(max-width: 640px)').matches;
-    video.poster = tall ? video.dataset.posterTall : video.dataset.posterWide;
+    const narrow = matchMedia('(max-width: 640px)');
+    const source = () => narrow.matches ? video.dataset.tall : video.dataset.wide;
+    const poster = () => { video.poster = narrow.matches ? video.dataset.posterTall : video.dataset.posterWide; };
     let loud = false;
-    const load = () => { if (!video.src) video.src = tall ? video.dataset.tall : video.dataset.wide; };
+    poster();
+    const load = () => { if (!video.src) video.src = source(); };
+    // Turning the phone swaps to the other shape and carries on from the same moment.
+    narrow.addEventListener('change', () => {
+      poster();
+      if (!video.src) return;
+      const time = video.currentTime, playing = !video.paused;
+      video.src = source();
+      video.addEventListener('loadedmetadata', () => { video.currentTime = time; }, { once: true });
+      if (playing) video.play().catch(() => {});
+    });
     const listen = () => {
       if (loud) return;
       load();

@@ -81,9 +81,16 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
 <link rel="stylesheet" href="/assets/css/ra-premium-brand-2026.css?v=20260820a">
 <!-- SVC-MOTION:start -->
 <script>document.documentElement.classList.add('sm-wait');setTimeout(function(){document.documentElement.classList.remove('sm-wait')},2500)</script>
-<link rel="stylesheet" href="/assets/css/svc-motion.css?v=20261222a">
-<script src="/assets/js/svc-motion.js?v=20261222a" defer></script>
+<link rel="stylesheet" href="/assets/css/svc-motion.css?v=20261223a">
+<script src="/assets/js/svc-motion.js?v=20261223a" defer></script>
 <!-- SVC-MOTION:end -->
+<style>@container (aspect-ratio < 920/900) {
+  .sm-hero .chat {
+    --u: calc(100cqw / var(--w));
+    left: calc(50% + (var(--x) - 500) * var(--u));
+    top: calc(100% * var(--y) / var(--h));
+  }
+}</style>
 </head>
 <body data-ra-service="digital-ads" data-ra-visual="marketing">
 

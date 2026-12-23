@@ -33,6 +33,10 @@ const steps = [
 ];
 export default {
   path: 'marketing/email-lifecycle-marketing',
+  // Leave room for the wrapped text beside the alternating pictures.
+  css: `@media (min-width: 901px) and (max-width: 1080px) {
+  .sm-road .sm-step + .sm-step { margin-top: -3vw; }
+}`,
   main: [
     hero({ name: 'Customer Nurture', tone: 'is-paper', shape: 'is-wide', scene: open, h1: '<span data-a="in 300 500 lit">Follow-up that</span> <span data-a="in 1900 500 lit">brings customers back</span> <span data-a="in 4700 500 lit">and moves leads</span> <span data-a="in 5700 500 lit" class="tred">to yes.</span>',
       p: 'Email, text, mailers and flyers that keep past customers coming back and gently move new leads toward a decision, from the first question to the repeat job and the referral.' }),

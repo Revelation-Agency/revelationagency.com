@@ -31,7 +31,7 @@ const steps = [
 export default {
   path: 'marketing/social-media',
   main: [
-    hero({ name: 'Social Media', tone: 'is-white', scene: open, h1: '<span data-a="in 1100 500 lit">A steady social presence</span> <span data-a="in 2600 500 lit">that looks like your business</span> <span data-a="in 4200 500 lit" class="tred">on its best day.</span>',
+    hero({ name: 'Social Media', tone: 'is-white', again: 'is-chip', scene: open, h1: '<span data-a="in 1100 500 lit">A steady social presence</span> <span data-a="in 2600 500 lit">that looks like your business</span> <span data-a="in 4200 500 lit" class="tred">on its best day.</span>',
       p: 'We plan the posts, capture the photos and video, make the content and keep it going out on schedule, aimed at the customers you want and not just posting to stay busy.' }),
     film('Social Media', 'social'),
     band(['Plan it', 'Shoot it', 'Post it', 'Answer it'], 'is-red'),

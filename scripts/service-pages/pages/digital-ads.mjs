@@ -27,6 +27,14 @@ const steps = [
 ];
 export default {
   path: 'marketing/digital-ads',
+  // The crowd can bleed off the sides. Fit the messages to the frame once the crop reaches x=960.
+  css: `@container (aspect-ratio < 920/900) {
+  .sm-hero .chat {
+    --u: calc(100cqw / var(--w));
+    left: calc(50% + (var(--x) - 500) * var(--u));
+    top: calc(100% * var(--y) / var(--h));
+  }
+}`,
   main: [
     hero({ name: 'Digital Advertising', tone: 'is-ink', shape: 'is-flip', scene: open, h1: '<span data-a="in 500 500 lit">Ads that put your name</span> <span data-a="in 2000 500 lit">in front of</span> <span data-a="in 2500 500 lit" class="tred">the right people</span> <span data-a="in 4300 500 lit">before they need you.</span>',
       p: 'We plan and run your ads on Google, Facebook, Instagram and other platforms: the creative, the targeting, the budget and the tracking. When the goal is leads, it plugs straight into our Lead Gen Ads work.' }),

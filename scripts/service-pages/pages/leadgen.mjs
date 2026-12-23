@@ -28,13 +28,21 @@ const steps = [
 ];
 export default {
   path: 'sales/lead-gen-ads',
+  css: `@media (min-width: 901px) {
+  /* Keep replay in the space below the copy, clear of the Booked bin. */
+  .sm-hero .sm-again { left: calc(var(--side) - 14px); right: auto; bottom: 2px; }
+}
+@container (max-width: 410px) {
+  .sm-strip .mut { font-size: calc(31 * var(--u)); left: calc(12 * var(--u)); top: calc(14 * var(--u)); }
+  .sm-strip .phone .tred, .sm-strip .pill { font-size: calc(34 * var(--u)); }
+}`,
   main: [
     hero({ name: 'Lead Gen Ads', tone: 'is-paper', scene: open, h1: '<span data-a="in 200 500 lit">Ads built to bring in</span> <span data-a="in 1900 400 lit" class="tred">calls,</span> <span data-a="in 2800 400 lit" class="tred">forms</span> <span data-a="in 4000 500 lit">and booked appointments.</span>',
       p: 'We connect your ads to a clear offer, a simple form or page, and instant follow-up, so every lead reaches the right person fast and nothing sits.' }),
     film('Lead Gen Ads', 'lead-gen'),
     get(['An offer and campaign plan built to get leads', 'Lead forms and landing pages', 'A few questions that sort good leads from tire-kickers', 'Instant alerts and a CRM connection', 'Reports from first click to closed sale'], 'is-red'),
     how({ kind: 'strip', tone: 'is-white', steps, n: 3 }),
-    work({ tone: 'is-ink', body: `<div class="sm-tours is-side">${tour('Net Metering Systems', 'net-metering-systems', { href: '/portfolio/case-studies/net-metering-systems' })}</div><div style="height:clamp(40px,5vw,80px)"></div>` + mosaic([{ c: 6, ar: '940/788', src: `${M}/hvac-ad.webp`, alt: 'Infinite Heating and Cooling ad', cap: 'Infinite Heating &amp; Cooling · Ad' }, { c: 6, ar: '940/788', src: `${M}/infinite-bifold.webp`, alt: 'Infinite Roofing Solutions brochure', cap: 'Infinite Roofing Solutions · Brochure' }]) + '<p class="sm-house">Case study: <a href="/portfolio/case-studies/trust-energy-marketing">Trust Energy advertising</a></p>' }),
+    work({ tone: 'is-ink', body: `<div class="sm-tours is-side">${tour('Net Metering Systems', 'net-metering-systems', { href: '/portfolio/case-studies/net-metering-systems' })}</div><div style="height:clamp(40px,5vw,80px)"></div>` + mosaic([{ c: 6, ar: '940/788', src: `${M}/hvac-ad.webp`, alt: 'Infinite Heating and Cooling ad', cap: 'Infinite Heating &amp; Cooling · Ad' }, { c: 6, ar: '1056/816', src: `${M}/infinite-bifold.webp`, alt: 'Infinite Roofing Solutions brochure', cap: 'Infinite Roofing Solutions · Brochure' }]) + '<p class="sm-house">Case study: <a href="/portfolio/case-studies/trust-energy-marketing">Trust Energy advertising</a></p>' }),
     close,
   ],
 };
