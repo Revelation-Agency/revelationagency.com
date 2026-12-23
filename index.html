@@ -4262,7 +4262,7 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
             .ra-form__submit{width:100%;}
           }
         </style>
-        <form class="ra-form" id="ra-contact-form" data-webhook="https://auto.revelationagency.com/webhook/revelation-lead" novalidate>
+        <form class="ra-form" id="ra-contact-form" data-webhook="https://auto.revelationagency.com/webhook/revelation-lead" data-reviii="https://app.reviii.com/api/public/web-form/revelationagency" novalidate>
           <div class="ra-form__head">
             <div class="ra-form__eyebrow">Tell us where you're stuck</div>
             <h3 class="ra-form__title">Start the <em>conversation.</em></h3>
@@ -4525,6 +4525,29 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
             // Never blocks at the client. GHL workflow uses this to
             // route high-risk leads to the quarantine pipeline.
             var spam = evaluateSpam(data, fillSeconds);
+
+            // Copy the lead into Reviii (Revelation's CRM) as well. Fire and
+            // forget: if Reviii is down or not live yet, nothing changes for
+            // the visitor and the email to Blaine still goes out.
+            try {
+              var reviiiUrl = form.getAttribute('data-reviii') || '';
+              if (reviiiUrl && window.fetch) {
+                fetch(reviiiUrl, {
+                  method: 'POST',
+                  mode: 'cors',
+                  keepalive: true,
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({
+                    name: data.name.slice(0, 200),
+                    email: data.email.slice(0, 200),
+                    phone: data.phone.slice(0, 40),
+                    topic: data.company.slice(0, 120),
+                    message: data.message.slice(0, 5000),
+                    website: honeypot
+                  })
+                }).catch(function(){});
+              }
+            } catch (reviiiErr) {}
 
             // RA_GO_LIVE_MARKER: this reads the webhook URL set on the
             // <form data-webhook="..."> attribute. See the HTML marker
