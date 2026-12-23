@@ -48,6 +48,17 @@
 .ra-open--tall.ra-open--stuck, .ra-open--tall.ra-open--still { background-image: url(/assets/motion/brand-open/poster-end-tall.webp); }
 @media (prefers-reduced-motion: reduce) { .ra-open { background-color: #070707; background-image: url(/assets/motion/brand-open/poster-end-wide.webp); } .ra-open--tall { background-image: url(/assets/motion/brand-open/poster-end-tall.webp); } }
 .ra-open__text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* scroll-down arrow on the opening screen: fades in, then bobs gently */
+.ra-open__down { position: absolute; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); width: 52px; height: 52px; margin-left: -26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; background: rgba(12,12,12,.45); border: 1px solid rgba(255,255,255,.28); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); z-index: 2; opacity: 0; animation: ra-down-in .6s ease 3.6s forwards, ra-down-bob 2.2s ease-in-out 4.2s infinite; text-decoration: none; }
+.ra-open__down svg { width: 22px; height: 22px; display: block; }
+.ra-open__down:focus-visible { outline: 2px solid #E02020; outline-offset: 3px; }
+@keyframes ra-down-in { to { opacity: 1; } }
+@keyframes ra-down-bob { 0%, 100% { transform: translateY(0); opacity: 1; } 50% { transform: translateY(9px); opacity: .7; } }
+@media (prefers-reduced-motion: reduce) { .ra-open__down { animation: none; opacity: 1; } }
+.ra-hero { scroll-margin-top: 84px; }
+/* kickoff > plan > live animation (replaces the circling diagram, Dec 2026) */
+.ra-flow{position:relative;width:100%;max-width:672px;margin:0 auto;aspect-ratio:720/640}
+.ra-flow__frame{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;display:block;pointer-events:none}
 </style>
 <style>
 /* =============================================
@@ -3606,15 +3617,16 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
 
 <!-- ==================== OPENING ==================== -->
 <link rel="preload" as="image" href="/assets/motion/brand-open/poster-start-wide.webp" media="(min-aspect-ratio: 9/10)"><link rel="preload" as="image" href="/assets/motion/brand-open/poster-start-tall.webp" media="(max-aspect-ratio: 9/10)">
-<noscript><style>.ra-open{background-color:#070707;background-image:url(/assets/motion/brand-open/poster-end-wide.webp)}.ra-open--tall{background-image:url(/assets/motion/brand-open/poster-end-tall.webp)}</style></noscript>
+<noscript><style>.ra-open{background-color:#070707;background-image:url(/assets/motion/brand-open/poster-end-wide.webp)}.ra-open--tall{background-image:url(/assets/motion/brand-open/poster-end-tall.webp)}.ra-open__down{opacity:1;animation:none}</style></noscript>
 <section class="ra-open" id="ra-open" aria-label="Revelation Agency: idea, plan, done">
   <iframe class="ra-open__stage" src="/assets/motion/brand-open/index.html" title="An idea sketched at a table becomes a plan, then the Revelation Agency mark" aria-hidden="true" tabindex="-1" loading="eager"></iframe>
   <div class="ra-open__text"><p>Idea. Plan. Done.</p><h2>Revelation Agency. We help with marketing &amp; sales.</h2><p>Websites, video, ads, social and AI systems.</p></div>
+  <a class="ra-open__down" href="#ra-next" aria-label="Scroll down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5.5 12.5 12 19l6.5-6.5"/></svg></a>
 </section>
 <script>(function(){var f=document.getElementById('ra-open');function m(){f.classList.toggle('ra-open--tall',f.clientWidth/f.clientHeight<.9)}m();addEventListener('resize',m)})();</script>
 
 <!-- ==================== HERO ==================== -->
-<section class="ra-hero">
+<section class="ra-hero" id="ra-next">
   <canvas id="hero-network" aria-hidden="true"></canvas>
   <div class="ra-hero__glow"></div>
   <div class="ra-hero__grid-lines"></div>
@@ -3644,31 +3656,8 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
       </div>
 
       <div class="ra-hero__visual">
-        <div class="ra-orbit" role="group" aria-label="Branding, Marketing, and Sales Systems connected as one growth system">
-          <div class="ra-orbit__frame">
-            <svg class="ra-orbit__routes" viewBox="0 0 620 620" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-              <path class="ra-orbit__route ra-orbit__route--branding" d="M310 310 C310 250 310 196 310 142"></path>
-              <path class="ra-orbit__route ra-orbit__route--marketing" d="M310 310 C252 342 202 395 146 464"></path>
-              <path class="ra-orbit__route ra-orbit__route--sales" d="M310 310 C368 342 418 395 474 464"></path>
-            </svg>
-            <div class="ra-orbit__track ra-orbit__track--outer" aria-hidden="true"><i></i></div>
-            <a class="ra-orbit__node ra-orbit__node--branding" href="/services/branding">
-              <span>01 /</span>
-              <strong>Branding</strong>
-            </a>
-            <a class="ra-orbit__node ra-orbit__node--marketing" href="/services/marketing">
-              <span>02 /</span>
-              <strong>Marketing</strong>
-            </a>
-            <a class="ra-orbit__node ra-orbit__node--sales" href="/services/sales">
-              <span>03 /</span>
-              <strong>Sales Systems</strong>
-            </a>
-            <div class="ra-orbit__core">
-              <img src="/assets/brand/current/ra-mark-red.png" alt="" width="116" height="116">
-            </div>
-          </div>
-          <p class="ra-orbit__summary">Branding makes you clear. Marketing earns attention. Sales Systems turn that attention into revenue.</p>
+        <div class="ra-flow" role="img" aria-label="From a kickoff meeting, to a clear plan, to real sites live: meeting notes with a client, a four-week plan for brand, website, ads and follow-up, then real Revelation client sites for Shepherd Cleaning, Excel Sign Company and Ivory Pool Services on a laptop and phone.">
+          <iframe class="ra-flow__frame" src="/assets/motion/kickoff-plan-live/index.html" title="From a kickoff meeting, to a clear plan, to real sites live" loading="lazy" scrolling="no" tabindex="-1" aria-hidden="true"></iframe>
         </div>
       </div>
 
@@ -5688,6 +5677,9 @@ document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
   let started = false;
   addEventListener('message', e => { if (e.data === 'ra-open-start' && !f.classList.contains('ra-open--stuck')) { started = true; st.classList.add('is-on'); } });
   setTimeout(() => { if (!started) f.classList.add('ra-open--stuck'); }, 8000);
+  /* the scroll-down arrow glides to the next section, below the sticky header */
+  const dn = f.querySelector('.ra-open__down'), nx = document.getElementById('ra-next');
+  if (dn && nx) dn.addEventListener('click', e => { e.preventDefault(); const h = document.getElementById('ra-nav'); const off = h ? h.getBoundingClientRect().height : 0; scrollTo({ top: nx.getBoundingClientRect().top + scrollY - off, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
   /* the last frame keeps a slow loop going only while it can be seen */
   if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => { try { st.contentWindow.postMessage(e.isIntersecting ? 'ra-open-play' : 'ra-open-pause', '*'); } catch (x) {} })).observe(f);
 })();
