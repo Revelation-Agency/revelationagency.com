@@ -125,6 +125,7 @@
   }
   #ra-nav .ra-nav__links > li > a,
   #ra-nav .ra-nav__links .ra-drop--l2 > .has-drop-l3 > a,
+  #ra-nav .ra-nav__links .ra-drop--l2 > li:not(.has-drop-l3) > a,
   #ra-nav .ra-nav__links .ra-drop--l3 a,
   #ra-nav .ra-nav__services-toggle,
   #ra-nav .ra-nav__l2-toggle {

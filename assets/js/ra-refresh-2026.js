@@ -257,7 +257,13 @@
           event.preventDefault();
           event.stopPropagation();
           event.stopImmediatePropagation();
-          setDrawer(!nav.classList.contains("is-open"));
+          var opening = !nav.classList.contains("is-open");
+          setDrawer(opening);
+          // The links precede the toggle in DOM order. Enter/Space would skip them.
+          if (opening && event.detail === 0) {
+            var firstLink = nav.querySelector(".ra-nav__links a");
+            if (firstLink) firstLink.focus();
+          }
           return;
         }
 
@@ -295,6 +301,10 @@
       },
       true
     );
+
+    doc.addEventListener("focusin", function (event) {
+      if (nav.classList.contains("is-open") && !nav.contains(event.target)) setDrawer(false);
+    });
 
     doc.addEventListener("keydown", function (event) {
       if (event.key === "Escape" && nav.classList.contains("is-open")) {

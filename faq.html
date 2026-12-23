@@ -101,6 +101,7 @@ h1,h2,h3,h4{font-family:var(--font-head);line-height:1.1;font-weight:700;letter-
 .faq-body{padding:var(--section-pad);background:var(--white);}
 .faq-body__wrap{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:260px 1fr;gap:60px;align-items:start;}
 .faq-body__side{position:sticky;top:120px;}
+@media(max-height:650px){.faq-body__side{position:static;}}
 .faq-body__side-title{font-size:11px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--red);margin-bottom:16px;}
 .faq-body__side h3{font-family:var(--font-head);font-size:28px;color:var(--charcoal);line-height:1.15;margin-bottom:18px;letter-spacing:0.04em;}
 .faq-body__side p{font-size:14px;line-height:1.7;color:#666;margin-bottom:24px;}
@@ -1616,6 +1617,12 @@ h1, h2, h3, h4, h5, h6,
   const nav = document.getElementById('ra-nav');
   window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 40); }, { passive: true });
 
+  window.addEventListener('resize', () => {
+    document.querySelectorAll('.faq-item.is-open .faq-item__a').forEach(panel => {
+      panel.style.maxHeight = panel.firstElementChild.scrollHeight + 'px';
+    });
+  });
+
   document.querySelectorAll('.faq-item__q').forEach(btn => {
     btn.addEventListener('click', () => {
       const item = btn.closest('.faq-item');
@@ -1641,7 +1648,7 @@ h1, h2, h3, h4, h5, h6,
 })();
 </script>
 
-<script src="/assets/ra-chat.js" defer></script>
+<script src="/assets/ra-chat.js?v=20261223a" defer></script>
 
 <!-- RA-GOTO-TOP-START -->
 <button class="ra-goto-top" type="button" aria-label="Back to top" id="ra-goto-top">
@@ -1666,10 +1673,7 @@ h1, h2, h3, h4, h5, h6,
 })();</script>
 <!-- RA-GOTO-TOP-END -->
 <script src="assets/js/analytics-events.js" defer></script>
-<script src="assets/js/analytics-events.js" defer></script>
-<script src="assets/js/analytics-events.js" defer></script>
-<script src="assets/js/analytics-events.js" defer></script>
 <!-- RA-REFRESH-2026:js -->
-<script src="/assets/js/ra-refresh-2026.js?v=20260817g" defer></script>
+<script src="/assets/js/ra-refresh-2026.js?v=20261223a" defer></script>
 </body>
 </html>
