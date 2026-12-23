@@ -1,0 +1,261 @@
+/* The booking sample is a generic prototype. The laptop uses the saved ReservWise screen. */
+.svc-demo {
+  display: grid;
+  place-items: center;
+  --card-shadow: 0 1cqw 1.5cqw #0003, 0 4cqw 7cqw #0005;
+}
+.svc-demo > * { grid-area: 1/1; }
+.svc-demo svg {
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.app-note {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 3cqw;
+  width: 61cqw;
+  padding: 14cqw 5cqw;
+  background: linear-gradient(155deg, #ffed9e, #fff4c9 85%, #f8de8e);
+  box-shadow: var(--card-shadow);
+  transform: rotate(-5deg);
+  font: italic bold 6.1cqw/1.12 Georgia, serif;
+}
+.app-note::before {
+  content: "";
+  position: absolute;
+  inset: -2.5cqw 32% auto;
+  height: 6cqw;
+  background: #eee4c199;
+  transform: rotate(8deg);
+}
+.app-note svg { flex: none; border: .36cqw solid; border-radius: .8cqw; color: var(--ra-red); }
+.app-sample { display: flex; align-items: center; gap: 4cqw; }
+.app-screen {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  width: 25cqw;
+  height: 46cqw;
+  background: linear-gradient(#f9f6f4, white 60%);
+  border: 1cqw solid #101012;
+  border-radius: 4.5cqw;
+  box-shadow: 0 0 0 .23cqw #acaaab, var(--card-shadow);
+  font-size: 3cqw;
+  overflow: hidden;
+}
+.app-screen::before {
+  content: "";
+  position: absolute;
+  top: 1.1cqw;
+  width: 7cqw;
+  height: 1.35cqw;
+  background: #101012;
+  border-radius: 1cqw;
+}
+.app-screen > svg {
+  width: 10cqw;
+  height: 10cqw;
+  padding: 2.3cqw;
+  background: #ffe6e5;
+  color: var(--ra-red);
+  border-radius: 50%;
+  margin-bottom: 2.4cqw;
+}
+.app-screen > b { margin-bottom: 8cqw; letter-spacing: -.08cqw; }
+.app-screen > span {
+  position: absolute;
+  bottom: 4.4cqw;
+  width: 88%;
+  border-radius: 5cqw;
+  background: var(--ra-red);
+  color: white;
+  text-align: center;
+  font: bold 2.45cqw/6.3cqw var(--ra-body);
+}
+.app-booked {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 2cqw;
+  background: #edfff4;
+  color: #156744;
+  font-weight: bold;
+}
+.app-booked svg { background: #156744; border-radius: 50%; color: white; font-size: 10cqw; }
+.app-device {
+  width: 80cqw;
+  padding: 1.6cqw 1.1cqw 1.1cqw;
+  margin-bottom: 12cqw;
+  position: relative;
+  border-radius: 2.2cqw 2.2cqw .5cqw .5cqw;
+  background: #101012;
+  box-shadow: 0 0 0 .2cqw #c5c2c3, var(--card-shadow);
+}
+.app-device img { width: 100%; height: auto; border-radius: .9cqw; }
+.app-device::after {
+  content: "";
+  position: absolute;
+  inset: 100% -6% auto;
+  height: 1.9cqw;
+  background: linear-gradient(90deg, #888, #eee 4%, #bababa 43%, #999 44% 56%, #bababa 57%, #eee 96%, #888);
+  border-radius: .2cqw .2cqw 3cqw 3cqw;
+  box-shadow: inset 0 -.45cqw .4cqw #0005;
+}
+.app-access {
+  align-self: end;
+  justify-self: end;
+  margin: 0 3cqw 3cqw 0;
+  width: 48cqw;
+  position: relative;
+  padding: 3cqw;
+  font-size: 3.4cqw;
+  text-align: left;
+  background: white;
+  border-radius: 2.6cqw;
+  box-shadow: var(--card-shadow);
+}
+.app-access span, .app-care span, .app-connect > span, .app-launch span {
+  display: flex;
+  align-items: center;
+  gap: 1.6cqw;
+}
+.app-access span { margin-top: 2cqw; }
+.app-access svg, .app-access strong { background: #def6e6; color: #14573c; }
+.app-access span:last-child :is(svg, strong) { background: #ffe6e6; color: #92212a; }
+.app-access svg { width: 6cqw; height: 6cqw; padding: 1.1cqw; border-radius: 50%; }
+.app-access strong { padding: 1cqw 2cqw; margin-left: auto; font-size: 3cqw; border-radius: 4cqw; }
+
+/* Static and reduced motion land on the laptop and its access rules. */
+.svc-demo :is(.app-note, .app-sample) { visibility: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .svc-build[data-state="ready"] :is(.app-device, .app-access) { visibility: hidden; }
+  .svc-build[data-state="ready"] .app-note,
+  .svc-build.is-running :is(.app-note, .app-sample) { visibility: visible; }
+  .svc-build.is-running .app-note {
+    animation: walk-show .48s var(--c1) var(--ease-out) both, app-away .34s var(--c2) forwards;
+  }
+  .svc-build.is-running .app-sample { animation: app-away .36s var(--c4) forwards; }
+  .app-screen:nth-child(2) { --lag: .17s; }
+  .app-screen:nth-child(3) { --lag: .34s; }
+  .svc-build.is-running .app-screen { animation: walk-show .65s calc(var(--c2) + var(--lag, 0s)) var(--ease-out) both; }
+  .svc-build.is-running .app-screen:last-child > span::after {
+    content: "";
+    position: absolute;
+    right: 2cqw;
+    top: 55%;
+    width: 4cqw;
+    height: 4cqw;
+    background: #fff9;
+    border: .4cqw solid white;
+    border-radius: 50%;
+    animation: app-tap .56s var(--c3) both;
+  }
+  .svc-build.is-running .app-booked { animation: walk-show .34s calc(var(--c3) + .35s) both; }
+  .svc-build.is-running .app-device { animation: walk-show .88s var(--c4) var(--ease-out) both; }
+  .svc-build.is-running .app-access { animation: app-access 1s var(--c5) var(--ease-out) both; }
+  .svc-build.is-running .app-access span { animation: walk-show .42s calc(var(--c5) + .18s) both; }
+  .svc-build.is-running .app-access span:last-child { animation-delay: calc(var(--c5) + .45s); }
+}
+@keyframes app-away { to { opacity: 0; transform: translateY(-4cqw) scale(.88); } }
+@keyframes app-tap {
+  from { opacity: 0; transform: translate(4cqw, 6cqw); }
+  40% { opacity: 1; transform: scale(.85); box-shadow: 0 0 0 0 #ed2a3133; }
+  to { opacity: 0; transform: scale(1.15); box-shadow: 0 0 0 4cqw #ed2a3100; }
+}
+@keyframes app-access { from { opacity: 0; transform: translateY(8cqw); } }
+
+/* Walkthrough artwork */
+.walk-scene .app-wire {
+  width: 100%;
+  height: 100%;
+  stroke-width: 5;
+  stroke: #ff6165;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.app-map span {
+  display: grid;
+  place-items: center;
+  width: 23cqw;
+  padding: 5cqw 2cqw;
+  gap: 3cqw;
+  background: #fffdfa;
+  font: bold 4cqw/1 var(--ra-body);
+  border-radius: var(--card);
+  box-shadow: var(--card-shadow);
+}
+.app-map span::after {
+  content: "";
+  height: 1.6cqw;
+  width: 70%;
+  border-radius: 1cqw;
+  background: #e4dfdc;
+  box-shadow: 0 3cqw #e4dfdc;
+  margin-bottom: 3cqw;
+}
+.app-map span svg { color: var(--ra-red); font-size: 7cqw; }
+.app-map span:first-of-type { margin-right: 60cqw; }
+.app-map span:last-of-type { margin-left: 60cqw; }
+.app-connect > .app-screen { margin-right: 49cqw; }
+.app-connect > span {
+  width: 32cqw;
+  margin-left: 43cqw;
+  padding: 2.5cqw 3cqw;
+  background: white;
+  font: bold 4.2cqw/1 var(--ra-body);
+  border-radius: var(--card);
+  box-shadow: var(--card-shadow);
+}
+.app-connect > span svg { color: var(--ra-red); }
+.app-connect > span:first-of-type { margin-bottom: 26cqw; }
+.app-connect > span:last-of-type { margin-top: 26cqw; }
+.app-launch > div { position: relative; width: 70cqw; }
+.app-launch img { width: 100%; height: auto; border-radius: var(--card); box-shadow: var(--card-shadow); }
+.app-launch span {
+  position: absolute;
+  bottom: 3cqw;
+  right: -7cqw;
+  border-radius: 7cqw;
+  font: bold 5cqw/1 var(--ra-body);
+  background: var(--mint);
+  color: var(--green);
+  padding: 2cqw 4cqw;
+  box-shadow: var(--card-shadow);
+}
+.app-care > div {
+  width: 64cqw;
+  padding: 2cqw 5cqw;
+  border-radius: var(--card);
+  background: white;
+  box-shadow: var(--card-shadow);
+}
+.app-care span { font: bold 4.5cqw/1 var(--ra-body); padding: 2.6cqw 0; gap: 3cqw; }
+.app-care span + span { border-top: .2cqw solid #ddd; }
+.app-care svg:last-child {
+  width: 7cqw;
+  height: 7cqw;
+  margin-left: auto;
+  padding: 1cqw;
+  border-radius: 50%;
+  background: var(--mint);
+  color: var(--green);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .svc-walk.is-running .is-current .app-wire path { animation: build-line .8s .15s both; }
+  .svc-walk.is-running .is-current .app-screen { animation: walk-show .52s var(--lag, 0s) both; }
+  .svc-walk.is-running .is-current :is(.app-map, .app-connect, .app-care, .app-launch) span {
+    animation: walk-show .5s .12s both;
+  }
+  .svc-walk.is-running .is-current span:nth-of-type(2) { animation-delay: .36s; }
+  .svc-walk.is-running .is-current span:nth-of-type(3) { animation-delay: .6s; }
+}

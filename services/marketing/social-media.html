@@ -28,7 +28,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Orbitron:wght@400;500;600;700;800;900&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <style>
-@font-face { font-family: 'Orbitron'; src: url('../../assets/webfonts/Orbitron-VF.woff2') format('woff2'); font-weight: 400 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Orbitron'; src: url('/assets/webfonts/Orbitron-VF.woff2') format('woff2'); font-weight: 400 900; font-style: normal; font-display: swap; }
 
 :root {
   --red: #C91C1D; --red-deep: #9E1115; --red-dark: #780A0E;
@@ -61,49 +61,6 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
 .btn--ghost-dark { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,0.25); }
 .btn--ghost-dark:hover { border-color: #fff; background: #fff; color: var(--charcoal); }
 
-/* Pillar page skeleton */
-.p-hero { background: var(--off-black); color: var(--white); padding: 160px 0 100px; position: relative; overflow: hidden; }
-.p-hero::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px); background-size: 44px 44px; }
-.p-hero__inner { position: relative; max-width: 900px; }
-.p-hero h1 { font-size: clamp(44px, 6vw, 84px); line-height: 1.02; color: var(--white); margin-bottom: 22px; }
-.p-hero p.lead { font-size: 19px; line-height: 1.65; color: rgba(255,255,255,0.7); max-width: 720px; margin-bottom: 36px; }
-.p-hero__cta { display: flex; flex-wrap: wrap; gap: 16px; }
-
-.p-section { padding: var(--section-pad); }
-.p-section--dark { background: var(--off-black); color: var(--white); }
-.p-section--grey { background: var(--grey-light); }
-.p-section h2 { font-size: clamp(30px, 3.6vw, 50px); margin-bottom: 18px; }
-.p-section p.lead { font-size: 18px; color: #555; line-height: 1.7; max-width: 780px; margin-bottom: 42px; }
-.p-section--dark p.lead { color: rgba(255,255,255,0.7); }
-
-.p-leaves { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
-.p-leaf { background: var(--white); border: 1px solid rgba(0,0,0,0.08); border-radius: 20px; padding: 32px 28px; display: flex; flex-direction: column; gap: 12px; transition: transform .25s var(--ease-out), box-shadow .25s, border-color .25s; }
-.p-leaf:hover { transform: translateY(-3px); box-shadow: 0 18px 44px rgba(0,0,0,0.08); border-color: rgba(201,28,29,0.4); }
-.p-leaf__num { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--red); }
-.p-leaf h3 { font-size: 22px; }
-.p-leaf p { font-size: 15px; color: #555; line-height: 1.6; }
-.p-leaf__cta { margin-top: 8px; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--red); }
-
-.p-two { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
-.p-two h2 { margin-bottom: 20px; }
-.p-two ul { list-style: none; display: flex; flex-direction: column; gap: 14px; }
-.p-two li { padding-left: 28px; position: relative; font-size: 16px; color: #333; line-height: 1.6; }
-.p-two li::before { content: ""; position: absolute; left: 0; top: 10px; width: 14px; height: 2px; background: var(--red); }
-
-.p-crosscut { background: linear-gradient(135deg, #1a1a1a 0%, #2a1518 100%); color: #fff; padding: 90px 0; }
-.p-crosscut h2 { margin-bottom: 18px; }
-.p-crosscut p { font-size: 17px; line-height: 1.65; color: rgba(255,255,255,0.72); max-width: 760px; margin-bottom: 24px; }
-
-.p-cta { background: var(--red); color: var(--white); padding: 100px 0; text-align: center; }
-.p-cta h2 { font-size: clamp(30px, 3.8vw, 48px); color: var(--white); margin-bottom: 18px; }
-.p-cta p { font-size: 17px; color: rgba(255,255,255,0.85); max-width: 620px; margin: 0 auto 32px; }
-.p-cta .btn--white { background: var(--white); color: var(--red); }
-.p-cta .btn--white:hover { background: var(--charcoal); color: var(--white); }
-
-@media (max-width: 780px) {
-  .p-two { grid-template-columns: 1fr; gap: 32px; }
-  .p-hero { padding: 130px 0 72px; }
-}
 </style>
 <!-- RA-NAV-FOOTER-CSS:start -->
 <link rel="stylesheet" href="/assets/css/ra-nav-footer.css">
@@ -122,6 +79,11 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <!-- /RA-REFRESH-2026:favicons -->
 <link rel="stylesheet" href="/assets/css/ra-premium-brand-2026.css?v=20260820a">
+<!-- SVC-MOTION:start -->
+<script>document.documentElement.classList.add('sm-wait');setTimeout(function(){document.documentElement.classList.remove('sm-wait')},2500)</script>
+<link rel="stylesheet" href="/assets/css/svc-motion.css?v=20261223a">
+<script src="/assets/js/svc-motion.js?v=20261223a" defer></script>
+<!-- SVC-MOTION:end -->
 </head>
 <body data-ra-service="social-media" data-ra-visual="marketing">
 
@@ -226,88 +188,42 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
 </nav>
 <!-- RA-NAV-CANONICAL-END -->
 
-<section class="p-hero ra-service-hero" data-service-code="M2">
-  <div class="container">
-    <div class="p-hero__inner fade-up">
-      <div class="eyebrow" style="color:rgba(255,255,255,0.62);">Marketing Service</div>
-      <h1>Social Media</h1>
-      <p class="lead">Consistent social content that builds familiarity, trust, and demand.</p>
-      <div class="p-hero__cta">
-        <a href="/booking" class="btn btn--primary" data-cta="primary" data-cta-placement="leaf-hero" data-booking-open="1">Start a Conversation <i class="fa-solid fa-arrow-right"></i></a>
-        <a href="/services/marketing" class="btn btn--ghost-dark">See all Marketing services</a>
-      </div>
-    </div>
-  </div>
-</section>
+<main class="sm">
+<section class="sm-hero is-white ">
+<div class="sm-hero__words"><div class="sm-hero__name">Social Media</div>
+<h1><span data-a="in 1100 500 lit">A steady social presence</span> <span data-a="in 2600 500 lit">that looks like your business</span> <span data-a="in 4200 500 lit" class="tred">on its best day.</span></h1>
+<p>We plan the posts, capture the photos and video, make the content and keep it going out on schedule, aimed at the customers you want and not just posting to stay busy.</p>
+<div class="sm-acts"><a href="/booking" class="btn btn--primary" data-cta="primary" data-cta-placement="leaf-hero" data-booking-open="1">Book a strategy session</a><a href="#work" class="sm-ghost">See the work</a></div></div>
+<div class="sm-scene " data-scene data-with=".sm-hero h1" role="img" aria-label="An empty month fills with posts made from real client photos, then one opens on a phone."><div class="sm-cv" style="--w:1000;--h:900"><div class="b t mut" style="--x:40;--y:22;--fs:30">Mon</div><div class="b t mut" style="--x:274;--y:22;--fs:30">Tue</div><div class="b t mut" style="--x:508;--y:22;--fs:30">Wed</div><div class="b t mut" style="--x:742;--y:22;--fs:30">Thu</div><div class="b" style="--x:40;--y:70;--bw:220;--bh:188;background:#ebe5db;border-radius:calc(10*var(--u))"></div><div class="b" style="--x:274;--y:70;--bw:220;--bh:188;background:#ebe5db;border-radius:calc(10*var(--u))"></div><div class="b" style="--x:508;--y:70;--bw:220;--bh:188;background:#ebe5db;border-radius:calc(10*var(--u))"></div><div class="b" style="--x:742;--y:70;--bw:220;--bh:188;background:#ebe5db;border-radius:calc(10*var(--u))"></div><div class="b" style="--x:40;--y:272;--bw:220;--bh:188;background:#ebe5db;border-radius:calc(10*var(--u))"></div><div class="b" style="--x:274;--y:272;--bw:220;--bh:188;background:#ebe5db;border-radius:calc(10*var(--u))"></div><div class="b" style="--x:508;--y:272;--bw:220;--bh:188;background:#ebe5db;border-radius:calc(10*var(--u))"></div><div class="b" style="--x:742;--y:272;--bw:220;--bh:188;background:#ebe5db;border-radius:calc(10*var(--u))"></div><div class="b" style="--x:40;--y:474;--bw:220;--bh:188;background:#ebe5db;border-radius:calc(10*var(--u))"></div><div class="b" style="--x:274;--y:474;--bw:220;--bh:188;background:#ebe5db;border-radius:calc(10*var(--u))"></div><div class="b" style="--x:508;--y:474;--bw:220;--bh:188;background:#ebe5db;border-radius:calc(10*var(--u))"></div><div class="b" style="--x:742;--y:474;--bw:220;--bh:188;background:#ebe5db;border-radius:calc(10*var(--u))"></div><div class="b" style="--x:40;--y:676;--bw:220;--bh:188;background:#ebe5db;border-radius:calc(10*var(--u))"></div><div class="b" style="--x:274;--y:676;--bw:220;--bh:188;background:#ebe5db;border-radius:calc(10*var(--u))"></div><div class="b" style="--x:508;--y:676;--bw:220;--bh:188;background:#ebe5db;border-radius:calc(10*var(--u))"></div><div class="b" style="--x:742;--y:676;--bw:220;--bh:188;background:#ebe5db;border-radius:calc(10*var(--u))"></div><div class="b ph" data-a="in 300 620 wipeup" style="--x:40;--y:70;--bw:220;--bh:188;border-radius:calc(10*var(--u))"><img src="/assets/img/services/motion/excel-shop.webp" alt="" loading="eager" decoding="async"></div><div class="b red" data-a="in 1780 620 wipe" style="--x:274;--y:70;--bw:220;--bh:188;border-radius:calc(10*var(--u))"><div class="b t big" style="--x:18;--y:46.5;--fs:50">Did you<br>know?</div></div><div class="b ph" data-a="in 2800 620 wipe" style="--x:508;--y:70;--bw:220;--bh:188;border-radius:calc(10*var(--u))"><img src="/assets/img/services/motion/ivory-signage.webp" alt="" loading="eager" decoding="async"></div><div class="b ph" data-a="in 3480 620 wipedown" style="--x:742;--y:70;--bw:220;--bh:188;border-radius:calc(10*var(--u))"><img src="/assets/img/services/motion/excel-truck.webp" alt="" loading="eager" decoding="async"></div><div class="b ph" data-a="in 2290 620 wipe" style="--x:40;--y:272;--bw:220;--bh:188;border-radius:calc(10*var(--u))"><img src="/assets/img/services/motion/ivory-hat.webp" alt="" loading="eager" decoding="async"></div><div class="b dark" data-a="in 1270 620 wipe" style="--x:274;--y:272;--bw:220;--bh:188;border-radius:calc(10*var(--u))"><div class="b t big" style="--x:18;--y:46.5;--fs:50">Meet<br>the crew</div></div><div class="b ph" data-a="in 1950 620 wipedown" style="--x:508;--y:272;--bw:220;--bh:188;border-radius:calc(10*var(--u))"><img src="/assets/img/services/motion/excel-jewelers.webp" alt="" loading="eager" decoding="async"></div><div class="b ph" data-a="in 2970 620 wipedown" style="--x:742;--y:272;--bw:220;--bh:188;border-radius:calc(10*var(--u))"><img src="/assets/img/services/motion/ivory-truck-mockup.webp" alt="" loading="eager" decoding="async"></div><div class="b ph" data-a="in 3140 620 wipeup" style="--x:40;--y:474;--bw:220;--bh:188;border-radius:calc(10*var(--u))"><img src="/assets/img/services/motion/excel-daniels.webp" alt="" loading="eager" decoding="async"></div><div class="b red" data-a="in 2460 620 wipedown" style="--x:274;--y:474;--bw:220;--bh:188;border-radius:calc(10*var(--u))"><div class="b t big" style="--x:18;--y:46.5;--fs:50">Before<br>&amp; after</div></div><div class="b ph" data-a="in 1440 620 wipedown" style="--x:508;--y:474;--bw:220;--bh:188;border-radius:calc(10*var(--u))"><img src="/assets/img/services/motion/ivory-apparel.webp" alt="" loading="eager" decoding="async"></div><div class="b ph" data-a="in 2120 620 wipeup" style="--x:742;--y:474;--bw:220;--bh:188;border-radius:calc(10*var(--u))"><img src="/assets/img/services/motion/excel-trucks.webp" alt="" loading="eager" decoding="async"></div><div class="b ph" data-a="in 3650 620 wipeup" style="--x:40;--y:676;--bw:220;--bh:188;border-radius:calc(10*var(--u))"><img src="/assets/img/services/motion/excel-storefront.webp" alt="" loading="eager" decoding="async"></div><div class="b dark" data-a="in 3310 620 wipe" style="--x:274;--y:676;--bw:220;--bh:188;border-radius:calc(10*var(--u))"><div class="b t big" style="--x:18;--y:46.5;--fs:50">Ask us</div></div><div class="b ph" data-a="in 2630 620 wipeup" style="--x:508;--y:676;--bw:220;--bh:188;border-radius:calc(10*var(--u))"><img src="/assets/img/services/motion/ivory-business-cards.webp" alt="" loading="eager" decoding="async"></div><div class="b ph" data-a="in 1610 620 wipeup" style="--x:742;--y:676;--bw:220;--bh:188;border-radius:calc(10*var(--u))"><img src="/assets/img/services/motion/excel-juju.webp" alt="" loading="eager" decoding="async"></div><div class="b phone " data-a="in 4200 800 up" style="--x:330;--y:110;--bw:340;--bh:690"><div class="glass"><div class="b ph" style="--x:16;--y:28;--bw:50;--bh:50;border-radius:50%"><img src="/assets/img/services/motion/excel-truck.webp" alt="" loading="eager" decoding="async"></div><div class="b t" style="--x:78;--y:38;--fs:23">Excel Sign Company</div><div class="b ph" style="--x:0;--y:94;--bw:320;--bh:320"><div class="b" data-a="mv 4300 2600 0,0,1.12" style="--x:0;--y:0;--bw:320;--bh:320"><img src="/assets/img/services/motion/excel-juju.webp" alt="" loading="eager" decoding="async"></div></div><svg class="" viewBox="0 0 320 670" aria-hidden="true"><path class="ln " pathLength="1" d="M34 452c-22-16-10-40 6-32 16-8 28 16 6 32l-6 6z" data-a="in 5300 400 draw" style="stroke:#c91c1d;stroke-width:4;fill:#c91c1d"/></svg><div class="b t" data-a="in 4900 500 fade" style="--x:18;--y:484;--fs:32">Lit up and ready<br>for opening night.</div><div class="b" data-a="in 5600 500 up" style="--x:18;--y:588;--bw:284;--bh:54;background:#f0ebe3;border-radius:99em"><div class="b t" style="--x:18;--y:13;--fs:23">Who made this sign?</div></div></div></div></div></div>
+<button type="button" class="sm-again is-chip" data-again hidden>Play it again</button></section>
 
-<section class="p-section ra-service-intro">
-  <div class="container">
-    <div class="ra-service-intro__lede fade-up">
-      <div class="eyebrow">What It Is</div>
-      <h2>Social Media, explained plainly.</h2>
-      <p class="lead">We plan the content, capture the material, produce the posts, and manage the publishing rhythm. The work is tied to a clear audience and business objective—not posting simply to stay busy.</p>
-    </div>
-    <div class="p-two">
-      <div class="fade-up fade-up-d1"><div class="eyebrow">What We Do</div><h2>Included in the work.</h2><ul><li>Channel and content strategy</li><li>Content capture, writing, design, and editing</li><li>Publishing and community support</li><li>Short-form video and campaign content</li><li>Reporting tied to useful business signals</li></ul></div>
-      <div class="fade-up fade-up-d2"><div class="eyebrow">How We Work</div><h2>Clear and accountable.</h2><ul><li>Choose channels based on the audience</li><li>Build repeatable content pillars</li><li>Turn one production into many useful pieces</li><li>Review what creates attention, trust, and action</li></ul></div>
-    </div>
-  </div>
-</section>
+<section class="sm-film" aria-label="Social Media in 60 seconds"><div class="sm-film__box" data-film>
+<video playsinline muted loop preload="none" data-wide="/assets/video/services/social-wide.mp4" data-tall="/assets/video/services/social-tall.mp4" data-poster-wide="/assets/video/services/social-wide.jpg" data-poster-tall="/assets/video/services/social-tall.jpg" poster="/assets/video/services/social-wide.jpg"></video>
+</div><div class="sm-in sm-film__row"><h2>Social Media in 60 seconds.</h2><button type="button"><i aria-hidden="true"></i>Watch with sound</button></div></section>
 
-<section class="p-section p-section--grey ra-service-proof-section">
-  <div class="container">
-    <div class="ra-service-proof-heading fade-up"><div class="eyebrow">Related Work</div><h2>See Social Media in real projects.</h2><p class="lead">These are real client engagements. Generated concept art is never presented as client proof.</p></div>
-    <div class="ra-service-proof-grid">
-      <a class="ra-service-proof fade-up fade-up-d1" href="/portfolio/case-studies/net-metering-systems">
-        <img src="/assets/img/portfolio/net-metering-systems/thumbnail.png" alt="Net Metering Systems case study" loading="lazy" width="1600" height="900">
-        <span>Related work</span>
-        <strong>Net Metering Systems</strong>
-        <p>Website, content, SEO, paid media, CRM, and automation.</p>
-      </a>
-      <a class="ra-service-proof fade-up fade-up-d2" href="/portfolio/case-studies/trust-energy">
-        <img src="/assets/img/portfolio/trust-energy/thumbnail.png" alt="Trust Energy case study" loading="lazy" width="1600" height="900">
-        <span>Related work</span>
-        <strong>Trust Energy</strong>
-        <p>Brand, video, social, paid media, CRM, and sales tools.</p>
-      </a>
-      <a class="ra-service-proof fade-up fade-up-d3" href="/portfolio/case-studies/the-whole-vine">
-        <img src="/assets/img/portfolio/the-whole-vine/thumbnail.png" alt="The Whole Vine Festival case study" loading="lazy" width="1600" height="900">
-        <span>Related work</span>
-        <strong>The Whole Vine Festival</strong>
-        <p>Website, social media, video, and campaign delivery.</p>
-      </a>
-    </div>
-    <div class="ra-service-proof-more fade-up"><a href="/portfolio" class="btn btn--outline">Explore the full portfolio <i class="fa-solid fa-arrow-right"></i></a></div>
-  </div>
-</section>
+<div class="sm-band is-red" data-band aria-hidden="true"><div><span>Plan it</span><span>Shoot it</span><span>Post it</span><span>Answer it</span><span>Plan it</span><span>Shoot it</span><span>Post it</span><span>Answer it</span><span>Plan it</span><span>Shoot it</span><span>Post it</span><span>Answer it</span><span>Plan it</span><span>Shoot it</span><span>Post it</span><span>Answer it</span></div></div>
+
+<section class="sm-how is-ink " aria-labelledby="how-title"><div class="sm-in"><div class="sm-how__top"><h2 id="how-title">How it goes</h2></div><div class="sm-steady" data-steady><ol><li class="sm-step"><button type="button" aria-expanded="false"><span class="sm-step__n">1</span><span>We set your goals and what to post</span></button><p>Who you want to reach, which channels, a few kinds of post you can repeat, and the first words written out.</p><div class="sm-scene sm-pic " data-scene role="img" aria-label="Three kinds of post are picked: show the work, answer a question and meet the people."><div class="sm-cv" style="--w:1000;--h:700"><div class="b red" data-a="in 100 800 wipe" style="--x:60;--y:50;--bw:880;--bh:184"><div class="b t big" style="--x:44;--y:44;--fs:104">Show the work</div></div><div class="b dark" data-a="in 450 800 wipe" style="--x:60;--y:255;--bw:880;--bh:184"><div class="b t big" style="--x:44;--y:44;--fs:104">Answer a question</div></div><div class="b red" data-a="in 800 800 wipe" style="--x:60;--y:460;--bw:880;--bh:184"><div class="b t big" style="--x:44;--y:44;--fs:104">Meet the people</div></div></div></div></li>
+<li class="sm-step"><button type="button" aria-expanded="false"><span class="sm-step__n">2</span><span>You approve how your posts look</span></button><p>The style, the templates and your profile pages, worked out before a month of posts gets made.</p><div class="sm-scene sm-pic " data-scene role="img" aria-label="Three post templates in the same style, made with real Excel Sign Company photos."><div class="sm-cv" style="--w:1000;--h:700"><div class="b ph" data-a="in 100 700 up" style="--x:50;--y:120;--bw:280;--bh:400;border-radius:14px"><img src="/assets/img/services/motion/excel-truck.webp" alt="" loading="lazy" decoding="async"><div class="b" style="--x:0;--y:0;--bw:280;--bh:400;background:linear-gradient(#0000 40%,#000d)"></div><div class="b red" style="--x:20;--y:24;--bw:56;--bh:8"></div><div class="b t big" style="--x:20;--y:278;--fs:60;color:#fff">On the<br>road</div></div><div class="b" data-a="in 1400 450 pop" style="--x:290;--y:96;--bw:64;--bh:64;border-radius:50%;background:#1b8f4d;"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="ln" pathLength="1" d="M11 21l6 6 12-14" style="stroke:#fff;stroke-width:4.5"/></svg></div><div class="b ph" data-a="in 350 700 up" style="--x:360;--y:120;--bw:280;--bh:400;border-radius:14px"><img src="/assets/img/services/motion/excel-jewelers.webp" alt="" loading="lazy" decoding="async"><div class="b" style="--x:0;--y:0;--bw:280;--bh:400;background:linear-gradient(#0000 40%,#000d)"></div><div class="b red" style="--x:20;--y:24;--bw:56;--bh:8"></div><div class="b t big" style="--x:20;--y:278;--fs:60;color:#fff">After<br>dark</div></div><div class="b" data-a="in 1660 450 pop" style="--x:600;--y:96;--bw:64;--bh:64;border-radius:50%;background:#1b8f4d;"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="ln" pathLength="1" d="M11 21l6 6 12-14" style="stroke:#fff;stroke-width:4.5"/></svg></div><div class="b ph" data-a="in 600 700 up" style="--x:670;--y:120;--bw:280;--bh:400;border-radius:14px"><img src="/assets/img/services/motion/excel-shop.webp" alt="" loading="lazy" decoding="async"><div class="b" style="--x:0;--y:0;--bw:280;--bh:400;background:linear-gradient(#0000 40%,#000d)"></div><div class="b red" style="--x:20;--y:24;--bw:56;--bh:8"></div><div class="b t big" style="--x:20;--y:278;--fs:60;color:#fff">In the<br>shop</div></div><div class="b" data-a="in 1920 450 pop" style="--x:910;--y:96;--bw:64;--bh:64;border-radius:50%;background:#1b8f4d;"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="ln" pathLength="1" d="M11 21l6 6 12-14" style="stroke:#fff;stroke-width:4.5"/></svg></div><div class="b t big is-mid" data-a="in 2300 600 up" style="--x:500;--y:570;--fs:64">One look, every time</div></div></div></li>
+<li class="sm-step"><button type="button" aria-expanded="false"><span class="sm-step__n">3</span><span>You see the whole month at once</span></button><p>Every post, picture and caption laid out on a calendar, so you can see how it reads together.</p><div class="sm-scene sm-pic on-ink" data-scene role="img" aria-label="A month of posts drops into the calendar."><div class="sm-cv" style="--w:1000;--h:700"><div class="b" style="--x:60;--y:80;--bw:164;--bh:122;background:#353030;border-radius:8px"></div><div class="b" style="--x:238;--y:80;--bw:164;--bh:122;background:#353030;border-radius:8px"></div><div class="b ph" data-a="in 260 600 pop" style="--x:238;--y:80;--bw:164;--bh:122;border-radius:8px"><img src="/assets/img/services/motion/excel-truck.webp" alt="" loading="lazy" decoding="async"></div><div class="b" style="--x:416;--y:80;--bw:164;--bh:122;background:#353030;border-radius:8px"></div><div class="b" style="--x:594;--y:80;--bw:164;--bh:122;background:#353030;border-radius:8px"></div><div class="b" style="--x:772;--y:80;--bw:164;--bh:122;background:#353030;border-radius:8px"></div><div class="b ph" data-a="in 590 600 pop" style="--x:772;--y:80;--bw:164;--bh:122;border-radius:8px"><img src="/assets/img/services/motion/excel-storefront.webp" alt="" loading="lazy" decoding="async"></div><div class="b" style="--x:60;--y:216;--bw:164;--bh:122;background:#353030;border-radius:8px"></div><div class="b" style="--x:238;--y:216;--bw:164;--bh:122;background:#353030;border-radius:8px"></div><div class="b" style="--x:416;--y:216;--bw:164;--bh:122;background:#353030;border-radius:8px"></div><div class="b dark" data-a="in 920 600 pop" style="--x:416;--y:216;--bw:164;--bh:122;border-radius:8px"><div class="b t big" style="--x:18;--y:26.800000000000004;--fs:36">Meet<br>the crew</div></div><div class="b" style="--x:594;--y:216;--bw:164;--bh:122;background:#353030;border-radius:8px"></div><div class="b ph" data-a="in 1030 600 pop" style="--x:594;--y:216;--bw:164;--bh:122;border-radius:8px"><img src="/assets/img/services/motion/excel-daniels.webp" alt="" loading="lazy" decoding="async"></div><div class="b" style="--x:772;--y:216;--bw:164;--bh:122;background:#353030;border-radius:8px"></div><div class="b" style="--x:60;--y:352;--bw:164;--bh:122;background:#353030;border-radius:8px"></div><div class="b" style="--x:238;--y:352;--bw:164;--bh:122;background:#353030;border-radius:8px"></div><div class="b red" data-a="in 1360 600 pop" style="--x:238;--y:352;--bw:164;--bh:122;border-radius:8px"><div class="b t big" style="--x:18;--y:26.800000000000004;--fs:36">Did you<br>know?</div></div><div class="b" style="--x:416;--y:352;--bw:164;--bh:122;background:#353030;border-radius:8px"></div><div class="b" style="--x:594;--y:352;--bw:164;--bh:122;background:#353030;border-radius:8px"></div><div class="b ph" data-a="in 1580 600 pop" style="--x:594;--y:352;--bw:164;--bh:122;border-radius:8px"><img src="/assets/img/services/motion/ivory-truck-mockup.webp" alt="" loading="lazy" decoding="async"></div><div class="b" style="--x:772;--y:352;--bw:164;--bh:122;background:#353030;border-radius:8px"></div><div class="b ph" data-a="in 1690 600 pop" style="--x:772;--y:352;--bw:164;--bh:122;border-radius:8px"><img src="/assets/img/services/motion/ivory-apparel.webp" alt="" loading="lazy" decoding="async"></div><div class="b" style="--x:60;--y:488;--bw:164;--bh:122;background:#353030;border-radius:8px"></div><div class="b" style="--x:238;--y:488;--bw:164;--bh:122;background:#353030;border-radius:8px"></div><div class="b" style="--x:416;--y:488;--bw:164;--bh:122;background:#353030;border-radius:8px"></div><div class="b ph" data-a="in 2020 600 pop" style="--x:416;--y:488;--bw:164;--bh:122;border-radius:8px"><img src="/assets/img/services/motion/excel-truck.webp" alt="" loading="lazy" decoding="async"></div><div class="b" style="--x:594;--y:488;--bw:164;--bh:122;background:#353030;border-radius:8px"></div><div class="b" style="--x:772;--y:488;--bw:164;--bh:122;background:#353030;border-radius:8px"></div><div class="b red" data-a="in 2240 600 pop" style="--x:772;--y:488;--bw:164;--bh:122;border-radius:8px"><div class="b t big" style="--x:18;--y:26.800000000000004;--fs:36">Before<br>&amp; after</div></div><div class="b t" style="--x:60;--y:24;--fs:44;color:#fff">January</div></div></div></li>
+<li class="sm-step"><button type="button" aria-expanded="false"><span class="sm-step__n">4</span><span>You say yes before anything posts</span></button><p>Swipe through on your phone. Yes, no or change this. Nothing goes out without your okay.</p><div class="sm-scene sm-pic " data-scene role="img" aria-label="A post gets a yes."><div class="sm-cv" style="--w:1000;--h:700"><div class="b phone " style="--x:330;--y:24;--bw:340;--bh:660"><div class="glass"><div class="b ph" style="--x:0;--y:60;--bw:320;--bh:360"><img src="/assets/img/services/motion/ivory-truck-mockup.webp" alt="" loading="lazy" decoding="async"></div><div class="b t" style="--x:20;--y:440;--fs:34">Fresh wrap,<br>same crew.</div><div class="b" style="--x:30;--y:540;--bw:116;--bh:74;background:#eee8df;border-radius:99em"><div class="b t is-mid" style="--x:58;--y:19;--fs:26">Change</div></div><div class="b red" data-a="hit 1900" style="--x:160;--y:540;--bw:130;--bh:74;border-radius:99em"><div class="b t is-mid" style="--x:65;--y:17;--fs:30">Yes</div></div></div></div><div class="b" data-a="path 700 1200 260,60|0,0" style="--x:580;--y:610;--bw:58;--bh:72;z-index:9;filter:drop-shadow(0 6px 10px #0005)"><svg viewBox="0 0 29 36" aria-hidden="true"><path d="M2 2l21 17-9.500 1.300 5.800 11.200-4.600 2.300-5.700-11.300L2 29z" fill="#111" stroke="#fff" stroke-width="2.200" stroke-linejoin="round"/></svg></div><div class="b" data-a="in 2300 420 stamp" style="--x:120;--y:210;--bw:360;--bh:150;background:#fff;color:#1b8f4d;border:calc(9*var(--u)) solid #1b8f4d;border-radius:calc(14*var(--u));rotate:-9deg"><div class="b t big is-mid" style="--x:170;--y:28;--fs:88">Approved</div></div></div></div></li>
+<li class="sm-step"><button type="button" aria-expanded="false"><span class="sm-step__n">5</span><span>It posts on schedule, and we answer people</span></button><p>Posts go out on the days we set. We check comments and messages a couple of times a day, and you okay the replies.</p><div class="sm-scene sm-pic on-red" data-scene role="img" aria-label="A customer asks a question under a post and gets an answer."><div class="sm-cv" style="--w:1000;--h:700"><div class="b ph" style="--x:60;--y:60;--bw:380;--bh:580;border-radius:20px"><img src="/assets/img/services/motion/excel-truck.webp" alt="" loading="lazy" decoding="async"></div><div class="b chat  " data-a="in 500 600 left" style="--x:490;--y:90;--bw:420;--bh:120;color:#141313"><div class="t is-wrap" style="position:absolute;inset:0;width:auto;padding:calc(22*var(--u));--fs:38;line-height:1.25;font-weight:500">Do you do trucks this big?</div></div><div class="b chat is-me " data-a="in 1500 600 right" style="--x:540;--y:250;--bw:400;--bh:170;background:#141313"><div class="t is-wrap" style="position:absolute;inset:0;width:auto;padding:calc(22*var(--u));--fs:38;line-height:1.25;font-weight:500">We do. Send a photo and we'll get you a price.</div></div><div class="b chat  " data-a="in 2700 600 left" style="--x:490;--y:460;--bw:320;--bh:90"><div class="t is-wrap" style="position:absolute;inset:0;width:auto;padding:calc(22*var(--u));--fs:38;line-height:1.25;font-weight:500">Sent!</div></div></div></div></li>
+<li class="sm-step"><button type="button" aria-expanded="false"><span class="sm-step__n">6</span><span>You see what worked</span></button><p>A plain report at the end of the month. What people liked and asked about shapes the next one.</p><div class="sm-scene sm-pic " data-scene role="img" aria-label="The posts that did best are kept and made into next month's posts."><div class="sm-cv" style="--w:1000;--h:700"><div class="b t big" data-a="in 100 600 up" style="--x:60;--y:40;--fs:80">More of this</div><div class="b ph" data-a="in 300 600 pop" style="--x:60;--y:160;--bw:280;--bh:260;border-radius:14px"><img src="/assets/img/services/motion/excel-juju.webp" alt="" loading="lazy" decoding="async"></div><div class="b ph" data-a="in 500 600 pop" style="--x:360;--y:160;--bw:280;--bh:260;border-radius:14px"><img src="/assets/img/services/motion/excel-shop.webp" alt="" loading="lazy" decoding="async"></div><div class="b ph" data-a="in 700 600 pop" style="--x:660;--y:160;--bw:280;--bh:260;border-radius:14px"><img src="/assets/img/services/motion/ivory-truck-mockup.webp" alt="" loading="lazy" decoding="async"></div><svg class="" viewBox="0 0 1000 700" aria-hidden="true"><path class="ln " pathLength="1" d="M200 440v60h300v40M500 440v100M800 440v60H500" data-a="in 1300 800 draw" style="stroke:#c91c1d;stroke-width:7"/></svg><div class="b pill red" data-a="in 2000 600 pop" style="--x:290;--y:556;--bw:420;--bh:90;--fs:44">Next month</div></div></div></li></ol></div></div></section>
+
+<section id="work" class="sm-work is-paper" aria-labelledby="work-title"><div class="sm-in"><div class="sm-work__top"><h2 id="work-title">Real clients, real work.</h2><p>Real photos and pieces from clients we work with.</p></div><div class="sm-mosaic"><figure style="--c:5;--cm:6;--ar:1/1"><div class="sm-m"><img src="/assets/img/services/motion/excel-juju.webp" alt="Lit sign made by Excel Sign Company" loading="lazy" decoding="async"></div><figcaption>Excel Sign Company</figcaption></figure>
+<figure style="--c:7;--cm:6;--ar:1.418/1"><div class="sm-m"><img src="/assets/img/services/motion/excel-shop.webp" alt="Excel Sign Company shop" loading="lazy" decoding="async"></div><figcaption>Excel Sign Company</figcaption></figure>
+<figure style="--c:4;--cm:3;--ar:1/1"><div class="sm-m"><img src="/assets/img/services/motion/excel-truck.webp" alt="Excel Sign Company truck" loading="lazy" decoding="async"></div><figcaption>Excel Sign Company</figcaption></figure>
+<figure style="--c:4;--cm:3;--ar:1/1"><div class="sm-m"><img src="/assets/img/services/motion/ivory-signage.webp" alt="Ivory Pool Services sign" loading="lazy" decoding="async"></div><figcaption>Ivory Pool Services</figcaption></figure>
+<figure style="--c:4;--cm:6;--ar:1/1"><div class="sm-m"><img src="/assets/img/services/motion/ivory-hat.webp" alt="Ivory Pool Services hat" loading="lazy" decoding="async"></div><figcaption>Ivory Pool Services</figcaption></figure></div><p class="sm-house">Case studies: <a href="/portfolio/case-studies/net-metering-systems">Net Metering Systems</a>, <a href="/portfolio/case-studies/trust-energy">Trust Energy</a> and <a href="/portfolio/case-studies/the-whole-vine-marketing">The Whole Vine Festival</a></p><a class="btn btn--primary" href="/portfolio">See the full portfolio</a></div></section>
+
+<section class="sm-get is-white is-side" aria-labelledby="get-title"><div class="sm-in"><h2 id="get-title">What you get</h2><ul><li><span>A plan for which channels and what to post</span></li><li><span>Photos, video, writing, design and editing</span></li><li><span>Posting and replying to comments</span></li><li><span>Short videos and campaign content</span></li><li><span>Reports tied to calls, messages and leads</span></li></ul></div></section>
+
+<section class="sm-close"><div class="sm-in"><h2>Tell us what isn't working.</h2><div><p>Book a 30-minute strategy session. We'll look at where things stand and tell you what we would fix first and why. If we're not the right fit, we'll say so.</p><a href="/booking" class="btn btn--white" data-cta="primary" data-cta-placement="leaf-close" data-booking-open="1">Book a strategy session</a><small>Rather call? <a href="tel:+15592017039">(559) 201-7039</a>.</small></div></div></section>
 
 <!-- RA-LOCAL-SERVICE-LINKS-START -->
-<section class="p-section p-section--grey" aria-labelledby="local-social-media-heading">
-  <div class="container">
-    <div class="ra-service-intro__lede fade-up">
-      <div class="eyebrow">Local Service Areas</div>
-      <h2 id="local-social-media-heading">Social Media in Fresno and Clovis.</h2>
-      <p class="lead">Meet with our Clovis-based team and see how this service applies in each local market.</p>
-    </div>
-    <div class="p-two">
-      <div class="fade-up fade-up-d1">
-        <div class="eyebrow">Clovis Service</div>
-        <h3><a href="/locations/clovis-ca/social-media">Clovis Social Media</a></h3>
-        <p>See the local approach, scope, process, proof, and common questions for Clovis businesses.</p>
-      </div>
-      <div class="fade-up fade-up-d2">
-        <div class="eyebrow">Fresno Service</div>
-        <h3><a href="/locations/fresno-ca/social-media">Fresno Social Media</a></h3>
-        <p>See the local approach, scope, process, proof, and common questions for Fresno businesses.</p>
-      </div>
-    </div>
-  </div>
-</section>
+<section class="sm-local" aria-labelledby="local-title"><div class="sm-in"><div><h2 id="local-title">Social Media in Clovis and Fresno.</h2><p>We're based in Clovis and work with owners across the Central Valley and around the country.</p></div><nav aria-label="Social Media by city"><a href="/locations/clovis-ca/social-media">Clovis</a><a href="/locations/fresno-ca/social-media">Fresno</a></nav></div></section>
 <!-- RA-LOCAL-SERVICE-LINKS-END -->
-
-<section class="p-cta">
-  <div class="container fade-up"><h2>Need Social Media?</h2><p>Tell us what you are trying to improve. We will ask a few direct questions, explain the right next step, and be honest about fit.</p><a href="/booking" class="btn btn--white" data-booking-open="1">Start a Conversation <i class="fa-solid fa-arrow-right"></i></a></div>
-</section>
+</main>
 
 <!-- RA-FOOTER-CANONICAL-START -->
 <footer class="ra-footer">
@@ -392,7 +308,7 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
 </footer>
 <!-- RA-FOOTER-CANONICAL-END -->
 
-<script src="../../assets/js/analytics-events.js" defer></script>
+<script src="/assets/js/analytics-events.js" defer></script>
 <!-- RA-REFRESH-2026:js -->
 <script src="/assets/js/ra-refresh-2026.js?v=20260817g" defer></script>
 </body>

@@ -1,0 +1,218 @@
+/* The build combines the route map, test conversation and team view. */
+.svc-demo, .walk-scene {
+  --ai-shadow: 0 .6cqw 1cqw #0002, 0 2cqw 4cqw #0004;
+  --ai-green: #10633f;
+  --ai-mint: #dcf8e9;
+}
+.svc-demo svg {
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ai-flow, .ai-flow span, .ai-branches, .ai-branches span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5cqw;
+  font-size: 3.5cqw;
+  font-weight: 700;
+}
+.ai-flow span, .ai-branches span {
+  flex-direction: column;
+  width: 26cqw;
+  height: 17cqw;
+  background: white;
+  border-radius: 2cqw;
+  box-shadow: var(--ai-shadow);
+}
+.ai-flow > svg { font-size: 5.5cqw; color: #ff7477; }
+.ai-flow span svg, .ai-branches span svg { font-size: 6cqw; color: var(--ra-red); }
+.ai-flow span:nth-of-type(2) { background: var(--ra-red); color: white; }
+.ai-flow span:nth-of-type(2) svg { color: inherit; }
+.ai-routes {
+  width: 100cqw;
+  height: 12cqw;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  position: relative;
+}
+.ai-routes svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: #ff7075;
+  stroke-width: .55;
+}
+.ai-routes path { stroke-dasharray: 1; }
+.ai-routes span {
+  position: relative;
+  padding: 1.3cqw 2.3cqw;
+  border: .18cqw solid #ffffff60;
+  background: #302628;
+  border-radius: 5cqw;
+  font-size: 3.1cqw;
+  color: white;
+  font-weight: 600;
+}
+
+/* Anonymous practice messages and the handoff queue. */
+.ai-chat, .ai-team, .ai-tasks, .ai-start {
+  overflow: hidden;
+  width: 65cqw;
+  border-radius: 2.3cqw;
+  box-shadow: var(--ai-shadow);
+  background: white;
+  text-align: left;
+  font-size: 4cqw;
+  line-height: 1.17;
+}
+.ai-bar {
+  display: flex;
+  align-items: center;
+  gap: 1.6cqw;
+  height: 11cqw;
+  padding-inline: 3cqw;
+  color: white;
+  font-weight: 700;
+  background: linear-gradient(155deg, #403b3d, #1e1c1e);
+  border-radius: 2.3cqw 2.3cqw 0 0;
+  box-shadow: inset 0 0 0 .16cqw #ffffff4d;
+}
+.ai-bar svg { font-size: 1.3em; color: #ff8589; }
+.ai-chat span {
+  display: block;
+  width: fit-content;
+  max-width: 83%;
+  margin: .65em;
+  padding: .45em .75em;
+  border-radius: 1em 1em 1em .18em;
+  background: #f0edeb;
+}
+.ai-chat span + span {
+  margin-left: auto;
+  color: white;
+  background: var(--ra-red);
+  border-radius: 1em 1em .18em;
+}
+.ai-chat b, .ai-approved, .ai-team span, .ai-tasks span, .ai-switch {
+  display: flex;
+  align-items: center;
+  gap: .5em;
+  font-weight: 600;
+}
+.ai-chat b {
+  justify-content: flex-end;
+  margin: 0 1em .72em;
+  color: var(--ai-green);
+  font-size: .9em;
+}
+.ai-chat b svg, .ai-approved svg {
+  background: var(--ai-green);
+  color: white;
+  border-radius: 50%;
+  font-size: 1.28em;
+  stroke-width: 3;
+}
+.ai-team span, .ai-tasks span {
+  margin-inline: 1em;
+  height: 2.7em;
+  border-bottom: .15cqw solid #eeeae6;
+}
+.ai-team span svg, .ai-tasks span svg { font-size: 1.25em; color: var(--ra-red); }
+.ai-approved { justify-content: center; color: var(--ai-green); padding-block: 3.6cqw; }
+
+/* An undated calendar fills only after the switch is turned on. */
+.ai-schedule {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 2cqw;
+  padding: 2cqw;
+  border-radius: 2cqw;
+  background: var(--ai-mint);
+  color: var(--ai-green);
+}
+.ai-switch { font-size: 3.7cqw; font-weight: 700; }
+.ai-switch::before {
+  content: "";
+  width: 2.8em;
+  height: 1.55em;
+  border-radius: 2em;
+  background: radial-gradient(circle at 72% 50%, white .55em, transparent .59em), var(--ai-green);
+}
+.ai-calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  width: 22cqw;
+  gap: .6cqw;
+  background: white;
+  padding: 1.3cqw 1cqw;
+  border-radius: 1cqw;
+  border-top: 1.3cqw solid var(--ai-green);
+}
+.ai-calendar i { aspect-ratio: 1; border-radius: .4cqw; background: #e9ebe9; }
+.ai-calendar i:nth-child(3n+1), .ai-calendar i:nth-child(5n) { background: #2b945f; }
+.ai-calendar i:nth-child(3n) { background: #e7a22e; }
+.ai-start .ai-schedule { margin: 0 4cqw 4cqw; padding: 3cqw; }
+
+/* Position the five beats on the shared 100 × 74 stage. */
+.svc-demo .ai-flow { padding-top: 2cqw; }
+.svc-demo :is(.ai-chat, .ai-team) {
+  width: 45cqw;
+  position: absolute;
+  top: 31cqw;
+  font-size: 3.15cqw;
+}
+.svc-demo .ai-bar { height: 8cqw; font-size: 3.55cqw; }
+.svc-demo .ai-chat { left: 2.5cqw; }
+.svc-demo .ai-team { right: 2.5cqw; }
+.svc-demo .ai-schedule {
+  position: absolute;
+  top: 58cqw;
+  right: 2.5cqw;
+  width: 45cqw;
+  box-shadow: var(--ai-shadow);
+}
+.ai-branches { justify-content: space-around; gap: 0; }
+.ai-branches span { flex-direction: row; width: 36cqw; height: 12cqw; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .svc-build[data-state="ready"] .svc-demo > :not(.ai-flow) { opacity: 0; }
+  .is-running :is(.svc-demo, .is-current) .ai-flow span { animation: walk-show .55s var(--c1, 0s) both; }
+  .is-running :is(.svc-demo, .is-current) .ai-flow span:nth-of-type(2) { animation-delay: .16s; }
+  .is-running :is(.svc-demo, .is-current) .ai-flow span:nth-of-type(3) { animation-delay: .32s; }
+  .is-running :is(.svc-demo, .is-current) .ai-flow > svg { animation: build-type .48s .2s both; }
+  .is-running :is(.svc-demo, .is-current) .ai-routes path { animation: build-line .55s var(--c2, .36s) both; }
+  .is-running :is(.svc-demo, .is-current) .ai-routes span { animation: walk-show .45s calc(var(--c2, .36s) + .21s) both; }
+  .svc-build.is-running .ai-chat { animation: walk-show .42s var(--c3) both; }
+  .is-running :is(.svc-demo, .is-current) .ai-chat span { animation: walk-show .32s calc(var(--c3, 0s) + .16s) both; }
+  .is-running :is(.svc-demo, .is-current) .ai-chat span + span { animation-delay: calc(var(--c3, 0s) + .45s); }
+  .is-running :is(.svc-demo, .is-current) .ai-chat b { animation: walk-show .35s calc(var(--c3, 0s) + .82s) both; }
+  .svc-build.is-running .ai-team { animation: walk-show .42s var(--c4) both; }
+  .svc-build.is-running .ai-team span { animation: walk-show .4s calc(var(--c4) + .25s) both; }
+  .svc-build.is-running .ai-team span + span { animation-delay: calc(var(--c4) + .48s); }
+  .svc-build.is-running .ai-schedule { animation: walk-show .46s var(--c5) both; }
+  .is-running :is(.svc-demo, .is-current) .ai-switch::before { animation: ai-toggle .36s calc(var(--c5, .1s) + .18s) both; }
+  .is-running :is(.svc-demo, .is-current) .ai-calendar i { animation: ai-fill .24s calc(var(--c5, .1s) + .44s) both; }
+  .is-running :is(.svc-demo, .is-current) .ai-calendar i:nth-child(n+5) { animation-delay: calc(var(--c5, .1s) + .6s); }
+  .is-running :is(.svc-demo, .is-current) .ai-calendar i:nth-child(n+10) { animation-delay: calc(var(--c5, .1s) + .76s); }
+  .svc-build.is-running .ai-calendar i:nth-child(13) { animation-name: ai-done; }
+  .is-running .is-current .ai-branches { animation: walk-show .42s .77s both; }
+  .is-running .is-current :is(.ai-team, .ai-tasks) span { animation: walk-show .4s .12s both; }
+  .is-running .is-current :is(.ai-team, .ai-tasks) span:nth-of-type(2) { animation-delay: .34s; }
+  .is-running .is-current :is(.ai-team, .ai-tasks) span:nth-of-type(3) { animation-delay: .56s; }
+}
+@keyframes ai-toggle {
+  from { background: radial-gradient(circle at 28% 50%, white .55em, transparent .59em), #777; }
+}
+@keyframes ai-fill { from { background: #e9ebe9; transform: scale(.8); } }
+@keyframes ai-done {
+  from { background: #e9ebe9; transform: scale(.8); }
+  60% { transform: scale(1.24); }
+}

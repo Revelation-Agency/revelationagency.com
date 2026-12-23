@@ -28,7 +28,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Orbitron:wght@400;500;600;700;800;900&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <style>
-@font-face { font-family: 'Orbitron'; src: url('../../assets/webfonts/Orbitron-VF.woff2') format('woff2'); font-weight: 400 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Orbitron'; src: url('/assets/webfonts/Orbitron-VF.woff2') format('woff2'); font-weight: 400 900; font-style: normal; font-display: swap; }
 
 :root {
   --red: #C91C1D; --red-deep: #9E1115; --red-dark: #780A0E;
@@ -60,50 +60,6 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
 .btn--white:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(0,0,0,0.15); }
 .btn--ghost-dark { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,0.25); }
 .btn--ghost-dark:hover { border-color: #fff; background: #fff; color: var(--charcoal); }
-
-/* Pillar page skeleton */
-.p-hero { background: var(--off-black); color: var(--white); padding: 160px 0 100px; position: relative; overflow: hidden; }
-.p-hero::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px); background-size: 44px 44px; }
-.p-hero__inner { position: relative; max-width: 900px; }
-.p-hero h1 { font-size: clamp(44px, 6vw, 84px); line-height: 1.02; color: var(--white); margin-bottom: 22px; }
-.p-hero p.lead { font-size: 19px; line-height: 1.65; color: rgba(255,255,255,0.7); max-width: 720px; margin-bottom: 36px; }
-.p-hero__cta { display: flex; flex-wrap: wrap; gap: 16px; }
-
-.p-section { padding: var(--section-pad); }
-.p-section--dark { background: var(--off-black); color: var(--white); }
-.p-section--grey { background: var(--grey-light); }
-.p-section h2 { font-size: clamp(30px, 3.6vw, 50px); margin-bottom: 18px; }
-.p-section p.lead { font-size: 18px; color: #555; line-height: 1.7; max-width: 780px; margin-bottom: 42px; }
-.p-section--dark p.lead { color: rgba(255,255,255,0.7); }
-
-.p-leaves { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
-.p-leaf { background: var(--white); border: 1px solid rgba(0,0,0,0.08); border-radius: 20px; padding: 32px 28px; display: flex; flex-direction: column; gap: 12px; transition: transform .25s var(--ease-out), box-shadow .25s, border-color .25s; }
-.p-leaf:hover { transform: translateY(-3px); box-shadow: 0 18px 44px rgba(0,0,0,0.08); border-color: rgba(201,28,29,0.4); }
-.p-leaf__num { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--red); }
-.p-leaf h3 { font-size: 22px; }
-.p-leaf p { font-size: 15px; color: #555; line-height: 1.6; }
-.p-leaf__cta { margin-top: 8px; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--red); }
-
-.p-two { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
-.p-two h2 { margin-bottom: 20px; }
-.p-two ul { list-style: none; display: flex; flex-direction: column; gap: 14px; }
-.p-two li { padding-left: 28px; position: relative; font-size: 16px; color: #333; line-height: 1.6; }
-.p-two li::before { content: ""; position: absolute; left: 0; top: 10px; width: 14px; height: 2px; background: var(--red); }
-
-.p-crosscut { background: linear-gradient(135deg, #1a1a1a 0%, #2a1518 100%); color: #fff; padding: 90px 0; }
-.p-crosscut h2 { margin-bottom: 18px; }
-.p-crosscut p { font-size: 17px; line-height: 1.65; color: rgba(255,255,255,0.72); max-width: 760px; margin-bottom: 24px; }
-
-.p-cta { background: var(--red); color: var(--white); padding: 100px 0; text-align: center; }
-.p-cta h2 { font-size: clamp(30px, 3.8vw, 48px); color: var(--white); margin-bottom: 18px; }
-.p-cta p { font-size: 17px; color: rgba(255,255,255,0.85); max-width: 620px; margin: 0 auto 32px; }
-.p-cta .btn--white { background: var(--white); color: var(--red); }
-.p-cta .btn--white:hover { background: var(--charcoal); color: var(--white); }
-
-@media (max-width: 780px) {
-  .p-two { grid-template-columns: 1fr; gap: 32px; }
-  .p-hero { padding: 130px 0 72px; }
-}
 </style>
 <!-- RA-NAV-FOOTER-CSS:start -->
 <link rel="stylesheet" href="/assets/css/ra-nav-footer.css">
@@ -114,7 +70,7 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:title" content="CRMs / Sales Tools | Sales Systems Services | Revelation Agency">
-  <meta name="twitter:description" content="A practical sales system your team can see, use, and manage.">
+<meta name="twitter:description" content="A practical sales system your team can see, use, and manage.">
 <meta name="theme-color" content="#C91C1D">
 <!-- RA-REFRESH-2026:favicons -->
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -122,6 +78,11 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <!-- /RA-REFRESH-2026:favicons -->
 <link rel="stylesheet" href="/assets/css/ra-premium-brand-2026.css?v=20260820a">
+<!-- SVC-MOTION:start -->
+<script>document.documentElement.classList.add('sm-wait');setTimeout(function(){document.documentElement.classList.remove('sm-wait')},2500)</script>
+<link rel="stylesheet" href="/assets/css/svc-motion.css?v=20261223a">
+<script src="/assets/js/svc-motion.js?v=20261223a" defer></script>
+<!-- SVC-MOTION:end -->
 </head>
 <body data-ra-service="crm-sales-infrastructure" data-ra-visual="sales">
 
@@ -226,64 +187,35 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
 </nav>
 <!-- RA-NAV-CANONICAL-END -->
 
-<section class="p-hero ra-service-hero" data-service-code="S3">
-  <div class="container">
-    <div class="p-hero__inner fade-up">
-      <div class="eyebrow" style="color:rgba(255,255,255,0.62);">Sales Systems Service</div>
-      <h1>CRMs / Sales Tools</h1>
-      <p class="lead">A practical sales system your team can see, use, and manage.</p>
-      <div class="p-hero__cta">
-        <a href="/booking" class="btn btn--primary" data-cta="primary" data-cta-placement="leaf-hero" data-booking-open="1">Start a Conversation <i class="fa-solid fa-arrow-right"></i></a>
-        <a href="/services/sales" class="btn btn--ghost-dark">See all Sales Systems services</a>
-      </div>
-    </div>
-  </div>
-</section>
+<main class="sm">
+<section class="sm-hero is-white is-flip">
+<div class="sm-hero__words"><div class="sm-hero__name">CRMs / Sales Tools</div>
+<h1><span data-a="in 200 500 lit">A sales system your team can</span> <span data-a="in 2100 400 lit" class="tred">see,</span> <span data-a="in 3600 400 lit" class="tred">use</span> <span data-a="in 4900 500 lit">and run.</span></h1>
+<p>We set up your CRM, pipeline, forms, calendars and dashboards around the way your team actually sells, so every lead has an owner and every deal has a next step.</p>
+<div class="sm-acts"><a href="/booking" class="btn btn--primary" data-cta="primary" data-cta-placement="leaf-hero" data-booking-open="1">Book a strategy session</a><a href="#work" class="sm-ghost">See the work</a></div></div>
+<div class="sm-scene " data-scene data-with=".sm-hero h1" role="img" aria-label="Messy sticky notes sort into a sales board. A deal moves to won, and today's calls show up in a list."><div class="sm-cv" style="--w:1000;--h:900"><div class="b" data-a="in 1700 600 fade" style="--x:30;--y:40;--bw:222;--bh:820;background:#ece6dc;border-radius:calc(18*var(--u))"><div class="b t big" style="--x:20;--y:24;--fs:54">New</div></div><div class="b" data-a="in 1800 600 fade" style="--x:268;--y:40;--bw:222;--bh:820;background:#ece6dc;border-radius:calc(18*var(--u))"><div class="b t big" style="--x:20;--y:24;--fs:54">Talking</div></div><div class="b" data-a="in 1900 600 fade" style="--x:506;--y:40;--bw:222;--bh:820;background:#ece6dc;border-radius:calc(18*var(--u))"><div class="b t big" style="--x:20;--y:24;--fs:54">Quoted</div></div><div class="b" data-a="in 2000 600 fade" style="--x:744;--y:40;--bw:222;--bh:820;background:#ece6dc;border-radius:calc(18*var(--u))"><div class="b t big" style="--x:20;--y:24;--fs:54">Won</div></div><div class="b" data-a="path 0 2700 17,-34,1.35,-8|17,-34,1.35,-8|17,-34,1.35,-8|0,0,1,0" style="--x:43;--y:124;--bw:196;--bh:122"><div class="b card" style="--x:0;--y:0;--bw:196;--bh:122;border-radius:calc(12*var(--u))"><div class="b t" style="--x:18;--y:18;--fs:34">Linda P.</div><div class="b bar" style="--x:18;--y:72;--bw:150;--bh:10;transform-origin:left"></div><div class="b bar" style="--x:18;--y:94;--bw:100;--bh:10;transform-origin:left"></div></div><div class="b note tmp" data-a="tmp 40 2100 fade" style="--x:0;--y:0;--bw:196;--bh:122"><div class="b t" style="--x:14;--y:34;--fs:33;font-family:var(--display);font-weight:400;font-size:calc(41*var(--u))">Call Linda</div></div></div><div class="b" data-a="path 0 2700 597,-226,1.35,7|597,-226,1.35,7|597,-226,1.35,7|0,0,1,0" style="--x:43;--y:266;--bw:196;--bh:122"><div class="b card" style="--x:0;--y:0;--bw:196;--bh:122;border-radius:calc(12*var(--u))"><div class="b t" style="--x:18;--y:18;--fs:34">Linda M.</div><div class="b bar" style="--x:18;--y:72;--bw:150;--bh:10;transform-origin:left"></div><div class="b bar" style="--x:18;--y:94;--bw:100;--bh:10;transform-origin:left"></div></div><div class="b note tmp" data-a="tmp 100 2100 fade" style="--x:0;--y:0;--bw:196;--bh:122"><div class="b t" style="--x:14;--y:34;--fs:33;font-family:var(--display);font-weight:400;font-size:calc(41*var(--u))">Which Linda?</div></div></div><div class="b" data-a="path 0 2700 49,86,1.35,4|49,86,1.35,4|49,86,1.35,4|0,0,1,0" style="--x:281;--y:124;--bw:196;--bh:122"><div class="b card" style="--x:0;--y:0;--bw:196;--bh:122;border-radius:calc(12*var(--u))"><div class="b t" style="--x:18;--y:18;--fs:34">Mike R.</div><div class="b bar" style="--x:18;--y:72;--bw:150;--bh:10;transform-origin:left"></div><div class="b bar" style="--x:18;--y:94;--bw:100;--bh:10;transform-origin:left"></div></div><div class="b note tmp" data-a="tmp 160 2100 fade" style="--x:0;--y:0;--bw:196;--bh:122"><div class="b t" style="--x:14;--y:34;--fs:33;font-family:var(--display);font-weight:400;font-size:calc(41*var(--u))">Mike, fence</div></div></div><div class="b" data-a="path 0 2700 -429,306,1.35,-5|-429,306,1.35,-5|-429,306,1.35,-5|0,0,1,0" style="--x:519;--y:124;--bw:196;--bh:122"><div class="b card" style="--x:0;--y:0;--bw:196;--bh:122;border-radius:calc(12*var(--u))"><div class="b t" style="--x:18;--y:18;--fs:34">Dana K.</div><div class="b bar" style="--x:18;--y:72;--bw:150;--bh:10;transform-origin:left"></div><div class="b bar" style="--x:18;--y:94;--bw:100;--bh:10;transform-origin:left"></div></div><div class="b note tmp" data-a="tmp 220 2100 fade" style="--x:0;--y:0;--bw:196;--bh:122"><div class="b t" style="--x:14;--y:34;--fs:33;font-family:var(--display);font-weight:400;font-size:calc(41*var(--u))">Quote??</div></div></div><div class="b" data-a="path 0 2700 419,64,1.35,-9|419,64,1.35,-9|419,64,1.35,-9|0,0,1,0" style="--x:281;--y:266;--bw:196;--bh:122"><div class="b card" style="--x:0;--y:0;--bw:196;--bh:122;border-radius:calc(12*var(--u))"><div class="b t" style="--x:18;--y:18;--fs:34">Bob T.</div><div class="b bar" style="--x:18;--y:72;--bw:150;--bh:10;transform-origin:left"></div><div class="b bar" style="--x:18;--y:94;--bw:100;--bh:10;transform-origin:left"></div></div><div class="b note tmp" data-a="tmp 280 2100 fade" style="--x:0;--y:0;--bw:196;--bh:122"><div class="b t" style="--x:14;--y:34;--fs:33;font-family:var(--display);font-weight:400;font-size:calc(41*var(--u))">Bob, truck 2</div></div></div><div class="b" data-a="path 0 2700 377,152,1.35,10|377,152,1.35,10|377,152,1.35,10|0,0,1,0" style="--x:43;--y:408;--bw:196;--bh:122"><div class="b card" style="--x:0;--y:0;--bw:196;--bh:122;border-radius:calc(12*var(--u))"><div class="b t" style="--x:18;--y:18;--fs:34">Ana S.</div><div class="b bar" style="--x:18;--y:72;--bw:150;--bh:10;transform-origin:left"></div><div class="b bar" style="--x:18;--y:94;--bw:100;--bh:10;transform-origin:left"></div></div><div class="b note tmp" data-a="tmp 340 2100 fade" style="--x:0;--y:0;--bw:196;--bh:122"><div class="b t" style="--x:14;--y:34;--fs:33;font-family:var(--display);font-weight:400;font-size:calc(41*var(--u))">Ana, Friday</div></div></div><div class="b" data-a="path 0 2700 -349,374,1.35,6|-349,374,1.35,6|-349,374,1.35,6|0,0,1,0" style="--x:519;--y:266;--bw:196;--bh:122"><div class="b card" style="--x:0;--y:0;--bw:196;--bh:122;border-radius:calc(12*var(--u))"><div class="b t" style="--x:18;--y:18;--fs:34">Joe D.</div><div class="b bar" style="--x:18;--y:72;--bw:150;--bh:10;transform-origin:left"></div><div class="b bar" style="--x:18;--y:94;--bw:100;--bh:10;transform-origin:left"></div></div><div class="b note tmp" data-a="tmp 400 2100 fade" style="--x:0;--y:0;--bw:196;--bh:122"><div class="b t" style="--x:14;--y:34;--fs:33;font-family:var(--display);font-weight:400;font-size:calc(41*var(--u))">Deck guy</div></div></div><div class="b" data-a="path 0 2700 -27,496,1.35,-6|-27,496,1.35,-6|-27,496,1.35,-6|0,0,1,0" style="--x:757;--y:124;--bw:196;--bh:122"><div class="b card" style="--x:0;--y:0;--bw:196;--bh:122;border-radius:calc(12*var(--u))"><div class="b t" style="--x:18;--y:18;--fs:34">Omar T.</div><div class="b bar" style="--x:18;--y:72;--bw:150;--bh:10;transform-origin:left"></div><div class="b bar" style="--x:18;--y:94;--bw:100;--bh:10;transform-origin:left"></div></div><div class="b note tmp" data-a="tmp 460 2100 fade" style="--x:0;--y:0;--bw:196;--bh:122"><div class="b t" style="--x:14;--y:34;--fs:33;font-family:var(--display);font-weight:400;font-size:calc(41*var(--u))">Paid!</div></div></div><div class="b" data-a="mv 3600 900 -238,0 soft;in 3300 200 fade" style="--x:757;--y:266;--bw:196;--bh:122;box-shadow:0 0 0 calc(6*var(--u)) #c91c1d;border-radius:calc(12*var(--u));background:#fff;z-index:4"><div class="b t" style="--x:18;--y:18;--fs:34">Rosa V.</div><div class="b bar" style="--x:18;--y:72;--bw:150;--bh:10;transform-origin:left"></div><div class="b bar" style="--x:18;--y:94;--bw:100;--bh:10;transform-origin:left"></div></div><div class="b" data-a="path 3000 1500 -160,240|-238,0|0,0;in 2900 200 fade" style="--x:880;--y:350;--bw:58;--bh:72;z-index:9;filter:drop-shadow(0 6px 10px #0005)"><svg viewBox="0 0 29 36" aria-hidden="true"><path d="M2 2l21 17-9.500 1.300 5.800 11.200-4.600 2.300-5.700-11.300L2 29z" fill="#111" stroke="#fff" stroke-width="2.200" stroke-linejoin="round"/></svg></div><div class="b dark" data-a="in 4900 700 up" style="--x:330;--y:588;--bw:636;--bh:266;border-radius:calc(20*var(--u));box-shadow:0 calc(20*var(--u)) calc(50*var(--u)) #0006;z-index:5"><div class="b t big" style="--x:32;--y:26;--fs:60">Today</div><div class="b" style="--x:32;--y:102;--bw:30;--bh:30;border:3px solid #fff;border-radius:8px"></div><div class="b t" data-a="in 5200 500 fade" style="--x:80;--y:100;--fs:34;font-weight:500">Call Linda P.</div><div class="b" style="--x:32;--y:152;--bw:30;--bh:30;border:3px solid #fff;border-radius:8px"></div><div class="b t" data-a="in 5360 500 fade" style="--x:80;--y:150;--fs:34;font-weight:500">Send Joe his quote</div><div class="b" style="--x:32;--y:202;--bw:30;--bh:30;border:3px solid #fff;border-radius:8px"></div><div class="b t" data-a="in 5520 500 fade" style="--x:80;--y:200;--fs:34;font-weight:500">Ana, Friday at 10</div></div></div></div>
+<button type="button" class="sm-again " data-again hidden>Play it again</button></section>
 
-<section class="p-section ra-service-intro">
-  <div class="container">
-    <div class="ra-service-intro__lede fade-up">
-      <div class="eyebrow">What It Is</div>
-      <h2>CRMs / Sales Tools, explained plainly.</h2>
-      <p class="lead">We configure CRMs, pipelines, forms, dashboards, calendars, and integrations around the way your team sells. The system gives every lead an owner, every deal a next step, and leadership a clear view of what is happening.</p>
-    </div>
-    <div class="p-two">
-      <div class="fade-up fade-up-d1"><div class="eyebrow">What We Do</div><h2>Included in the work.</h2><ul><li>CRM selection, setup, and cleanup</li><li>Pipelines, stages, ownership, and tasks</li><li>Forms, calendars, dashboards, and reporting</li><li>Integrations with websites and marketing tools</li><li>Team training, documentation, and governance</li></ul></div>
-      <div class="fade-up fade-up-d2"><div class="eyebrow">How We Work</div><h2>Clear and accountable.</h2><ul><li>Fit the tool to the sales process</li><li>Keep required fields and stages understandable</li><li>Automate repetitive work without hiding ownership</li><li>Make reporting useful to the people running the business</li></ul></div>
-    </div>
-  </div>
-</section>
+<section class="sm-film" aria-label="CRMs and Sales Tools in 60 seconds"><div class="sm-film__box" data-film>
+<video playsinline muted loop preload="none" data-wide="/assets/video/services/crm-wide.mp4" data-tall="/assets/video/services/crm-tall.mp4" data-poster-wide="/assets/video/services/crm-wide.jpg" data-poster-tall="/assets/video/services/crm-tall.jpg" poster="/assets/video/services/crm-wide.jpg"></video>
+</div><div class="sm-in sm-film__row"><h2>CRMs and Sales Tools in 60 seconds.</h2><button type="button"><i aria-hidden="true"></i>Watch with sound</button></div></section>
 
-<section class="p-section p-section--grey ra-service-proof-section">
-  <div class="container">
-    <div class="ra-service-proof-heading fade-up"><div class="eyebrow">Related Work</div><h2>See CRMs / Sales Tools in real projects.</h2><p class="lead">These are real client engagements. Generated concept art is never presented as client proof.</p></div>
-    <div class="ra-service-proof-grid">
-      <a class="ra-service-proof fade-up fade-up-d1" href="/portfolio/case-studies/reservwise">
-        <img src="/assets/img/portfolio/reservwise/thumbnail.png" alt="ReservWise case study" loading="lazy" width="1600" height="900">
-        <span>Related work</span>
-        <strong>ReservWise</strong>
-        <p>Brand, app, website, CRM, and automation system.</p>
-      </a>
-      <a class="ra-service-proof fade-up fade-up-d2" href="/portfolio/case-studies/net-metering-systems">
-        <img src="/assets/img/portfolio/net-metering-systems/thumbnail.png" alt="Net Metering Systems case study" loading="lazy" width="1600" height="900">
-        <span>Related work</span>
-        <strong>Net Metering Systems</strong>
-        <p>Website, content, SEO, paid media, CRM, and automation.</p>
-      </a>
-      <a class="ra-service-proof fade-up fade-up-d3" href="/portfolio/case-studies/revelation-portal">
-        <img src="/assets/img/portfolio/revelation-portal/thumbnail.png" alt="Revelation Portal case study" loading="lazy" width="1600" height="900">
-        <span>Related work</span>
-        <strong>Revelation Portal</strong>
-        <p>A purpose-built operations and sales platform.</p>
-      </a>
-    </div>
-    <div class="ra-service-proof-more fade-up"><a href="/portfolio" class="btn btn--outline">Explore the full portfolio <i class="fa-solid fa-arrow-right"></i></a></div>
-  </div>
-</section>
+<section class="sm-how is-paper is-swap" aria-labelledby="how-title"><div class="sm-in"><div class="sm-how__top"><h2 id="how-title">How it goes</h2></div><div class="sm-steady" data-steady><ol><li class="sm-step"><button type="button" aria-expanded="false"><span class="sm-step__n">1</span><span>We map how you sell today</span></button><p>How leads come in, the steps to a sale, who sells, and where leads slip away. We write it down before we pick any tool.</p><div class="sm-scene sm-pic " data-scene role="img" aria-label="A path from first call to paid, with the gap where leads slip away."><div class="sm-cv" style="--w:1000;--h:700"><svg class="" viewBox="0 0 1000 700" aria-hidden="true"><path class="ln " pathLength="1" d="M90 350H440" data-a="in 200 800 draw" style="stroke-width:9"/><path class="ln " pathLength="1" d="M600 350H910" data-a="in 1500 700 draw" style="stroke-width:9"/><path class="ln " pathLength="1" d="M455 366c30 90 90 160 60 250" data-a="in 900 700 draw" style="stroke:#c91c1d;stroke-width:9;"/></svg><div class="b pill dark" data-a="in 200 500 pop" style="--x:40;--y:300;--bw:170;--bh:100;--fs:42">Call</div><div class="b pill dark" data-a="in 600 500 pop" style="--x:290;--y:300;--bw:170;--bh:100;--fs:42">Visit</div><div class="b pill dark" data-a="in 1000 500 pop" style="--x:600;--y:300;--bw:170;--bh:100;--fs:42">Quote</div><div class="b pill dark" data-a="in 1400 500 pop" style="--x:800;--y:300;--bw:170;--bh:100;--fs:42">Paid</div><div class="b t big is-mid tred" data-a="in 1300 600 up" style="--x:520;--y:90;--fs:84">Leads slip here</div><div class="b pill" data-a="mv 900 900 -30,-240" style="--x:420;--y:590;--bw:190;--bh:74;--fs:34;background:#ffe37a">Linda?</div></div></div></li>
+<li class="sm-step"><button type="button" aria-expanded="false"><span class="sm-step__n">2</span><span>You see every stage of your pipeline</span></button><p>Every stage, the calendar, the dashboard and what moves over from your old list, laid out for you to change.</p><div class="sm-scene sm-pic " data-scene role="img" aria-label="A pipeline with four stages, a calendar and a dashboard."><div class="sm-cv" style="--w:1000;--h:700"><div class="b card" data-a="in 100 600 up" style="--x:40;--y:60;--bw:218;--bh:330;border-radius:calc(16*var(--u))"><div class="b t big" style="--x:20;--y:24;--fs:46">New</div></div><div class="b" data-a="in 900 500 pop" style="--x:56;--y:150;--bw:186;--bh:92;background:#f0ebe3;border-radius:10px"></div><div class="b" data-a="in 990 500 pop" style="--x:56;--y:260;--bw:186;--bh:92;background:#f0ebe3;border-radius:10px"></div><div class="b card" data-a="in 280 600 up" style="--x:274;--y:60;--bw:218;--bh:330;border-radius:calc(16*var(--u))"><div class="b t big" style="--x:20;--y:24;--fs:46">Talking</div></div><div class="b" data-a="in 1060 500 pop" style="--x:290;--y:150;--bw:186;--bh:92;background:#f0ebe3;border-radius:10px"></div><div class="b card" data-a="in 460 600 up" style="--x:508;--y:60;--bw:218;--bh:330;border-radius:calc(16*var(--u))"><div class="b t big" style="--x:20;--y:24;--fs:46">Quoted</div></div><div class="b" data-a="in 1220 500 pop" style="--x:524;--y:150;--bw:186;--bh:92;background:#f0ebe3;border-radius:10px"></div><div class="b" data-a="in 1310 500 pop" style="--x:524;--y:260;--bw:186;--bh:92;background:#f0ebe3;border-radius:10px"></div><div class="b red" data-a="in 640 600 up" style="--x:742;--y:60;--bw:218;--bh:330;border-radius:calc(16*var(--u))"><div class="b t big" style="--x:20;--y:24;--fs:46">Won</div></div><div class="b" data-a="in 1380 500 pop" style="--x:758;--y:150;--bw:186;--bh:92;background:#fff;border-radius:10px"></div><div class="b dark" data-a="in 1700 600 up" style="--x:40;--y:420;--bw:452;--bh:220;border-radius:16px"><div class="b t big" style="--x:24;--y:24;--fs:46">Calendar</div><div class="b" style="--x:24;--y:94;--bw:46;--bh:44;background:#4a4645;border-radius:7px"></div><div class="b" style="--x:82;--y:94;--bw:46;--bh:44;background:#4a4645;border-radius:7px"></div><div class="b" style="--x:140;--y:94;--bw:46;--bh:44;background:#4a4645;border-radius:7px"></div><div class="b" style="--x:198;--y:94;--bw:46;--bh:44;background:#ed2a31;border-radius:7px"></div><div class="b" style="--x:256;--y:94;--bw:46;--bh:44;background:#4a4645;border-radius:7px"></div><div class="b" style="--x:314;--y:94;--bw:46;--bh:44;background:#4a4645;border-radius:7px"></div><div class="b" style="--x:372;--y:94;--bw:46;--bh:44;background:#4a4645;border-radius:7px"></div><div class="b" style="--x:24;--y:150;--bw:46;--bh:44;background:#4a4645;border-radius:7px"></div><div class="b" style="--x:82;--y:150;--bw:46;--bh:44;background:#ed2a31;border-radius:7px"></div><div class="b" style="--x:140;--y:150;--bw:46;--bh:44;background:#4a4645;border-radius:7px"></div><div class="b" style="--x:198;--y:150;--bw:46;--bh:44;background:#4a4645;border-radius:7px"></div><div class="b" style="--x:256;--y:150;--bw:46;--bh:44;background:#4a4645;border-radius:7px"></div><div class="b" style="--x:314;--y:150;--bw:46;--bh:44;background:#ed2a31;border-radius:7px"></div><div class="b" style="--x:372;--y:150;--bw:46;--bh:44;background:#4a4645;border-radius:7px"></div></div><div class="b dark" data-a="in 1900 600 up" style="--x:508;--y:420;--bw:452;--bh:220;border-radius:16px"><div class="b t big" style="--x:24;--y:24;--fs:46">Dashboard</div><svg class="" viewBox="0 0 452 220" aria-hidden="true"><path class="ln " pathLength="1" d="M24 190l90-40 80 20 100-70 130-20" data-a="in 2200 900 draw" style="stroke:#ed2a31;stroke-width:9"/></svg></div></div></div></li>
+<li class="sm-step"><button type="button" aria-expanded="false"><span class="sm-step__n">3</span><span>We build it and clean up your contacts</span></button><p>Doubles get merged, dead numbers go, and one made-up lead runs all the way through to prove it works.</p><div class="sm-scene sm-pic on-paper" data-scene role="img" aria-label="Three versions of the same contact merge into one clean card."><div class="sm-cv" style="--w:1000;--h:700"><div class="b note tmp" data-a="tmp 100 1900 left;go 1300 700 470,176,.9" style="--x:60;--y:90;--bw:380;--bh:140"><div class="b t big" style="--x:28;--y:44;--fs:60">Linda</div></div><div class="b note tmp" data-a="tmp 250 1900 left;go 1300 700 470,0,.9" style="--x:60;--y:266;--bw:380;--bh:140"><div class="b t big" style="--x:28;--y:44;--fs:60">LINDA PARK</div></div><div class="b note tmp" data-a="tmp 400 1900 left;go 1300 700 470,-176,.9" style="--x:60;--y:442;--bw:380;--bh:140"><div class="b t big" style="--x:28;--y:44;--fs:60">Lynda (deck?)</div></div><div class="b card" data-a="in 1800 700 pop" style="--x:420;--y:190;--bw:520;--bh:300"><div class="b t big" style="--x:40;--y:36;--fs:90">Linda Park</div><div class="b t mut" style="--x:40;--y:144;--fs:36">Wants a deck quote</div><div class="b t tred" style="--x:40;--y:210;--fs:36">Call back Tuesday</div><div class="b" data-a="in 2500 450 pop" style="--x:410;--y:30;--bw:76;--bh:76;border-radius:50%;background:#1b8f4d;"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="ln" pathLength="1" d="M11 21l6 6 12-14" style="stroke:#fff;stroke-width:4.5"/></svg></div></div><div class="b t big" data-a="in 2400 700 up" style="--x:60;--y:260;--fs:150">One<br>Linda.</div></div></div></li>
+<li class="sm-step"><button type="button" aria-expanded="false"><span class="sm-step__n">4</span><span>We show your team how to use it</span></button><p>Real training on your real board, with short how-to notes they can go back to.</p><div class="sm-scene sm-pic on-red" data-scene role="img" aria-label="Each person on the team checks off what they learned."><div class="sm-cv" style="--w:1000;--h:700"><div class="b card" data-a="in 100 600 up" style="--x:60;--y:60;--bw:880;--bh:176"><div class="b t big" style="--x:40;--y:44;--fs:98">Add a lead</div><div class="b" data-a="tint 1000 300 background-color #e3dbcf" style="--x:580;--y:48;--bw:80;--bh:80;border-radius:50%;background-color:#1b8f4d"><svg class="" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="15" r="7" fill="#fff"/><path d="M7 34c0-17 26-17 26 0z" fill="#fff"/></svg></div><div class="b" data-a="tint 1130 300 background-color #e3dbcf" style="--x:672;--y:48;--bw:80;--bh:80;border-radius:50%;background-color:#1b8f4d"><svg class="" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="15" r="7" fill="#fff"/><path d="M7 34c0-17 26-17 26 0z" fill="#fff"/></svg></div><div class="b" data-a="tint 1260 300 background-color #e3dbcf" style="--x:764;--y:48;--bw:80;--bh:80;border-radius:50%;background-color:#1b8f4d"><svg class="" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="15" r="7" fill="#fff"/><path d="M7 34c0-17 26-17 26 0z" fill="#fff"/></svg></div></div><div class="b card" data-a="in 300 600 up" style="--x:60;--y:260;--bw:880;--bh:176"><div class="b t big" style="--x:40;--y:44;--fs:98">Move a deal</div><div class="b" data-a="tint 1420 300 background-color #e3dbcf" style="--x:580;--y:48;--bw:80;--bh:80;border-radius:50%;background-color:#1b8f4d"><svg class="" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="15" r="7" fill="#fff"/><path d="M7 34c0-17 26-17 26 0z" fill="#fff"/></svg></div><div class="b" data-a="tint 1550 300 background-color #e3dbcf" style="--x:672;--y:48;--bw:80;--bh:80;border-radius:50%;background-color:#1b8f4d"><svg class="" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="15" r="7" fill="#fff"/><path d="M7 34c0-17 26-17 26 0z" fill="#fff"/></svg></div><div class="b" data-a="tint 1680 300 background-color #e3dbcf" style="--x:764;--y:48;--bw:80;--bh:80;border-radius:50%;background-color:#1b8f4d"><svg class="" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="15" r="7" fill="#fff"/><path d="M7 34c0-17 26-17 26 0z" fill="#fff"/></svg></div></div><div class="b card" data-a="in 500 600 up" style="--x:60;--y:460;--bw:880;--bh:176"><div class="b t big" style="--x:40;--y:44;--fs:98">Book a visit</div><div class="b" data-a="tint 1840 300 background-color #e3dbcf" style="--x:580;--y:48;--bw:80;--bh:80;border-radius:50%;background-color:#1b8f4d"><svg class="" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="15" r="7" fill="#fff"/><path d="M7 34c0-17 26-17 26 0z" fill="#fff"/></svg></div><div class="b" data-a="tint 1970 300 background-color #e3dbcf" style="--x:672;--y:48;--bw:80;--bh:80;border-radius:50%;background-color:#1b8f4d"><svg class="" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="15" r="7" fill="#fff"/><path d="M7 34c0-17 26-17 26 0z" fill="#fff"/></svg></div><div class="b" data-a="tint 2100 300 background-color #e3dbcf" style="--x:764;--y:48;--bw:80;--bh:80;border-radius:50%;background-color:#1b8f4d"><svg class="" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="15" r="7" fill="#fff"/><path d="M7 34c0-17 26-17 26 0z" fill="#fff"/></svg></div></div></div></div></li>
+<li class="sm-step"><button type="button" aria-expanded="false"><span class="sm-step__n">5</span><span>You go live, and we check it's used</span></button><p>We switch it on, then look in to see what your team uses and fix the parts they skip.</p><div class="sm-scene sm-pic " data-scene role="img" aria-label="The board is live. A step nobody uses gets fixed."><div class="sm-cv" style="--w:1000;--h:700"><div class="b t big" style="--x:60;--y:40;--fs:90">A month in</div><div class="b dark" data-a="in 200 600 left" style="--x:60;--y:170;--bw:880;--bh:138;border-radius:16px"><div class="b t big" style="--x:36;--y:36;--fs:74">Quotes</div><div class="b pill" data-a="in 1000 500 pop" style="--x:640;--y:34;--bw:200;--bh:70;--fs:32;background:#1b8f4d;color:#fff">Used</div></div><div class="b dark" data-a="in 380 600 left" style="--x:60;--y:330;--bw:880;--bh:138;border-radius:16px"><div class="b t big" style="--x:36;--y:36;--fs:74">Reminders</div><div class="b pill" data-a="in 1300 500 pop" style="--x:640;--y:34;--bw:200;--bh:70;--fs:32;background:#1b8f4d;color:#fff">Used</div></div><div class="b dark" data-a="in 560 600 left" style="--x:60;--y:490;--bw:880;--bh:138;border-radius:16px"><div class="b t big" style="--x:36;--y:36;--fs:74">Extra form</div><div class="b pill" data-a="in 1600 500 pop" style="--x:640;--y:34;--bw:200;--bh:70;--fs:32;background:#c91c1d;color:#fff">Skipped</div><div class="b pill" data-a="in 2600 500 pop" style="--x:640;--y:34;--bw:200;--bh:70;--fs:32;background:#1b8f4d;color:#fff">Fixed</div></div></div></div></li></ol></div></div></section>
 
-<section class="p-cta">
-  <div class="container fade-up"><h2>Need CRMs / Sales Tools?</h2><p>Tell us what you are trying to improve. We will ask a few direct questions, explain the right next step, and be honest about fit.</p><a href="/booking" class="btn btn--white" data-booking-open="1">Start a Conversation <i class="fa-solid fa-arrow-right"></i></a></div>
-</section>
+<div class="sm-band is-red is-back" data-band aria-hidden="true"><div><span>One list</span><span>One owner</span><span>One next step</span><span>One list</span><span>One owner</span><span>One next step</span><span>One list</span><span>One owner</span><span>One next step</span><span>One list</span><span>One owner</span><span>One next step</span><span>One list</span><span>One owner</span><span>One next step</span><span>One list</span><span>One owner</span><span>One next step</span><span>One list</span><span>One owner</span><span>One next step</span><span>One list</span><span>One owner</span><span>One next step</span></div></div>
+
+<section id="work" class="sm-work is-ink" aria-labelledby="work-title"><div class="sm-in"><div class="sm-work__top"><h2 id="work-title">Websites and apps we built.</h2><p>Net Metering Systems is a client website we built. ReservWise is our own app, built in-house.</p></div><div class="sm-tours is-pair"><figure class="sm-tour" data-tour style="--sec:26s"><figcaption class="sm-name"><a href="/portfolio/case-studies/net-metering-systems">Net Metering Systems</a></figcaption>
+<div class="sm-tour__set"><div class="sm-lap"><img src="/assets/img/services/motion/sites/net-metering-systems-computer.webp" alt="Net Metering Systems on a computer" loading="lazy" decoding="async"></div><div class="sm-cell"><img src="/assets/img/services/motion/sites/net-metering-systems-phone.webp" alt="Net Metering Systems on a phone" loading="lazy" decoding="async"></div></div></figure><figure class="sm-tour" data-tour style="--sec:26s"><figcaption class="sm-name"><a href="/portfolio/case-studies/reservwise-sales-infra">ReservWise</a> <small>Built in-house</small></figcaption>
+<div class="sm-tour__set"><div class="sm-lap"><img src="/assets/img/services/motion/reservwise-split.webp" alt="ReservWise on a computer" loading="lazy" decoding="async"></div><div class="sm-cell"><img src="/assets/img/services/motion/reservwise-phone.webp" alt="ReservWise on a phone" loading="lazy" decoding="async"></div></div></figure></div><p class="sm-house">Also built in-house: <a href="/portfolio/case-studies/revelation-portal">Revelation Portal</a></p><a class="btn btn--primary" href="/portfolio">See the full portfolio</a></div></section>
+
+<section class="sm-get is-white is-side" aria-labelledby="get-title"><div class="sm-in"><h2 id="get-title">What you get</h2><ul><li><span>Help picking a CRM, then setup or cleanup</span></li><li><span>Pipeline stages, owners and tasks</span></li><li><span>Forms, calendars, dashboards and reports</span></li><li><span>Connections to your website and marketing tools</span></li><li><span>Team training, how-to notes and simple rules</span></li></ul></div></section>
+
+<section class="sm-close"><div class="sm-in"><h2>Tell us what isn't working.</h2><div><p>Book a 30-minute strategy session. We'll look at where things stand and tell you what we would fix first and why. If we're not the right fit, we'll say so.</p><a href="/booking" class="btn btn--white" data-cta="primary" data-cta-placement="leaf-close" data-booking-open="1">Book a strategy session</a><small>Rather call? <a href="tel:+15592017039">(559) 201-7039</a>.</small></div></div></section>
+</main>
 
 <!-- RA-FOOTER-CANONICAL-START -->
 <footer class="ra-footer">
@@ -291,7 +223,7 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
     <div class="ra-footer__inner">
       <div class="ra-footer__brand">
         <div class="ra-footer__logo">
-          <img src="/assets/brand/current/ra-lockup-red.png" alt="Revelation Agency" width="960" height="960">
+          <img loading="lazy" decoding="async" src="/assets/brand/current/ra-lockup-red.png" alt="Revelation Agency" width="960" height="960">
         </div>
         <p>We run Branding, Marketing, and Sales as one connected growth system &mdash; and make the receipts visible.</p>
         <div class="ra-footer__tagline">Branding. Marketing. Sales Systems.</div>
@@ -368,7 +300,7 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
 </footer>
 <!-- RA-FOOTER-CANONICAL-END -->
 
-<script src="../../assets/js/analytics-events.js" defer></script>
+<script src="/assets/js/analytics-events.js" defer></script>
 <!-- RA-REFRESH-2026:js -->
 <script src="/assets/js/ra-refresh-2026.js?v=20260817g" defer></script>
 </body>
