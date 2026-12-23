@@ -62,48 +62,7 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
 .btn--ghost-dark:hover { border-color: #fff; background: #fff; color: var(--charcoal); }
 
 /* Pillar page skeleton */
-.p-hero { background: var(--off-black); color: var(--white); padding: 160px 0 100px; position: relative; overflow: hidden; }
-.p-hero::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px); background-size: 44px 44px; }
-.p-hero__inner { position: relative; max-width: 900px; }
-.p-hero h1 { font-size: clamp(44px, 6vw, 84px); line-height: 1.02; color: var(--white); margin-bottom: 22px; }
-.p-hero p.lead { font-size: 19px; line-height: 1.65; color: rgba(255,255,255,0.7); max-width: 720px; margin-bottom: 36px; }
-.p-hero__cta { display: flex; flex-wrap: wrap; gap: 16px; }
 
-.p-section { padding: var(--section-pad); }
-.p-section--dark { background: var(--off-black); color: var(--white); }
-.p-section--grey { background: var(--grey-light); }
-.p-section h2 { font-size: clamp(30px, 3.6vw, 50px); margin-bottom: 18px; }
-.p-section p.lead { font-size: 18px; color: #555; line-height: 1.7; max-width: 780px; margin-bottom: 42px; }
-.p-section--dark p.lead { color: rgba(255,255,255,0.7); }
-
-.p-leaves { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
-.p-leaf { background: var(--white); border: 1px solid rgba(0,0,0,0.08); border-radius: 20px; padding: 32px 28px; display: flex; flex-direction: column; gap: 12px; transition: transform .25s var(--ease-out), box-shadow .25s, border-color .25s; }
-.p-leaf:hover { transform: translateY(-3px); box-shadow: 0 18px 44px rgba(0,0,0,0.08); border-color: rgba(201,28,29,0.4); }
-.p-leaf__num { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--red); }
-.p-leaf h3 { font-size: 22px; }
-.p-leaf p { font-size: 15px; color: #555; line-height: 1.6; }
-.p-leaf__cta { margin-top: 8px; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--red); }
-
-.p-two { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
-.p-two h2 { margin-bottom: 20px; }
-.p-two ul { list-style: none; display: flex; flex-direction: column; gap: 14px; }
-.p-two li { padding-left: 28px; position: relative; font-size: 16px; color: #333; line-height: 1.6; }
-.p-two li::before { content: ""; position: absolute; left: 0; top: 10px; width: 14px; height: 2px; background: var(--red); }
-
-.p-crosscut { background: linear-gradient(135deg, #1a1a1a 0%, #2a1518 100%); color: #fff; padding: 90px 0; }
-.p-crosscut h2 { margin-bottom: 18px; }
-.p-crosscut p { font-size: 17px; line-height: 1.65; color: rgba(255,255,255,0.72); max-width: 760px; margin-bottom: 24px; }
-
-.p-cta { background: var(--red); color: var(--white); padding: 100px 0; text-align: center; }
-.p-cta h2 { font-size: clamp(30px, 3.8vw, 48px); color: var(--white); margin-bottom: 18px; }
-.p-cta p { font-size: 17px; color: rgba(255,255,255,0.85); max-width: 620px; margin: 0 auto 32px; }
-.p-cta .btn--white { background: var(--white); color: var(--red); }
-.p-cta .btn--white:hover { background: var(--charcoal); color: var(--white); }
-
-@media (max-width: 780px) {
-  .p-two { grid-template-columns: 1fr; gap: 32px; }
-  .p-hero { padding: 130px 0 72px; }
-}
 </style>
 <!-- RA-NAV-FOOTER-CSS:start -->
 <link rel="stylesheet" href="/assets/css/ra-nav-footer.css">
@@ -122,6 +81,14 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <!-- /RA-REFRESH-2026:favicons -->
 <link rel="stylesheet" href="/assets/css/ra-premium-brand-2026.css?v=20260820a">
+<!-- SVC-MOTION:start -->
+<script>document.documentElement.classList.add('sm-wait');setTimeout(function(){document.documentElement.classList.remove('sm-wait')},2500)</script>
+<link rel="stylesheet" href="/assets/css/svc-motion.css?v=20261223b">
+<script src="/assets/js/svc-motion.js?v=20261223b" defer></script>
+<!-- SVC-MOTION:end -->
+<link rel="stylesheet" href="/assets/css/service-video.css?v=20261223b">
+<script src="/assets/js/service-video.js?v=20261223b" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Brand Identity in 60 seconds","description":"In a lineup, a customer tries to identify the company she hired. The truck is blue, the card is green, the website has a different logo, the shirt has an old number and the yard sign uses six fonts. They all belong to the same person. After the designs match, she can pick him out with confidence.","thumbnailUrl":"https://www.revelationagency.com/assets/video/services/story-branding.jpg","uploadDate":"2026-12-23","contentUrl":"https://www.revelationagency.com/assets/video/services/story-branding.mp4"}</script>
 </head>
 <body data-ra-service="brand-strategy-identity" data-ra-visual="branding">
 
@@ -226,88 +193,45 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
 </nav>
 <!-- RA-NAV-CANONICAL-END -->
 
-<section class="p-hero ra-service-hero" data-service-code="B3">
-  <div class="container">
-    <div class="p-hero__inner fade-up">
-      <div class="eyebrow" style="color:rgba(255,255,255,0.62);">Branding Service</div>
-      <h1>Brand Identity</h1>
-      <p class="lead">A clear identity people recognize, remember, and trust.</p>
-      <div class="p-hero__cta">
-        <a href="/booking" class="btn btn--primary" data-cta="primary" data-cta-placement="leaf-hero" data-booking-open="1">Start a Conversation <i class="fa-solid fa-arrow-right"></i></a>
-        <a href="/services/branding" class="btn btn--ghost-dark">See all Branding services</a>
-      </div>
-    </div>
-  </div>
+<main class="sm">
+<section class="sm-hero is-paper ">
+<div class="sm-hero__words"><div class="sm-hero__name">Brand Identity</div>
+<h1><span data-a="in 200 500 lit">A brand people</span> <span data-a="in 1650 400 lit">recognize,</span> <span data-a="in 3350 400 lit">remember</span> <span data-a="in 5150 500 lit" class="tred">and trust.</span></h1>
+<p>Your logo, colors, lettering, voice and the simple rules that keep you looking like one company everywhere, from a phone screen to a truck, a sign or a proposal.</p>
+<div class="sm-acts"><a href="/booking" class="btn btn--primary" data-cta="primary" data-cta-placement="leaf-hero" data-booking-open="1">Book a strategy session</a><a href="#work" class="sm-ghost">See the work</a></div></div>
+<div class="sm-scene is-cover" data-scene data-with=".sm-hero h1" role="img" aria-label="The Ivory Pool Services mark stays in one place while a business card, a sidewalk sign, a shirt, a hat and a truck appear around it."><div class="sm-cv" style="--w:1000;--h:900"><div class="b" style="--x:-600;--y:-400;--bw:2200;--bh:1700;background:#262526"></div><svg class="" viewBox="0 0 1000 900" aria-hidden="true"><path class="ln tmp" pathLength="1" d="M500 162a226 226 0 1 1-.1 0" data-a="tmp 100 1500 draw" style="stroke:#e6dfc0;stroke-width:4"/><path class="ln tmp" pathLength="1" d="M500 182a206 206 0 1 0 .1 0" data-a="tmp 220 1500 draw" style="stroke:#e6dfc0;stroke-width:3"/><path class="ln tmp" pathLength="1" d="M500 238a150 150 0 1 1-.1 0" data-a="tmp 340 1500 draw" style="stroke:#e6dfc0;stroke-width:4"/></svg><div class="b" data-a="in 650 900 iris" style="--x:260.2040816326531;--y:148.20408163265307;--bw:479.59183673469386;--bh:479.59183673469386"><img src="/assets/img/services/motion/ivory-mark.webp" alt="" loading="eager" decoding="async"></div><div class="b" data-a="in 1650 620 wipeup" style="--x:-160.86;--y:-335.89;--bw:2628.16;--bh:1466.8799999999999"><img src="/assets/img/services/motion/ivory-business-cards.webp" alt="" loading="eager" decoding="async"></div><div class="b" data-a="in 2500 620 wipe" style="--x:-477.13;--y:-2.569999999999993;--bw:1940.1599999999999;--bh:1082.8799999999999"><img src="/assets/img/services/motion/ivory-signage.webp" alt="" loading="eager" decoding="async"></div><div class="b" data-a="in 3350 620 wipedown" style="--x:-918.1999999999998;--y:-22.19999999999999;--bw:1926.3999999999999;--bh:1075.1999999999998"><img src="/assets/img/services/motion/ivory-apparel.webp" alt="" loading="eager" decoding="async"></div><div class="b" data-a="in 4200 620 wipeup" style="--x:-389.35;--y:-53;--bw:2022.72;--bh:1128.96"><img src="/assets/img/services/motion/ivory-hat.webp" alt="" loading="eager" decoding="async"></div><div class="b" data-a="in 5150 900 iris" style="--x:-62;--y:0;--bw:1613;--bh:900"><img src="/assets/img/services/motion/ivory-truck-mockup.webp" alt="" loading="eager" decoding="async"></div></div></div>
+<button type="button" class="sm-again is-chip" data-again hidden>Play it again</button></section>
+
+<section class="sm-film" data-service-video data-src="/assets/video/services/story-branding.mp4" data-captions="" aria-label="Brand Identity in 60 seconds" aria-description="In a lineup, a customer tries to identify the company she hired. The truck is blue, the card is green, the website has a different logo, the shirt has an old number and the yard sign uses six fonts. They all belong to the same person. After the designs match, she can pick him out with confidence.">
+<div class="sm-film__box sm-player">
+<button type="button" class="sm-poster" aria-label="Play Brand Identity in 60 seconds with sound"><img src="/assets/video/services/story-branding.jpg" alt="" loading="lazy" decoding="async"><i aria-hidden="true"></i></button>
+</div>
+<div class="sm-in sm-film__row"><h2>Brand Identity in 60 seconds.</h2><button type="button" class="sm-toggle"><i aria-hidden="true"></i><span>Watch with sound</span></button><span role="status"></span></div>
 </section>
 
-<section class="p-section ra-service-intro">
-  <div class="container">
-    <div class="ra-service-intro__lede fade-up">
-      <div class="eyebrow">What It Is</div>
-      <h2>Brand Identity, explained plainly.</h2>
-      <p class="lead">We shape the story, logo, color, typography, and rules that make your company look and sound consistent. The system is built to work everywhere—from a phone screen to a truck, sign, proposal, or video.</p>
-    </div>
-    <div class="p-two">
-      <div class="fade-up fade-up-d1"><div class="eyebrow">What We Do</div><h2>Included in the work.</h2><ul><li>Positioning and brand story</li><li>Logo and supporting marks</li><li>Color, typography, and visual direction</li><li>Voice and messaging foundations</li><li>Practical brand guidelines and source files</li></ul></div>
-      <div class="fade-up fade-up-d2"><div class="eyebrow">How We Work</div><h2>Clear and accountable.</h2><ul><li>Understand the business before drawing the mark</li><li>Present focused directions with clear reasoning</li><li>Test the identity in real-world applications</li><li>Deliver usable rules, files, and ownership</li></ul></div>
-    </div>
-  </div>
-</section>
+<section class="sm-how is-paper " aria-labelledby="how-title"><div class="sm-in"><div class="sm-how__top"><h2 id="how-title">How it goes</h2></div><ol class="sm-stack"><li class="sm-step" style="--i:0"><div><span class="sm-step__n">1</span><h3>We learn your business and set the direction.</h3><p>We list everything that needs making, agree on one line that says who you are, and look at two or three moods before anything gets drawn.</p></div><div class="sm-scene sm-pic " data-scene role="img" aria-label="Notes about the business sit above three different moods. One of the moods is picked."><div class="sm-cv" style="--w:1000;--h:700"><div class="b t" data-a="in 100 700 type" style="--x:60;--y:52;--fs:40">Who you help</div><div class="b t" data-a="in 500 800 type" style="--x:60;--y:112;--fs:40">What sets you apart</div><div class="b t" data-a="in 1000 700 type" style="--x:60;--y:172;--fs:40">How you sound</div><div class="b t big is-end tred" data-a="in 1500 700 up" style="--x:940;--y:52;--fs:54;text-align:right">One line that<br>says who you are</div><svg class="" viewBox="0 0 1000 700" aria-hidden="true"><path class="ln " pathLength="1" d="M60 270H940" data-a="in 1500 900 draw" style="stroke-width:3"/></svg><div class="b card" data-a="in 2000 700 up" style="--x:60;--y:330;--bw:270;--bh:290;background:#c91c1d;color:#fff"><div class="b t is-mid" style="--x:135;--y:80;--fs:110;font-family:var(--display);font-weight:400">Aa</div><div class="b" style="--x:30;--y:236;--bw:64;--bh:26;background:#fff;border-radius:9em"></div><div class="b" style="--x:104;--y:236;--bw:40;--bh:26;background:#c9b98a;border-radius:9em"></div><div class="b t" style="--x:28;--y:26;--fs:26">Bold</div></div><div class="b card" data-a="in 2150 700 up" style="--x:365;--y:330;--bw:270;--bh:290;background:#262526;color:#e6dfc0"><div class="b t is-mid" style="--x:135;--y:80;--fs:110;font-family:Georgia,serif;font-weight:400">Aa</div><div class="b" style="--x:30;--y:236;--bw:64;--bh:26;background:#e6dfc0;border-radius:9em"></div><div class="b" style="--x:104;--y:236;--bw:40;--bh:26;background:#c9b98a;border-radius:9em"></div><div class="b t" style="--x:28;--y:26;--fs:26">Classic</div></div><div class="b card" data-a="in 2300 700 up" style="--x:670;--y:330;--bw:270;--bh:290;background:#fff;color:#22577a"><div class="b t is-mid" style="--x:135;--y:80;--fs:110;font-weight:800">Aa</div><div class="b" style="--x:30;--y:236;--bw:64;--bh:26;background:#22577a;border-radius:9em"></div><div class="b" style="--x:104;--y:236;--bw:40;--bh:26;background:#c9b98a;border-radius:9em"></div><div class="b t" style="--x:28;--y:26;--fs:26">Friendly</div></div><div class="b" data-a="in 3100 500 pop" style="--x:350;--y:315;--bw:300;--bh:320;border:calc(7*var(--u)) solid var(--bright);border-radius:calc(28*var(--u))"></div><div class="b" data-a="in 3300 500 pop" style="--x:610;--y:296;--bw:64;--bh:64;border-radius:50%;background:var(--red);"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="ln" pathLength="1" d="M11 21l6 6 12-14" style="stroke:#fff;stroke-width:4.5"/></svg></div></div></div></li>
+<li class="sm-step" style="--i:1"><div><span class="sm-step__n">2</span><h3>You see the full look in one place.</h3><p>Logo, colors and lettering laid out together, with at least two or three versions of every piece so you have something to compare.</p></div><div class="sm-scene sm-pic on-white" data-scene role="img" aria-label="Four versions of the Ivory Pool Services mark, its two colors and its lettering, from the real brand guide."><div class="sm-cv" style="--w:1000;--h:700"><div class="b ph card" data-a="in 100 700 pop" style="--x:57;--y:62;--bw:225;--bh:225"><div class="b" style="--x:-1037.2252747252749;--y:-135.989010989011;--bw:2373.6263736263736;--bh:1325.2747252747254"><img src="/assets/img/services/motion/ivory-brand-guide.webp" alt="" loading="lazy" decoding="async"></div></div><div class="b ph card" data-a="in 300 700 pop" style="--x:302;--y:62;--bw:333;--bh:225"><div class="b" style="--x:-1344.7099236641222;--y:-146.16412213740458;--bw:2440.3053435114507;--bh:1362.5038167938933"><img src="/assets/img/services/motion/ivory-brand-guide.webp" alt="" loading="lazy" decoding="async"></div></div><div class="b ph card" data-a="in 500 700 pop" style="--x:655;--y:62;--bw:288;--bh:225"><div class="b" style="--x:-1724.1769911504425;--y:-146.5486725663717;--bw:2446.7256637168143;--bh:1366.0884955752213"><img src="/assets/img/services/motion/ivory-brand-guide.webp" alt="" loading="lazy" decoding="async"></div></div><div class="b ph card" data-a="in 1100 800 wipe" style="--x:57;--y:324;--bw:446;--bh:300"><div class="b" style="--x:-712.7254901960785;--y:-362.921568627451;--bw:1679.0588235294117;--bh:937.4745098039216"><img src="/assets/img/services/motion/ivory-brand-guide.webp" alt="" loading="lazy" decoding="async"></div></div><div class="b ph card" data-a="in 1500 800 wipe" style="--x:523;--y:324;--bw:420;--bh:300"><div class="b" style="--x:-1111.764705882353;--y:-344.235294117647;--bw:1581.1764705882351;--bh:882.8235294117646"><img src="/assets/img/services/motion/ivory-brand-guide.webp" alt="" loading="lazy" decoding="async"></div></div></div></div></li>
+<li class="sm-step" style="--i:2"><div><span class="sm-step__n">3</span><h3>You get every file and a simple guide.</h3><p>Final files for screen and print, plus a guide that shows anyone on your team how to use them.</p></div><div class="sm-scene sm-pic " data-scene role="img" aria-label="The finished Ivory Pool Services brand guide."><div class="sm-cv" style="--w:1000;--h:700"><div class="b card ph" data-a="in 100 1100 wipedown" style="--x:50;--y:46;--bw:900;--bh:502"><img src="/assets/img/services/motion/ivory-brand-guide.webp" alt="" loading="lazy" decoding="async"></div><div class="b pill dark" data-a="in 1000 600 up" style="--x:50;--y:584;--bw:212;--bh:66;--fs:30">Logo files</div><div class="b pill dark" data-a="in 1150 600 up" style="--x:278;--y:584;--bw:212;--bh:66;--fs:30">Colors</div><div class="b pill dark" data-a="in 1300 600 up" style="--x:506;--y:584;--bw:212;--bh:66;--fs:30">Lettering</div><div class="b pill red" data-a="in 1450 600 up" style="--x:734;--y:584;--bw:212;--bh:66;--fs:30">Brand guide</div></div></div></li>
+<li class="sm-step" style="--i:3"><div><span class="sm-step__n">4</span><h3>You approve it, we hand it over.</h3><p>You go through it, ask for changes and give the yes. Then the whole kit is yours to keep.</p></div><div class="sm-scene sm-pic " data-scene role="img" aria-label="A folder of brand files gets an approved stamp."><div class="sm-cv" style="--w:1000;--h:700"><div class="b" style="--x:250;--y:150;--bw:220;--bh:70;background:#a81416;border-radius:calc(16*var(--u)) calc(16*var(--u)) 0 0"></div><div class="b card ph" data-a="mv 200 900 0,-420,1,-5" style="--x:300;--y:160;--bw:400;--bh:300;rotate:-5deg"><img src="/assets/img/services/motion/ivory-signage.webp" alt="" loading="lazy" decoding="async"></div><div class="b card ph" data-a="mv 460 900 0,-420,1,0" style="--x:326;--y:134;--bw:400;--bh:300;rotate:0deg"><img src="/assets/img/services/motion/ivory-apparel.webp" alt="" loading="lazy" decoding="async"></div><div class="b card ph" data-a="mv 720 900 0,-420,1,5" style="--x:352;--y:108;--bw:400;--bh:300;rotate:5deg"><img src="/assets/img/services/motion/ivory-brand-guide.webp" alt="" loading="lazy" decoding="async"></div><div class="b red" style="--x:250;--y:270;--bw:500;--bh:330;border-radius:0 calc(20*var(--u)) calc(20*var(--u)) calc(20*var(--u));box-shadow:0 calc(-10*var(--u)) calc(40*var(--u)) #0005"><div class="b t big" style="--x:40;--y:230;--fs:58">Your brand kit</div></div><div class="b" data-a="in 1700 420 stamp" style="--x:560;--y:330;--bw:340;--bh:130;background:#fff;border:calc(9*var(--u)) solid var(--ink);color:var(--ink);rotate:-9deg;border-radius:calc(16*var(--u))"><div class="b t big is-mid" style="--x:160;--y:21;--fs:84">Approved</div></div></div></div></li>
+<li class="sm-step" style="--i:4"><div><span class="sm-step__n">5</span><h3>We put it on your site, signs, socials and print.</h3><p>Everything rolls out on set dates. We can handle the printing, signs, vehicle graphics and apparel too.</p></div><div class="sm-scene sm-pic " data-scene role="img" aria-label="Real Ivory Pool Services pieces: truck, sign, shirts and business cards."><div class="sm-cv" style="--w:1000;--h:700"><div class="b ph" data-a="in 100 800 wipe" style="--x:0;--y:0;--bw:610;--bh:400"><img src="/assets/img/services/motion/ivory-truck-mockup.webp" alt="" loading="lazy" decoding="async"></div><div class="b ph" data-a="in 400 800 wipedown" style="--x:620;--y:0;--bw:380;--bh:400"><img src="/assets/img/services/motion/ivory-signage.webp" alt="" loading="lazy" decoding="async"></div><div class="b ph" data-a="in 700 800 wipeup" style="--x:0;--y:410;--bw:420;--bh:290"><img src="/assets/img/services/motion/ivory-business-cards.webp" alt="" loading="lazy" decoding="async"></div><div class="b ph" data-a="in 1000 800 wipe" style="--x:430;--y:410;--bw:570;--bh:290"><img src="/assets/img/services/motion/ivory-apparel.webp" alt="" loading="lazy" decoding="async"></div></div></div></li></ol></div></section>
 
-<section class="p-section p-section--grey ra-service-proof-section">
-  <div class="container">
-    <div class="ra-service-proof-heading fade-up"><div class="eyebrow">Related Work</div><h2>See Brand Identity in real projects.</h2><p class="lead">These are real client engagements. Generated concept art is never presented as client proof.</p></div>
-    <div class="ra-service-proof-grid">
-      <a class="ra-service-proof fade-up fade-up-d1" href="/portfolio/case-studies/ams-energy-solutions">
-        <img src="/assets/img/portfolio/ams-energy-solutions/thumbnail.png" alt="AMS Energy Solutions case study" loading="lazy" width="1600" height="900">
-        <span>Related work</span>
-        <strong>AMS Energy Solutions</strong>
-        <p>Brand identity, website, and visual system.</p>
-      </a>
-      <a class="ra-service-proof fade-up fade-up-d2" href="/portfolio/case-studies/ivory-pools">
-        <img src="/assets/img/portfolio/ivory-pools/thumbnail.png" alt="Ivory Pool Services case study" loading="lazy" width="1600" height="900">
-        <span>Related work</span>
-        <strong>Ivory Pool Services</strong>
-        <p>Brand identity, website, design, signage, and bilingual video.</p>
-      </a>
-      <a class="ra-service-proof fade-up fade-up-d3" href="/portfolio/case-studies/trust-energy">
-        <img src="/assets/img/portfolio/trust-energy/thumbnail.png" alt="Trust Energy case study" loading="lazy" width="1600" height="900">
-        <span>Related work</span>
-        <strong>Trust Energy</strong>
-        <p>Brand, video, social, paid media, CRM, and sales tools.</p>
-      </a>
-    </div>
-    <div class="ra-service-proof-more fade-up"><a href="/portfolio" class="btn btn--outline">Explore the full portfolio <i class="fa-solid fa-arrow-right"></i></a></div>
-  </div>
-</section>
+<div class="sm-band is-red" data-band aria-hidden="true"><div><span>Business cards</span><span>Trucks</span><span>Signs</span><span>Shirts</span><span>Hats</span><span>Proposals</span><span>Business cards</span><span>Trucks</span><span>Signs</span><span>Shirts</span><span>Hats</span><span>Proposals</span><span>Business cards</span><span>Trucks</span><span>Signs</span><span>Shirts</span><span>Hats</span><span>Proposals</span><span>Business cards</span><span>Trucks</span><span>Signs</span><span>Shirts</span><span>Hats</span><span>Proposals</span></div></div>
+
+<section class="sm-get is-ink is-side" aria-labelledby="get-title"><div class="sm-in"><h2 id="get-title">What you get</h2><ul><li><span>Your story and what makes you different, in plain words</span></li><li><span>A logo and the supporting marks</span></li><li><span>Colors, lettering and a clear visual direction</span></li><li><span>How you sound when you write and speak</span></li><li><span>A brand guide you'll actually use, and all the source files</span></li></ul></div></section>
+
+<section id="work" class="sm-work is-paper" aria-labelledby="work-title"><div class="sm-in"><div class="sm-work__top"><h2 id="work-title">Real clients, real work.</h2><p>Every name here is a real client. Example sites we built to show a trade are kept separate and always labelled.</p></div><h3 class="sm-name" style="margin-bottom:20px"><a href="/portfolio/case-studies/ivory-pools">Ivory Pool Services</a></h3><div class="sm-mosaic"><figure style="--c:8;--cm:6;--ar:16/9"><div class="sm-m"><img src="/assets/img/services/motion/ivory-truck-mockup.webp" alt="Ivory Pool Services truck" loading="lazy" decoding="async"></div><figcaption>Truck</figcaption></figure>
+<figure style="--c:4;--cm:3;--ar:100/114"><div class="sm-m"><img src="/assets/img/services/motion/ivory-signage.webp" alt="Ivory Pool Services sidewalk sign" loading="lazy" decoding="async"></div><figcaption>Sidewalk sign</figcaption></figure>
+<figure style="--c:4;--cm:3;--ar:4/3"><div class="sm-m"><img src="/assets/img/services/motion/ivory-hat.webp" alt="Ivory Pool Services hat" loading="lazy" decoding="async"></div><figcaption>Hat</figcaption></figure>
+<figure style="--c:4;--cm:3;--ar:4/3;--pos:20% 50%"><div class="sm-m"><img src="/assets/img/services/motion/ivory-business-cards.webp" alt="Ivory Pool Services business cards" loading="lazy" decoding="async"></div><figcaption>Business cards</figcaption></figure>
+<figure style="--c:4;--cm:3;--ar:4/3"><div class="sm-m"><img src="/assets/img/services/motion/ivory-apparel.webp" alt="Ivory Pool Services shirts" loading="lazy" decoding="async"></div><figcaption>Shirts</figcaption></figure></div><div style="height:clamp(40px,5vw,80px)"></div><div class="sm-mosaic"><figure style="--c:7;--cm:6;--ar:1200/896"><div class="sm-m"><img src="/assets/img/services/motion/ams-brand-guide.webp" alt="AMS Energy Solutions brand guide" loading="lazy" decoding="async"></div><figcaption><a href="/portfolio/case-studies/ams-energy-solutions">AMS Energy Solutions</a> · Brand guide</figcaption></figure>
+<figure style="--c:5;--cm:6;--ar:1000/1060;--pos:top"><div class="sm-m"><img src="/assets/img/services/motion/trust-brand-guide.webp" alt="Trust Energy brand guide" loading="lazy" decoding="async"></div><figcaption><a href="/portfolio/case-studies/trust-energy">Trust Energy</a> · Brand guide</figcaption></figure></div><a class="btn btn--primary" href="/portfolio">See the full portfolio</a></div></section>
+
+<section class="sm-close"><div class="sm-in"><h2>Tell us what isn't working.</h2><div><p>Book a 30-minute strategy session. We'll look at where things stand and tell you what we would fix first and why. If we're not the right fit, we'll say so.</p><a href="/booking" class="btn btn--white" data-cta="primary" data-cta-placement="leaf-close" data-booking-open="1">Book a strategy session</a><small>Rather call? <a href="tel:+15592017039">(559) 201-7039</a>.</small></div></div></section>
 
 <!-- RA-LOCAL-SERVICE-LINKS-START -->
-<section class="p-section p-section--grey" aria-labelledby="local-branding-heading">
-  <div class="container">
-    <div class="ra-service-intro__lede fade-up">
-      <div class="eyebrow">Local Service Areas</div>
-      <h2 id="local-branding-heading">Branding in Fresno and Clovis.</h2>
-      <p class="lead">Meet with our Clovis-based team and see how this service applies in each local market.</p>
-    </div>
-    <div class="p-two">
-      <div class="fade-up fade-up-d1">
-        <div class="eyebrow">Clovis Service</div>
-        <h3><a href="/locations/clovis-ca/branding">Clovis Branding</a></h3>
-        <p>See the local approach, scope, process, proof, and common questions for Clovis businesses.</p>
-      </div>
-      <div class="fade-up fade-up-d2">
-        <div class="eyebrow">Fresno Service</div>
-        <h3><a href="/locations/fresno-ca/branding">Fresno Branding</a></h3>
-        <p>See the local approach, scope, process, proof, and common questions for Fresno businesses.</p>
-      </div>
-    </div>
-  </div>
-</section>
+<section class="sm-local" aria-labelledby="local-title"><div class="sm-in"><div><h2 id="local-title">Brand Identity in Clovis and Fresno.</h2><p>We're based in Clovis and work with owners across the Central Valley and around the country.</p></div><nav aria-label="Brand Identity by city"><a href="/locations/clovis-ca/branding">Clovis</a><a href="/locations/fresno-ca/branding">Fresno</a></nav></div></section>
 <!-- RA-LOCAL-SERVICE-LINKS-END -->
-
-<section class="p-cta">
-  <div class="container fade-up"><h2>Need Brand Identity?</h2><p>Tell us what you are trying to improve. We will ask a few direct questions, explain the right next step, and be honest about fit.</p><a href="/booking" class="btn btn--white" data-booking-open="1">Start a Conversation <i class="fa-solid fa-arrow-right"></i></a></div>
-</section>
+</main>
 
 <!-- RA-FOOTER-CANONICAL-START -->
 <footer class="ra-footer">
@@ -392,7 +316,7 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
 </footer>
 <!-- RA-FOOTER-CANONICAL-END -->
 
-<script src="../../assets/js/analytics-events.js" defer></script>
+<script src="/assets/js/analytics-events.js" defer></script>
 <!-- RA-REFRESH-2026:js -->
 <script src="/assets/js/ra-refresh-2026.js?v=20260817g" defer></script>
 </body>
