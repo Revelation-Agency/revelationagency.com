@@ -161,11 +161,16 @@ body:has(.sm) { overflow-x: clip; }
 .sm-steady button { all: unset; cursor: pointer; display: grid; grid-template-columns: 1.5em 1fr; font: 400 clamp(31px, 2.7vw, 42px)/.96 var(--display); text-transform: uppercase; width: 100%; box-sizing: border-box; min-height: 44px; }
 .sm-steady button:focus-visible { outline: 3px solid var(--bright); outline-offset: 6px; }
 .sm-steady .sm-step p { margin: 10px 0 0 0; }
-@media (max-width: 900px) {
+/* A sideways phone is wide but short, so it keeps the phone layout: each step with its own picture. */
+@media (max-width: 900px), (max-height: 500px) {
   .sm-steady .sm-step + .sm-step { margin-top: 46px; }
   .sm-steady .sm-pic { margin-top: 20px; }
 }
-@media (min-width: 901px) {
+@media (max-height: 500px) and (orientation: landscape) {
+  .sm-steady .sm-step { display: grid; grid-template: auto 1fr / minmax(0, 1fr) min(54%, calc((100svh - 100px) * 10 / 7)); column-gap: 30px; }
+  .sm-steady .sm-pic { grid-area: 1 / 2 / 3 / 3; margin-top: 0; }
+}
+@media (min-width: 901px) and (min-height: 501px) {
   .sm-steady { position: relative; min-height: calc(min(56vw, 830px) * .7); display: flex; align-items: center; }
   .sm-steady ol { width: 34%; }
   .sm-steady .sm-pic { position: absolute; right: 0; top: 50%; translate: 0 -50%; width: 62.5%; visibility: hidden; opacity: 0; transition: opacity .35s, visibility .35s; }
@@ -284,6 +289,7 @@ html:not(.sm-still) .sm-road .sm-step:has(.is-playing)::before { transform: none
 .sm-close .sm-in { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 34px 60px; align-items: end; }
 .sm-close .btn { margin-top: 28px; background: #fff !important; color: var(--red) !important; }
 .sm-close small { display: block; margin-top: 20px; font-size: 16px; }
+.sm-close small a { display: inline-block; padding-block: 11px; margin-block: -11px; }
 .sm-close small a, .sm-local a { text-decoration: underline; text-underline-offset: 5px; }
 .sm-local { background: var(--ink); color: #fff; padding-block: 54px; }
 .sm-local .sm-in { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px 60px; }
@@ -292,6 +298,12 @@ html:not(.sm-still) .sm-road .sm-step:has(.is-playing)::before { transform: none
 .sm-local nav { display: flex; gap: 30px; font-weight: 700; font-size: 18px; }
 .sm-local nav a { padding-block: 10px; }
 .sm + .ra-footer { margin-top: 0; }
+/* Easier to tap, without moving the words around them. */
+.ra-footer__nav a[href^="tel:"], .ra-footer__nav a[href^="mailto:"] { display: inline-block; padding-block: 12px; margin-block: -12px; }
+/* Safari paints a white block at the top of the page when this logo carries a shadow. */
+.ra-footer__logo img { filter: none; }
+/* In the phone menu the current-page underline has nothing to hold on to and crosses the whole screen. */
+@media (max-width: 1199px) { #ra-nav .ra-nav__links > li > a.is-current::after { display: none; } }
 
 @media (max-width: 900px) {
   .sm-hero, .sm-hero.is-flip, .sm-hero.is-wide { display: flex; flex-direction: column; min-height: 100svh; }

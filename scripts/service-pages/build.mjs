@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { renderVideo } from './video.mjs';
 const here = fileURLToPath(new URL('.', import.meta.url)), root = here + '../../';
 const only = process.argv.slice(2);
-const VER = '20261223b';
+const VER = '20261223c';
 const LINKS = `<!-- SVC-MOTION:start -->
 <script>document.documentElement.classList.add('sm-wait');setTimeout(function(){document.documentElement.classList.remove('sm-wait')},2500)</script>
 <link rel="stylesheet" href="/assets/css/svc-motion.css?v=${VER}">

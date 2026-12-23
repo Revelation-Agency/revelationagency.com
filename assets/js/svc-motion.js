@@ -159,13 +159,13 @@
     const nav = document.getElementById('ra-nav'), top = nav ? Math.max(0, nav.getBoundingClientRect().bottom) : 0;
     const box = scene.getBoundingClientRect(), room = innerHeight - top;
     const shown = Math.min(box.bottom, innerHeight) - Math.max(box.top, top);
-    if (shown < Math.min(box.height, room) * .75) scrollBy({ top: box.top - top - Math.max(0, (room - box.height) / 2), behavior: 'smooth' });
+    if (shown < Math.min(box.height, room) * (innerHeight > 500 ? .75 : .95)) scrollBy({ top: box.top - top - Math.max(0, (room - box.height) / 2), behavior: 'smooth' });
   }
 
   /* One picture holds still while the steps change inside it (computer size).
      On a phone each step keeps its own picture underneath. */
   function steady(box, moving) {
-    const wide = matchMedia('(min-width: 901px)');
+    const wide = matchMedia('(min-width: 901px) and (min-height: 501px)');
     const steps = [...box.querySelectorAll('.sm-step')];
     let now = -1, timer = 0, visible = false, held = false;
     const phone = new IntersectionObserver(entries => entries.forEach(e => {
@@ -201,7 +201,11 @@
         else { steps[0].classList.add('is-on'); }
       } else if (moving) steps.forEach(s => phone.observe(s.querySelector('[data-scene]')));
     }
-    steps.forEach((s, i) => s.querySelector('button').addEventListener('click', () => wide.matches ? show(i, true) : play(s.querySelector('[data-scene]'), true)));
+    steps.forEach((s, i) => s.querySelector('button').addEventListener('click', () => {
+      const scene = s.querySelector('[data-scene]');
+      bring(scene);
+      if (wide.matches) show(i, true); else play(scene, true);
+    }));
     new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;
       if (visible && wide.matches && now < 0) show(0);

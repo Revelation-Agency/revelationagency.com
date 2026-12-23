@@ -1,4 +1,6 @@
 // The wide explainers on a service page. No media or player SDK until a click.
+// Only one plays at a time: starting one pauses the one before it.
+let pauseLast;
 document.querySelectorAll('[data-service-video]').forEach(section => {
   const { src, captions, embed, youtube } = section.dataset;
   const box = section.querySelector('.sm-player');
@@ -6,9 +8,13 @@ document.querySelectorAll('[data-service-video]').forEach(section => {
   const toggle = section.querySelector('.sm-toggle');
   const label = toggle.querySelector('span');
   const status = section.querySelector('[role="status"]');
-  let started = false;
+  let started = false, pause;
 
   function playing(active) {
+    if (active && pauseLast !== pause) {
+      pauseLast?.();
+      pauseLast = pause;
+    }
     label.textContent = active ? 'Pause' : 'Play';
     toggle.classList.toggle('is-playing', active);
   }
@@ -35,6 +41,7 @@ document.querySelectorAll('[data-service-video]').forEach(section => {
     video.addEventListener('error', unavailable, { once: true });
     video.addEventListener('play', () => playing(true));
     video.addEventListener('pause', () => playing(false));
+    pause = () => video.pause();
     const play = () => video.play().catch(() => playing(false));
     const pauseOrPlay = () => video.paused ? play() : video.pause();
     toggle.addEventListener('click', pauseOrPlay);
@@ -79,6 +86,7 @@ document.querySelectorAll('[data-service-video]').forEach(section => {
       new window.YT.Player(frame, { events: {
         onReady({ target }) {
           clearTimeout(timeout);
+          pause = () => target.pauseVideo();
           toggle.disabled = false;
           playing(false);
           toggle.addEventListener('click', () => {
