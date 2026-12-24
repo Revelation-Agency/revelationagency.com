@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import videos from '../service-pages/videos.mjs';
 
 export const root = fileURLToPath(new URL('../../', import.meta.url));
-export const VER = '20261224r2';
+export const VER = '20261224r3';
 export const esc = s => String(s).replace(/&(?!#?\w+;)/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
 export const PILLARS = [
@@ -94,8 +94,9 @@ export function film(key, { name, size = 'big', eager = false, words = '' } = {}
 }
 export function filmData(key, name) {
   const f = filmOf(key), id = youtube(f.src), url = p => p.startsWith('http') ? p : 'https://www.revelationagency.com' + p;
-  return `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'VideoObject', name: name || f.name, description: f.description,
-    thumbnailUrl: url(`/assets/site/film/${f.cover}.webp`), uploadDate: f.date || undefined, ...(id ? { embedUrl: `https://www.youtube-nocookie.com/embed/${id}` } : { contentUrl: url(f.src) }) }).replaceAll('<', '\\u003c')}</script>`;
+  if (!f.date) return '';
+  return `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'VideoObject', name: name || f.name || `${NAME[key]} in one minute`, description: f.description,
+    thumbnailUrl: url(`/assets/site/film/${f.cover}.webp`), uploadDate: f.date, ...(id ? { embedUrl: `https://www.youtube-nocookie.com/embed/${id}` } : { contentUrl: url(f.src) }) }).replaceAll('<', '\\u003c')}</script>`;
 }
 
 /* ---------- Devices ---------- */

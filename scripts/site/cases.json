@@ -3714,7 +3714,7 @@
     ],
     [
      "lifeos-mcp Server",
-     "Companion MCP server exposes Task/Idea/Reminder/Note/Resource/DailyLog/Project/InboxItem CRUD to any MCP client. Claude and ChatGPT both read + write through it."
+     "The companion MCP server lets clients such as Claude and ChatGPT create, read, update, and delete tasks, ideas, reminders, notes, resources, daily logs, projects, and inbox items."
     ],
     [
      "Mobile-First PWA",
@@ -6366,14 +6366,14 @@
   "body": [
    "The Whole Vine Festival is an annual event at Fresno State — the kind of multi-stakeholder operation where the marketing partner needs to grow both attendance AND sponsorship year over year.",
    "Revelation Agency ran a two-year engagement covering website maintenance, video production, paid Facebook acquisition, and social media management. (Note: we did <em>not</em> create The Whole Vine’s logo — the brand existed before our engagement.)",
-   "Year over year through the partnership, the festival grew both gate attendance and sponsorship dollars. The current site is a placeholder pending a planned redesign."
+   "Year over year through the partnership, the festival grew both gate attendance and sponsorship dollars."
   ],
   "ships": {
    "title": "What we shipped.",
    "items": [
     [
      "Website Maintenance",
-     "Maintenance and updates on the current placeholder site (a full redesign is scheduled)."
+     "Maintenance and updates to the festival website during the engagement."
     ],
     [
      "Festival Video",
@@ -6464,14 +6464,14 @@
   "body": [
    "The Whole Vine Festival is an annual event at Fresno State — the kind of multi-stakeholder operation where the marketing partner needs to grow both attendance AND sponsorship year over year.",
    "Revelation Agency ran a two-year engagement covering website maintenance, video production, paid Facebook acquisition, and social media management. (Note: we did <em>not</em> create The Whole Vine’s logo — the brand existed before our engagement.)",
-   "Year over year through the partnership, the festival grew both gate attendance and sponsorship dollars. The current site is a placeholder pending a planned redesign."
+   "Year over year through the partnership, the festival grew both gate attendance and sponsorship dollars."
   ],
   "ships": {
    "title": "What we shipped.",
    "items": [
     [
      "Website Maintenance",
-     "Maintenance and updates on the current placeholder site (a full redesign is scheduled)."
+     "Maintenance and updates to the festival website during the engagement."
     ],
     [
      "Festival Video",
@@ -6509,11 +6509,12 @@
    "say": "",
    "imgs": [
     {
-     "src": "/assets/site/case/the-whole-vine-event-collateral.webp",
-     "w": 1500,
-     "h": 844,
-     "alt": "Event collateral",
-     "kind": "piece"
+     "src": "/assets/img/portfolio/the-whole-vine/logo.png",
+     "w": 1920,
+     "h": 746,
+     "alt": "The Whole Vine Festival logo",
+     "kind": "logo",
+     "dark": true
     }
    ],
    "films": [],
@@ -6565,14 +6566,14 @@
   "body": [
    "The Whole Vine Festival is an annual event at Fresno State — the kind of multi-stakeholder operation where the marketing partner needs to grow both attendance AND sponsorship year over year.",
    "Revelation Agency ran a two-year engagement covering website maintenance, video production, paid Facebook acquisition, and social media management. (Note: we did <em>not</em> create The Whole Vine’s logo — the brand existed before our engagement.)",
-   "Year over year through the partnership, the festival grew both gate attendance and sponsorship dollars. The current site is a placeholder pending a planned redesign."
+   "Year over year through the partnership, the festival grew both gate attendance and sponsorship dollars."
   ],
   "ships": {
    "title": "What we shipped.",
    "items": [
     [
      "Website Maintenance",
-     "Maintenance and updates on the current placeholder site (a full redesign is scheduled)."
+     "Maintenance and updates to the festival website during the engagement."
     ],
     [
      "Festival Video",
@@ -6663,14 +6664,14 @@
   "body": [
    "The Whole Vine Festival is an annual event at Fresno State — the kind of multi-stakeholder operation where the marketing partner needs to grow both attendance AND sponsorship year over year.",
    "Revelation Agency ran a two-year engagement covering website maintenance, video production, paid Facebook acquisition, and social media management. (Note: we did <em>not</em> create The Whole Vine’s logo — the brand existed before our engagement.)",
-   "Year over year through the partnership, the festival grew both gate attendance and sponsorship dollars. The current site is a placeholder pending a planned redesign."
+   "Year over year through the partnership, the festival grew both gate attendance and sponsorship dollars."
   ],
   "ships": {
    "title": "What we shipped.",
    "items": [
     [
      "Website Maintenance",
-     "Maintenance and updates on the current placeholder site (a full redesign is scheduled)."
+     "Maintenance and updates to the festival website during the engagement."
     ],
     [
      "Festival Video",

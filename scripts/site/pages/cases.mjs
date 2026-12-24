@@ -49,13 +49,17 @@ const pages = CASES.map(c => {
   const pieces = g.imgs.filter(m => m.kind === 'piece'), desk = g.imgs.find(m => m.kind === 'page'), phone = g.imgs.find(m => m.kind === 'phone'), logo = g.imgs.find(m => m.kind === 'logo');
   let stage = '', used = [];
   if (site && about) { stage = `<div class="r-tour">${laptop(site, c.client)}${mobile(site, c.client)}</div>`; used = [desk, phone]; }
+  else if (c.slug === 'ivory-pools-video') {
+    const brandFilms = CASES.find(project => project.slug === c.base).extra.flatMap(section => section.films);
+    stage = `<div class="k-first">${films(brandFilms, c)}</div>`;
+  }
   else if (pieces.length > 1) { used = pieces.slice(0, 3); stage = `<div class="k-spread is-${used.length}">${used.map((m, i) => `<img style="--i:${i}" src="${m.src}" width="${m.w}" height="${m.h}" alt="${esc(m.alt)}" decoding="async">`).join('')}</div>`; }
   else if (desk) { stage = `<div class="k-desk">${monitor(`<img src="${desk.src}" width="${desk.w}" height="${desk.h}" alt="${esc(desk.alt)}" decoding="async">`)}</div>`; used = [desk]; }
   else if (g.films.length) { stage = `<div class="k-first">${clip(g.films[0], c.client).replace('class="r-film', 'class="r-film is-lead')}</div>`; used = [g.films[0]]; }
   else if (pieces.length || logo) { used = [pieces[0] || logo]; stage = `<div class="k-one${used[0].kind === 'logo' ? ' is-logo' + (used[0].dark ? ' is-dark' : '') : ''}"><img src="${used[0].src}" width="${used[0].w}" height="${used[0].h}" alt="${esc(used[0].alt)}" decoding="async"></div>`; }
   else if (site) stage = `<div class="r-tour">${laptop(site, c.client)}${mobile(site, c.client)}</div>`;
   const pics = g.imgs.filter(m => !used.includes(m) && m.kind !== 'page' && m.kind !== 'phone'), rest = g.films.filter(f => !used.includes(f));
-  const words = c.client.length, name = split(c.client);
+  const name = c.slug === 'four-cs-construction' ? ['4 C’s', 'Trucking &', 'Excavation'] : split(c.client);
   const next = PROJECTS[(PROJECTS.findIndex(p => p.href.endsWith('/' + c.base)) + 1) % PROJECTS.length];
   const siblings = CASES.filter(x => x.base === c.base && x !== c).sort((a, b) => a.slug.length - b.slug.length).map(x => ({ href: '/portfolio/case-studies/' + x.slug, name: x.slug === x.base ? 'The whole project' : KIND[x.slug.slice(x.base.length + 1)] }));
   const [ct, cp] = c.cta || ['Build your own growth machine.', ''];

@@ -58,7 +58,12 @@
       $$('main,.r-foot').forEach(el => { el.inert = on; });
       if (!on) sheet(false);
     };
-    burger.addEventListener('click', () => menu(!root.classList.contains('open-menu')));
+    burger.addEventListener('click', () => {
+      const opening = !root.classList.contains('open-menu');
+      menu(opening);
+      if (opening) $('a', nav).focus();
+      else burger.focus();
+    });
     /* A mouse opens it on the way to the arrow, so that first click must not shut it again. */
     let leave, opened = 0;
     sheetButton.addEventListener('click', () => { if (performance.now() - opened > 700) sheet(!root.classList.contains('open-sheet')); });
@@ -167,7 +172,10 @@
     const go = turns(box, buttons.length, (i, held) => {
       box.style.setProperty('--hold', held ? '.4s' : '4.8s');
       buttons.forEach((b, k) => b.setAttribute('aria-pressed', k === i));
-      views.forEach(set => set.forEach((img, k) => { img.classList.toggle('is-on', k === i); if (k === i || k === (i + 1) % set.length) img.loading = 'eager'; }));
+      views.forEach(set => set.forEach((img, k) => {
+        img.classList.toggle('is-on', k === i);
+        if (box.classList.contains('seen') && (k === i || k === (i + 1) % set.length)) img.loading = 'eager';
+      }));
     }, 4800);
     buttons.forEach((b, i) => b.addEventListener('click', () => go(i, true)));
   });

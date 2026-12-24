@@ -3,10 +3,9 @@
         /* ============================================================
            RA HOME FORM — LAYERED SPAM GATE
            ------------------------------------------------------------
-           Two client-side hard drops (bot-only, zero human false
-           positive risk):
-             1. Honeypot filled  → silent success, never submitted
-             2. Fill time < 1.5s → silent success, never submitted
+           Two hard drops, both silent and never submitted:
+             1. Honeypot filled
+             2. A complete form in under 1.5s
            Everything else is submitted to the GHL webhook with a
            spam:{score, flags, fill_seconds} object attached. The GHL
            workflow uses that to route high-risk leads into a
@@ -187,14 +186,8 @@
             var honeypot = (fd.get('hp_website')||'').toString().trim();
             var fillSeconds = (Date.now() - renderTs) / 1000;
 
-            // --- LAYER 1: hard bot drop on honeypot -----------------
+            // --- Hard bot drop on honeypot ---------------------------
             if(honeypot){ silentBotSuccess(); return; }
-            // --- LAYER 2: hard bot drop on impossible fill speed ----
-            // 1.5s is faster than any human can tab through name +
-            // email + message. Real users rarely sub-3s; 1.5s is the
-            // conservative floor.
-            if(fillSeconds < 1.5){ silentBotSuccess(); return; }
-
             var data = {
               name: (fd.get('name')||'').toString().trim(),
               email: (fd.get('email')||'').toString().trim(),
@@ -203,9 +196,20 @@
               message: (fd.get('message')||'').toString().trim()
             };
 
-            if(!validate(data)) return;
+            if(!validate(data)){
+              var firstInvalid = form.querySelector('.has-error :is(input, textarea)');
+              firstInvalid.closest('.ra-form__field').scrollIntoView({ block: 'center', behavior: 'instant' });
+              firstInvalid.focus({ preventScroll: true });
+              return;
+            }
 
-            // --- LAYER 3: scored spam evaluation (soft) -------------
+            // --- Hard bot drop on impossible fill speed ---------------
+            // Checked only once the form is complete, so a visitor who
+            // presses Enter too early sees what is missing instead.
+            // Nobody types a name, email and message in 1.5 seconds.
+            if(fillSeconds < 1.5){ silentBotSuccess(); return; }
+
+            // --- Scored spam evaluation -------------------------------
             // Never blocks at the client. GHL workflow uses this to
             // route high-risk leads to the quarantine pipeline.
             var spam = evaluateSpam(data, fillSeconds);
@@ -328,4 +332,3 @@
             });
           });
         })();
-        

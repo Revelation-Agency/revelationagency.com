@@ -16,7 +16,9 @@ const SAY = {
   crm: 'A practical sales system your team can see, use and manage.',
   ai: 'AI and automation that respond faster, move work forward and keep people in control.',
 };
-const films = (items, own = {}) => `<ul class="s-films is-${['', '', '', 'three', 'four', 'five'][items.length]}">${items.map(([n, href, slug], i) => `<li data-in style="--i:${i % 3}">${film(slug, { size: items.length < 6 ? 'mid' : 'small', name: `${n} in one minute` })}<a class="s-films__row" href="${href}"><h3>${n}</h3>${arrow}</a><p>${SAY[slug]}</p></li>`).join('\n')}</ul>`;
+// Brand Identity and Design share one film, so Design shows a piece of real work in these lists. Its film is on its own page.
+const work = href => `<a class="r-film is-mid" href="${href}" tabindex="-1" aria-hidden="true"><span class="r-film__pic"><img src="/assets/site/case/ivory-pools-signage.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></span></a>`;
+const films = (items, own = {}) => `<ul class="s-films is-${['', '', '', 'three', 'four', 'five'][items.length]}">${items.map(([n, href, slug], i) => `<li data-in style="--i:${i % 3}">${slug === 'design' ? work(href) : film(slug, { size: items.length < 6 ? 'mid' : 'small', name: `${n} in one minute` })}<a class="s-films__row" href="${href}"><h3>${n}</h3>${arrow}</a><p>${SAY[slug]}</p></li>`).join('\n')}</ul>`;
 const TONE = ['black', 'red', 'paper'];
 
 const overview = {
