@@ -84,10 +84,11 @@ export function filmOf(key) {
   const v = videos[key];
   return { ...v, cover: COVER[key], date: v.uploadDate };
 }
+const NAME = { websites: 'Websites', apps: 'Apps', brand: 'Brand identity', design: 'Design', video: 'Video', seo: 'Search', social: 'Social media', 'digital-ads': 'Digital advertising', nurture: 'Customer nurture', outreach: 'Outreach', leadgen: 'Lead gen ads', crm: 'CRM', ai: 'AI automation', assistant: 'The sales assistant' };
 const youtube = src => src.match(/[?&]v=([\w-]{11})/)?.[1];
 // A film is a plain link first, so it still opens if the player can't run. site.js turns it into a player.
 export function film(key, { name, size = 'big', eager = false, words = '' } = {}) {
-  const f = filmOf(key), id = youtube(f.src), title = name || f.name;
+  const f = filmOf(key), id = youtube(f.src), title = name || f.name || `${NAME[key]} in one minute`;
   return `<a class="r-film is-${size}" href="${id ? `https://www.youtube.com/watch?v=${id}` : f.src}" target="_blank" rel="noopener" data-film-play data-title="${esc(title)}"${id ? ` data-youtube="${id}"` : ''} data-file="${f.file || f.src}" aria-label="Play the film: ${esc(title)}">
 <span class="r-film__pic"><img src="/assets/site/film/${f.cover}${size === 'big' ? '' : '-s'}.webp" width="${size === 'big' ? 1280 : 640}" height="${size === 'big' ? 720 : 360}" alt="" ${eager ? '' : 'loading="lazy" '}decoding="async"><i class="r-play" aria-hidden="true"></i></span>${words ? `<span class="r-film__words">${words}</span>` : ''}</a>`;
 }

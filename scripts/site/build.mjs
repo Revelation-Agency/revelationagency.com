@@ -8,7 +8,7 @@ for (const file of readdirSync(new URL('pages/', import.meta.url)).filter(f => f
   const { default: pages } = await import(`./pages/${file}`);
   for (const p of pages) {
     if (only.length && !only.some(o => p.path.includes(o))) continue;
-    const html = page(p);
+    const html = (p.after || (h => h))(page(p));
     writeFileSync(root + p.path, html);
     console.log(p.path, Math.round(html.length / 1024) + ' KB');
   }

@@ -210,7 +210,7 @@
   /* ---------- Portfolio list ---------- */
   const list = $('.w-list');
   if (list) {
-    const rows = $$('a', list), tabs = $$('.w-tabs button'), kinds = $$('.w-tabs[data-of]'), none = $('.w-none');
+    const rows = $$('a[data-kind]', list), tabs = $$('.w-tabs button'), kinds = $$('.w-tabs[data-of]'), none = $('.w-none');
     const go = (key, move) => {
       if (!tabs.some(t => t.dataset.filter === key)) key = 'all';
       const group = { b: 'branding', m: 'marketing', s: 'sales' }[key[0]] && /^[bms]\d$/.test(key) ? { b: 'branding', m: 'marketing', s: 'sales' }[key[0]] : key;
@@ -223,12 +223,12 @@
         if (yes && move && !calm.matches) row.animate([{ opacity: 0, transform: 'translateY(22px)' }, { opacity: 1, transform: 'none' }], { duration: 600, delay: Math.min(n, 9) * 45, easing: OUT, fill: 'backwards' });
         if (yes) n++;
       });
-      none.hidden = n > 0;
+      if (none) none.hidden = n > 0;
     };
     tabs.forEach(t => t.addEventListener('click', () => { go(t.dataset.filter, true); history.replaceState(null, '', t.dataset.filter === 'all' ? location.pathname : '?filter=' + t.dataset.filter); }));
     const asked = new URLSearchParams(location.search).get('filter');
     go(asked || 'all');
-    if (asked) addEventListener('load', () => $('#all-work').scrollIntoView({ behavior: 'instant' }));
+    if (asked) addEventListener('load', () => ($('#all-work') || list).scrollIntoView({ behavior: 'instant' }));
   }
 
   /* ---------- Footer: name and phone go to the lead line, then on to the calendar ---------- */
