@@ -3769,7 +3769,7 @@
    "Facebook Ads",
    "Instagram Ads",
    "Social Management",
-   "Live Tracking",
+   "Lead Funnel",
    "2026"
   ],
   "title": "Scalable Lead Generation for a Solar Company",
@@ -3792,49 +3792,49 @@
    ]
   ],
   "body": [
-   "For Net Metering Systems, paid social is the primary driver of new residential solar leads. The Clovis market is active, competitive, and entirely reachable through Facebook and Instagram — platforms where homeowners spend time and where purchase intent can be captured before they ever hit a search engine.",
+   "For Net Metering Systems, we built paid social as a path to new residential solar leads. The Clovis market is competitive and reachable through Facebook and Instagram — platforms where homeowners spend time and can discover a solar company before they ever hit a search engine.",
    "We built both the ad creative and the organic social presence for Net Metering Systems — brand awareness at the top of the funnel, and ads designed for cost-per-lead at the bottom.",
-   "Paid-social campaigns and ad creative connected to live reporting and CRM follow-up."
+   "The ad creative, landing pages and CRM follow-up were designed to work as one path, from first click to booked appointment."
   ],
   "ships": {
    "title": "What we shipped.",
    "items": [
     [
-     "Facebook Ad Management",
+     "Facebook Ad Setup",
      "Facebook campaign setup — audience targeting, creative variations and budget structure, ready for launch."
     ],
     [
-     "Instagram Ad Management",
-     "Short-form and story ad campaigns on Instagram — capturing solar purchase intent from homeowners in the Clovis service area."
+     "Instagram Ad Creative",
+     "Short-form and story ads made for Instagram — written for homeowners in the Clovis service area who are thinking about solar."
     ],
     [
      "Social Media Management",
-     "Full management of Net Metering's Facebook and Instagram presence — content calendar, posting, community engagement, and brand consistency."
+     "We managed Net Metering’s Facebook and Instagram presence — content calendar, posting, community engagement, and brand consistency."
     ],
     [
-     "Live Ad Intelligence via Revelation Portal",
-     "Google and Facebook APIs connected to the Revelation Portal for real-time performance tracking — fast decisions based on live data, not day-old reports."
+     "Ad Reporting in the Revelation Portal",
+     "A Facebook ad account connection to the Revelation Portal, set up so ad results could be read beside the pipeline."
     ]
    ]
   },
   "proof": {
-   "title": "Connected campaign operations.",
+   "title": "One connected path.",
    "items": [
     [
-     "Paid Social",
-     "Campaign delivery"
+     "9",
+     "Short-form ad spots"
     ],
     [
-     "Live",
-     "Performance reporting"
+     "3",
+     "Funnel pages: landing, booking, confirmation"
+    ],
+    [
+     "2",
+     "Platforms: Facebook and Instagram"
     ],
     [
      "CRM",
-     "Follow-up connected"
-    ],
-    [
-     "In Production",
-     "Operating system"
+     "Follow-up built in"
     ]
    ]
   },
@@ -3863,7 +3863,7 @@
      ]
     ],
     "paras": [
-     "Every paid ad lead routes through a dedicated PPA campaign funnel — custom landing, booking, and confirmation pages designed, built, and live on the NMS domain. Click any stage to view it.",
+     "We built a dedicated PPA campaign funnel for ad leads — custom landing, booking, and confirmation pages on the NMS domain. Click any stage to view it.",
      "Step 01",
      "Facebook or Instagram short-form ad seen by a Clovis homeowner.",
      "Step 02 · Live",
@@ -3876,7 +3876,7 @@
      "Thank-you page — lead enters the back-end system.",
      "/ppa/booked",
      "Behind the funnel",
-     "The moment a lead hits the confirmation page, it routes into the back-end — nurture campaigns warm them up, sales reps get instant handoff alerts with full context, and the system is built to send the owner weekly reports. The pipeline is designed to be watched by the Revelation Portal intelligence layer, so booked appointments are not lost to a dropped follow-up. <a href=\"/portfolio/case-studies/net-metering-systems-strategy\">See the GHL automation case study →</a>"
+     "The funnel was built so that a lead who reaches the confirmation page moves into the back-end — nurture campaigns to warm them up, an alert with full context for the sales rep, and weekly reports for the owner. <a href=\"/portfolio/case-studies/net-metering-systems-strategy\">See the GHL automation case study →</a>"
     ]
    },
    {
@@ -4025,10 +4025,10 @@
    "Facebook",
    "Instagram",
    "Content Calendar",
-   "Audience Growth",
+   "Community",
    "2026"
   ],
-  "title": "Daily Presence Where Homeowners Live Online",
+  "title": "A Steady Presence Where Homeowners Live Online",
   "facts": [
    [
     "Client",
@@ -4052,12 +4052,12 @@
    ]
   ],
   "body": [
-   "Revelation manages Net Metering Systems’ full social presence on Facebook and Instagram — the two channels where Clovis-area homeowners spend the most time before they ever start formally shopping for solar. The goal is consistent: keep Net Metering visible, trusted, and top of mind so when a homeowner is ready to ask the solar question, NMS is the local name they already know.",
-   "Our cadence is intentional — project shots from active installs, educational content on net metering economics, customer testimonials, and short-form reels showing the work behind the panels. Every post is on-brand, written for the homeowner buying mindset, and sequenced to compound: awareness in the feed today, consideration tomorrow, an estimate request next month.",
-   "We monitor every metric the platforms expose — follower growth, reach, post engagement, profile visits, and link clicks — with weekly check-ins on what’s working and what to lean into next. The follower base is climbing, engagement is consistent week over week, and the social channels now feed both organic discovery and paid retargeting audiences for the broader growth system."
+   "Revelation managed Net Metering Systems’ full social presence on Facebook and Instagram — the two channels where Clovis-area homeowners spend the most time before they ever start formally shopping for solar. The goal was consistent: keep Net Metering visible, trusted, and top of mind so that when a homeowner was ready to ask the solar question, NMS was the local name they already knew.",
+   "Our cadence was intentional — project shots from active installs, educational content on net metering economics, customer testimonials, and short-form reels showing the work behind the panels. Every post was on-brand, written for the homeowner buying mindset, and sequenced to compound: awareness in the feed today, consideration tomorrow, an estimate request next month.",
+   "We tracked the numbers the platforms share — follower growth, reach, post engagement, profile visits, and link clicks — with weekly check-ins on what was working and what to lean into next."
   ],
   "ships": {
-   "title": "What we manage.",
+   "title": "What we managed.",
    "items": [
     [
      "Facebook Page Management",
@@ -4065,7 +4065,7 @@
     ],
     [
      "Instagram Profile Management",
-     "Active Instagram management — feed posts, reels, story sequences, and a consistent visual language that carries the Net Metering brand into the algorithm."
+     "Instagram management — feed posts, reels, story sequences, and a consistent visual language that carried the Net Metering brand into the algorithm."
     ],
     [
      "Content Calendar & Cadence",
@@ -4073,28 +4073,24 @@
     ],
     [
      "Data & Growth Monitoring",
-     "Weekly tracking of follower growth, engagement rate, reach, and profile visits. Insights inform what content type leans up next — we double down on what’s working."
+     "Weekly tracking of follower growth, engagement rate, reach, and profile visits, used to decide what to post next."
     ]
    ]
   },
   "proof": {
-   "title": "Steady growth, week over week.",
+   "title": "Planned, posted, tracked.",
    "items": [
     [
      "2",
-     "Active platforms managed end-to-end — Facebook + Instagram"
+     "Platforms managed end-to-end — Facebook + Instagram"
     ],
     [
      "Weekly",
      "Content cadence — planned, scheduled, and on-brand"
     ],
     [
-     "Live",
-     "Engagement monitoring — follower growth, reach, profile visits"
-    ],
-    [
-     "Climbing",
-     "Audience trajectory in the Clovis solar market"
+     "Tracked",
+     "Follower growth, reach, engagement, profile visits"
     ]
    ]
   },
@@ -4152,7 +4148,7 @@
   "body": [
    "The single biggest gap in most solar companies’ growth isn’t lead volume — it’s what happens after the lead comes in. Speed to contact, consistent follow-up, and intelligent sales rep coordination are where deals are won or lost. Net Metering Systems needed a back-end system that could handle this at scale without adding headcount.",
    "GoHighLevel automations covering lead intake, follow-up, rep reminders, pipeline management, and built-in weekly reports.",
-   "The entire system is wired into the Revelation Portal, which connects Google and Facebook APIs for live ad performance data alongside the CRM pipeline — giving the team the intelligence to make fast decisions on follow-up timing, sales rep allocation, and pipeline health. (Search and SEO intelligence is built as a separate dedicated layer — <a href=\"/portfolio/case-studies/net-metering-systems-seo\">see the SEO case study</a>.)"
+   "The system was designed to feed the Revelation Portal, so ad results and the CRM pipeline could be read side by side when deciding follow-up timing, sales rep allocation, and pipeline health. (Search and SEO intelligence is built as a separate dedicated layer — <a href=\"/portfolio/case-studies/net-metering-systems-seo\">see the SEO case study</a>.)"
   ],
   "ships": {
    "title": "What we shipped.",
@@ -4163,36 +4159,36 @@
     ],
     [
      "AI-Powered Follow-Up System",
-     "Custom AI system that reads each incoming lead and sends personalized follow-up replies — no templates, no delays, no missed opportunities."
+     "An AI follow-up system built to read each incoming lead and write a personalized reply — no templates."
     ],
     [
      "Automated Owner Reports",
-     "Weekly performance reports delivered automatically to the owner — full pipeline summary, lead volume, appointment rate, and revenue data in one clean view."
+     "Weekly performance reports built for the owner — full pipeline summary, lead volume, appointment rate, and revenue data in one clean view."
     ],
     [
      "Revelation Portal Integration",
-     "Live Google and Facebook API connections pulling real-time ad data, pipeline metrics, and performance intelligence into one centralized command view."
+     "Built to bring Google and Facebook ad data and pipeline metrics into one centralized view."
     ]
    ]
   },
   "proof": {
-   "title": "Intelligence that runs itself.",
+   "title": "Built to follow up.",
    "items": [
     [
      "12",
-     "Active CRM & sales automations running 24/7"
+     "CRM & sales automations built"
     ],
     [
      "Weekly",
-     "Automated owner pipeline + revenue reports"
+     "Owner pipeline + revenue reports"
     ],
     [
-     "Live",
-     "Ad data via Google & Facebook API integrations"
+     "1",
+     "View for ads and pipeline"
     ],
     [
      "AI",
-     "Custom replies to every incoming lead — no templates"
+     "Custom replies written for each lead — no templates"
     ]
    ]
   },
@@ -4276,7 +4272,7 @@
      "Publishing system"
     ],
     [
-     "In Production",
+     "Ad-ready",
      "Built for paid placements"
     ]
    ]
@@ -4326,12 +4322,12 @@
     ],
     "links": [
      [
-      "See how the ads perform in the marketing case study",
+      "See the marketing case study",
       "/portfolio/case-studies/net-metering-systems-marketing"
      ]
     ],
     "paras": [
-     "Vertical Facebook and Instagram ad creative produced alongside the long-form solar project videos. The spots support paid-social campaigns and also work as organic social content."
+     "Vertical Facebook and Instagram ad creative produced alongside the long-form solar project videos. The spots were built for paid social and also work as organic social content."
     ]
    }
   ],
@@ -4481,9 +4477,9 @@
   ],
   "body": [
    "Net Metering Systems came to Revelation Agency operating in one of the fastest-growing home services markets in California — residential solar installation in the Clovis area. They had real technical expertise and a growing reputation from referrals, but no cohesive digital infrastructure capable of scaling lead flow.",
-   "The challenge was building every layer at once: a professional website engineered for local search, high-converting video content for paid campaigns, a fully managed ad strategy across Facebook and Instagram, and an intelligent back-end system to handle every lead from first touch to signed contract.",
-   "Multi-discipline engagement — brand, website, video, social, SEO, and marketing operations — with paid-social and CRM/sales-automation systems in production.",
-   "The paid-social and CRM/sales-automation systems are in production and connected to live reporting."
+   "The challenge was building every layer at once: a professional website engineered for local search, high-converting video content for paid campaigns, an ad strategy for Facebook and Instagram, and an intelligent back-end system to handle every lead from first touch to signed contract.",
+   "Multi-discipline engagement — brand, website, video, social, SEO, and marketing operations.",
+   "The ad creative, lead funnel and sales automation were built to work together, so a lead has one path from first click to follow-up."
   ],
   "ships": {
    "title": "What we shipped.",
@@ -4502,7 +4498,7 @@
     ],
     [
      "Social Media Management",
-     "Daily Facebook + Instagram management — weekly content calendar, project shots, customer wins, education, engagement, and live audience-growth monitoring."
+     "Facebook and Instagram management — a weekly content calendar, project shots, customer wins, education and engagement."
     ],
     [
      "GHL Automation System",
@@ -4522,8 +4518,8 @@
      "Brand, website, video, social, SEO, and marketing ops delivered"
     ],
     [
-     "In-Production",
-     "Paid social + CRM + sales-automation system in operation"
+     "Connected",
+     "Ad creative, CRM and sales automation built as one system"
     ],
     [
      "Multi-year",
@@ -4531,7 +4527,7 @@
     ],
     [
      "Owned",
-     "Marketing operating system built and operated by Revelation"
+     "Marketing operating system built by Revelation"
     ]
    ]
   },
@@ -4588,7 +4584,7 @@
     ]
    },
    {
-    "title": "Paid social. Connected to live reporting.",
+    "title": "Ad creative. Built to connect.",
     "kicker": "The Marketing",
     "imgs": [],
     "films": [
@@ -4612,11 +4608,11 @@
      ]
     ],
     "paras": [
-     "Paid-social campaigns and ad creative connected to live reporting and CRM follow-up."
+     "Ad creative for Facebook and Instagram, with a lead funnel and CRM follow-up built behind it."
     ]
    },
    {
-    "title": "Daily presence. Climbing reach.",
+    "title": "Social media. Planned, not random.",
     "kicker": "The Social Media",
     "imgs": [],
     "films": [],
@@ -4635,7 +4631,7 @@
      ]
     ],
     "paras": [
-     "We manage Net Metering’s Facebook and Instagram end-to-end — weekly content calendar, project shots, customer wins, and solar education. Live monitoring of follower growth, reach, and engagement. The audience is climbing week over week.",
+     "We managed Net Metering’s Facebook and Instagram end-to-end — weekly content calendar, project shots, customer wins, and solar education.",
      "Facebook",
      "Instagram"
     ]

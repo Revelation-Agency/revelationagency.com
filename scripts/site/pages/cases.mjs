@@ -29,7 +29,7 @@ const FUNNEL = `<ol class="k-funnel">
   <li data-in style="--i:0"><h3>Ad click</h3><p>A Clovis homeowner sees a short ad on Facebook or Instagram.</p></li>
   <li data-in style="--i:1"><h3><a href="https://www.netmeteringsystems.com/ppa" target="_blank" rel="noopener">Landing page</a></h3><p>The offer, social proof and a one-click path to book.</p></li>
   <li data-in style="--i:2"><h3><a href="https://netmeteringsystems.com/ppa/thanks" target="_blank" rel="noopener">Booking</a></h3><p>They pick a time on the calendar, right on the page.</p></li>
-  <li data-in style="--i:3"><h3><a href="https://netmeteringsystems.com/ppa/booked" target="_blank" rel="noopener">Confirmed</a></h3><p>The lead enters the back-end system. Nurture campaigns warm them up and the sales rep gets an instant alert.</p></li>
+  <li data-in style="--i:3"><h3><a href="https://netmeteringsystems.com/ppa/booked" target="_blank" rel="noopener">Confirmed</a></h3><p>Built to pass the lead to the back-end system, with nurture messages and an alert for the sales rep.</p></li>
 </ol>`;
 
 function extra(e, c, n) {
