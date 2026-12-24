@@ -62,6 +62,9 @@ const STEPS = [
 ];
 const WORK = [['net-metering-systems', 'Net Metering Systems'], ['ivory-pool-services', 'Ivory Pool Services'], ['whole-vine', 'The Whole Vine Festival'], ['excel-sign-company', 'Excel Sign Company'], ['risen-sun', 'Risen Sun Solar & Roofing'], ['shepherd-cleaning', 'Shepherd Cleaning Solutions'], ['reservwise', 'ReservWise', 'Our own app']];
 
+// A silent moving picture. It plays once each time it comes into view, then holds its last frame.
+const clip = (name, h, cls) => `<div class="s-clip ${cls}" aria-hidden="true"><video data-clip src="/assets/video/home/${name}.mp4" poster="/assets/video/home/${name}.webp" width="1280" height="${h}" muted playsinline preload="none" tabindex="-1"></video></div>`;
+
 const main = `<section class="ra-open" id="ra-open" data-stop="glide" aria-label="Revelation Agency: idea, plan, done">
   <iframe class="ra-open__stage" src="/assets/motion/brand-open/index.html?v=20261224" title="An idea sketched at a table becomes a plan, then the Revelation Agency mark" aria-hidden="true" tabindex="-1" loading="eager"></iframe>
   <div class="ra-open__text"><p>Idea. Plan. Done.</p><p>Revelation Agency. We help with marketing &amp; sales. Websites, video, ads, social and AI systems.</p></div>
@@ -119,6 +122,7 @@ ${band(['Websites', 'Apps', 'Brand', 'Design', 'Video', 'Search'], ['Social', 'A
 
 <section class="on-red r-pad h-why" id="proof" data-stop="slash" data-in>
   <h2>${lines(['stamp', 'Built different.'], ['', `By <span class="r-cut">design</span>.`])}</h2>
+  ${clip('forge', 572, 'is-forge')}
   <ul>${[['Diagnosis first, always', 'We find the constraint before prescribing the work, then scope only what the evidence requires.'], ['Integrated by default', 'Branding, Marketing and Sales are one system. Built together, they compound. Separated, they cancel.'], ['Measured in revenue', "Every number we track connects back to pipeline, revenue or margin. If it doesn't move money, we don't measure it."]].map(([t, p], i) => `<li class="r-fade" style="--i:${i + 1}"><h3>${t}</h3><p>${p}</p></li>`).join('')}</ul>
   <blockquote class="r-fade" style="--i:4">“We built the operating system on ourselves first, then carried the discipline into every client engagement.”<cite>Blaine McKenzie, Founder</cite></blockquote>
 </section>
@@ -137,6 +141,7 @@ ${faq(['Real questions.', 'Direct answers' + dot], 'No agency speak.', [
 ], `<p style="margin-top:1.6em">${more('More questions', '/faq')}</p>`).replace('<section ', '<section data-stop="side" ')}
 
 <section class="on-red r-pad r-write" id="contact" data-stop="open" data-in>
+  ${clip('orchards', 560, 'is-land')}
   <div><h2 class="r-h">${lines('Based in Clovis.', 'Building everywhere.')}</h2>
   <p class="r-say r-fade" style="margin-top:1.4em">Bring the real constraint. We'll give you a direct read and tell you whether Revelation is the right operator. Closer to home, we provide <a href="/locations/fresno-ca" style="border-bottom:2px solid">digital marketing for Fresno businesses</a> and companies across the Central Valley.</p>
   <address class="r-fade"><a href="mailto:connect@revelationagency.com">connect@revelationagency.com</a><a href="tel:+15592017039">(559) 201-7039</a><span>55 Shaw Ave. #201, Clovis, CA 93612</span></address></div>

@@ -120,3 +120,19 @@ main{overflow-x:clip}
   .js .r-doors .r-door{transform:perspective(1000px) rotateX(-70deg);transform-origin:50% 0}
   .js .r-doors.seen .r-door{transform:none;transition:opacity .4s calc(var(--i)*.12s),transform 1s var(--out) calc(var(--i)*.12s)}
 }
+
+/* ---------- Silent moving pictures ---------- */
+.s-clip{overflow:hidden;background:#0c0c0c}
+.s-clip video{display:block;width:100%;height:100%;object-fit:cover}
+.h-why{position:relative}
+.is-forge{position:absolute;top:0;right:0;width:35%;height:min(46svh,29vw);clip-path:polygon(24% 0,100% 0,100% 100%,0 100%)}
+.is-land video{object-position:50% 0}
+.is-land{grid-column:1/-1;margin:calc(var(--gap)*-1) calc(var(--edge)*-1) clamp(24px,5svh,60px);height:min(38svh,30vw);clip-path:polygon(0 0,100% 0,100% 78%,0 100%)}
+@media (max-width:1000px){
+  .is-forge{position:static;width:auto;height:auto;margin:28px calc(var(--edge)*-1);aspect-ratio:16/9;clip-path:polygon(0 12%,100% 0,100% 88%,0 100%)}
+  .is-land{height:58vw;margin-bottom:0}
+}
+@media (prefers-reduced-motion:no-preference){
+  .js .s-clip video{transform:scale(1.18)}
+  .js .seen .s-clip video{transform:none;transition:transform 2.4s var(--out)}
+}

@@ -164,6 +164,16 @@
     }).observe(work.querySelector('.h-work__list'), { subtree: true, attributeFilter: ['aria-pressed'], attributeOldValue: true });
   }
 
+  /* ---------- Silent moving pictures: play once on arrival, hold the last frame, start again next time ---------- */
+  if (!calm.matches && 'IntersectionObserver' in window) {
+    const reel = new IntersectionObserver(list => list.forEach(({ target, isIntersecting }) => {
+      if (!isIntersecting) { target.pause(); return; }
+      if (target.ended) target.currentTime = 0;
+      target.play().catch(() => {});
+    }), { threshold: .3 });
+    document.querySelectorAll('[data-clip]').forEach(film => reel.observe(film));
+  }
+
   /* ---------- Headlines whose letters act out the words ---------- */
   if (!calm.matches) document.querySelectorAll('[data-letters]').forEach(line => {
     const said = document.createElement('span'), shown = document.createElement('span');
