@@ -62,48 +62,7 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
 .btn--ghost-dark:hover { border-color: #fff; background: #fff; color: var(--charcoal); }
 
 /* Pillar page skeleton */
-.p-hero { background: var(--off-black); color: var(--white); padding: 160px 0 100px; position: relative; overflow: hidden; }
-.p-hero::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px); background-size: 44px 44px; }
-.p-hero__inner { position: relative; max-width: 900px; }
-.p-hero h1 { font-size: clamp(44px, 6vw, 84px); line-height: 1.02; color: var(--white); margin-bottom: 22px; }
-.p-hero p.lead { font-size: 19px; line-height: 1.65; color: rgba(255,255,255,0.7); max-width: 720px; margin-bottom: 36px; }
-.p-hero__cta { display: flex; flex-wrap: wrap; gap: 16px; }
 
-.p-section { padding: var(--section-pad); }
-.p-section--dark { background: var(--off-black); color: var(--white); }
-.p-section--grey { background: var(--grey-light); }
-.p-section h2 { font-size: clamp(30px, 3.6vw, 50px); margin-bottom: 18px; }
-.p-section p.lead { font-size: 18px; color: #555; line-height: 1.7; max-width: 780px; margin-bottom: 42px; }
-.p-section--dark p.lead { color: rgba(255,255,255,0.7); }
-
-.p-leaves { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
-.p-leaf { background: var(--white); border: 1px solid rgba(0,0,0,0.08); border-radius: 20px; padding: 32px 28px; display: flex; flex-direction: column; gap: 12px; transition: transform .25s var(--ease-out), box-shadow .25s, border-color .25s; }
-.p-leaf:hover { transform: translateY(-3px); box-shadow: 0 18px 44px rgba(0,0,0,0.08); border-color: rgba(201,28,29,0.4); }
-.p-leaf__num { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--red); }
-.p-leaf h3 { font-size: 22px; }
-.p-leaf p { font-size: 15px; color: #555; line-height: 1.6; }
-.p-leaf__cta { margin-top: 8px; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--red); }
-
-.p-two { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
-.p-two h2 { margin-bottom: 20px; }
-.p-two ul { list-style: none; display: flex; flex-direction: column; gap: 14px; }
-.p-two li { padding-left: 28px; position: relative; font-size: 16px; color: #333; line-height: 1.6; }
-.p-two li::before { content: ""; position: absolute; left: 0; top: 10px; width: 14px; height: 2px; background: var(--red); }
-
-.p-crosscut { background: linear-gradient(135deg, #1a1a1a 0%, #2a1518 100%); color: #fff; padding: 90px 0; }
-.p-crosscut h2 { margin-bottom: 18px; }
-.p-crosscut p { font-size: 17px; line-height: 1.65; color: rgba(255,255,255,0.72); max-width: 760px; margin-bottom: 24px; }
-
-.p-cta { background: var(--red); color: var(--white); padding: 100px 0; text-align: center; }
-.p-cta h2 { font-size: clamp(30px, 3.8vw, 48px); color: var(--white); margin-bottom: 18px; }
-.p-cta p { font-size: 17px; color: rgba(255,255,255,0.85); max-width: 620px; margin: 0 auto 32px; }
-.p-cta .btn--white { background: var(--white); color: var(--red); }
-.p-cta .btn--white:hover { background: var(--charcoal); color: var(--white); }
-
-@media (max-width: 780px) {
-  .p-two { grid-template-columns: 1fr; gap: 32px; }
-  .p-hero { padding: 130px 0 72px; }
-}
 </style>
 <!-- RA-NAV-FOOTER-CSS:start -->
 <link rel="stylesheet" href="/assets/css/ra-nav-footer.css">
@@ -122,6 +81,14 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <!-- /RA-REFRESH-2026:favicons -->
 <link rel="stylesheet" href="/assets/css/ra-premium-brand-2026.css?v=20260820a">
+<!-- SVC-MOTION:start -->
+<script>document.documentElement.classList.add('sm-wait');setTimeout(function(){document.documentElement.classList.remove('sm-wait')},2500)</script>
+<link rel="stylesheet" href="/assets/css/svc-motion.css?v=20261224a">
+<script src="/assets/js/svc-motion.js?v=20261224a" defer></script>
+<!-- SVC-MOTION:end -->
+<link rel="stylesheet" href="/assets/css/service-video.css?v=20261224a">
+<script src="/assets/js/service-video.js?v=20261224a" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Apps in 60 seconds","description":"A spreadsheet has forty tabs. One warns everyone to ask Steve, whose vacation keeps getting interrupted. The narrator walks through trying one task before building the app, filling a form from a photo and checking each piece with a second AI. Four days pass without a call to Steve. He's a little hurt.","thumbnailUrl":"https://www.revelationagency.com/assets/video/services/story-app-v4.jpg","uploadDate":"2026-12-23","contentUrl":"https://www.revelationagency.com/assets/video/services/story-app-v4.mp4"}</script>
 </head>
 <body data-ra-service="apps-digital-products" data-ra-visual="branding">
 
@@ -226,64 +193,36 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
 </nav>
 <!-- RA-NAV-CANONICAL-END -->
 
-<section class="p-hero ra-service-hero" data-service-code="B2">
-  <div class="container">
-    <div class="p-hero__inner fade-up">
-      <div class="eyebrow" style="color:rgba(255,255,255,0.62);">Branding Service</div>
-      <h1>Apps</h1>
-      <p class="lead">Custom apps, portals, and digital tools built around the way your business actually works.</p>
-      <div class="p-hero__cta">
-        <a href="/booking" class="btn btn--primary" data-cta="primary" data-cta-placement="leaf-hero" data-booking-open="1">Start a Conversation <i class="fa-solid fa-arrow-right"></i></a>
-        <a href="/services/branding" class="btn btn--ghost-dark">See all Branding services</a>
-      </div>
-    </div>
-  </div>
+<main class="sm">
+<section class="sm-hero is-red is-flip">
+<div class="sm-hero__words"><div class="sm-hero__name">Apps</div>
+<h1><span data-a="in 2400 500 lit">Custom apps and portals</span> <span data-a="in 3500 500 lit">built around</span> <span data-a="in 200 600 lit">how your business</span> <span data-a="in 4800 500 lit">really runs.</span></h1>
+<p>When a website isn't enough, we build focused tools for your customers, your staff and your sales team. Simple to use, clear about who can see what, and easy to keep up.</p>
+<div class="sm-acts"><a href="/booking" class="btn btn--primary" data-cta="primary" data-cta-placement="leaf-hero" data-booking-open="1">Book a strategy session</a><a href="#work" class="sm-ghost">See the work</a></div></div>
+<div class="sm-scene " data-scene data-with=".sm-hero h1" role="img" aria-label="A messy spreadsheet sorts itself into ReservWise, an app we built, on a computer and a phone."><div class="sm-cv" style="--w:1000;--h:900"><div class="b browser " style="--x:50;--y:80;--bw:900;--bh:634"><div class="b" style="--x:0;--y:34;--bw:900;--bh:600;background:#fff"><svg class="" viewBox="0 0 900 600" aria-hidden="true"><path class="ln " pathLength="1" d="M0 0V600M180 0V600M360 0V600M540 0V600M720 0V600M900 0V600M0 0H900M0 60H900M0 120H900M0 180H900M0 240H900M0 300H900M0 360H900M0 420H900M0 480H900M0 540H900M0 600H900" style="stroke:#d3cec6;stroke-width:2"/></svg></div><div class="b tmp" data-a="tmp 100 2600 pop;go 1750 750 60,56,.8" style="--x:0;--y:34;--bw:180;--bh:60;background:#ffd9d9"><div class="b t" style="--x:14;--y:14;--fs:28;color:#2a2727">Paid?</div></div><div class="b tmp" data-a="tmp 155 2600 pop;go 1750 750 -300,122,.8" style="--x:360;--y:34;--bw:180;--bh:60;background:#fff3b0"><div class="b t" style="--x:14;--y:14;--fs:28;color:#2a2727">ask Mike</div></div><div class="b tmp" data-a="tmp 210 2600 pop;go 1750 750 -660,188,.8" style="--x:720;--y:34;--bw:180;--bh:60;background:#ffd9d9"><div class="b t" style="--x:14;--y:14;--fs:28;color:#2a2727">???</div></div><div class="b tmp" data-a="tmp 265 2600 pop;go 1750 750 -120,194,.8" style="--x:180;--y:94;--bw:180;--bh:60;background:#d8ecff"><div class="b t" style="--x:14;--y:14;--fs:28;color:#2a2727">see text</div></div><div class="b tmp" data-a="tmp 320 2600 pop;go 1750 750 20,-4,.8" style="--x:540;--y:94;--bw:180;--bh:60;background:#e2e2e2"><div class="b t" style="--x:14;--y:14;--fs:28;color:#2a2727">OLD</div></div><div class="b tmp" data-a="tmp 375 2600 pop;go 1750 750 560,16,.8" style="--x:0;--y:154;--bw:180;--bh:60;background:#fff3b0"><div class="b t" style="--x:14;--y:14;--fs:28;color:#2a2727">call back</div></div><div class="b tmp" data-a="tmp 430 2600 pop;go 1750 750 90,46,.8" style="--x:540;--y:154;--bw:180;--bh:60;background:#ffd9d9"><div class="b t" style="--x:14;--y:14;--fs:28;color:#2a2727">due Fri</div></div><div class="b tmp" data-a="tmp 485 2600 pop;go 1750 750 520,-64,.8" style="--x:180;--y:214;--bw:180;--bh:60;background:#e2e2e2"><div class="b t" style="--x:14;--y:14;--fs:28;color:#2a2727">copy 2</div></div><div class="b tmp" data-a="tmp 540 2600 pop;go 1750 750 230,46,.8" style="--x:540;--y:214;--bw:180;--bh:60;background:#d8f5dd"><div class="b t" style="--x:14;--y:14;--fs:28;color:#2a2727">new one</div></div><div class="b tmp" data-a="tmp 595 2600 pop;go 1750 750 -120,146,.8" style="--x:180;--y:274;--bw:180;--bh:60;background:#ffd9d9"><div class="b t" style="--x:14;--y:14;--fs:28;color:#2a2727">Paid?</div></div><div class="b tmp" data-a="tmp 650 2600 pop;go 1750 750 -480,-184,.8" style="--x:540;--y:274;--bw:180;--bh:60;background:#fff3b0"><div class="b t" style="--x:14;--y:14;--fs:28;color:#2a2727">which?</div></div><div class="b tmp" data-a="tmp 705 2600 pop;go 1750 750 60,-178,.8" style="--x:0;--y:334;--bw:180;--bh:60;background:#d8ecff"><div class="b t" style="--x:14;--y:14;--fs:28;color:#2a2727">see text</div></div><div class="b tmp" data-a="tmp 760 2600 pop;go 1750 750 -300,-112,.8" style="--x:360;--y:334;--bw:180;--bh:60;background:#ffd9d9"><div class="b t" style="--x:14;--y:14;--fs:28;color:#2a2727">lost</div></div><div class="b tmp" data-a="tmp 815 2600 pop;go 1750 750 -120,-106,.8" style="--x:180;--y:394;--bw:180;--bh:60;background:#fff3b0"><div class="b t" style="--x:14;--y:14;--fs:28;color:#2a2727">ask Mike</div></div><div class="b tmp" data-a="tmp 870 2600 pop;go 1750 750 20,-304,.8" style="--x:540;--y:394;--bw:180;--bh:60;background:#e2e2e2"><div class="b t" style="--x:14;--y:14;--fs:28;color:#2a2727">FINAL 3</div></div><div class="b tmp" data-a="tmp 925 2600 pop;go 1750 750 380,-284,.8" style="--x:180;--y:454;--bw:180;--bh:60;background:#d8ecff"><div class="b t" style="--x:14;--y:14;--fs:28;color:#2a2727">call back</div></div><div class="b tmp" data-a="tmp 980 2600 pop;go 1750 750 -90,-254,.8" style="--x:720;--y:454;--bw:180;--bh:60;background:#ffd9d9"><div class="b t" style="--x:14;--y:14;--fs:28;color:#2a2727">due Fri</div></div><div class="b" style="--x:0;--y:34;--bw:900;--bh:600"><div class="ph b" data-a="in 2350 900 iris" style="--x:0;--y:0;--bw:900;--bh:600"><img src="/assets/img/services/motion/reservwise-page.webp" alt="" loading="eager" decoding="async" style="object-position:top;"></div></div><div class="b" style="--x:0;--y:34;--bw:900;--bh:600"><div class="ph b" data-a="in 3500 800 fade" style="--x:0;--y:0;--bw:900;--bh:600"><img src="/assets/img/services/motion/reservwise-split.webp" alt="" loading="eager" decoding="async" style="object-position:top;"></div></div></div><div class="b phone " data-a="in 4200 800 up" style="--x:740;--y:360;--bw:226;--bh:480"><div class="glass"><div class="b" style="--x:0;--y:0;--bw:206;--bh:460"><div class="ph b" style="--x:0;--y:0;--bw:206;--bh:460"><img src="/assets/img/services/motion/reservwise-phone.webp" alt="" loading="eager" decoding="async" style="object-position:top;"></div></div></div></div><div class="b pill" data-a="in 4900 500 pop" style="--x:40;--y:762;--bw:292;--bh:72;--fs:32;background:#fff;color:#141313">Your customers</div><div class="b pill" data-a="in 5100 500 pop" style="--x:348;--y:762;--bw:214;--bh:72;--fs:32;background:#fff;color:#141313">Your team</div><div class="b pill" data-a="in 5300 500 pop" style="--x:578;--y:762;--bw:128;--bh:72;--fs:32;background:#fff;color:#141313">You</div></div></div>
+<button type="button" class="sm-again " data-again hidden>Play it again</button></section>
+
+<section class="sm-film" data-service-video data-src="/assets/video/services/story-app-v4.mp4" data-captions="" aria-label="Apps in 60 seconds" aria-description="A spreadsheet has forty tabs. One warns everyone to ask Steve, whose vacation keeps getting interrupted. The narrator walks through trying one task before building the app, filling a form from a photo and checking each piece with a second AI. Four days pass without a call to Steve. He's a little hurt.">
+<div class="sm-film__box sm-player">
+<button type="button" class="sm-poster" aria-label="Play Apps in 60 seconds with sound"><img src="/assets/video/services/story-app-v4.jpg" alt="" loading="lazy" decoding="async"><i aria-hidden="true"></i></button>
+</div>
+<div class="sm-in sm-film__row"><h2>Apps in 60 seconds.</h2><button type="button" class="sm-toggle"><i aria-hidden="true"></i><span>Watch with sound</span></button><span role="status"></span></div>
 </section>
 
-<section class="p-section ra-service-intro">
-  <div class="container">
-    <div class="ra-service-intro__lede fade-up">
-      <div class="eyebrow">What It Is</div>
-      <h2>Apps, explained plainly.</h2>
-      <p class="lead">When a website is not enough, we design and build focused software for customers, staff, and sales teams. We keep the experience simple, the permissions clear, and the product maintainable.</p>
-    </div>
-    <div class="p-two">
-      <div class="fade-up fade-up-d1"><div class="eyebrow">What We Do</div><h2>Included in the work.</h2><ul><li>Customer and employee portals</li><li>Operational dashboards and internal tools</li><li>Mobile-friendly web applications</li><li>Product design, prototyping, and development</li><li>Integrations, permissions, reporting, and launch support</li></ul></div>
-      <div class="fade-up fade-up-d2"><div class="eyebrow">How We Work</div><h2>Clear and accountable.</h2><ul><li>Start with the job the tool must do</li><li>Prototype the high-risk decisions first</li><li>Build in small, testable releases</li><li>Document ownership, maintenance, and rollback</li></ul></div>
-    </div>
-  </div>
-</section>
+<section class="sm-how is-paper is-swap" aria-labelledby="how-title"><div class="sm-in"><div class="sm-how__top"><h2 id="how-title">How it goes</h2></div><div class="sm-steady" data-steady><ol><li class="sm-step"><button type="button" aria-expanded="false"><span class="sm-step__n">1</span><span>We start with the one job it has to do</span></button><p>One sentence on what it does, the three to five main screens, and what is in the first version. The rest can wait.</p><div class="sm-scene sm-pic " data-scene role="img" aria-label="One job is picked. The other ideas wait."><div class="sm-cv" style="--w:1000;--h:700"><div class="b red" data-a="in 100 700 up" style="--x:70;--y:60;--bw:860;--bh:230;border-radius:calc(20*var(--u))"><div class="b t" style="--x:46;--y:34;--fs:34;opacity:.8">The one job</div><div class="b t big" style="--x:46;--y:88;--fs:122">Book a service visit</div></div><div class="b t" data-a="in 900 500 fade" style="--x:74;--y:330;--fs:32">First version</div><div class="b pill dark" data-a="in 1000 600 pop" style="--x:70;--y:382;--bw:272;--bh:92;--fs:38">Pick a day</div><div class="b pill dark" data-a="in 1180 600 pop" style="--x:360;--y:382;--bw:272;--bh:92;--fs:38">Add photos</div><div class="b pill dark" data-a="in 1360 600 pop" style="--x:650;--y:382;--bw:272;--bh:92;--fs:38">Get a text</div><div class="b t mut" data-a="in 1700 500 fade" style="--x:74;--y:518;--fs:32">Later</div><div class="b dash" data-a="in 1800 600 fade" style="--x:70;--y:566;--bw:272;--bh:84"><div class="b t is-mid mut" style="--x:136;--y:22;--fs:36">Payments</div></div><div class="b dash" data-a="in 1960 600 fade" style="--x:360;--y:566;--bw:272;--bh:84"><div class="b t is-mid mut" style="--x:136;--y:22;--fs:36">Reports</div></div></div></div></li>
+<li class="sm-step"><button type="button" aria-expanded="false"><span class="sm-step__n">2</span><span>You click through the whole thing</span></button><p>Every screen, laid out and tappable, before we build it. We also settle who can open what.</p><div class="sm-scene sm-pic " data-scene role="img" aria-label="Three tappable screens for booking a visit."><div class="sm-cv" style="--w:1000;--h:700"><div class="b phone " data-a="in 100 700 up" style="--x:50;--y:40;--bw:280;--bh:620;--pr:40"><div class="glass"><div class="b t big" style="--x:24;--y:36;--fs:50">Pick a day</div><div class="b" style="--x:20;--y:130;--bw:38;--bh:50;background:#eee8df;border-radius:calc(8*var(--u))"></div><div class="b" style="--x:66;--y:130;--bw:38;--bh:50;background:#eee8df;border-radius:calc(8*var(--u))"></div><div class="b" style="--x:112;--y:130;--bw:38;--bh:50;background:#eee8df;border-radius:calc(8*var(--u))"></div><div class="b" style="--x:158;--y:130;--bw:38;--bh:50;background:#eee8df;border-radius:calc(8*var(--u))"></div><div class="b" style="--x:204;--y:130;--bw:38;--bh:50;background:#eee8df;border-radius:calc(8*var(--u))"></div><div class="b" style="--x:20;--y:196;--bw:38;--bh:50;background:#eee8df;border-radius:calc(8*var(--u))"></div><div class="b" style="--x:66;--y:196;--bw:38;--bh:50;background:#eee8df;border-radius:calc(8*var(--u))"></div><div class="b" style="--x:112;--y:196;--bw:38;--bh:50;background:#eee8df;border-radius:calc(8*var(--u))"></div><div class="b" style="--x:158;--y:196;--bw:38;--bh:50;background:#eee8df;border-radius:calc(8*var(--u))"></div><div class="b" style="--x:204;--y:196;--bw:38;--bh:50;background:#eee8df;border-radius:calc(8*var(--u))"></div><div class="b" style="--x:20;--y:262;--bw:38;--bh:50;background:#eee8df;border-radius:calc(8*var(--u))"></div><div class="b" style="--x:66;--y:262;--bw:38;--bh:50;background:var(--red);border-radius:calc(8*var(--u))"></div><div class="b" style="--x:112;--y:262;--bw:38;--bh:50;background:#eee8df;border-radius:calc(8*var(--u))"></div><div class="b" style="--x:158;--y:262;--bw:38;--bh:50;background:#eee8df;border-radius:calc(8*var(--u))"></div><div class="b" style="--x:204;--y:262;--bw:38;--bh:50;background:#eee8df;border-radius:calc(8*var(--u))"></div><div class="b" style="--x:20;--y:328;--bw:38;--bh:50;background:#eee8df;border-radius:calc(8*var(--u))"></div><div class="b" style="--x:66;--y:328;--bw:38;--bh:50;background:#eee8df;border-radius:calc(8*var(--u))"></div><div class="b" style="--x:112;--y:328;--bw:38;--bh:50;background:#eee8df;border-radius:calc(8*var(--u))"></div><div class="b" style="--x:158;--y:328;--bw:38;--bh:50;background:#eee8df;border-radius:calc(8*var(--u))"></div><div class="b" style="--x:204;--y:328;--bw:38;--bh:50;background:#eee8df;border-radius:calc(8*var(--u))"></div><div class="b pill red" style="--x:20;--y:500;--bw:220;--bh:66;--fs:32">Next</div></div></div><div class="b phone " data-a="in 300 700 up" style="--x:360;--y:40;--bw:280;--bh:620;--pr:40"><div class="glass"><div class="b t big" style="--x:24;--y:36;--fs:50">Add photos</div><div class="b ph" data-a="in 1700 600 pop" style="--x:20;--y:130;--bw:220;--bh:160"><img src="/assets/img/services/motion/ivory-truck-mockup.webp" alt="" loading="lazy" decoding="async"></div><div class="b dash" style="--x:20;--y:306;--bw:220;--bh:160"><div class="b t big is-mid mut" style="--x:110;--y:40;--fs:80">+</div></div><div class="b pill red" style="--x:20;--y:500;--bw:220;--bh:66;--fs:32">Next</div></div></div><div class="b phone " data-a="in 500 700 up" style="--x:670;--y:40;--bw:280;--bh:620;--pr:40"><div class="glass"><div class="b" data-a="in 3000 600 pop" style="--x:80;--y:70;--bw:96;--bh:96;border-radius:50%;background:var(--red);"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="ln" pathLength="1" d="M11 21l6 6 12-14" style="stroke:#fff;stroke-width:4.5"/></svg></div><div class="b t big is-mid" data-a="in 3200 600 up" style="--x:130;--y:200;--fs:84">You're<br>booked</div></div></div><div class="b" data-a="path 700 2400 -580,150|-590,150|-280,150|-280,150|0,0" style="--x:780;--y:420;--bw:58;--bh:72;z-index:9;filter:drop-shadow(0 6px 10px #0005)"><svg viewBox="0 0 29 36" aria-hidden="true"><path d="M2 2l21 17-9.500 1.300 5.800 11.200-4.600 2.300-5.700-11.300L2 29z" fill="#111" stroke="#fff" stroke-width="2.200" stroke-linejoin="round"/></svg></div></div></div></li>
+<li class="sm-step"><button type="button" aria-expanded="false"><span class="sm-step__n">3</span><span>We build it in pieces you can try</span></button><p>Each piece works before the next one starts. You try it as it goes, and a second reviewer checks every piece.</p><div class="sm-scene sm-pic " data-scene role="img" aria-label="Finished pieces stack up one at a time and each gets checked."><div class="sm-cv" style="--w:1000;--h:700"><div class="b red" data-a="mv 100 700 0,-420;in 100 200 fade" style="--x:110;--y:90;--bw:380;--bh:250;border-radius:calc(18*var(--u))"><div class="b t big" style="--x:34;--y:140;--fs:76">Booking</div><div class="b" data-a="in 700 450 pop" style="--x:280;--y:28;--bw:70;--bh:70;border-radius:50%;background:#fff;"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="ln" pathLength="1" d="M11 21l6 6 12-14" style="stroke:#141313;stroke-width:4.5"/></svg></div></div><div class="b dark" data-a="mv 800 700 0,-420;in 800 200 fade" style="--x:510;--y:90;--bw:380;--bh:250;border-radius:calc(18*var(--u))"><div class="b t big" style="--x:34;--y:140;--fs:76">Photos</div><div class="b" data-a="in 1400 450 pop" style="--x:280;--y:28;--bw:70;--bh:70;border-radius:50%;background:#fff;"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="ln" pathLength="1" d="M11 21l6 6 12-14" style="stroke:#141313;stroke-width:4.5"/></svg></div></div><div class="b dark" data-a="mv 1500 700 0,-420;in 1500 200 fade" style="--x:110;--y:360;--bw:380;--bh:250;border-radius:calc(18*var(--u))"><div class="b t big" style="--x:34;--y:140;--fs:76">Text alerts</div><div class="b" data-a="in 2100 450 pop" style="--x:280;--y:28;--bw:70;--bh:70;border-radius:50%;background:#fff;"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="ln" pathLength="1" d="M11 21l6 6 12-14" style="stroke:#141313;stroke-width:4.5"/></svg></div></div><div class="b red" data-a="mv 2200 700 0,-420;in 2200 200 fade" style="--x:510;--y:360;--bw:380;--bh:250;border-radius:calc(18*var(--u))"><div class="b t big" style="--x:34;--y:140;--fs:76">Staff view</div><div class="b" data-a="in 2800 450 pop" style="--x:280;--y:28;--bw:70;--bh:70;border-radius:50%;background:#fff;"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="ln" pathLength="1" d="M11 21l6 6 12-14" style="stroke:#141313;stroke-width:4.5"/></svg></div></div></div></div></li>
+<li class="sm-step"><button type="button" aria-expanded="false"><span class="sm-step__n">4</span><span>We connect it and test it</span></button><p>It gets hooked to your other tools and tested with made-up records, never with your real customers.</p><div class="sm-scene sm-pic on-red" data-scene role="img" aria-label="The app connects to your calendar, your CRM and your payments."><div class="sm-cv" style="--w:1000;--h:700"><svg class="" viewBox="0 0 1000 700" aria-hidden="true"><path class="ln " pathLength="1" d="M500 350L200 160M500 350L800 160M500 350L200 560M500 350L800 560" data-a="in 500 900 draw" style="color:#fff;stroke-width:6"/></svg><div class="b" data-a="in 100 600 pop" style="--x:380;--y:250;--bw:240;--bh:200;background:#fff;color:#141313;border-radius:calc(28*var(--u))"><div class="b t big is-mid" style="--x:120;--y:44;--fs:72">Your<br>app</div></div><div class="b pill dark" data-a="in 900 600 pop" style="--x:60;--y:110;--bw:270;--bh:100;--fs:38">Calendar</div><div class="b" data-a="in 2000 450 pop" style="--x:296;--y:88;--bw:58;--bh:58;border-radius:50%;background:#1b8f4d;"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="ln" pathLength="1" d="M11 21l6 6 12-14" style="stroke:#fff;stroke-width:4.5"/></svg></div><div class="b pill dark" data-a="in 1100 600 pop" style="--x:670;--y:110;--bw:270;--bh:100;--fs:38">Your CRM</div><div class="b" data-a="in 2260 450 pop" style="--x:906;--y:88;--bw:58;--bh:58;border-radius:50%;background:#1b8f4d;"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="ln" pathLength="1" d="M11 21l6 6 12-14" style="stroke:#fff;stroke-width:4.5"/></svg></div><div class="b pill dark" data-a="in 1300 600 pop" style="--x:60;--y:510;--bw:270;--bh:100;--fs:38">Text alerts</div><div class="b" data-a="in 2520 450 pop" style="--x:296;--y:488;--bw:58;--bh:58;border-radius:50%;background:#1b8f4d;"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="ln" pathLength="1" d="M11 21l6 6 12-14" style="stroke:#fff;stroke-width:4.5"/></svg></div><div class="b pill dark" data-a="in 1500 600 pop" style="--x:670;--y:510;--bw:270;--bh:100;--fs:38">Website</div><div class="b" data-a="in 2780 450 pop" style="--x:906;--y:488;--bw:58;--bh:58;border-radius:50%;background:#1b8f4d;"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="ln" pathLength="1" d="M11 21l6 6 12-14" style="stroke:#fff;stroke-width:4.5"/></svg></div></div></div></li>
+<li class="sm-step"><button type="button" aria-expanded="false"><span class="sm-step__n">5</span><span>You walk the finished app</span></button><p>We go through the finished thing together, screen by screen, before anyone else gets in.</p><div class="sm-scene sm-pic on-paper" data-scene role="img" aria-label="The finished ReservWise app on a phone, walked screen by screen."><div class="sm-cv" style="--w:1000;--h:700"><div class="b phone " style="--x:350;--y:26;--bw:300;--bh:648"><div class="glass"><div class="b" style="--x:0;--y:0;--bw:280;--bh:628"><div class="ph b" style="--x:0;--y:0;--bw:280;--bh:628"><img src="/assets/img/services/motion/reservwise-phone.webp" alt="" loading="lazy" decoding="async" style="object-position:top;"></div></div></div></div><div class="b" data-a="in 500 600 up" style="--x:60;--y:130;--bw:270;--bh:110"><div class="b" style="--x:0;--y:6;--bw:54;--bh:54;border-radius:50%;background:#1b8f4d;"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="ln" pathLength="1" d="M11 21l6 6 12-14" style="stroke:#fff;stroke-width:4.5"/></svg></div><div class="b t is-wrap" style="--x:70;--y:4;--fs:33;--bw:210">Works on a phone</div></div><div class="b" data-a="in 1100 600 up" style="--x:700;--y:260;--bw:270;--bh:110"><div class="b" style="--x:0;--y:6;--bw:54;--bh:54;border-radius:50%;background:#1b8f4d;"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="ln" pathLength="1" d="M11 21l6 6 12-14" style="stroke:#fff;stroke-width:4.5"/></svg></div><div class="b t is-wrap" style="--x:70;--y:4;--fs:33;--bw:210">Reads clearly</div></div><div class="b" data-a="in 1700 600 up" style="--x:24;--y:470;--bw:270;--bh:110"><div class="b" style="--x:0;--y:6;--bw:54;--bh:54;border-radius:50%;background:#1b8f4d;"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="ln" pathLength="1" d="M11 21l6 6 12-14" style="stroke:#fff;stroke-width:4.5"/></svg></div><div class="b t is-wrap" style="--x:70;--y:4;--fs:33;--bw:210">Buttons do what they say</div></div></div></div></li>
+<li class="sm-step"><button type="button" aria-expanded="false"><span class="sm-step__n">6</span><span>It goes live, and we look after it</span></button><p>It opens when you say yes. After that we keep it fast, safe and up to date, with a written way to undo any change.</p><div class="sm-scene sm-pic on-ink" data-scene role="img" aria-label="The app switches on."><div class="sm-cv" style="--w:1000;--h:700"><div class="b t big is-mid" data-a="in 900 500 zoom" style="--x:500;--y:110;--fs:330">On</div><div class="b red" style="--x:330;--y:440;--bw:340;--bh:160;border-radius:99em"><div class="b" data-a="mv 400 600 -182,0" style="--x:196;--y:14;--bw:132;--bh:132;border-radius:50%;background:#fff"></div></div></div></div></li></ol></div></div></section>
 
-<section class="p-section p-section--grey ra-service-proof-section">
-  <div class="container">
-    <div class="ra-service-proof-heading fade-up"><div class="eyebrow">Related Work</div><h2>See Apps in real projects.</h2><p class="lead">These are real client engagements. Generated concept art is never presented as client proof.</p></div>
-    <div class="ra-service-proof-grid">
-      <a class="ra-service-proof fade-up fade-up-d1" href="/portfolio/case-studies/life-os">
-        <img src="/assets/img/portfolio/life-os/thumbnail.png" alt="Life OS case study" loading="lazy" width="1600" height="900">
-        <span>Related work</span>
-        <strong>Life OS</strong>
-        <p>A custom AI-enabled digital product.</p>
-      </a>
-      <a class="ra-service-proof fade-up fade-up-d2" href="/portfolio/case-studies/reservwise">
-        <img src="/assets/img/portfolio/reservwise/thumbnail.png" alt="ReservWise case study" loading="lazy" width="1600" height="900">
-        <span>Related work</span>
-        <strong>ReservWise</strong>
-        <p>Brand, app, website, CRM, and automation system.</p>
-      </a>
-      <a class="ra-service-proof fade-up fade-up-d3" href="/portfolio/case-studies/revelation-portal">
-        <img src="/assets/img/portfolio/revelation-portal/thumbnail.png" alt="Revelation Portal case study" loading="lazy" width="1600" height="900">
-        <span>Related work</span>
-        <strong>Revelation Portal</strong>
-        <p>A purpose-built operations and sales platform.</p>
-      </a>
-    </div>
-    <div class="ra-service-proof-more fade-up"><a href="/portfolio" class="btn btn--outline">Explore the full portfolio <i class="fa-solid fa-arrow-right"></i></a></div>
-  </div>
-</section>
+<section class="sm-get is-ink is-side" aria-labelledby="get-title"><div class="sm-in"><h2 id="get-title">What you get</h2><ul><li><span>Customer and staff portals</span></li><li><span>Dashboards and in-house tools</span></li><li><span>Web apps that work well on a phone</span></li><li><span>Design, clickable samples and the build</span></li><li><span>Connections to your other tools, access rules, reports and launch help</span></li></ul></div></section>
 
-<section class="p-cta">
-  <div class="container fade-up"><h2>Need Apps?</h2><p>Tell us what you are trying to improve. We will ask a few direct questions, explain the right next step, and be honest about fit.</p><a href="/booking" class="btn btn--white" data-booking-open="1">Start a Conversation <i class="fa-solid fa-arrow-right"></i></a></div>
-</section>
+<section id="work" class="sm-work is-white" aria-labelledby="work-title"><div class="sm-in"><div class="sm-work__top"><h2 id="work-title">Apps we run ourselves.</h2><p>These are our own products, built in-house. They are not client projects.</p></div><div class="sm-tours"><figure class="sm-tour" data-tour style="--sec:26s"><figcaption class="sm-name"><a href="/portfolio/case-studies/reservwise">ReservWise</a> <small>Built in-house</small></figcaption>
+<div class="sm-tour__set"><div class="sm-lap"><img src="/assets/img/services/motion/reservwise-split.webp" alt="ReservWise on a computer" loading="lazy" decoding="async"></div><div class="sm-cell"><img src="/assets/img/services/motion/reservwise-phone.webp" alt="ReservWise on a phone" loading="lazy" decoding="async"></div></div></figure></div><p class="sm-house">Also built in-house: <a href="/portfolio/case-studies/revelation-portal">Revelation Portal</a> and <a href="/portfolio/case-studies/life-os">Life OS</a></p><a class="btn btn--primary" href="/portfolio">See the full portfolio</a></div></section>
+
+<section class="sm-close"><div class="sm-in"><h2>Tell us what isn't working.</h2><div><p>Book a 30-minute strategy session. We'll look at where things stand and tell you what we would fix first and why. If we're not the right fit, we'll say so.</p><a href="/booking" class="btn btn--white" data-cta="primary" data-cta-placement="leaf-close" data-booking-open="1">Book a strategy session</a><small>Rather call? <a href="tel:+15592017039">(559) 201-7039</a>.</small></div></div></section>
+</main>
 
 <!-- RA-FOOTER-CANONICAL-START -->
 <footer class="ra-footer">
@@ -368,7 +307,7 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 7
 </footer>
 <!-- RA-FOOTER-CANONICAL-END -->
 
-<script src="../../assets/js/analytics-events.js" defer></script>
+<script src="/assets/js/analytics-events.js" defer></script>
 <!-- RA-REFRESH-2026:js -->
 <script src="/assets/js/ra-refresh-2026.js?v=20260817g" defer></script>
 </body>
