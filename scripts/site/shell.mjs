@@ -28,9 +28,20 @@ export const PILLARS = [
 
 /* ---------- Head ---------- */
 // Titles, descriptions, sharing details and search data stay exactly as they were. They are read from
-// the page itself, so running the build again never loses them.
+// the page itself, so running the build again never loses them. To change a description, put the new
+// one in descriptions.json. Questions added to a page's words are added to its search data too.
+const DESCRIPTIONS = JSON.parse(readFileSync(new URL('descriptions.json', import.meta.url), 'utf8'));
+const addQuestions = (script, items) => {
+  const [open, json, close] = script.match(/^(<script[^>]*>)([\s\S]*)(<\/script>)$/).slice(1), data = JSON.parse(json);
+  if (data['@type'] !== 'FAQPage') return script;
+  const plain = t => t.replace(/<[^>]+>/g, ''), have = data.mainEntity.map(q => q.name);
+  const missing = items.filter(([q]) => !have.includes(plain(q)));
+  if (!missing.length) return script;
+  data.mainEntity.push(...missing.map(([q, a]) => ({ '@type': 'Question', name: plain(q), acceptedAnswer: { '@type': 'Answer', text: a.map(plain).join(' ') } })));
+  return `${open}\n${JSON.stringify(data, null, 2)}\n${close}`;
+};
 const pick = (html, rx) => [...html.matchAll(rx)].map(m => m[0]);
-export function meta(path) {
+export function meta(path, questions) {
   let html = readFileSync(root + path, 'utf8');
   html = html.slice(0, html.indexOf('</head>') > 0 ? html.indexOf('</head>') : undefined);
   const keep = [
@@ -40,15 +51,17 @@ export function meta(path) {
   ];
   // Films add their own search data below, so older film entries are left behind.
   const data = pick(html, /<script type="application\/ld\+json">[\s\S]*?<\/script>/g).filter(s => !/"@type":\s*"VideoObject"/.test(s));
-  return [...new Set(keep), ...new Set(data)].join('\n');
+  const say = DESCRIPTIONS[path];
+  const tags = say ? keep.map(t => /(?:name|property)="(?:og:|twitter:)?description"/.test(t) ? t.replace(/content="[^"]*"/, () => `content="${say}"`) : t) : keep;
+  return [...new Set(tags), ...new Set(questions ? data.map(s => addQuestions(s, questions)) : data)].join('\n');
 }
 
-export const head = (path, extra = '') => `<!DOCTYPE html>
+export const head = (path, extra = '', questions) => `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-${meta(path)}
+${meta(path, questions)}
 <meta name="theme-color" content="#0c0c0c">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Revelation">
@@ -165,7 +178,7 @@ export const doors = (a = 'Tell us what', b = "isn't working", o = {}) => `<sect
   </div>
 </section>`;
 
-export const page = ({ path, here, tone = 'dark', cls = '', headExtra = '', main, tailExtra = '' }) => `${head(path, headExtra)}
+export const page = ({ path, here, tone = 'dark', cls = '', headExtra = '', main, tailExtra = '', questions }) => `${head(path, headExtra, questions)}
 <body id="top" class="r ${cls}" data-mast="${tone}">
 ${header(here)}
 <main id="main">

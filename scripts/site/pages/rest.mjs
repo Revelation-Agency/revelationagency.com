@@ -27,7 +27,7 @@ const places = LOC.map(l => {
   <div><h1>${heading(l.h1)}</h1><p class="r-say r-fade" style="--i:2">${l.say}</p><div class="r-acts r-fade" style="--i:3">${cta('Start a conversation', { at: 'leaf-hero' })}<a class="r-btn is-line" href="${leaf ? `/locations/${l.path.split('/')[1]}` : index ? '/services' : '/locations'}">${leaf ? `All services in ${t}` : index ? 'See all services' : 'All locations'}${arrow}</a></div></div>
   ${map(t || 'Clovis')}
 </section>
-${intro ? `<section class="on-paper r-pad k-more" data-in><div class="k-more__top"><h2 class="r-h">${heading(intro.title)}</h2><div class="r-fade" style="--i:2">${intro.paras.map(p => `<p class="r-say">${p}</p>`).join('')}${intro.link ? `<p class="k-links">${intro.link.replace(/ ?→/, arrow).replace('<a ', '<a class="r-link" ')}</p>` : ''}</div></div></section>` : ''}
+${intro ? `<section class="on-paper r-pad k-more" data-in><div class="k-more__top"><h2 class="r-h">${heading(intro.title)}</h2><div class="r-fade" style="--i:2">${intro.paras.map(p => `<p class="r-say">${p}</p>`).join('')}${intro.link ? `<p class="k-links">${intro.link.replace(/ ?→/, arrow).replace('<a ', '<a class="r-link" ')}</p>` : ''}</div></div></section>` : ''}${l.local ? `<section class="on-red r-pad k-ships"><div class="k-more__top" data-in><h2 class="r-h">${heading(l.local.title)}</h2><div class="r-fade" style="--i:2">${l.local.paras.map(p => `<p class="r-say">${p}</p>`).join('')}</div></div><ol>${l.local.items.map(([h, p]) => `<li data-in><h3>${lines(h)}</h3><p class="r-fade" style="--i:1;color:#fff">${p}</p></li>`).join('')}</ol></section>` : ''}
 ${leaf ? `<section class="r-theater" data-in><div class="r-theater__words"><h2>${heading('One minute, one idea')}</h2><p class="r-say r-fade" style="--i:2">${ABOUT[key]}</p></div><div class="r-open">${film(FILM[key])}</div></section>` : ''}
 ${index ? `<section class="on-paper r-pad"><div class="l-towns r-rows">${l.cities.map(([name, say, href]) => `<a href="${href}" data-in><h3>${name}</h3><p>${say}</p>${arrow}</a>`).join('')}</div></section>` : ''}
 ${l.handle ? `<section class="on-black r-pad k-ships"><div class="k-more__top" data-in><h2 class="r-h">${heading(l.handle.title)}</h2><p class="r-say r-fade" style="--i:2">${l.handle.say}</p></div><ol>${l.handle.items.map(([h, p]) => `<li data-in><h3>${lines(h)}</h3><p class="r-fade" style="--i:1">${p}</p></li>`).join('')}</ol></section>` : ''}
@@ -37,7 +37,7 @@ ${l.proof ? proof(l.proof) : ''}
 ${leaf || index ? '' : `<section class="r-theater" data-in><div class="r-theater__words"><h2>${heading('Revelation in one minute')}</h2></div><div class="r-open">${film('whole', { name: 'Revelation Agency in one minute' })}</div></section>`}
 ${l.faq ? faq(split(l.faq.title.replace(/[.]$/, '')).map((x, i, a) => i === a.length - 1 ? x + dot : x), '', l.faq.items).replace('<p class="r-say r-fade" style="margin-top:1.4em"></p>', '<p class="r-say r-fade l-at" style="--i:2">55 Shaw Ave. #201<br>Clovis, CA 93612<br><a href="tel:+15592017039">(559) 201-7039</a></p>') : ''}
 ${closing(l.cta.map((x, i) => i ? x : x.replace(/\bseo\b/, 'SEO').replace(/google ads/i, 'Google Ads')))}`;
-  return { path: l.path, here: '/locations', tone: 'dark', main };
+  return { path: l.path, here: '/locations', tone: 'dark', main, questions: l.faq?.items };
 });
 
 /* ---------- The Reveal ---------- */

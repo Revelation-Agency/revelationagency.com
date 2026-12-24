@@ -7,7 +7,32 @@
   "intro": {
    "title": "What Clovis businesses are actually up against.",
    "paras": [
-    "Clovis businesses compete in a market where word of mouth still closes deals and a weak digital presence quietly disqualifies you before the first call. Most local companies do not need more marketing channels. They need the brand, the site, and the follow-up to stop contradicting each other."
+    "Clovis has grown from a small farm-and-rodeo town into a fast-growing city, and the customer base changed with it. Families moving into new neighborhoods off Herndon, Shaw and Temperance do not know which local business to call yet — they search, read, and compare before they ever hear a referral. A business that has run on word of mouth for twenty years can lose those new households to a competitor with a clearer website."
+   ]
+  },
+  "local": {
+   "title": "The Clovis we actually work in.",
+   "paras": [
+    "Our office is on Shaw Avenue, so the Clovis we market for is the one we drive through every day: the shops and restaurants of Old Town on Pollasky Avenue, the medical offices around Clovis Community Medical Center on Herndon, the retail along Shaw and at Sierra Vista Mall, and the newer neighborhoods spreading east and north of town.",
+    "Clovis is a community-identity market. Rodeo weekend, the Old Town farmers market and Clovis Unified sports are part of how people here decide who to trust. Marketing that reads like it was written for anywhere in America lands badly in a town that still says “Way of Life” on its signs."
+   ],
+   "items": [
+    [
+     "Old Town Clovis",
+     "Restaurants, boutiques and service shops that need a web presence as personal as their storefront."
+    ],
+    [
+     "Herndon and Shaw corridors",
+     "Medical, dental and professional offices competing for the same new households."
+    ],
+    [
+     "Home services and trades",
+     "Roofers, solar, pool, HVAC and contractors serving the growth in east and northeast Clovis."
+    ],
+    [
+     "Family-focused businesses",
+     "Youth sports, education, childcare and wellness businesses in a town built around its schools."
+    ]
    ]
   },
   "links": {
@@ -88,6 +113,18 @@
      [
       "Branding and websites first, because those are usually what is holding everything else back, followed by SEO and paid ads once the foundation can convert the traffic."
      ]
+    ],
+    [
+     "Can you help an Old Town Clovis shop compete with chains on Shaw and Herndon?",
+     [
+      "Yes. Independent shops usually win on story and service, not price. We build the brand, the Google Business Profile and the site so a searcher sees why the local option is worth the drive downtown."
+     ]
+    ],
+    [
+     "Do you understand marketing to new Clovis residents?",
+     [
+      "Yes. People who just moved into a new Clovis neighborhood have no referrals yet, so they rely on search, reviews and websites. We make sure your business is the one that shows up and answers their questions first."
+     ]
     ]
    ]
   },
@@ -104,9 +141,29 @@
   "intro": {
    "title": "Brand Strategy and Identity From Our Clovis Office",
    "paras": [
-    "Clovis is where Revelation Agency works every day. We see local companies grow from referrals into regional operations, and the brand often falls behind the business. We build an identity that keeps the trust already earned while making the company easier to recognize and explain.",
-    "This work fits a Clovis business whose logo, message, site, signs, and sales material no longer feel like one company. In-person working sessions are available at our Shaw Avenue office.",
+    "Many Clovis companies started as one owner, one truck or one storefront in Old Town, and grew on reputation. By the time they serve all of Clovis and north Fresno, the logo was made in a hurry, the trucks say one thing and the website says another. We rebuild the brand so the trust people already have in the company carries over to customers who have never met the owner.",
+    "This fits a Clovis business that is adding staff, a second location, or a new service line and needs one clear identity before it spends more on signs, vehicles and a new site. Working sessions happen at our Shaw Avenue office.",
     "<a href=\"/services/branding/brand-strategy-identity\">See our complete branding approach →</a>"
+   ]
+  },
+  "local": {
+   "title": "Branding for a town that still values its identity.",
+   "paras": [
+    "Clovis buyers notice when a business looks like it belongs here. The Rodeo, the Old Town shops on Pollasky Avenue and Clovis Unified sports all shape how people choose who to trust. A brand that keeps a local, personal feel while looking established reads better here than a generic corporate look."
+   ],
+   "items": [
+    [
+     "Old Town shops and restaurants",
+     "Identities that keep the personal feel of the storefront while working on menus, bags, signs and Instagram."
+    ],
+    [
+     "Trades and home services",
+     "Truck wraps, yard signs, uniforms and quotes that look like one company as crews spread across new east Clovis neighborhoods."
+    ],
+    [
+     "Medical and professional offices",
+     "Calm, credible brands for practices near Herndon and Shaw that compete for the same new households."
+    ]
    ]
   },
   "handle": {
@@ -243,9 +300,29 @@
   "intro": {
    "title": "Google Ads Management From Clovis",
    "paras": [
-    "Local paid search works best when location targeting, search terms, landing pages, call tracking, and follow-up all agree. We build those pieces together from our Clovis office and review the actual quality of inquiries, not only the number of clicks recorded by the ad platform.",
-    "This work fits Clovis companies with a clear service area, responsive sales process, and enough lead value to learn from a controlled campaign.",
+    "In Clovis, a few miles can separate the customers you want from the ones you cannot serve. A campaign set to “Clovis” with default radius settings often pays for clicks from across Fresno County. We set targeting by the actual neighborhoods and ZIP codes you serve, send each ad to the matching page, and judge the campaign by the calls and forms your team can actually work.",
+    "This fits Clovis businesses with a defined service area, someone who answers the phone quickly, and a job value high enough to learn from a controlled test budget.",
     "<a href=\"/services/marketing/digital-ads\">See our complete Google Ads approach →</a>"
+   ]
+  },
+  "local": {
+   "title": "Paid search set up for how Clovis actually searches.",
+   "paras": [
+    "Clovis searches are often a mix of “near me” terms, neighborhood names and searches that use Fresno even when the person lives in Clovis. We sort those apart so you are not paying the same for a homeowner off Temperance as for a click from the other side of the county."
+   ],
+   "items": [
+    [
+     "Location targeting by ZIP code",
+     "Campaigns built around 93611, 93612, 93619 and the nearby areas you choose, not a loose radius."
+    ],
+    [
+     "Seasonal demand",
+     "Budgets adjusted for summer heat, wildfire-smoke weeks and other Valley seasons that move HVAC, pool, roofing and solar searches."
+    ],
+    [
+     "Lead quality reviews",
+     "Regular checks of real inquiries with your team so spend moves toward the jobs you actually want."
+    ]
    ]
   },
   "handle": {
@@ -382,9 +459,29 @@
   "intro": {
    "title": "Local SEO Managed in Clovis",
    "paras": [
-    "Clovis businesses often serve customers in Fresno and across the Central Valley, but the site still has to prove the local connection clearly. We connect the verified Clovis address, services, customer proof, location coverage, technical structure, and Google Business Profile rather than relying on a city name in a title tag.",
-    "This work fits a Clovis business ready to improve the site, publish useful material, earn legitimate local mentions, and measure inquiries over time. Meetings are available at our local office.",
+    "Clovis sits right next to Fresno, and Google often blends the two. A Clovis business can end up buried under Fresno companies in the map results unless its site and Google Business Profile clearly show where it is and who it serves. We tie together the verified Clovis address, service pages, reviews, local mentions and technical structure so the local connection is obvious to both people and search engines.",
+    "This fits a Clovis business that wants to be found by nearby customers first and is willing to improve its site and publish useful pages over time. Meetings are available at our Shaw Avenue office.",
     "<a href=\"/services/marketing/seo-ai-visibility\">See our complete SEO approach →</a>"
+   ]
+  },
+  "local": {
+   "title": "Local search in the Clovis–Fresno overlap.",
+   "paras": [
+    "Many people who live in Clovis type “Fresno” when they search, and many Fresno residents happily drive to Clovis. Good local SEO here means owning the Clovis searches while still showing up for the nearby Fresno ones you can serve."
+   ],
+   "items": [
+    [
+     "Google Business Profile",
+     "Categories, services, photos and review habits set up so the Clovis listing shows up in the map pack."
+    ],
+    [
+     "Neighborhood and area pages",
+     "Useful pages for the parts of Clovis and north Fresno you serve, written for people, not just keywords."
+    ],
+    [
+     "Local mentions",
+     "Listings and links from Clovis organizations, events and partners you already work with."
+    ]
    ]
   },
   "handle": {
@@ -521,9 +618,29 @@
   "intro": {
    "title": "Social Media Production for Clovis Brands",
    "paras": [
-    "Clovis customers respond to recognizable people, places, work, and community involvement. We turn those real inputs into a consistent content plan, with local production available for interviews, project footage, photography, and customer stories.",
-    "This work fits Clovis businesses that have a strong operation and want their online presence to show the same care customers see in person.",
+    "Clovis is a town where people recognize faces. Customers see your team at the Rodeo, the farmers market, the football game and the grocery store. Social media works here when it shows those same real people and the real work, not stock photos and generic tips. We plan the content around your team, your customers and your part of town, and we can film and photograph it locally.",
+    "This fits a Clovis business that is good at what it does in person and wants its Facebook and Instagram to show that same care.",
     "<a href=\"/services/marketing/social-media\">See our complete social media approach →</a>"
+   ]
+  },
+  "local": {
+   "title": "Content that looks like Clovis.",
+   "paras": [
+    "Community moments carry weight here. A post from Old Town during a festival weekend, a crew finishing a job in a new neighborhood, or a sponsor shout-out for a local team will often do more than a polished graphic. We build a calendar around those moments so posting is steady instead of last-minute."
+   ],
+   "items": [
+    [
+     "Community calendar",
+     "Content planned around Rodeo weekend, the Old Town events, school sports seasons and holidays."
+    ],
+    [
+     "Team and customer stories",
+     "Short interviews and behind-the-scenes clips filmed at your shop, office or job site in Clovis."
+    ],
+    [
+     "Local groups and pages",
+     "Guidance on showing up well in the community pages where Clovis residents ask for recommendations."
+    ]
    ]
   },
   "handle": {
@@ -660,9 +777,29 @@
   "intro": {
    "title": "Clovis Video Production, Planned for Reuse",
    "paras": [
-    "Our Clovis location gives local teams a nearby production partner for interviews, company stories, customer testimonials, recruiting films, ads, and website footage. We plan the distribution before the shoot so the footage can support more than one channel.",
-    "This work fits Clovis organizations that want a clear production process, local coordination, and a practical library of finished video assets.",
+    "Because we are based in Clovis, a shoot here does not need travel days or out-of-town crews. We can scout your location, film your team at work and come back for pickup shots without a big production bill. We plan where each clip will be used before we film, so one shoot day gives you a website video, short social clips and ad footage instead of a single video that gets posted once.",
+    "This fits Clovis businesses and organizations that want to show their people and their work on camera and need a nearby team to plan, film and edit it.",
     "<a href=\"/services/branding/video-visual-content\">See our complete video approach →</a>"
+   ]
+  },
+  "local": {
+   "title": "Filming in and around Clovis.",
+   "paras": [
+    "Clovis gives a lot to work with on camera: Old Town storefronts, open foothill views to the east, new neighborhoods and busy job sites. We use the real places your customers know so the video feels local rather than staged."
+   ],
+   "items": [
+    [
+     "Company and founder stories",
+     "Short films that explain who you are and why customers trust you."
+    ],
+    [
+     "Customer testimonials",
+     "Simple, honest interviews with Clovis customers who agree to be on camera."
+    ],
+    [
+     "Recruiting video",
+     "Footage that helps you hire in a tight local labor market by showing what the job is really like."
+    ]
    ]
   },
   "handle": {
@@ -799,9 +936,29 @@
   "intro": {
    "title": "Clovis Web Design With Local Access",
    "paras": [
-    "A Clovis website should make the business easy to understand for nearby customers and credible to buyers across the Valley. We organize services, locations, proof, and calls to action into a site that works on a phone, loads quickly, and gives every important offer a clear place to rank.",
-    "This work fits Clovis companies that want direct access to the team building the site and a process that includes strategy, copy, design, development, local search, and measurement.",
+    "A Clovis website has two jobs. It has to feel familiar to people who already know the business, and it has to win over newcomers who just moved to town and are comparing three options on their phone. We build sites that state what you do, where you work and why people pick you within the first screen, with a clear page for each service you want to be found for.",
+    "This fits a Clovis business that wants to sit down with the people building its site, at our office on Shaw Avenue, and wants strategy, copy, design and local search handled together.",
     "<a href=\"/services/branding/websites-landing-pages\">See our complete web design approach →</a>"
+   ]
+  },
+  "local": {
+   "title": "Websites for Clovis customers on the move.",
+   "paras": [
+    "Most local visitors arrive on a phone, often from a Google map result while they are out running errands. A Clovis site needs a tap-to-call button, clear hours and directions, and fast pages that work on a weak signal, not just a nice homepage on a desktop."
+   ],
+   "items": [
+    [
+     "Built for the phone first",
+     "Fast pages, big buttons and directions that work for someone parked on Shaw or Herndon."
+    ],
+    [
+     "One page per service",
+     "So each offering can show up in its own search instead of everything pointing to the homepage."
+    ],
+    [
+     "Local proof",
+     "Photos of real Clovis work, honest reviews and service-area details that newcomers look for."
+    ]
    ]
   },
   "handle": {
@@ -941,6 +1098,31 @@
     "Fresno has no shortage of agencies. What it has a shortage of is agencies that will tell a business owner the honest sequence — brand, then site, then demand, then follow-up — instead of selling whichever service is easiest to bill monthly. Buying ads on top of a site that cannot convert is the most common and most expensive mistake we see here."
    ]
   },
+  "local": {
+   "title": "Fresno is several markets in one city.",
+   "paras": [
+    "Marketing that works in north Fresno around River Park and Fig Garden does not automatically work in the Tower District, downtown along Fulton Street, or the industrial areas off Highway 99. Customers in each part of the city search differently, trust different signals, and often prefer a different language. We plan Fresno campaigns by area, not as one blanket city.",
+    "Fresno is also the business center of one of the most productive farm regions in the country. Agriculture, food processing, healthcare, logistics and the trades all have a large presence here, and many Fresno companies sell to other businesses rather than consumers. That changes what the website and the follow-up need to do."
+   ],
+   "items": [
+    [
+     "North Fresno and River Park",
+     "Professional services, medical practices, restaurants and retail competing in a crowded, higher-spend area."
+    ],
+    [
+     "Downtown and the Tower District",
+     "Independent restaurants, venues, creative businesses and offices that live on local identity."
+    ],
+    [
+     "Near Fresno State",
+     "Businesses along Shaw and Cedar that need to reach students, staff and families at the same time."
+    ],
+    [
+     "Agriculture and industry",
+     "Growers, packers, equipment, transport and B2B suppliers who need credibility with buyers, not just traffic."
+    ]
+   ]
+  },
   "links": {
    "title": "Digital marketing services for Fresno businesses.",
    "items": [
@@ -1037,6 +1219,18 @@
      [
       "Yes. We set the role social should play, produce content in planned batches, publish it, and review what brings inquiries, so your team is not inventing a post every morning."
      ]
+    ],
+    [
+     "Can you target only certain parts of Fresno with ads?",
+     [
+      "Yes. Google Ads and social ads can be limited to specific zip codes and areas, so a north Fresno practice is not paying for clicks from across the county. We set the area based on where your best customers actually come from."
+     ]
+    ],
+    [
+     "What if my Fresno customers prefer Spanish?",
+     [
+      "If many of your customers prefer Spanish, tell us early. We will talk through what your project needs and what we can take on."
+     ]
     ]
    ]
   },
@@ -1053,9 +1247,29 @@
   "intro": {
    "title": "Fresno Branding for Established Local Businesses",
    "paras": [
-    "Fresno companies compete across agriculture, construction, healthcare, professional services, retail, and home services. A useful brand has to be recognizable in that crowded mix and practical enough to work on a truck, sign, proposal, website, uniform, and phone screen.",
-    "This work fits a Fresno business preparing for growth, a leadership transition, a new location, or a website rebuild when the current identity no longer represents the quality of the company.",
+    "Fresno is a big, mixed market. A business might sell to farmers in the morning, homeowners in the afternoon and a school district by Friday. A brand here has to be clear enough to stand out from dozens of similar companies on Blackstone or Shaw, and tough enough to work on a truck, a bid packet, a uniform and a phone screen. We build that kind of practical identity.",
+    "This fits a Fresno business going through growth, a new location, a change in leadership or a website rebuild, when the current look no longer matches the quality of the work.",
     "<a href=\"/services/branding/brand-strategy-identity\">See our complete branding approach →</a>"
+   ]
+  },
+  "local": {
+   "title": "Branding for Fresno’s many audiences.",
+   "paras": [
+    "Fresno customers come from very different places: north Fresno and Fig Garden households, the Tower District and downtown crowd, ag and industrial buyers, and a large Spanish-speaking community. A strong brand speaks to the customers you want most without confusing the rest."
+   ],
+   "items": [
+    [
+     "Bilingual brand use",
+     "Messaging and materials that work in English and Spanish when your customers need both."
+    ],
+    [
+     "Ag, industrial and B2B",
+     "Identities that look credible in a bid packet, on equipment and on a trade-show table."
+    ],
+    [
+     "Neighborhood businesses",
+     "Brands for restaurants, shops and services that want to own their part of town, from the Tower District to River Park."
+    ]
    ]
   },
   "handle": {
@@ -1192,9 +1406,29 @@
   "intro": {
    "title": "Paid Search for Fresno Service Areas",
    "paras": [
-    "Fresno campaigns can waste money when broad searches, out-of-area clicks, and weak landing pages are left unchecked. We separate services and locations, use negative keywords, match each ad to a relevant page, and connect tracking to the inquiries the team can actually work.",
-    "This work fits Fresno businesses that know the value of a qualified lead, can respond promptly, and have an offer with enough margin to support paid acquisition.",
+    "Fresno is spread out, and that makes paid search easy to waste. A broad campaign can pay for clicks from Madera, Selma or Visalia when your crew only works north of Herndon. We separate services and areas into their own campaigns, block the searches you do not want, send each ad to a matching page and track which ads turned into real calls and booked jobs.",
+    "This fits Fresno businesses that know what a good lead is worth, can answer and follow up fast, and have enough margin for paid ads to pay off.",
     "<a href=\"/services/marketing/digital-ads\">See our complete Google Ads approach →</a>"
+   ]
+  },
+  "local": {
+   "title": "Paid search across a spread-out city.",
+   "paras": [
+    "Driving from southeast Fresno to Woodward Park can take a while, so service area matters. We set targeting around the parts of Fresno you actually serve and adjust spend by the areas that produce the best jobs, not just the most clicks."
+   ],
+   "items": [
+    [
+     "Area-based campaigns",
+     "Separate targeting for the parts of Fresno and nearby towns you serve, so budget goes where the work is."
+    ],
+    [
+     "Spanish-language ads where it fits",
+     "Ads and landing pages in Spanish when your customers search that way."
+    ],
+    [
+     "Call tracking",
+     "Knowing which ads led to phone calls, since many Fresno customers would rather call than fill out a form."
+    ]
    ]
   },
   "handle": {
@@ -1331,9 +1565,29 @@
   "intro": {
    "title": "Local SEO for the Fresno Searches That Lead to Business",
    "paras": [
-    "Fresno search results mix established local companies, directories, map listings, and firms publishing a separate page for every service. Competing requires more than repeating a city name. The site needs complete service pages, local proof, consistent business data, sound technical structure, and useful answers connected by internal links.",
-    "This work fits a Fresno-area business with proven services and capacity to serve more customers. We prioritize terms that show buying intent, then build supporting answers around the questions people ask before choosing a provider.",
+    "Fresno search results are crowded with established local companies, national directories and competitors who have published a page for every service. Adding “Fresno” to a page title is not enough to compete. Your site needs complete service pages, real local proof, consistent business details across the web, clean technical structure and clear answers to the questions buyers ask before they call.",
+    "This fits a Fresno-area business with proven services and room to take on more customers. We start with searches that show buying intent, then build supporting pages around the questions people ask first.",
     "<a href=\"/services/marketing/seo-ai-visibility\">See our complete SEO approach →</a>"
+   ]
+  },
+  "local": {
+   "title": "Search across all of Fresno, not just one pin.",
+   "paras": [
+    "A single Google Business Profile tends to rank best close to its address, and Fresno is big. If you serve customers across north Fresno, downtown, the Tower District and the southeast, your site has to show that coverage with real pages and real work, not a list of neighborhood names."
+   ],
+   "items": [
+    [
+     "Map pack basics",
+     "A complete, active Google Business Profile with the right categories, photos and steady reviews."
+    ],
+    [
+     "Service-area pages",
+     "Honest pages for the parts of Fresno you serve, backed by real projects and customers there."
+    ],
+    [
+     "Spanish-language pages",
+     "Content in Spanish where your customers search in Spanish, so you are not invisible to a large part of the city."
+    ]
    ]
   },
   "handle": {
@@ -1470,9 +1724,29 @@
   "intro": {
    "title": "Social Content That Makes a Fresno Business Familiar",
    "paras": [
-    "Local buyers notice the people, work, customers, and community behind a company. A planned content library can show that proof consistently across Instagram, Facebook, LinkedIn, YouTube, and short-form video without making the team invent a post every morning.",
-    "This work fits Fresno organizations with real stories, active teams, projects, customers, or expertise that are not yet visible online.",
+    "In a city the size of Fresno, people choose businesses they feel like they already know. Social media is how they get to know you before they call: the faces on your team, the work you finish, the customers you serve and the causes you show up for. We build a steady content plan from those real moments so your team is not stuck inventing a post every morning.",
+    "This fits Fresno businesses with real stories, active crews, projects or expertise that customers never get to see online.",
     "<a href=\"/services/marketing/social-media\">See our complete social media approach →</a>"
+   ]
+  },
+  "local": {
+   "title": "Social content for a big, varied city.",
+   "paras": [
+    "Fresno has many audiences in one place. What works for a Tower District restaurant is different from what works for a north Fresno dental office or an ag supplier. We plan the mix of platforms, topics and languages around the people you actually want to reach."
+   ],
+   "items": [
+    [
+     "The right platforms",
+     "Instagram and Facebook for most local buyers, LinkedIn for B2B and ag, YouTube and short video where the work is visual."
+    ],
+    [
+     "English and Spanish content",
+     "Posts and captions in both languages when your customer base calls for it."
+    ],
+    [
+     "Local events",
+     "Content planned around Fresno events, seasons and community moments that matter to your customers."
+    ]
    ]
   },
   "handle": {
@@ -1609,9 +1883,29 @@
   "intro": {
    "title": "Fresno Video Production With a Distribution Plan",
    "paras": [
-    "A strong production day can create a company story, customer proof, recruiting material, website footage, ad creative, and short social edits. Planning those uses before the cameras arrive makes the investment more useful and keeps the finished footage from sitting in one post.",
-    "This work fits Fresno companies that need to explain a complex service, show the quality of their work, recruit people, document a customer story, or build a dependable content library.",
+    "One well-planned production day in Fresno can give you a company story, customer testimonials, recruiting clips, website footage and short social edits. We plan those uses before the cameras show up, so the footage keeps working for months instead of sitting in a single post.",
+    "This fits Fresno companies that need to explain a complicated service, show the quality of their work, hire good people or build a library of video they can keep using.",
     "<a href=\"/services/branding/video-visual-content\">See our complete video approach →</a>"
+   ]
+  },
+  "local": {
+   "title": "Filming Fresno businesses where the work happens.",
+   "paras": [
+    "A lot of Fresno businesses do work that is hard to explain in words: packing and processing, construction, manufacturing, healthcare and field service. Video shot on your floor, in your yard or at a job site shows customers and future hires what you really do."
+   ],
+   "items": [
+    [
+     "On-site production",
+     "Filming at your plant, shop, office or job site anywhere in Fresno, with planning to work around your schedule."
+    ],
+    [
+     "Recruiting and training",
+     "Clips that show the job honestly and help new hires get up to speed."
+    ],
+    [
+     "Bilingual video",
+     "Interviews and captions in English and Spanish when your team and customers need both."
+    ]
    ]
   },
   "handle": {
@@ -1748,9 +2042,29 @@
   "intro": {
    "title": "Web Design Built Around Fresno Search and Sales",
    "paras": [
-    "Fresno customers often compare several local providers before they call. The website has to state the service, service area, proof, process, and next step quickly, while giving Google a clear page for each important offering rather than forcing every query onto the homepage.",
-    "This work fits Fresno service companies, professional firms, manufacturers, contractors, and regional brands whose current site is slow, difficult to update, unclear, or unable to show which marketing creates inquiries.",
+    "Fresno customers usually compare several local providers before they pick up the phone. Your website has to show the service, the area you cover, proof of your work, how the process works and the next step within seconds. It also has to give Google a clear page for each important service, instead of pushing every search to the homepage.",
+    "This fits Fresno service companies, professional firms, manufacturers, contractors and regional brands whose current site is slow, hard to update, unclear or unable to show which marketing brings in leads.",
     "<a href=\"/services/branding/websites-landing-pages\">See our complete web design approach →</a>"
+   ]
+  },
+  "local": {
+   "title": "Websites that work for Fresno buyers.",
+   "paras": [
+    "Fresno buyers range from homeowners on their phones to purchasing managers at a desk, and many prefer to read in Spanish. A good Fresno site handles all of them: fast on mobile, clear for business buyers and available in Spanish where it matters."
+   ],
+   "items": [
+    [
+     "Mobile-first and fast",
+     "Pages that load quickly on a phone, with click-to-call and directions up front."
+    ],
+    [
+     "Spanish-language pages",
+     "Key pages in Spanish when a meaningful share of your customers prefer it."
+    ],
+    [
+     "Built to measure",
+     "Forms, calls and booking tracked so you can see which pages and marketing bring in work."
+    ]
    ]
   },
   "handle": {
@@ -1942,7 +2256,28 @@
   "intro": {
    "title": "What Madera businesses are actually up against.",
    "paras": [
-    "Madera businesses often compete for customers across city lines, so a useful local presence has to explain both the service and the actual area served. Clear pages, consistent business information, and credible local proof give searchers enough information to choose the next step."
+    "Madera sits on Highway 99 between Fresno and Merced, and that location shapes how local businesses win and lose customers. Shoppers here can drive to Fresno for almost anything, so a Madera business has to give people a clear reason to stay local. The ones that show up well in search, with honest, clear pages, keep those customers in town."
+   ]
+  },
+  "local": {
+   "title": "Marketing built for how Madera works.",
+   "paras": [
+    "Madera is the seat of Madera County and a farm town at heart. Almonds, pistachios, grapes and dairy drive much of the local economy, and the Madera Wine Trail draws visitors from across the state. Many of the businesses we talk to here serve growers, farm workers and families who have been in the area for generations.",
+    "The area is also changing. The Madera Ranchos and the communities near Highway 41 keep growing, Valley Children’s Hospital brings medical traffic into the county, and Madera Community College is drawing more students. New residents search for local businesses before they ask a neighbor."
+   ],
+   "items": [
+    [
+     "Downtown along Yosemite Avenue",
+     "Restaurants, shops and service businesses that need to be found by people driving through and people living nearby."
+    ],
+    [
+     "Agriculture and ag services",
+     "Growers, equipment dealers, labor contractors and suppliers who need a credible site buyers can check."
+    ],
+    [
+     "Wineries and tourism",
+     "Tasting rooms and destination businesses on the Madera Wine Trail and along the route toward Yosemite."
+    ]
    ]
   },
   "links": {
@@ -2017,6 +2352,18 @@
      [
       "We would rather do one thing properly than five things thinly. If the honest answer is that you need a website and nothing else yet, that is what we will say."
      ]
+    ],
+    [
+     "Can you make our Madera business show up for people searching from Fresno?",
+     [
+      "We can make it clear in your site and Google Business Profile which areas you serve, so searchers in north Fresno, the Ranchos and Chowchilla understand you can help them. Where you rank still depends on distance and competition, and we are honest about that."
+     ]
+    ],
+    [
+     "What if my Madera customers prefer Spanish?",
+     [
+      "Many Madera customers prefer Spanish. If that is true for your business, tell us early and we will talk through what your project needs and what we can take on."
+     ]
     ]
    ]
   },
@@ -2033,9 +2380,30 @@
   "intro": {
    "title": "Branding Agency for Madera Businesses",
    "paras": [
-    "Madera businesses often compete for customers across city lines, so a useful local presence has to explain both the service and the actual area served. Clear pages, consistent business information, and credible local proof give searchers enough information to choose the next step.",
-    "This work fits Madera businesses that need a clearer, more measurable approach to branding.",
+    "A Madera business often has to look as established as the Fresno company a short drive down Highway 99. Branding is how a local shop, ag supplier or family business shows it is the right choice without making people leave town.",
+    "This work fits Madera owners whose name, logo and message no longer match the business they have built, or who are rebranding for a second generation.",
     "<a href=\"/services/branding/brand-strategy-identity\">See our complete branding approach →</a>"
+   ]
+  },
+  "local": {
+   "title": "Branding that fits Madera.",
+   "paras": [
+    "Many Madera companies have deep roots in farming, trades and family service. A good brand keeps that history and still looks current to new residents in the Madera Ranchos and along Highway 41.",
+    "Madera is a close-knit, bilingual community where word of mouth still carries a business. We plan names, taglines and brand messages that feel familiar to the people who already know you."
+   ],
+   "items": [
+    [
+     "Family and legacy businesses",
+     "Refreshing an older identity without losing the trust it has earned."
+    ],
+    [
+     "Ag and ag services",
+     "A brand that growers, buyers and lenders take seriously."
+    ],
+    [
+     "Trades and home services",
+     "Trucks, uniforms and signs that look like one company."
+    ]
    ]
   },
   "handle": {
@@ -2172,9 +2540,30 @@
   "intro": {
    "title": "Google Ads Agency for Madera Businesses",
    "paras": [
-    "Madera businesses often compete for customers across city lines, so a useful local presence has to explain both the service and the actual area served. Clear pages, consistent business information, and credible local proof give searchers enough information to choose the next step.",
-    "This work fits Madera businesses that need a clearer, more measurable approach to Google Ads.",
+    "In Madera, a lot of search traffic for services comes from people who are also seeing Fresno ads. Google Ads for a Madera business has to reach the right towns, at the right hours, without paying for clicks from people who will never make the drive.",
+    "This work fits Madera businesses that want paid search set up around their real service area and tracked to calls and booked jobs.",
     "<a href=\"/services/marketing/digital-ads\">See our complete Google Ads approach →</a>"
+   ]
+  },
+  "local": {
+   "title": "Google Ads built for Madera's service area.",
+   "paras": [
+    "We set location targets around where your customers actually live and work, such as Madera, the Ranchos, Chowchilla and north Fresno, and leave out areas you do not serve.",
+    "Every ad sends people to a page that matches what they searched for, so the click turns into a call or a quote request instead of a quick exit."
+   ],
+   "items": [
+    [
+     "Home and trade services",
+     "Ads tied to calls and quote requests."
+    ],
+    [
+     "Ag suppliers and dealers",
+     "Search ads for the products and parts buyers look up."
+    ],
+    [
+     "Call tracking",
+     "Knowing which ads led to phone calls and booked jobs."
+    ]
    ]
   },
   "handle": {
@@ -2311,9 +2700,30 @@
   "intro": {
    "title": "SEO Company for Madera Businesses",
    "paras": [
-    "Madera businesses often compete for customers across city lines, so a useful local presence has to explain both the service and the actual area served. Clear pages, consistent business information, and credible local proof give searchers enough information to choose the next step.",
-    "This work fits Madera businesses that need a clearer, more measurable approach to SEO.",
+    "Madera sits on Highway 99 between Fresno and Merced, and many searches for local services come from people who could just as easily pick a Fresno company. SEO for a Madera business is about making it obvious, in search and on the map, that you are close and you do the work.",
+    "This work fits Madera businesses that want to show up for local searches and turn that visibility into calls.",
     "<a href=\"/services/marketing/seo-ai-visibility\">See our complete SEO approach →</a>"
+   ]
+  },
+  "local": {
+   "title": "Local search in Madera.",
+   "paras": [
+    "We build pages around the places you actually serve, such as downtown along Yosemite Avenue, the Madera Ranchos and nearby towns like Chowchilla, and keep your Google Business Profile accurate and active.",
+    "Madera is a bilingual community, and many people here find local businesses through friends, family and reviews. Steady, honest reviews on your profile help that word of mouth show up in search."
+   ],
+   "items": [
+    [
+     "Google Business Profile",
+     "Accurate hours, services, photos and reviews."
+    ],
+    [
+     "Service-area pages",
+     "Honest pages for the towns you really cover."
+    ],
+    [
+     "Reviews",
+     "A simple, steady way to ask happy customers for reviews."
+    ]
    ]
   },
   "handle": {
@@ -2450,9 +2860,30 @@
   "intro": {
    "title": "Social Media Marketing Agency for Madera Businesses",
    "paras": [
-    "Madera businesses often compete for customers across city lines, so a useful local presence has to explain both the service and the actual area served. Clear pages, consistent business information, and credible local proof give searchers enough information to choose the next step.",
-    "This work fits Madera businesses that need a clearer, more measurable approach to social media.",
+    "Word of mouth still drives a lot of business in Madera, and today much of that word of mouth happens on Facebook, Instagram and community groups. Social media for a Madera business is about staying visible to neighbors and to the newer families moving into the area.",
+    "This work fits Madera businesses that want steady, useful posting without the owner having to do it at night.",
     "<a href=\"/services/marketing/social-media\">See our complete social media approach →</a>"
+   ]
+  },
+  "local": {
+   "title": "Social media that sounds like Madera.",
+   "paras": [
+    "Local events, seasonal harvest work, school activities and the Madera Wine Trail give businesses here real things to post about. We plan content around the local calendar instead of generic posts.",
+    "Madera is a bilingual, family-centered community, so we keep posts warm and local, with real faces and real work instead of stock photos."
+   ],
+   "items": [
+    [
+     "Restaurants and shops",
+     "Posts that bring local customers in the door."
+    ],
+    [
+     "Wineries and tourism",
+     "Content for visitors on the Madera Wine Trail."
+    ],
+    [
+     "Trades and home services",
+     "Before-and-after posts that show the work."
+    ]
    ]
   },
   "handle": {
@@ -2589,9 +3020,30 @@
   "intro": {
    "title": "Video Production Company for Madera Businesses",
    "paras": [
-    "Madera businesses often compete for customers across city lines, so a useful local presence has to explain both the service and the actual area served. Clear pages, consistent business information, and credible local proof give searchers enough information to choose the next step.",
-    "This work fits Madera businesses that need a clearer, more measurable approach to video.",
+    "Madera businesses often have a strong story: decades in farming, a family trade, or a service that keeps the community running. Video lets a customer see that story, and the people behind it, before they ever pick up the phone.",
+    "This work fits Madera businesses that need video for their website, social media, recruiting or ads.",
     "<a href=\"/services/branding/video-visual-content\">See our complete video approach →</a>"
+   ]
+  },
+  "local": {
+   "title": "Video shot where Madera works.",
+   "paras": [
+    "We film on location in Madera, from shops downtown to orchards, vineyards and job sites around the county. Our Clovis office is close, so getting a crew to you is simple.",
+    "We keep video real: your people, your place and your work, so customers and future hires see who they will be dealing with."
+   ],
+   "items": [
+    [
+     "Brand and story videos",
+     "Who you are and why people trust you."
+    ],
+    [
+     "Recruiting videos",
+     "Help hiring for ag, trades and service roles."
+    ],
+    [
+     "Short clips for social",
+     "Cut-downs from each shoot for posts and ads."
+    ]
    ]
   },
   "handle": {
@@ -2728,9 +3180,30 @@
   "intro": {
    "title": "Web Design Company for Madera Businesses",
    "paras": [
-    "Madera businesses often compete for customers across city lines, so a useful local presence has to explain both the service and the actual area served. Clear pages, consistent business information, and credible local proof give searchers enough information to choose the next step.",
-    "This work fits Madera businesses that need a clearer, more measurable approach to web design.",
+    "For many Madera customers, the website is the first check before they call or drive over. A clear site shows that a Madera business is real, nearby and ready to help, so people do not default to a bigger Fresno name.",
+    "This work fits Madera businesses whose website is out of date, hard to use on a phone, or not bringing in calls.",
     "<a href=\"/services/branding/websites-landing-pages\">See our complete web design approach →</a>"
+   ]
+  },
+  "local": {
+   "title": "Websites built for Madera customers.",
+   "paras": [
+    "We build sites that load fast on a phone, show your location and service area clearly, and make it easy to call, get directions or ask for a quote.",
+    "Madera is a bilingual, family-centered community, so we keep the writing plain and clear and put photos of your real team and work up front."
+   ],
+   "items": [
+    [
+     "Service businesses",
+     "Sites built around calls and quote requests."
+    ],
+    [
+     "Ag and industrial firms",
+     "Credible sites buyers and partners can check."
+    ],
+    [
+     "Local shops and restaurants",
+     "Menus, hours and directions that are easy to find."
+    ]
    ]
   },
   "handle": {
@@ -2867,7 +3340,32 @@
   "intro": {
    "title": "What Visalia businesses are actually up against.",
    "paras": [
-    "Visalia has a strong independent business community. The opportunity for many local companies is a clear digital presence that matches the quality of the operation and answers the questions customers ask before they call."
+    "Visalia is the seat and the biggest city of Tulare County, and it behaves like its own market, not a Fresno suburb. Locals often prefer to keep their business in Visalia, and Fresno agencies tend to treat it as an afterthought. That gives a Visalia business that shows up clearly in local search a real opening."
+   ]
+  },
+  "local": {
+   "title": "The Visalia we market for.",
+   "paras": [
+    "Downtown Visalia along Main Street, with the Fox Theatre and its restaurants and shops, has a strong local identity, while the Mooney Boulevard corridor carries most of the city’s chain retail. Independent businesses have to stand out against both. Kaweah Health and College of the Sequoias anchor large parts of the local workforce and customer base.",
+    "Tulare County is one of the country’s leading farm counties, known for dairy and citrus, and the World Ag Expo happens just down the road in Tulare every year. Visalia is also the gateway to Sequoia and Kings Canyon national parks, so hotels, restaurants and outdoor businesses here sell to visitors as well as locals."
+   ],
+   "items": [
+    [
+     "Downtown Visalia",
+     "Restaurants, boutiques, venues and professional offices that live on local loyalty and foot traffic."
+    ],
+    [
+     "Mooney Boulevard and south Visalia",
+     "Service and retail businesses competing directly with national chains."
+    ],
+    [
+     "Agriculture and dairy",
+     "Ag suppliers, equipment, processing and B2B companies that need credibility with buyers."
+    ],
+    [
+     "Tourism toward Sequoia",
+     "Lodging, dining and recreation businesses that need to be found by park visitors planning their trip."
+    ]
    ]
   },
   "links": {
@@ -2942,6 +3440,18 @@
      [
       "Usually. We will audit what exists first and tell you plainly what to keep."
      ]
+    ],
+    [
+     "Can you help a Visalia business reach Sequoia National Park visitors?",
+     [
+      "Yes. Visitors plan their trips online, often weeks ahead. We build pages, Google Business Profile content and ads that reach people searching for places to stay, eat and shop on the way to the park."
+     ]
+    ],
+    [
+     "Do you work with businesses in Tulare, Exeter and Hanford too?",
+     [
+      "Yes. Many Visalia businesses serve the surrounding towns, so we set up the site and ads to cover the actual area you serve, not just the city limits."
+     ]
     ]
    ]
   },
@@ -2958,9 +3468,30 @@
   "intro": {
    "title": "Branding Agency for Visalia Businesses",
    "paras": [
-    "Visalia has a strong independent business community. The opportunity for many local companies is a clear digital presence that matches the quality of the operation and answers the questions customers ask before they call.",
-    "This work fits Visalia businesses that need a clearer, more measurable approach to branding.",
+    "Visalia is the seat of Tulare County and has its own business identity, separate from Fresno. Many local companies have grown past their original look, and branding is how they show customers the business has grown too.",
+    "This work fits Visalia businesses that are expanding, opening a new location, or ready to replace a brand that no longer fits.",
     "<a href=\"/services/branding/brand-strategy-identity\">See our complete branding approach →</a>"
+   ]
+  },
+  "local": {
+   "title": "Branding for Visalia's business community.",
+   "paras": [
+    "Visalia has a strong base of locally owned shops, restaurants, ag companies and professional firms. A clear brand helps a business stand out on Main Street and on a phone screen alike.",
+    "Many Visalia companies also serve Tulare, Exeter, Hanford and the foothill towns, so the brand needs to work across the whole region, not just one city."
+   ],
+   "items": [
+    [
+     "Downtown Main Street",
+     "Identity for shops, restaurants and studios."
+    ],
+    [
+     "Ag and dairy businesses",
+     "A brand that matches a serious operation."
+    ],
+    [
+     "Growing companies",
+     "A refresh for a new location or new services."
+    ]
    ]
   },
   "handle": {
@@ -3097,9 +3628,30 @@
   "intro": {
    "title": "Google Ads Agency for Visalia Businesses",
    "paras": [
-    "Visalia has a strong independent business community. The opportunity for many local companies is a clear digital presence that matches the quality of the operation and answers the questions customers ask before they call.",
-    "This work fits Visalia businesses that need a clearer, more measurable approach to Google Ads.",
+    "Visalia is the main shopping and service hub for much of Tulare County, so many people in nearby towns search for Visalia businesses. Google Ads lets a Visalia company reach those searchers while they are ready to call.",
+    "This work fits Visalia businesses that want paid search tied to calls, forms and booked work.",
     "<a href=\"/services/marketing/digital-ads\">See our complete Google Ads approach →</a>"
+   ]
+  },
+  "local": {
+   "title": "Google Ads for the Visalia market.",
+   "paras": [
+    "We set location targets around your real service area, which for many Visalia businesses includes Tulare, Exeter, Farmersville and the road toward Three Rivers, and leave out areas you do not serve.",
+    "We track which ads lead to calls and form fills, so spending goes to the searches that bring in work."
+   ],
+   "items": [
+    [
+     "Home and trade services",
+     "Ads built around calls and quote requests."
+    ],
+    [
+     "Medical and professional offices",
+     "Search ads for people looking for a provider."
+    ],
+    [
+     "Retail and dining",
+     "Ads that reach shoppers near Mooney Boulevard and downtown."
+    ]
    ]
   },
   "handle": {
@@ -3236,9 +3788,30 @@
   "intro": {
    "title": "SEO Company for Visalia Businesses",
    "paras": [
-    "Visalia has a strong independent business community. The opportunity for many local companies is a clear digital presence that matches the quality of the operation and answers the questions customers ask before they call.",
-    "This work fits Visalia businesses that need a clearer, more measurable approach to SEO.",
+    "Visalia customers often search for a local provider before they ask anyone, and many of them live in surrounding Tulare County towns. SEO for a Visalia business is about showing up for those searches and on the map.",
+    "This work fits Visalia businesses that want to be found in local search and turn that into calls.",
     "<a href=\"/services/marketing/seo-ai-visibility\">See our complete SEO approach →</a>"
+   ]
+  },
+  "local": {
+   "title": "Local search in Visalia.",
+   "paras": [
+    "We build pages for the areas you actually serve, such as downtown along Main Street, the Mooney Boulevard corridor and nearby towns like Tulare and Exeter, and keep your Google Business Profile accurate and active.",
+    "Visalia is also a gateway to Sequoia and Kings Canyon National Parks, so hotels, restaurants and tour businesses here can be found by visitors planning a trip."
+   ],
+   "items": [
+    [
+     "Google Business Profile",
+     "Accurate hours, services, photos and reviews."
+    ],
+    [
+     "Service-area pages",
+     "Honest pages for the towns you really cover."
+    ],
+    [
+     "Visitor searches",
+     "Pages for travelers heading to Sequoia."
+    ]
    ]
   },
   "handle": {
@@ -3375,9 +3948,30 @@
   "intro": {
    "title": "Social Media Marketing Agency for Visalia Businesses",
    "paras": [
-    "Visalia has a strong independent business community. The opportunity for many local companies is a clear digital presence that matches the quality of the operation and answers the questions customers ask before they call.",
-    "This work fits Visalia businesses that need a clearer, more measurable approach to social media.",
+    "Visalia has an active local scene, from downtown events to college and community activities. Social media helps a Visalia business stay part of that conversation and stay top of mind with nearby customers.",
+    "This work fits Visalia businesses that want steady posting without the owner having to do it after hours.",
     "<a href=\"/services/marketing/social-media\">See our complete social media approach →</a>"
+   ]
+  },
+  "local": {
+   "title": "Social media that fits Visalia.",
+   "paras": [
+    "Downtown events, local sports, College of the Sequoias activities and the seasons of the farm economy give Visalia businesses real things to post about. We plan content around that calendar.",
+    "For businesses that serve visitors on their way to Sequoia National Park, we can also create posts aimed at travelers planning a trip."
+   ],
+   "items": [
+    [
+     "Restaurants and shops",
+     "Posts that bring local customers in."
+    ],
+    [
+     "Tourism and hospitality",
+     "Content for people visiting the parks."
+    ],
+    [
+     "Local service companies",
+     "Posts that build trust before the call."
+    ]
    ]
   },
   "handle": {
@@ -3514,9 +4108,30 @@
   "intro": {
    "title": "Video Production Company for Visalia Businesses",
    "paras": [
-    "Visalia has a strong independent business community. The opportunity for many local companies is a clear digital presence that matches the quality of the operation and answers the questions customers ask before they call.",
-    "This work fits Visalia businesses that need a clearer, more measurable approach to video.",
+    "Many Visalia businesses are family-owned and have been part of the community for years. Video gives customers a direct look at the people and the work before they ever call.",
+    "This work fits Visalia businesses that need video for their website, social media, recruiting or ads.",
     "<a href=\"/services/branding/video-visual-content\">See our complete video approach →</a>"
+   ]
+  },
+  "local": {
+   "title": "Video shot in Visalia and Tulare County.",
+   "paras": [
+    "We film on location around Visalia, from downtown storefronts to farms, dairies and job sites across Tulare County, and travel south from our Clovis office for the shoot.",
+    "Being close to the Sierra foothills and Sequoia National Park also gives tourism and outdoor businesses a strong backdrop for their videos."
+   ],
+   "items": [
+    [
+     "Brand and story videos",
+     "Who you are and why people trust you."
+    ],
+    [
+     "Recruiting videos",
+     "Help hiring for ag, health and trade roles."
+    ],
+    [
+     "Tourism video",
+     "Footage for businesses serving park visitors."
+    ]
    ]
   },
   "handle": {
@@ -3653,9 +4268,30 @@
   "intro": {
    "title": "Web Design Company for Visalia Businesses",
    "paras": [
-    "Visalia has a strong independent business community. The opportunity for many local companies is a clear digital presence that matches the quality of the operation and answers the questions customers ask before they call.",
-    "This work fits Visalia businesses that need a clearer, more measurable approach to web design.",
+    "In Visalia, many customers check a business's website on their phone before they call or visit. A clear site shows that a Visalia company is professional, local and easy to reach.",
+    "This work fits Visalia businesses whose website is out of date, hard to use on a phone, or not bringing in calls.",
     "<a href=\"/services/branding/websites-landing-pages\">See our complete web design approach →</a>"
+   ]
+  },
+  "local": {
+   "title": "Websites built for Visalia customers.",
+   "paras": [
+    "We build sites that load fast on a phone, show your location and service area clearly, and make it easy to call, book or get directions, whether you are downtown or out by Mooney Boulevard.",
+    "For businesses that serve the wider region, such as Tulare, Exeter and Three Rivers, we make clear which towns you cover so customers know you can help them."
+   ],
+   "items": [
+    [
+     "Service businesses",
+     "Sites built around calls and quote requests."
+    ],
+    [
+     "Medical and professional offices",
+     "Clear sites that answer questions before the visit."
+    ],
+    [
+     "Tourism businesses",
+     "Sites for visitors planning a Sequoia trip."
+    ]
    ]
   },
   "handle": {
