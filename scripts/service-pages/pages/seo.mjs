@@ -34,7 +34,7 @@ export default {
     film('SEO and AI Answers', 'seo'),
     how({ kind: 'rows', tone: 'is-white', steps: steps.map((s, i) => ({ ...s, tone: ['is-white', 'is-ink', 'is-paper', 'is-red', 'is-white'][i] })) }),
     get(['Technical and page-by-page search fixes', 'Local search, Google profile and service-area pages', 'Content that answers what customers actually ask', 'Setup that helps AI assistants name you', 'Plain reports and a clear list of what\'s next'], 'is-ink'),
-    work({ tone: 'is-paper', h: 'Websites we built.', p: 'Two real client sites, built so people can find what they need.', body: `<div class="sm-tours is-pair">${tour('Net Metering Systems', 'net-metering-systems', { href: '/portfolio/case-studies/net-metering-systems' })}${tour('Excel Sign Company', 'excel-sign-company', { sec: 22 })}</div>` }),
+    work({ tone: 'is-paper', h: 'Websites we built.', p: 'Two real client sites, built so people can find what they need.', body: `<div class="sm-tours is-pair">${tour('Net Metering Systems', 'net-metering-systems', { href: '/portfolio/case-studies/net-metering-systems' })}${tour('Excel Sign Company', 'excel-sign-company')}</div>` }),
     close, local('SEO / AI Answers', 'seo'),
   ],
 };

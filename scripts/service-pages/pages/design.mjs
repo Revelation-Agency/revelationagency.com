@@ -1,4 +1,4 @@
-import { B, T, P, pill, bars, svg, line, tick, scene, pic, hero, soon, band, how, get, work, mosaic, close, M } from '../lib.mjs';
+import { B, T, P, pill, bars, svg, line, tick, scene, pic, hero, film, band, how, get, work, mosaic, close, M } from '../lib.mjs';
 const AW = 700, AH = 587, AX = 60, AY = 110;
 const plate = (n, x, y, t) => `<div class="b multiply" data-a="in 0 300 fade;mv 0 ${t} ${x},${y}" style="--x:${AX};--y:${AY};--bw:${AW};--bh:${AH}"><img src="${M}/plate-${n}.webp" alt="" loading="eager" decoding="async"></div>`;
 const crop = line('M60 60v34M26 110h-34M760 60v34M794 110h34M60 713v34M26 697h-34M760 713v34M794 697h34', { a: 'in 200 900 draw', st: 'stroke-width:3' });
@@ -34,14 +34,13 @@ const steps = [
   { tone: 'is-white', t: 'We put it on signs, socials and print.', p: 'We can handle the printing too: paper, signs, vehicle graphics and apparel, delivered on set dates.',
     pic: pic('Real finished pieces: truck graphics, a sidewalk sign, shirts and a printed ad.', [sheet(30, 30, 560, 312, 'ivory-truck-mockup', { a: 'in 100 700 left' }), sheet(610, 30, 360, 312, 'ivory-signage', { a: 'in 350 700 right' }), sheet(30, 362, 360, 308, 'hvac-ad', { a: 'in 600 700 left' }), sheet(410, 362, 560, 308, 'ivory-apparel', { a: 'in 850 700 right' })].join('')) },
 ];
-const hold = soon('Design', P(0, 0, 1600, 900, `${M}/hope-trifold.webp`, { a: 'mv 0 7000 0,0,1.1' }));
 
 export default {
   path: 'branding/design',
   main: [
     hero({ name: 'Design', tone: 'is-white', scene: open, h1: '<span data-a="in 200 500 lit">Professional design</span> <span data-a="in 2200 500 lit">for everything</span> <span data-a="in 3000 500 lit" class="tred">your customers</span> <span data-a="in 4200 500 lit">and team see.</span>',
       p: 'Decks, proposals, signs, print, apparel, ads and social templates, all made from your brand so every piece looks like it came from the same company. We can handle the printing too.' }),
-    hold,
+    film('Design'),
     band(['Decks', 'Proposals', 'Signs', 'Print', 'Apparel', 'Ads', 'Templates'], 'is-red', true),
     how({ kind: 'rows', tone: 'is-white', steps }),
     work({ tone: 'is-paper', body: mosaic([

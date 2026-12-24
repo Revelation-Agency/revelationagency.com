@@ -1,4 +1,4 @@
-import { B, T, P, pill, bars, svg, line, tick, hand, scene, pic, hero, soon, band, how, get, work, tour, close, M, page, browser, phone } from '../lib.mjs';
+import { B, T, P, pill, bars, svg, line, tick, hand, scene, pic, hero, film, band, how, get, work, tour, close, M, page, browser, phone } from '../lib.mjs';
 const W = 900, H = 600, CW = 180, CH = 60;
 const mess = [['Paid?', '#ffd9d9'], ['', ''], ['ask Mike', '#fff3b0'], ['', ''], ['???', '#ffd9d9'], ['', ''], ['see text', '#d8ecff'], ['', ''], ['OLD', '#e2e2e2'], ['', ''], ['call back', '#fff3b0'], ['', ''], ['', ''], ['due Fri', '#ffd9d9'], ['', ''], ['', ''], ['copy 2', '#e2e2e2'], ['', ''], ['new one', '#d8f5dd'], ['', ''], ['', ''], ['Paid?', '#ffd9d9'], ['', ''], ['which?', '#fff3b0'], ['', ''], ['see text', '#d8ecff'], ['', ''], ['lost', '#ffd9d9'], ['', ''], ['', ''], ['', ''], ['ask Mike', '#fff3b0'], ['', ''], ['FINAL 3', '#e2e2e2'], ['', ''], ['', ''], ['call back', '#d8ecff'], ['', ''], ['', ''], ['due Fri', '#ffd9d9']];
 const grid = svg(line([...Array(6)].map((_, i) => `M${i * CW} 0V${H}`).join('') + [...Array(11)].map((_, i) => `M0 ${i * CH}H${W}`).join(''), { st: 'stroke:#d3cec6;stroke-width:2' }), W, H);
@@ -40,10 +40,10 @@ export default {
   main: [
     hero({ name: 'Apps', tone: 'is-red', shape: 'is-flip', scene: open, h1: '<span data-a="in 2400 500 lit">Custom apps and portals</span> <span data-a="in 3500 500 lit">built around</span> <span data-a="in 200 600 lit">how your business</span> <span data-a="in 4800 500 lit">really runs.</span>',
       p: 'When a website isn\'t enough, we build focused tools for your customers, your staff and your sales team. Simple to use, clear about who can see what, and easy to keep up.' }),
-    soon('Apps', B(0, 0, 1600, 900, { st: 'background:#0f3d22' }) + browser(560, 90, 1000, 680, page(`${M}/reservwise-split.webp`, { w: 1000, h: 646 }), { a: 'mv 0 1200 120,0' }) + phone(1300, 300, 250, 540, page(`${M}/reservwise-phone.webp`, { y: 0, w: 230, h: 520 }), { a: 'mv 200 1200 0,160' })),
+    film('Apps'),
     how({ kind: 'steady', tone: 'is-paper', extra: 'is-swap', steps }),
     get(['Customer and staff portals', 'Dashboards and in-house tools', 'Web apps that work well on a phone', 'Design, clickable samples and the build', 'Connections to your other tools, access rules, reports and launch help'], 'is-ink', 'is-side'),
-    work({ tone: 'is-white', h: 'Apps we run ourselves.', p: 'These are our own products, built in-house. They are not client projects.', body: `<div class="sm-tours">${tour('ReservWise', 'x', { href: '/portfolio/case-studies/reservwise', note: 'Built in-house', wide: `${M}/reservwise-split.webp`, tall: `${M}/reservwise-phone.webp` })}</div><p class="sm-house">Also built in-house: <a href="/portfolio/case-studies/revelation-portal">Revelation Portal</a> and <a href="/portfolio/case-studies/life-os">Life OS</a></p>` }),
+    work({ tone: 'is-white', h: 'Apps we run ourselves.', p: 'These are our own products, built in-house. They are not client projects.', body: `<div class="sm-tours">${tour('ReservWise', 'reservwise', { href: '/portfolio/case-studies/reservwise', note: 'Built in-house' })}</div><p class="sm-house">Also built in-house: <a href="/portfolio/case-studies/revelation-portal">Revelation Portal</a> and <a href="/portfolio/case-studies/life-os">Life OS</a></p>` }),
     close,
   ],
 };

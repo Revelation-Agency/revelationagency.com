@@ -1,4 +1,4 @@
-import { B, T, P, Pin, pill, bars, svg, line, tick, hand, scene, pic, hero, soon, band, how, get, work, mosaic, close, local } from '../lib.mjs';
+import { B, T, P, Pin, pill, bars, svg, line, tick, hand, scene, pic, hero, film, band, how, get, work, mosaic, close, local } from '../lib.mjs';
 const M = '/assets/img/services/motion';
 const CARD = [`${M}/ivory-business-cards.webp`, 1376, 768, 346, 379, 1.91];
 const SIGN = [`${M}/ivory-signage.webp`, 1376, 768, 693, 277, 1.41];
@@ -55,7 +55,6 @@ const steps = [
 ];
 
 // No film for this one yet, so the spot is held by a picture and never by a dead play button.
-const hold = soon('Brand Identity', P(0, 0, 1600, 900, `${M}/ivory-brand-mockups.webp`, { a: 'mv 0 6000 0,0,1.08' }));
 
 export default {
   path: 'branding/brand-strategy-identity',
@@ -63,7 +62,7 @@ export default {
     hero({ name: 'Brand Identity', tone: 'is-paper', again: 'is-chip', scene: open,
       h1: '<span data-a="in 200 500 lit">A brand people</span> <span data-a="in 1650 400 lit">recognize,</span> <span data-a="in 3350 400 lit">remember</span> <span data-a="in 5150 500 lit" class="tred">and trust.</span>',
       p: 'Your logo, colors, lettering, voice and the simple rules that keep you looking like one company everywhere, from a phone screen to a truck, a sign or a proposal.' }),
-    hold,
+    film('Brand Identity'),
     how({ kind: 'stack', tone: 'is-paper', steps }),
     band(['Business cards', 'Trucks', 'Signs', 'Shirts', 'Hats', 'Proposals'], 'is-red'),
     get(['Your story and what makes you different, in plain words', 'A logo and the supporting marks', 'Colors, lettering and a clear visual direction', 'How you sound when you write and speak', 'A brand guide you\'ll actually use, and all the source files'], 'is-ink', 'is-side'),

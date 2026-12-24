@@ -56,7 +56,7 @@ export default {
     film('Websites', 'websites'),
     how({ kind: 'steady', tone: 'is-paper', steps }),
     band(['Planned', 'Written', 'Designed', 'Built', 'Yours'], 'is-red'),
-    work({ tone: 'is-ink', body: `<div class="sm-tours is-side">${tour('Net Metering Systems', 'net-metering-systems', { href: '/portfolio/case-studies/net-metering-systems' })}${tour('Excel Sign Company', 'excel-sign-company', { sec: 22 })}${tour('Shepherd Cleaning Solutions', 'shepherd-cleaning')}${tour('Ivory Pool Services', 'ivory-pool-services', { href: '/portfolio/case-studies/ivory-pools' })}</div>` }),
+    work({ tone: 'is-ink', body: `<div class="sm-tours is-side">${tour('Net Metering Systems', 'net-metering-systems', { href: '/portfolio/case-studies/net-metering-systems' })}${tour('Excel Sign Company', 'excel-sign-company')}${tour('Shepherd Cleaning Solutions', 'shepherd-cleaning')}${tour('Ivory Pool Services', 'ivory-pool-services', { href: '/portfolio/case-studies/ivory-pools' })}</div>` }),
     get(['A plan for every page before anything is designed', 'The words written for you, in plain language', 'A custom design that works on any phone', 'Landing pages for ads and special offers', 'Forms, tracking and search basics set up at launch'], 'is-paper', 'is-tiles'),
     close, local('Websites', 'web-design'),
   ],

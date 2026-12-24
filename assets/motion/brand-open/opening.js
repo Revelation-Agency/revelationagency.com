@@ -208,6 +208,19 @@
 
     // glossy mark, built once
     let gloss = null;
+    // Everything soft is blurred on a quarter-size canvas and scaled back up. It looks the same and costs a fraction.
+    const SOFT = 4, soft = document.createElement('canvas'), sx = soft.getContext('2d'); soft.width = Math.ceil(CW / SOFT); soft.height = Math.ceil(CH / SOFT);
+    function softly(draw) {
+      sx.setTransform(1, 0, 0, 1, 0, 0); sx.globalAlpha = 1; sx.filter = 'none'; sx.clearRect(0, 0, soft.width, soft.height); sx.save(); sx.setTransform(1 / SOFT, 0, 0, 1 / SOFT, OX / SOFT, OY / SOFT); draw(sx); sx.restore();
+      ctx.drawImage(soft, -OX, -OY, soft.width * SOFT, soft.height * SOFT);
+    }
+    // the mark's red glow and its blurred reflection, built once
+    let glow = null, mirror = null;
+    function buildSoft() {
+      const k = L.mark[2] * 1.245 / 4; glow = document.createElement('canvas'); glow.width = glow.height = Math.ceil(k * 2);
+      const q = glow.getContext('2d'); q.shadowColor = 'rgba(212,32,31,.75)'; q.shadowBlur = 110 / 4; q.shadowOffsetX = 4000; q.drawImage(gloss, k / 2 - 4000, k / 2, k, k);
+      mirror = document.createElement('canvas'); mirror.width = mirror.height = Math.ceil(k * 2 * 1.2); const m = mirror.getContext('2d'); m.filter = 'blur(3px)'; m.drawImage(gloss, k * .2, k * .2, k * 2, k * 2);
+    }
     function buildMark() {
       if (!mark) return; const s = 640, c = document.createElement('canvas'); c.width = c.height = s; const g = c.getContext('2d');
       g.drawImage(mark, 0, 0);
@@ -292,13 +305,13 @@
       let g = ctx.createRadialGradient(mx, my + ms * .1, 0, mx, my + ms * .1, ms * 1.7); g.addColorStop(0, 'rgba(150,18,16,.62)'); g.addColorStop(.45, 'rgba(90,10,10,.26)'); g.addColorStop(1, 'rgba(11,11,11,0)');
       ctx.fillStyle = g; ctx.fillRect(-OX, -OY, CW, CH);
       // light rays from above
-      ctx.globalCompositeOperation = 'lighter'; ctx.filter = 'blur(26px)';
+      ctx.globalCompositeOperation = 'lighter';
       const sweep = eo(pr(t, 3.3, 5));
-      for (let i = 0; i < 5; i++) {
+      softly(ctx => { ctx.filter = 'blur(6.5px)'; for (let i = 0; i < 5; i++) {
         ctx.save(); ctx.translate(mx + (i - 2) * ms * .26, -ms * .9); ctx.rotate(lerp(.5, .12, sweep) * (i - 2) * .5 + lerp(-.25, 0, sweep) + .07 * S(i * .13) - .07 * Math.sin(i * .13 * Math.PI * 2));
         const lg = ctx.createLinearGradient(0, 0, 0, H * 1.1); lg.addColorStop(0, 'rgba(255,90,70,.11)'); lg.addColorStop(1, 'rgba(255,60,50,0)');
         ctx.fillStyle = lg; ctx.beginPath(); ctx.moveTo(-18, 0); ctx.lineTo(18, 0); ctx.lineTo(ms * .32, H * 1.1); ctx.lineTo(-ms * .32, H * 1.1); ctx.fill(); ctx.restore();
-      }
+      } });
       ctx.restore();
       // stage disc behind the mark
       const kb = eo(pr(t, 3.4, 4.2));
@@ -307,8 +320,9 @@
         ctx.save(); ctx.globalAlpha = kb;
         let dg = ctx.createLinearGradient(mx - r, my - r, mx + r, my + r); dg.addColorStop(0, '#242424'); dg.addColorStop(1, '#0e0e0e');
         ctx.fillStyle = dg; ctx.beginPath(); ctx.arc(mx, my, r, 0, 7); ctx.fill();
-        ctx.lineCap = 'round'; ctx.shadowColor = RED; ctx.shadowBlur = 40 + 30 * (1 - Math.cos(ph * Math.PI * 2)); ctx.strokeStyle = RED; ctx.lineWidth = 7;
-        ctx.beginPath(); ctx.arc(mx, my, r, -2.3 + ph * Math.PI * 2, -2.3 + 2.5 * kb + ph * Math.PI * 2); ctx.stroke(); ctx.shadowBlur = 0;
+        const ring = c => { c.lineCap = 'round'; c.strokeStyle = RED; c.lineWidth = 7; c.beginPath(); c.arc(mx, my, r, -2.3 + ph * Math.PI * 2, -2.3 + 2.5 * kb + ph * Math.PI * 2); c.stroke(); };
+        softly(c => { c.shadowColor = RED; c.shadowBlur = (40 + 30 * (1 - Math.cos(ph * Math.PI * 2))) / SOFT; ring(c); });
+        ring(ctx);
         ctx.strokeStyle = 'rgba(255,255,255,.10)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(mx, my, r * 1.22, 0, 7); ctx.stroke();
         ctx.setLineDash([3, 22]); ctx.strokeStyle = 'rgba(255,255,255,.22)'; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(mx, my, r * 1.42, 1.2 - kb - ph * Math.PI * 2, 1.2 - kb + 3.3 - ph * Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
         ctx.restore();
@@ -334,10 +348,10 @@
         const sc = lerp(.72, 1, back(km)) * lerp(1.04, 1, eo(pr(t, 3.9, 5))), s = ms * 1.245 * sc;
         ctx.save(); ctx.globalAlpha = cl(km * 3);
         // reflection
-        ctx.save(); ctx.translate(mx, fy); ctx.scale(1, -1); ctx.globalAlpha = .2 * cl(km * 3) * a; ctx.filter = 'blur(6px)'; ctx.drawImage(gloss, -s / 2, -(fy - my) - s / 2 + s * .2, s, s); ctx.restore();
+        ctx.save(); ctx.translate(mx, fy); ctx.scale(1, -1); ctx.globalAlpha = .2 * cl(km * 3) * a; ctx.drawImage(mirror, -s * .6, -(fy - my) - s * .6 + s * .2, s * 1.2, s * 1.2); ctx.restore();
         g = ctx.createLinearGradient(0, fy, 0, fy + ms * .5); g.addColorStop(0, 'rgba(11,11,11,.25)'); g.addColorStop(1, 'rgba(11,11,11,1)'); ctx.fillStyle = g; ctx.fillRect(mx - ms, fy, ms * 2, ms * .6);
-        ctx.shadowColor = 'rgba(212,32,31,.75)'; ctx.shadowBlur = 90 + 40 * (1 - Math.cos(ph * Math.PI * 4)) / 2; ctx.drawImage(gloss, mx - s / 2, my - s / 2, s, s);
-        ctx.shadowBlur = 0; ctx.restore();
+        const gs = s * 2 * (1 + .03 * (1 - Math.cos(ph * Math.PI * 4)) / 2); ctx.drawImage(glow, mx - gs / 2, my - gs / 2, gs, gs);
+        ctx.drawImage(gloss, mx - s / 2, my - s / 2, s, s); ctx.restore();
         if (ph > 0 && ph < .45) { // a light sweep across the mark, once per loop
           const o = sheen || (sheen = document.createElement('canvas')); o.width = o.height = 640; const q = o.getContext('2d');
           q.drawImage(gloss, 0, 0); q.globalCompositeOperation = 'source-in';
@@ -380,9 +394,10 @@
 
     function render(t) {
       ph = t > 5 ? ((t - 5) % LOOP) / LOOP : 0; t = cl(t, 0, 5);
-      if (!gloss) buildMark();
+      if (!gloss) buildMark(); if (gloss && !glow) buildSoft();
       ctx.setTransform(1, 0, 0, 1, OX, OY); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; ctx.filter = 'none';
       ctx.fillStyle = PAPER; ctx.fillRect(-OX, -OY, CW, CH);
+      if (t >= 3.4) return drawCine(t, L.done); // the lights are fully down: nothing flat shows any more
       // paper grain
       ctx.fillStyle = 'rgba(24,24,24,.05)'; grain.forEach(g => ctx.fillRect(g[0], g[1], 2 + g[2] * 2, 2));
       // the whole flat world pulls back slowly, then tips away as the lights go down

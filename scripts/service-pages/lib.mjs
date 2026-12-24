@@ -30,46 +30,24 @@ export const scene = (w, h, inner, o = {}) =>
   `<div class="sm-scene ${o.cls || ''}" data-scene${o.with ? ` data-with="${o.with}"` : ''} role="img" aria-label="${esc(o.label || '')}"${o.st ? ` style="${o.st}"` : ''}><div class="sm-cv" style="--w:${w};--h:${h}">${inner}</div></div>`;
 export const pic = (label, inner, o = {}) => scene(1000, o.h || 700, inner, { ...o, label, cls: `sm-pic ${o.cls || ''}` });
 
-const step = (s, i) => ({ n: i + 1, ...s });
+// Steps, the list of what you get, the moving words and the closing are handed over as plain
+// facts. scripts/site/pages/leaf.mjs lays them out, so every service shares one structure.
+export const how = ({ steps }) => ({ steps });
+export const get = items => ({ get: items });
+export const band = words => ({ band: words });
 
-export function how({ kind, title = 'How it goes', lead, steps, tone = 'is-paper', extra = '', n }) {
-  const s = steps.map(step);
-  const top = `<div class="sm-how__top${kind === 'rows' ? ' sm-in' : ''}"><h2 id="how-title">${title}</h2>${lead ? `<p>${lead}</p>` : ''}</div>`;
-  const words = x => `<h3>${x.t}</h3><p>${x.p}</p>`;
-  let body;
-  if (kind === 'steady') body = `<div class="sm-steady" data-steady><ol>${s.map(x => `<li class="sm-step"${x.hold ? ` data-hold="${x.hold}"` : ''}><button type="button" aria-expanded="false"><span class="sm-step__n">${x.n}</span><span>${x.t}</span></button><p>${x.p}</p>${x.pic}</li>`).join('\n')}</ol></div>`;
-  if (kind === 'stack') body = `<ol class="sm-stack">${s.map((x, i) => `<li class="sm-step" style="--i:${i}"><div><span class="sm-step__n">${x.n}</span>${words(x)}</div>${x.pic}</li>`).join('\n')}</ol>`;
-  if (kind === 'rows') body = `<ol class="sm-rows">${s.map(x => `<li class="sm-step ${x.tone || ''}"><div class="sm-in sm-row"><div><span class="sm-step__n">${x.n}</span>${words(x)}</div>${x.pic}</div></li>`).join('\n')}</ol>`;
-  if (kind === 'road') body = `<ol class="sm-road">${s.map(x => `<li class="sm-step"><span class="sm-step__n">${x.n}</span>${x.pic}<div>${words(x)}</div></li>`).join('\n')}</ol>`;
-  if (kind === 'strip') body = `<div class="sm-strip" style="--n:${n || 3}"><ol>${s.map(x => `<li class="sm-step">${x.pic}<h3><span class="sm-step__n">${x.n}</span><span>${x.t}</span></h3><p>${x.p}</p></li>`).join('\n')}</ol></div>`;
-  return kind === 'rows'
-    ? `<section class="sm-how is-bare ${tone} ${extra}" aria-labelledby="how-title">${top}${body}</section>`
-    : `<section class="sm-how ${tone} ${extra}" aria-labelledby="how-title"><div class="sm-in">${top}${body}</div></section>`;
-}
-
-export const get = (items, tone = 'is-ink', shape = '') =>
-  `<section class="sm-get ${tone} ${shape}" aria-labelledby="get-title"><div class="sm-in"><h2 id="get-title">What you get</h2><ul>${items.map(x => `<li><span>${x}</span></li>`).join('')}</ul></div></section>`;
-
-export const band = (words, tone = 'is-red', back) => {
-  const run = words.map(w => `<span>${w}</span>`).join('');
-  const half = run + (words.length % 2 ? run : '');
-  return `<div class="sm-band ${tone}${back ? ' is-back' : ''}" data-band aria-hidden="true"><div>${half}${half}${half}${half}</div></div>`;
-};
-
-// Both kinds of film slot carry their original markup for an unconfigured page.
-const filmSlot = (name, fallback) => ({ filmName: name, fallback });
 // A further film on a page, with its own row in videos.mjs. Nothing shows until that row is filled.
-export const extraFilm = (name, key) => ({ filmName: name, key, fallback: '' });
-export const film = (name, slug) => filmSlot(name, `<section class="sm-film" aria-label="${esc(name)} in 60 seconds"><div class="sm-film__box" data-film>
-<video playsinline muted loop preload="none" data-wide="/assets/video/services/${slug}-wide.mp4" data-tall="/assets/video/services/${slug}-wide.mp4" data-poster-wide="/assets/video/services/${slug}-wide.jpg" data-poster-tall="/assets/video/services/${slug}-wide.jpg" poster="/assets/video/services/${slug}-wide.jpg"></video>
-</div><div class="sm-in sm-film__row"><h2>${name} in 60 seconds.</h2><button type="button"><i aria-hidden="true"></i>Watch with sound</button></div></section>`);
+export const extraFilm = (name, key) => ({ filmName: name, key });
+export const film = name => ({ filmName: name });
 
-const DEV = '/assets/img/services/motion/sites';
-export const tour = (name, key, o = {}) => `<figure class="sm-tour" data-tour style="--sec:${o.sec || 26}s"><figcaption class="sm-name">${o.href ? `<a href="${o.href}">${name}</a>` : name}${o.note ? ` <small>${o.note}</small>` : ''}</figcaption>
-<div class="sm-tour__set"><div class="sm-lap"><img src="${o.wide || `${DEV}/${key}-computer.webp`}" alt="${esc(name)} on a computer" loading="lazy" decoding="async"></div><div class="sm-cell"><img src="${o.tall || `${DEV}/${key}-phone.webp`}" alt="${esc(name)} on a phone" loading="lazy" decoding="async"></div></div></figure>`;
+// A client's real site on a laptop and a phone, both slowly scrolling.
+const SHOTS = '/assets/site/work';
+const shot = (key, kind, h, alt) => `<div class="r-screen"><img src="${SHOTS}/${key}-${kind}.webp" alt="${esc(alt)}" width="${kind === 'phone' ? 440 : 1200}" height="${h}" loading="lazy" decoding="async"></div>`;
+export const tour = (name, key, o = {}) => `<figure class="sm-tour" data-in><figcaption class="sm-name">${o.href ? `<a href="${o.href}">${name}</a>` : name}${o.note ? ` <small>${o.note}</small>` : ''}</figcaption>
+<div class="r-tour sm-tour__set"><div class="r-laptop">${shot(key, 'computer', 3600, `${name} on a computer`)}</div><div class="r-mobile">${shot(key, 'phone', 3400, `${name} on a phone`)}</div></div></figure>`;
 
 export const work = ({ tone = 'is-paper', h = 'Real clients, real work.', p = 'Every name here is a real client. Example sites we built to show a trade are kept separate and always labelled.', body, more = true }) =>
-  `<section id="work" class="sm-work ${tone}" aria-labelledby="work-title"><div class="sm-in"><div class="sm-work__top"><h2 id="work-title">${h}</h2>${p ? `<p>${p}</p>` : ''}</div>${body}${more ? '<a class="btn btn--primary" href="/portfolio">See the full portfolio</a>' : ''}</div></section>`;
+  `<section id="work" class="sm-work ${tone}" aria-labelledby="work-title"><div class="sm-in"><div class="sm-work__top"><h2 id="work-title">${h}</h2>${p ? `<p>${p}</p>` : ''}</div>${body}${more ? '<a class="r-link" href="/portfolio">See the full portfolio</a>' : ''}</div></section>`;
 
 export const mosaic = items => `<div class="sm-mosaic">${items.map(m => `<figure style="--c:${m.c || 4};--cm:${m.cm || 6};--ar:${m.ar || '16/9'}${m.fit ? `;--fit:${m.fit}` : ''}${m.bg ? `;--bg:${m.bg}` : ''}${m.pos ? `;--pos:${m.pos}` : ''}">${m.href ? `<a class="sm-m" href="${m.href}">` : '<div class="sm-m">'}<img src="${m.src}" alt="${esc(m.alt)}" loading="lazy" decoding="async">${m.href ? '</a>' : '</div>'}<figcaption>${m.cap || m.alt}</figcaption></figure>`).join('\n')}</div>`;
 
@@ -81,14 +59,8 @@ export const hero = ({ name, h1, p, scene: s, tone, shape = '', again = '' }) =>
 ${s}
 <button type="button" class="sm-again ${again}" data-again hidden>Play it again</button></section>`;
 
-export const close = `<section class="sm-close"><div class="sm-in"><h2>Tell us what isn't working.</h2><div><p>Book a 30-minute strategy session. We'll look at where things stand and tell you what we would fix first and why. If we're not the right fit, we'll say so.</p><a href="/booking" class="btn btn--white" data-cta="primary" data-cta-placement="leaf-close" data-booking-open="1">Book a strategy session</a><small>Rather call? <a href="tel:+15592017039">(559) 201-7039</a>.</small></div></div></section>`;
-
-export const local = (name, path) => `<!-- RA-LOCAL-SERVICE-LINKS-START -->
-<section class="sm-local" aria-labelledby="local-title"><div class="sm-in"><div><h2 id="local-title">${name} in Clovis and Fresno.</h2><p>We're based in Clovis and work with owners across the Central Valley and around the country.</p></div><nav aria-label="${name} by city"><a href="/locations/clovis-ca/${path}">Clovis</a><a href="/locations/fresno-ca/${path}">Fresno</a></nav></div></section>
-<!-- RA-LOCAL-SERVICE-LINKS-END -->`;
-
-// Holds the film's place until there is one. No play button, so nobody taps something that isn't there.
-export const soon = (name, inside) => filmSlot(name, `<section class="sm-film sm-hold" aria-label="${esc(name)} in 60 seconds, coming soon">${scene(1600, 900, inside, { cls: 'sm-soon is-cover', label: '' }).replace('role="img" aria-label=""', 'aria-hidden="true"')}<div class="sm-hold__words"><h2>${name}<br>in 60 seconds.</h2><span>Video coming soon</span></div></section>`);
+export const close = '';
+export const local = (name, path) => ({ local: { name, path } });
 
 export const M = '/assets/img/services/motion';
 export const site = (key, kind = 'computer') => `${M}/sites/${key}-${kind}.webp`;
