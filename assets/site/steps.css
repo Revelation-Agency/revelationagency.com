@@ -1,4 +1,4 @@
-/* Section-by-section moves. Works with steps.js. Everything here is off when a visitor asks for less motion. */
+/* The homepage's motion. Works with steps.js. Everything here is off when a visitor asks for less motion. */
 ::view-transition{background:#0c0c0c}
 [data-move=slash]::view-transition,[data-move=open]::view-transition{background:var(--red)}
 .is-moving::view-transition-group(root){animation:none}
@@ -8,21 +8,14 @@
 .is-moving::view-transition-new(root){z-index:2}
 .is-moving.from-front::view-transition-old(root){z-index:3}
 .is-moving .r-mast{view-transition-name:mast}
-.is-moving .s-steps{view-transition-name:steps}
+.is-moving .s-down{view-transition-name:down}
 .is-moving .rac-btn{view-transition-name:chat}
 
-.s-steps{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;align-items:center;height:48px;padding:0 4px;translate:-50% 0;background:#0c0c0ce6;color:var(--paper);clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%);opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
-.s-steps.is-on{opacity:1;visibility:visible;transition:opacity .4s}
-.s-steps button{display:grid;place-items:center;width:52px;height:48px;transition:color .25s,opacity .25s}
-.s-steps button:hover{color:#ff5a5f}
-.s-steps button:disabled{opacity:.3;cursor:default}
-.s-steps button:focus-visible{outline-offset:-6px}
-.s-steps svg{width:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.s-steps span{display:flex;align-items:center;gap:7px;min-width:56px;justify-content:center;font:400 22px/1 var(--display)}
-.r .s-steps b{color:inherit}
-.s-steps em{font-style:normal;opacity:.6}
-.s-steps i{width:3px;height:17px;background:var(--bright);transform:skewX(-22deg)}
-.open-menu .s-steps{display:none}
+.s-down{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;display:grid;place-items:center;width:46px;height:46px;margin-left:-23px;border:1px solid #ffffff47;border-radius:50%;color:#fff;background:#0c0c0cc7;opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s,background .25s}
+.s-down.is-on{opacity:1;visibility:visible;transition:opacity .4s,background .25s}
+.s-down:hover{background:var(--red)}
+.s-down svg{width:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.open-menu .s-down{display:none}
 
 .s-said{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .s-word{display:inline-block;white-space:nowrap}
@@ -45,7 +38,6 @@
 @keyframes s-grow{from{opacity:0;transform:scale(.1)}to{opacity:1;transform:none}}
 @keyframes s-lock{from{opacity:0;transform:translateX(2.4em)}40%{opacity:1}to{opacity:1;transform:none}}
 @keyframes s-sag{from{opacity:0;transform:translateY(-.3em)}30%{opacity:1;transform:none}52%{transform:none}70%{transform:translateY(.16em) rotate(calc(var(--lean)*2.4deg))}to{opacity:1;transform:none}}
-@media (max-width:760px),(max-aspect-ratio:4/5){.s-steps{height:44px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}.s-steps button{width:46px;height:44px}}
 
 /* Selected work: the pictures that pop up before the screens arrive. */
 .s-pop{display:none}
@@ -63,3 +55,33 @@
 @media (min-width:1001px) and (min-height:560px){.h-reads{min-height:100svh;align-content:center}}
 /* The step's name sits clear of the headline above it. */
 .r .h-ring__copy{margin-top:clamp(36px,6svh,72px)}
+
+/* Each part arrives in its own way. */
+@media (prefers-reduced-motion:no-preference){
+  [data-stop=slash],[data-stop=open]{position:relative;overflow:clip}
+  :is([data-stop=slash],[data-stop=open]).s-go::before{content:"";position:absolute;inset:0 -40%;z-index:6;pointer-events:none;background:linear-gradient(100deg,#0000 41%,var(--red) 41.1% 56%,var(--black) 56.1% 58.5%,#0000 58.6%);animation:s-blade 1.15s cubic-bezier(.6,0,.2,1) both}
+  .on-red.s-go::before{background:linear-gradient(100deg,#0000 41%,var(--black) 41.1% 56%,var(--paper) 56.1% 57.5%,#0000 57.6%)}
+  /* problem: each picture is stood up from flat */
+  .js .h-problem li{transform:perspective(1100px) rotateX(-62deg);transform-origin:50% 100%;opacity:0}
+  .js .h-problem li.seen{transform:none;opacity:1;transition:transform 1.1s var(--out) calc(var(--i)*.13s),opacity .4s calc(var(--i)*.13s)}
+  /* sheets: branding rises, marketing comes in from both sides, sales pushes forward */
+  .r-sheet-card::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;background:#0c0c0c;opacity:0;transition:opacity .8s}
+  .r-sheet-card.is-under::after{opacity:.62}
+  .r-sheet-card{transition:scale .9s var(--out)}
+  .r-sheet-card.is-under{scale:.955}
+  .js [data-stop=rise]>.sm-scene{transform:translateY(38%) rotate(3deg);opacity:0}
+  .js [data-stop=side]>.sm-scene{transform:translateX(-46%);opacity:0}
+  .js [data-stop=side]>.h-pillar__foot{transform:translateX(26%)}
+  .js [data-stop=push]>.sm-scene{transform:scale(.55);opacity:0}
+  .js .seen[data-stop]>.sm-scene,.js .seen[data-stop=side]>.h-pillar__foot{transform:none;opacity:1;transition:transform 1.3s var(--out) .1s,opacity .5s .1s}
+  /* process: the dial winds up to the first step */
+  .js .h-ring__dial{transform:scale(.45) rotate(-120deg);opacity:0}
+  .js .seen .h-ring__dial{transform:none;opacity:1;transition:transform 1.5s var(--out),opacity .5s}
+  /* articles and questions slide along their own lines */
+  .js .h-reads .r-rows a{transform:translateX(18%)}
+  .js .h-reads.seen .r-rows a{transform:none}
+  .js .r-faq details{opacity:0;transform:translateY(46px)}
+  .js .r-faq.seen details{opacity:1;transform:none;transition:opacity .5s,transform .9s var(--out)}
+  .js .r-faq.seen details:nth-of-type(2){transition-delay:.08s}.js .r-faq.seen details:nth-of-type(3){transition-delay:.16s}.js .r-faq.seen details:nth-of-type(4){transition-delay:.24s}.js .r-faq.seen details:nth-of-type(5){transition-delay:.32s}
+}
+@keyframes s-blade{from{transform:translateX(70%)}to{transform:translateX(-70%)}}

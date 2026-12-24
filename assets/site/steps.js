@@ -1,8 +1,8 @@
-/* One scroll moves one step. Each move plays through at its own pace, then lands exactly on the next part.
-   Mark a part with data-stop="slash | open | push | rise | side | fold | glide". Long parts get extra landings by themselves. */
+/* The page scrolls freely. Motion starts when a part comes into view and plays at its own pace.
+   The small down button, and links inside the page, travel with a full-screen move instead of a plain jump.
+   Mark a part with data-stop="slash | open | push | rise | side | fold | glide". */
 (() => {
   const root = document.documentElement, calm = matchMedia('(prefers-reduced-motion: reduce)');
-  const desk = matchMedia('(hover:hover) and (pointer:fine) and (min-width:1001px) and (min-height:560px)');
   const stops = [...document.querySelectorAll('[data-stop]')];
   if (stops.length < 3) return;
   const CUT = 'cubic-bezier(.7,0,.16,1)', OUT = 'cubic-bezier(.16,1,.3,1)';
@@ -88,33 +88,22 @@
     busy = false;
     mark();
   }
-  function step(way) {
-    if (busy) return;
-    const all = spots(), y = scrollY;
-    const at = way > 0 ? all.findIndex(s => s.y > y + 8) : all.findLastIndex(s => s.y < y - 8);
-    if (at < 0) return;
-    land(all[at].y, way > 0 ? all[at].move : all[at + 1]?.move, way < 0);
-  }
-
-  /* ---------- The arrows at the bottom ---------- */
-  const bar = document.createElement('nav');
-  bar.className = 's-steps';
-  bar.setAttribute('aria-label', 'Move through the page');
-  const icon = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
-  bar.innerHTML = `<button type="button" aria-label="Previous section">${icon('M12 19V5M5.5 11.500 12 5l6.500 6.500')}</button><span aria-hidden="true"><b></b><i></i><em>${stops.length}</em></span><button type="button" aria-label="Next section">${icon('M12 5v14M5.500 12.500 12 19l6.500-6.500')}</button>`;
-  const [prev, next] = bar.querySelectorAll('button'), count = bar.querySelector('b');
-  prev.addEventListener('click', () => step(-1));
-  next.addEventListener('click', () => step(1));
-  document.body.append(bar);
+  /* ---------- One small button that carries people down the page ---------- */
+  const down = document.createElement('button');
+  down.type = 'button';
+  down.className = 's-down';
+  down.setAttribute('aria-label', 'Go to the next part');
+  down.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5.500 12.500 12 19l6.500-6.500"/></svg>';
+  down.addEventListener('click', () => {
+    const to = busy ? null : spots().find(s => s.y > scrollY + 8);
+    if (to) land(to.y, to.move, false);
+  });
+  document.body.append(down);
   let asked = 0;
+  /* It steps aside for the opening, the footer's own links, and anyone filling in a form. */
   function mark() {
     asked = 0;
-    const all = spots(), y = scrollY, now = all.findLast(s => s.y <= y + innerHeight * .4) || all[0];
-    count.textContent = now.i + 1;
-    prev.disabled = y < 8;
-    next.disabled = y >= all[all.length - 1].y - 8;
-    /* It steps aside for the footer's own links and while someone fills in a form. */
-    bar.classList.toggle('is-on', y > innerHeight * .5 && y < root.scrollHeight - innerHeight * 1.25 && !document.activeElement?.matches('input,textarea,select'));
+    down.classList.toggle('is-on', scrollY > innerHeight * .5 && scrollY < root.scrollHeight - innerHeight * 2.1 && !document.activeElement?.matches('input,textarea,select'));
   }
   addEventListener('scroll', () => { if (!busy) asked ||= requestAnimationFrame(mark); }, { passive: true });
   addEventListener('resize', mark);
@@ -122,28 +111,20 @@
   addEventListener('focusout', () => setTimeout(mark));
   mark();
 
-  /* ---------- Wheel, trackpad and keys. A phone keeps its own natural swipe ---------- */
-  const free = target => root.classList.contains('open-menu') || document.querySelector('dialog[open]') || target?.closest?.('.rac-panel,.r-sheet,textarea,select,dialog,[data-free]');
-  let wheel;
-  addEventListener('wheel', event => {
-    if (!desk.matches || calm.matches || event.ctrlKey || free(event.target) || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
-    event.preventDefault();
-    /* One flick counts once, however long its momentum runs. */
-    if (!wheel || event.timeStamp - wheel.time > 180) wheel = { sum: 0, used: busy };
-    wheel.time = event.timeStamp;
-    if (wheel.used || busy) return;
-    wheel.sum += event.deltaY * (event.deltaMode === 1 ? 24 : event.deltaMode === 2 ? innerHeight : 1);
-    if (Math.abs(wheel.sum) < 16) return;
-    wheel.used = true;
-    step(Math.sign(wheel.sum));
-  }, { passive: false });
-  addEventListener('keydown', event => {
-    if (!desk.matches || calm.matches || event.defaultPrevented || event.ctrlKey || event.altKey || event.metaKey || free(event.target) || event.target.closest?.('input,button,summary,a,[contenteditable]') && event.key === ' ' || event.target.closest?.('input,[contenteditable]')) return;
-    const way = event.key === ' ' ? (event.shiftKey ? -1 : 1) : { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1 }[event.key];
-    if (!way) return;
-    event.preventDefault();
-    if (!event.repeat) step(way);
-  });
+  /* ---------- The brand's red blade crosses a part once, as it takes the screen. A covered sheet steps back ---------- */
+  if (!calm.matches && 'IntersectionObserver' in window) {
+    const blade = new IntersectionObserver(list => list.forEach(({ target, isIntersecting }) => {
+      if (!isIntersecting) return;
+      blade.unobserve(target);
+      target.classList.add('s-go');
+    }), { rootMargin: '-45% 0px -45% 0px' });
+    stops.filter(el => /^(slash|open)$/.test(el.dataset.stop)).forEach(el => blade.observe(el));
+    const sheets = [...document.querySelectorAll('.r-sheet-card')];
+    const cover = new IntersectionObserver(list => list.forEach(({ target, isIntersecting, boundingClientRect }) => {
+      sheets[sheets.indexOf(target) - 1]?.classList.toggle('is-under', isIntersecting || boundingClientRect.top < 0);
+    }), { rootMargin: '0px 0px -45% 0px' });
+    sheets.slice(1).forEach(el => cover.observe(el));
+  }
 
   /* Links inside the page, and the opening's own arrow, use the same moves. */
   document.addEventListener('click', event => {

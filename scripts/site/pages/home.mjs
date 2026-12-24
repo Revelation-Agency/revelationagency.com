@@ -6,7 +6,7 @@ import ads from '../../service-pages/pages/digital-ads.mjs';
 import outreach from '../../service-pages/pages/outreach.mjs';
 
 // Raise this when steps.css or steps.js changes.
-const STEPS_VER = '20261224m6';
+const STEPS_VER = '20261224m8';
 
 // The big moving picture at the top of a service page, borrowed for its card on this page.
 const sceneOf = leaf => {
