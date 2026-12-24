@@ -100,9 +100,13 @@
   });
   document.body.append(down);
   let asked = 0;
+  const sheets = [...document.querySelectorAll('.r-sheet-card')];
   /* It steps aside for the opening, the footer's own links, and anyone filling in a form. */
   function mark() {
     asked = 0;
+    /* A sheet steps back while the next one covers it, however the reader got there. */
+    const tops = sheets.map(el => el.getBoundingClientRect().top);
+    sheets.forEach((el, i) => el.classList.toggle('is-under', tops[i + 1] < innerHeight * .55));
     down.classList.toggle('is-on', scrollY > innerHeight * .5 && scrollY < root.scrollHeight - innerHeight * 2.1 && !document.activeElement?.matches('input,textarea,select'));
   }
   addEventListener('scroll', () => { if (!busy) asked ||= requestAnimationFrame(mark); }, { passive: true });
@@ -111,7 +115,7 @@
   addEventListener('focusout', () => setTimeout(mark));
   mark();
 
-  /* ---------- The brand's red blade crosses a part once, as it takes the screen. A covered sheet steps back ---------- */
+  /* ---------- The brand's red blade crosses a part once, as it takes the screen ---------- */
   if (!calm.matches && 'IntersectionObserver' in window) {
     const blade = new IntersectionObserver(list => list.forEach(({ target, isIntersecting }) => {
       if (!isIntersecting) return;
@@ -119,11 +123,6 @@
       target.classList.add('s-go');
     }), { rootMargin: '-45% 0px -45% 0px' });
     stops.filter(el => /^(slash|open)$/.test(el.dataset.stop)).forEach(el => blade.observe(el));
-    const sheets = [...document.querySelectorAll('.r-sheet-card')];
-    const cover = new IntersectionObserver(list => list.forEach(({ target, isIntersecting, boundingClientRect }) => {
-      sheets[sheets.indexOf(target) - 1]?.classList.toggle('is-under', isIntersecting || boundingClientRect.top < 0);
-    }), { rootMargin: '0px 0px -45% 0px' });
-    sheets.slice(1).forEach(el => cover.observe(el));
   }
 
   /* Links inside the page, and the opening's own arrow, use the same moves. */
