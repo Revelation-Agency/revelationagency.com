@@ -370,3 +370,9 @@ html:not(.sm-still) .sm-road .sm-step:has(.is-playing)::before { transform: none
   .is-five .sm-step { grid-column: span 2; }
   .is-five .sm-step:nth-child(-n+2) { grid-column: span 3; }
 }
+
+/* Phones and tablets scroll up and down only, never sideways. "clip" keeps the sticky steps working. */
+@media (max-width: 1024px) {
+  html { overflow-x: hidden; overflow-x: clip; }
+  body { position: relative; overflow-x: clip; overscroll-behavior-x: none; }
+}

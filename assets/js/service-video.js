@@ -64,12 +64,13 @@ document.querySelectorAll('[data-service-video]').forEach(section => {
   }
 
   function playYouTube(fromPoster) {
+    // Captions stay off by default: our films have their words on the picture already.
     const frame = document.createElement('iframe');
     frame.title = section.getAttribute('aria-label');
     frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     frame.allowFullscreen = true;
     frame.referrerPolicy = 'strict-origin-when-cross-origin';
-    frame.src = embed + '?autoplay=1&playsinline=1&controls=1&cc_load_policy=1&cc_lang_pref=en&enablejsapi=1&origin=' + encodeURIComponent(location.origin);
+    frame.src = embed + '?autoplay=1&playsinline=1&controls=1&rel=0&enablejsapi=1&origin=' + encodeURIComponent(location.origin);
     box.replaceChildren(frame);
     toggle.disabled = true;
     label.textContent = 'Loading…';
