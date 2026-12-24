@@ -5,9 +5,6 @@ import websites from '../../service-pages/pages/websites.mjs';
 import ads from '../../service-pages/pages/digital-ads.mjs';
 import outreach from '../../service-pages/pages/outreach.mjs';
 
-// Raise this when steps.css or steps.js changes.
-const STEPS_VER = '20261224m9';
-
 // The big moving picture at the top of a service page, borrowed for its card on this page.
 const sceneOf = leaf => {
   const hero = leaf.main[0], from = hero.indexOf('<div class="sm-scene'), to = hero.indexOf('<button type="button" class="sm-again');
@@ -65,9 +62,6 @@ const STEPS = [
 ];
 const WORK = [['net-metering-systems', 'Net Metering Systems'], ['ivory-pool-services', 'Ivory Pool Services'], ['whole-vine', 'The Whole Vine Festival'], ['excel-sign-company', 'Excel Sign Company'], ['risen-sun', 'Risen Sun Solar & Roofing'], ['shepherd-cleaning', 'Shepherd Cleaning Solutions'], ['reservwise', 'ReservWise', 'Our own app']];
 
-// A headline whose letters act out its words. The styles live in assets/site/steps.css.
-const acts = (...rows) => rows.map(([how, words], i) => `<span class="r-rise"${how ? ` data-letters="${how}"` : ''} style="--i:${i}">${words}</span>`).join(' ');
-
 const main = `<section class="ra-open" id="ra-open" data-stop="glide" aria-label="Revelation Agency: idea, plan, done">
   <iframe class="ra-open__stage" src="/assets/motion/brand-open/index.html?v=20261224" title="An idea sketched at a table becomes a plan, then the Revelation Agency mark" aria-hidden="true" tabindex="-1" loading="eager"></iframe>
   <div class="ra-open__text"><p>Idea. Plan. Done.</p><p>Revelation Agency. We help with marketing &amp; sales. Websites, video, ads, social and AI systems.</p></div>
@@ -76,7 +70,7 @@ const main = `<section class="ra-open" id="ra-open" data-stop="glide" aria-label
 <script>(function(){var f=document.getElementById('ra-open');function m(){f.classList.toggle('ra-open--tall',f.clientWidth/f.clientHeight<.9)}m();addEventListener('resize',m)})();</script>
 
 <section class="on-paper h-next" id="ra-next" data-stop="slash" data-in>
-  <h1>${acts(['build', 'Build the brand.'], ['grow', 'Create demand.'], ['lock', `Convert the <span class="r-cut">opportunity</span>.`])}</h1>
+  <h1>${lines(['build', 'Build the brand.'], ['grow', 'Create demand.'], ['lock', `Convert the <span class="r-cut">opportunity</span>.`])}</h1>
   <div class="h-next__row">
     <p class="r-say r-fade" style="--i:3">Revelation Agency helps you run your Branding, Marketing and Sales as one connected growth system.</p>
     <div class="r-acts r-fade" style="--i:4">${cta('Start a growth conversation', { at: 'hero' })}<a class="r-btn is-line" href="/portfolio">Explore the proof${arrow}</a></div>
@@ -94,7 +88,7 @@ const main = `<section class="ra-open" id="ra-open" data-stop="glide" aria-label
 </section>
 
 <section class="on-paper h-problem" id="problem" data-stop="fold">
-  <h2 data-in>${acts(['', `<span class="r-dim">Growth doesn't fail from lack of effort.</span>`], ['sag', 'It fails from lack of infrastructure' + dot])}</h2>
+  <h2 data-in>${lines(['', `<span class="r-dim">Growth doesn't fail from lack of effort.</span>`], ['sag', 'It fails from lack of infrastructure' + dot])}</h2>
   <ul>${PROBLEMS.map(([art, t, p], i) => `<li${i ? '' : ' data-rest'} data-in style="--i:${i % 3}">${art}<h3>${t}</h3><p>${p}</p></li>`).join('\n')}</ul>
 </section>
 
@@ -124,7 +118,7 @@ ${band(['Websites', 'Apps', 'Brand', 'Design', 'Video', 'Search'], ['Social', 'A
 </section>
 
 <section class="on-red r-pad h-why" id="proof" data-stop="slash" data-in>
-  <h2>${acts(['stamp', 'Built different.'], ['', `By <span class="r-cut">design</span>.`])}</h2>
+  <h2>${lines(['stamp', 'Built different.'], ['', `By <span class="r-cut">design</span>.`])}</h2>
   <ul>${[['Diagnosis first, always', 'We find the constraint before prescribing the work, then scope only what the evidence requires.'], ['Integrated by default', 'Branding, Marketing and Sales are one system. Built together, they compound. Separated, they cancel.'], ['Measured in revenue', "Every number we track connects back to pipeline, revenue or margin. If it doesn't move money, we don't measure it."]].map(([t, p], i) => `<li class="r-fade" style="--i:${i + 1}"><h3>${t}</h3><p>${p}</p></li>`).join('')}</ul>
   <blockquote class="r-fade" style="--i:4">“We built the operating system on ourselves first, then carried the discipline into every client engagement.”<cite>Blaine McKenzie, Founder</cite></blockquote>
 </section>
@@ -149,4 +143,4 @@ ${faq(['Real questions.', 'Direct answers' + dot], 'No agency speak.', [
   ${form}
 </section>`;
 
-export default [{ path: 'index.html', here: '/', cls: 'is-home', tone: 'dark', main, headExtra: `<noscript><style>.ra-open{background-color:#070707;background-image:url(/assets/motion/brand-open/poster-end-wide.webp)}.ra-open--tall{background-image:url(/assets/motion/brand-open/poster-end-tall.webp)}</style></noscript>\n${filmData('whole', 'Revelation Agency in one minute')}\n<link rel="stylesheet" href="/assets/site/steps.css?v=${STEPS_VER}">`, tailExtra: `${formScript(VER)}\n<script src="/assets/site/steps.js?v=${STEPS_VER}" defer></script>` }];
+export default [{ path: 'index.html', here: '/', cls: 'is-home', tone: 'dark', steps: true, main, headExtra: `<noscript><style>.ra-open{background-color:#070707;background-image:url(/assets/motion/brand-open/poster-end-wide.webp)}.ra-open--tall{background-image:url(/assets/motion/brand-open/poster-end-tall.webp)}</style></noscript>\n${filmData('whole', 'Revelation Agency in one minute')}`, tailExtra: `${formScript(VER)}` }];

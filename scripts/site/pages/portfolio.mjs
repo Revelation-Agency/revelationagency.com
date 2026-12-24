@@ -36,7 +36,7 @@ const tab = (k, n, c, on) => `<button type="button" data-filter="${k}" aria-pres
 const OWN = ['ReservWise', 'Revelation Portal', 'Life OS'];
 const label = p => p.kinds.split(' ').map(k => TABS[k][0]).join(', ');
 
-const main = `<section class="w-open">
+const main = `<section class="w-open" data-stop="glide">
   <div class="w-wall" aria-hidden="true">${wall.map((col, c) => `<div>${col.map((src, r) => `<img src="${src}" ${size(src)} alt="" decoding="async"${c === 3 && r === 3 ? ' data-first' : ''}>`).join('')}</div>`).join('')}</div>
   <div class="w-open__shade"></div>
   <div class="w-open__words"><h1>${lines('Proof' + dot)}</h1><p class="r-say r-fade" style="--i:2">Websites, brands, videos and systems we've shipped for operators who refuse to stall.</p></div>
@@ -44,8 +44,8 @@ const main = `<section class="w-open">
 <section class="r-stack" aria-label="Websites up close">
 ${JOBS.map(([k, name, say, href, o], n) => job(k, name, say, `/portfolio/case-studies/${href}`, { n, ...o })).join('\n')}
 </section>
-<section class="w-index on-paper" id="all-work">
-  <h2 data-in>${lines(`Every <span class="r-cut">project</span>.`)}</h2>
+<section class="w-index on-paper" id="all-work" data-stop="slash">
+  <h2 data-in>${lines(['build', `Every <span class="r-cut">project</span>.`])}</h2>
   <div class="w-tabs" role="group" aria-label="Show work by category">${tab('all', 'All work', all.length, 1)}${Object.entries(TABS).map(([k, [n]]) => tab(k, n, count(k))).join('')}</div>
   ${Object.entries(TABS).map(([k, [n, list]]) => `<div class="w-tabs" data-of="${k}" role="group" aria-label="${n} services" hidden>${list.map(([d, t]) => tab(d, t, count(d))).join('')}</div>`).join('\n  ')}
   <div class="w-list">
@@ -55,4 +55,4 @@ ${all.map(p => `<a href="${p.href}" data-kind="${p.kinds}" data-cat="${p.disc}">
 </section>
 ${doors('Your name', 'goes here', { bookLine: 'Bring the real constraint. We’ll tell you what we would fix first and why.' })}`;
 
-export default [{ path: 'portfolio.html', here: '/portfolio', cls: 'is-work', tone: 'dark', main }];
+export default [{ path: 'portfolio.html', here: '/portfolio', cls: 'is-work', tone: 'dark', steps: true, main }];

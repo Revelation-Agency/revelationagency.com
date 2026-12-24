@@ -22,20 +22,20 @@ const films = (items, own = {}) => `<ul class="s-films is-${['', '', '', 'three'
 const TONE = ['black', 'red', 'paper'];
 
 const overview = {
-  path: 'services.html', here: '/services', tone: 'dark',
+  path: 'services.html', here: '/services', tone: 'dark', steps: true,
   headExtra: PILLARS.flatMap(p => p.items.map(([n, , s]) => filmData(s, `${n} in one minute`))).join('\n'),
-  main: `<section class="s-open" data-in>
-  <div><h1>${lines('Start with one.', 'Connect', `them <span class="r-cut">all</span>.`)}</h1><p class="r-say r-fade" style="--i:3">Thirteen clear services for businesses that need to look professional, reach more customers and turn opportunities into revenue.</p></div>
+  main: `<section class="s-open" data-stop="glide" data-in>
+  <div><h1>${lines(['build', 'Start with one.'], ['', 'Connect'], ['lock', `them <span class="r-cut">all</span>.`])}</h1><p class="r-say r-fade" style="--i:3">Thirteen clear services for businesses that need to look professional, reach more customers and turn opportunities into revenue.</p></div>
   <nav class="r-rows" aria-label="Three categories">${PILLARS.map((p, i) => `<a class="r-fade" style="--i:${i + 3}" href="#${p.name.toLowerCase().replace(' ', '-')}"><h3>${p.name}</h3><small>${p.line}</small>${arrow}</a>`).join('')}</nav>
 </section>
-${PILLARS.map((p, i) => `<section class="s-group on-${['paper', 'black', 'red'][i]}${p.name.length > 9 ? ' is-long' : ''}" id="${p.name.toLowerCase().replace(' ', '-')}">
-  <div class="s-group__top" data-in><h2>${lines(p.name + dot)}</h2><div class="r-fade" style="--i:1"><p class="r-say" style="margin-bottom:1em">${['Branding shapes what people see.', 'Marketing helps the right people find and remember you.', 'Sales Systems create and manage the path from opportunity to revenue.'][i]}</p>${more(`More about ${p.name}`, p.href)}</div></div>
+${PILLARS.map((p, i) => `<section data-stop="${['rise', 'side', 'open'][i]}" class="s-group on-${['paper', 'black', 'red'][i]}${p.name.length > 9 ? ' is-long' : ''}" id="${p.name.toLowerCase().replace(' ', '-')}">
+  <div class="s-group__top" data-in><h2>${lines([['stamp', 'grow', 'lock'][i], p.name + dot])}</h2><div class="r-fade" style="--i:1"><p class="r-say" style="margin-bottom:1em">${['Branding shapes what people see.', 'Marketing helps the right people find and remember you.', 'Sales Systems create and manage the path from opportunity to revenue.'][i]}</p>${more(`More about ${p.name}`, p.href)}</div></div>
   ${films(p.items)}
 </section>`).join('\n')}
 ${band(['Diagnose', 'Build', 'Operate', 'Prove'])}
-<section class="s-two" data-in>
+<section class="s-two" data-stop="slash" data-in>
   <div class="on-paper"><h2>${lines('One service', 'you need now' + dot)}</h2><p class="r-say r-fade" style="--i:2">Bring us one clear need, like a website, a brand identity, a CRM or a campaign, and we will scope that work plainly.</p></div>
-  <div class="on-black"><h2>${lines('Or one', 'connected team' + dot)}</h2><p class="r-say r-fade" style="--i:3">When several needs affect one another, we connect Branding, Marketing and Sales Systems so the handoffs are owned and visible.</p></div>
+  <div class="on-black"><h2>${lines('Or one', ['lock', 'connected team' + dot])}</h2><p class="r-say r-fade" style="--i:3">When several needs affect one another, we connect Branding, Marketing and Sales Systems so the handoffs are owned and visible.</p></div>
 </section>
 ${doors('Not sure', 'what you need?', { bookLine: 'Tell us what is not working. We will explain the clearest starting point in plain language.' }).replace('need?<b>.</b>', 'need?')}`,
 };
@@ -50,12 +50,12 @@ const HUB = {
 };
 const hub = (p, n) => {
   const h = HUB[p.name];
-  return { path: p.href.slice(1) + '/index.html', here: p.href, tone: 'dark', headExtra: filmData(h.key),
-    main: `<section class="s-open is-hub" data-in>
+  return { path: p.href.slice(1) + '/index.html', here: p.href, tone: 'dark', steps: true, headExtra: filmData(h.key),
+    main: `<section class="s-open is-hub" data-stop="glide" data-in>
   <div><h1>${p.name === 'Sales Systems' ? lines('Sales', `<span class="r-cut">Systems</span>.`) : lines(`<span class="r-cut">${p.name}</span>.`)}</h1><p class="r-say r-fade" style="--i:2">${h.say}</p></div>
   <nav class="r-rows" aria-label="${p.name} services">${p.items.map(([name, href], i) => `<a class="r-fade" style="--i:${i + 2}" href="${href}"><h3>${name}</h3>${arrow}</a>`).join('')}</nav>
 </section>
-<section class="s-group on-paper"><div class="s-group__top" data-in><h2 style="font-size:min(9.4vw,20svh)">${lines('Explained', 'plainly' + dot)}</h2><p class="r-say r-fade" style="--i:2">${h.plain}</p></div>
+<section class="s-group on-paper" data-stop="rise"><div class="s-group__top" data-in><h2 style="font-size:min(9.4vw,20svh)">${lines('Explained', ['stamp', 'plainly' + dot])}</h2><p class="r-say r-fade" style="--i:2">${h.plain}</p></div>
   ${films(p.items)}
 </section>
 ${band(p.items.map(([name]) => name))}
@@ -63,7 +63,7 @@ ${band(p.items.map(([name]) => name))}
 ${doors('Need help', 'choosing?', { bookLine: 'Tell us what is not working. We will identify the clearest starting point and explain why.' }).replace('choosing?<b>.</b>', 'choosing?')}` };
 };
 
-export const job = (key, name, say, href, { n = 0, tone = 'black', size = '9vw', phone = '14vw', side, phones } = {}) => `<article class="r-sheet-card w-job on-${tone}${side ? ' is-side' : ''}${phones ? ' is-phones' : ''}" data-in style="--n:${Math.min(n, 3)};--size:${side ? '5.6vw' : size};--phone:${phone}">
+export const job = (key, name, say, href, { n = 0, tone = 'black', size = '9vw', phone = '14vw', side, phones } = {}) => `<article data-stop="${['push', 'side', 'rise', 'fold'][n % 4]}" class="r-sheet-card w-job on-${tone}${side ? ' is-side' : ''}${phones ? ' is-phones' : ''}" data-in style="--n:${Math.min(n, 3)};--size:${side ? '5.6vw' : size};--phone:${phone}">
   <header><h2>${lines(esc(name))}</h2><div class="r-fade" style="--i:1"><p class="r-say">${say}</p><div class="w-job__links">${href ? more('See the work', href) : ''}</div></div></header>
   <div class="r-tour">${phones ? [0, 1, 2].map(i => mobile(key, esc(name)).replace('class="r-mobile"', `class="r-mobile" style="--i:${i}"`)).join('') : laptop(key, esc(name)) + mobile(key, esc(name))}</div>
 </article>`;

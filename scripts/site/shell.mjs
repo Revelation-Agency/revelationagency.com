@@ -82,7 +82,12 @@ ${extra}
 export const arrow = '<svg class="r-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21 21 3M5 3h16v16"/></svg>';
 export const dot = '<b>.</b>';
 // A headline in lines. Each line rises on its own beat.
-export const lines = (...words) => words.map((w, i) => `<span class="r-rise" style="--i:${i}">${w}</span>`).join(' ');
+// Give a line as [how, words] and its letters act the words out, on pages that load steps.js:
+// build, grow, lock, stamp or sag. The moves live in assets/site/steps.css.
+export const lines = (...rows) => rows.map((row, i) => {
+  const [how, words] = Array.isArray(row) ? row : ['', row];
+  return `<span class="r-rise"${how ? ` data-letters="${how}"` : ''} style="--i:${i}${how && !i ? ';--wait:.2s' : ''}">${words}</span>`;
+}).join(' ');
 export const cta = (words = 'Start a growth conversation', o = {}) => `<a class="r-btn ${o.cls || ''}" href="${o.href || '/booking'}"${(o.href || '/booking') === '/booking' ? ` data-cta="primary" data-cta-placement="${o.at || 'page'}" data-booking-open="1"` : ''}>${words}${arrow}</a>`;
 export const more = (words, href) => `<a class="r-link" href="${href}">${words}${arrow}</a>`;
 
@@ -170,19 +175,22 @@ export const tail = (extra = '') => `<script src="/assets/js/analytics-events.js
 `;
 
 // The way every page ends: two clear doors.
-export const doors = (a = 'Tell us what', b = "isn't working", o = {}) => `<section class="r-doors" data-in aria-labelledby="doors-title">
-  <h2 id="doors-title">${lines(a, b + dot)}</h2>
+export const doors = (a = 'Tell us what', b = "isn't working", o = {}) => `<section class="r-doors" data-stop="rise" data-in aria-labelledby="doors-title">
+  <h2 id="doors-title">${lines(a, ['lock', b + dot])}</h2>
   <div>
     <a href="/booking" class="r-door r-fade" style="--i:2" data-cta="primary" data-cta-placement="doors" data-booking-open="1"><h3>${o.book || 'Start a growth conversation'}</h3><p>${o.bookLine || 'Book a 30-minute strategy session. We’ll tell you what we would fix first and why.'}</p>${arrow}</a>
     <a href="/contact" class="r-door r-fade" style="--i:3"><h3>Send a message</h3><p>${o.sendLine || 'Tell us where you’re stuck, in your own words.'}</p>${arrow}</a>
   </div>
 </section>`;
 
-export const page = ({ path, here, tone = 'dark', cls = '', headExtra = '', main, tailExtra = '', questions }) => `${head(path, headExtra, questions)}
+// Raise this when steps.css or steps.js changes.
+const STEPS_VER = '20261224n3';
+// steps: this page's parts are marked with data-stop, so it loads the section motion.
+export const page = ({ path, here, tone = 'dark', cls = '', headExtra = '', main, tailExtra = '', questions, steps }) => `${head(path, headExtra + (steps ? `\n<link rel="stylesheet" href="/assets/site/steps.css?v=${STEPS_VER}">` : ''), questions)}
 <body id="top" class="r ${cls}" data-mast="${tone}">
 ${header(here)}
 <main id="main">
 ${main}
 </main>
 ${footer}
-${tail(tailExtra)}`;
+${tail(tailExtra + (steps ? `\n<script src="/assets/site/steps.js?v=${STEPS_VER}" defer></script>` : ''))}`;
