@@ -5,6 +5,9 @@ import websites from '../../service-pages/pages/websites.mjs';
 import ads from '../../service-pages/pages/digital-ads.mjs';
 import outreach from '../../service-pages/pages/outreach.mjs';
 
+// Raise this when steps.css or steps.js changes.
+const STEPS_VER = '20261224m6';
+
 // The big moving picture at the top of a service page, borrowed for its card on this page.
 const sceneOf = leaf => {
   const hero = leaf.main[0], from = hero.indexOf('<div class="sm-scene'), to = hero.indexOf('<button type="button" class="sm-again');
@@ -48,7 +51,7 @@ const PROBLEMS = [
 
 /* ---------- Three pillars ---------- */
 const links = list => `<ul>${list.map(([n, h]) => `<li><a href="${h}">${n}</a></li>`).join('')}</ul>`;
-const pillar = (n, { tone, cls = '', size, phone, name, href, say, list, art, key, watch }) => `<article class="r-sheet-card h-pillar on-${tone} ${cls}" data-in style="--n:${n};--size:${size};--phone:${phone}">
+const pillar = (n, { tone, cls = '', size, phone, name, href, say, list, art, key, watch, move }) => `<article class="r-sheet-card h-pillar on-${tone} ${cls}" data-stop="${move}" data-in style="--n:${n};--size:${size};--phone:${phone}">
   <header><h2>${lines(name + dot)}</h2><p class="r-say r-fade" style="--i:1">${say}</p></header>
   ${art}
   <div class="h-pillar__foot">${links(list)}<div class="h-pillar__film">${film(key, { size: 'small', name: watch })}<p>${watch}<br><a class="r-link" href="${href}">Explore ${name}</a></p></div></div>
@@ -62,15 +65,18 @@ const STEPS = [
 ];
 const WORK = [['net-metering-systems', 'Net Metering Systems'], ['ivory-pool-services', 'Ivory Pool Services'], ['whole-vine', 'The Whole Vine Festival'], ['excel-sign-company', 'Excel Sign Company'], ['risen-sun', 'Risen Sun Solar & Roofing'], ['shepherd-cleaning', 'Shepherd Cleaning Solutions'], ['reservwise', 'ReservWise', 'Our own app']];
 
-const main = `<section class="ra-open" id="ra-open" aria-label="Revelation Agency: idea, plan, done">
+// A headline whose letters act out its words. The styles live in assets/site/steps.css.
+const acts = (...rows) => rows.map(([how, words], i) => `<span class="r-rise"${how ? ` data-letters="${how}"` : ''} style="--i:${i}">${words}</span>`).join(' ');
+
+const main = `<section class="ra-open" id="ra-open" data-stop="glide" aria-label="Revelation Agency: idea, plan, done">
   <iframe class="ra-open__stage" src="/assets/motion/brand-open/index.html?v=20261224" title="An idea sketched at a table becomes a plan, then the Revelation Agency mark" aria-hidden="true" tabindex="-1" loading="eager"></iframe>
   <div class="ra-open__text"><p>Idea. Plan. Done.</p><p>Revelation Agency. We help with marketing &amp; sales. Websites, video, ads, social and AI systems.</p></div>
   <a class="ra-open__down" href="#ra-next" aria-label="Scroll down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5.5 12.5 12 19l6.5-6.5"/></svg></a>
 </section>
 <script>(function(){var f=document.getElementById('ra-open');function m(){f.classList.toggle('ra-open--tall',f.clientWidth/f.clientHeight<.9)}m();addEventListener('resize',m)})();</script>
 
-<section class="on-paper h-next" id="ra-next" data-in>
-  <h1>${lines('Build the brand.', 'Create demand.', `Convert the <span class="r-cut">opportunity</span>.`)}</h1>
+<section class="on-paper h-next" id="ra-next" data-stop="slash" data-in>
+  <h1>${acts(['build', 'Build the brand.'], ['grow', 'Create demand.'], ['lock', `Convert the <span class="r-cut">opportunity</span>.`])}</h1>
   <div class="h-next__row">
     <p class="r-say r-fade" style="--i:3">Revelation Agency helps you run your Branding, Marketing and Sales as one connected growth system.</p>
     <div class="r-acts r-fade" style="--i:4">${cta('Start a growth conversation', { at: 'hero' })}<a class="r-btn is-line" href="/portfolio">Explore the proof${arrow}</a></div>
@@ -82,26 +88,26 @@ const main = `<section class="ra-open" id="ra-open" aria-label="Revelation Agenc
   </div>
 </section>
 
-<section class="r-theater" data-in id="growth-machine">
+<section class="r-theater" data-in data-stop="open" id="growth-machine">
   <div class="r-theater__words"><h2>${lines("Growth isn't a mystery.", "It's an engineering", `<span class="r-cut">problem</span>.`)}</h2><p class="r-say r-fade" style="--i:3">Great businesses stall. Not from bad products or lack of hustle, but because the infrastructure was never there.</p></div>
   <div class="r-open">${film('whole', { name: 'Revelation Agency in one minute' })}</div>
 </section>
 
-<section class="on-paper h-problem" id="problem">
-  <h2 data-in>${lines(`<span class="r-dim">Growth doesn't fail from lack of effort.</span>`, 'It fails from lack of infrastructure' + dot)}</h2>
-  <ul>${PROBLEMS.map(([art, t, p], i) => `<li data-in style="--i:${i % 3}">${art}<h3>${t}</h3><p>${p}</p></li>`).join('\n')}</ul>
+<section class="on-paper h-problem" id="problem" data-stop="fold">
+  <h2 data-in>${acts(['', `<span class="r-dim">Growth doesn't fail from lack of effort.</span>`], ['sag', 'It fails from lack of infrastructure' + dot])}</h2>
+  <ul>${PROBLEMS.map(([art, t, p], i) => `<li${i ? '' : ' data-rest'} data-in style="--i:${i % 3}">${art}<h3>${t}</h3><p>${p}</p></li>`).join('\n')}</ul>
 </section>
 
 <section class="r-stack" id="services" aria-label="What we do">
-${pillar(0, { tone: 'paper', name: 'Branding', size: '11.6vw', phone: '24vw', href: '/services/branding', say: 'The things customers see and use to understand your business.', art: sceneOf(websites), key: 'websites', watch: 'Websites in one minute',
+${pillar(0, { move: 'rise', tone: 'paper', name: 'Branding', size: '11.6vw', phone: '24vw', href: '/services/branding', say: 'The things customers see and use to understand your business.', art: sceneOf(websites), key: 'websites', watch: 'Websites in one minute',
     list: [['Websites', '/services/branding/websites-landing-pages'], ['Apps', '/services/branding/apps-digital-products'], ['Brand Identity', '/services/branding/brand-strategy-identity'], ['Design', '/services/branding/design'], ['Video', '/services/branding/video-visual-content']] })}
-${pillar(1, { tone: 'black', cls: 'is-flip', name: 'Marketing', size: '10.5vw', phone: '21.5vw', href: '/services/marketing', say: 'The work that helps the right people find you, remember you and come back.', art: sceneOf(ads).replace('is-cover', ''), key: 'seo', watch: 'Search in one minute',
+${pillar(1, { move: 'side', tone: 'black', cls: 'is-flip', name: 'Marketing', size: '10.5vw', phone: '21.5vw', href: '/services/marketing', say: 'The work that helps the right people find you, remember you and come back.', art: sceneOf(ads).replace('is-cover', ''), key: 'seo', watch: 'Search in one minute',
     list: [['SEO / AI Answers', '/services/marketing/seo-ai-visibility'], ['Social Media', '/services/marketing/social-media'], ['Digital Advertising', '/services/marketing/digital-ads'], ['Customer Nurture', '/services/marketing/email-lifecycle-marketing']] })}
-${pillar(2, { tone: 'red', cls: 'is-wide', name: 'Sales Systems', size: '8.8vw', phone: '16.2vw', href: '/services/sales', say: 'The work that creates opportunities and helps your team move them forward.', art: sceneOf(outreach), key: 'ai', watch: 'AI automation in one minute',
+${pillar(2, { move: 'push', tone: 'red', cls: 'is-wide', name: 'Sales Systems', size: '8.8vw', phone: '16.2vw', href: '/services/sales', say: 'The work that creates opportunities and helps your team move them forward.', art: sceneOf(outreach), key: 'ai', watch: 'AI automation in one minute',
     list: [['Outreach', '/services/sales/lead-generation-outreach'], ['Lead Gen Ads', '/services/sales/lead-gen-ads'], ['CRMs / Sales Tools', '/services/sales/crm-sales-infrastructure'], ['AI Automation Systems', '/services/sales/ai-automation-systems']] })}
 </section>
 
-<section class="on-black h-ring" id="process" data-in data-ring>
+<section class="on-black h-ring" id="process" data-stop="push" data-in data-ring>
   <div><h2>${lines('Diagnose. Build.', `Operate. <span class="r-cut">Prove</span>.`)}</h2>
   <ol class="h-ring__copy">${STEPS.map(([t, p], i) => `<li${i ? '' : ' class="is-on"'}><h3>${t}</h3><p class="r-say">${p}</p></li>`).join('')}</ol></div>
   <div class="h-ring__dial"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="82"/><circle class="is-run" cx="100" cy="100" r="82" pathLength="1"/></svg><div class="h-ring__hand"></div>
@@ -111,19 +117,19 @@ ${pillar(2, { tone: 'red', cls: 'is-wide', name: 'Sales Systems', size: '8.8vw',
 
 ${band(['Websites', 'Apps', 'Brand', 'Design', 'Video', 'Search'], ['Social', 'Ads', 'Nurture', 'Outreach', 'CRM', 'AI'])}
 
-<section class="on-black h-work" id="work" data-in data-screens>
+<section class="on-black h-work" id="work" data-stop="glide" data-in data-screens>
   <div><h2>${lines('Selected', 'work' + dot)}</h2>
   <ul class="h-work__list">${WORK.map(([, n, note], i) => `<li><button type="button" aria-pressed="${!i}">${esc(n)}${note ? `<small>${note}</small>` : ''}</button></li>`).join('')}</ul>${more('View the full portfolio', '/portfolio')}</div>
-  <div class="h-work__stage">${monitor(WORK.map(([k, n], i) => pic(k, 'computer', `${n} website on a computer`, { eager: 0 }).replace('<img ', `<img ${i ? '' : 'class="is-on" '}`)).join(''))}<div class="r-mobile"><div class="r-screen">${WORK.map(([k, n], i) => pic(k, 'phone', `${n} website on a phone`).replace('<img ', `<img ${i ? '' : 'class="is-on" '}`)).join('')}</div></div></div>
+  <div class="h-work__stage"><div class="s-pop" aria-hidden="true">${WORK.map(([k]) => pic(k, 'computer', '', { top: 1 })).join('')}</div>${monitor(WORK.map(([k, n], i) => pic(k, 'computer', `${n} website on a computer`, { eager: 0 }).replace('<img ', `<img ${i ? '' : 'class="is-on" '}`)).join(''))}<div class="r-mobile"><div class="r-screen">${WORK.map(([k, n], i) => pic(k, 'phone', `${n} website on a phone`).replace('<img ', `<img ${i ? '' : 'class="is-on" '}`)).join('')}</div></div></div>
 </section>
 
-<section class="on-red r-pad h-why" id="proof" data-in>
-  <h2>${lines('Built different.', `By <span class="r-cut">design</span>.`)}</h2>
+<section class="on-red r-pad h-why" id="proof" data-stop="slash" data-in>
+  <h2>${acts(['stamp', 'Built different.'], ['', `By <span class="r-cut">design</span>.`])}</h2>
   <ul>${[['Diagnosis first, always', 'We find the constraint before prescribing the work, then scope only what the evidence requires.'], ['Integrated by default', 'Branding, Marketing and Sales are one system. Built together, they compound. Separated, they cancel.'], ['Measured in revenue', "Every number we track connects back to pipeline, revenue or margin. If it doesn't move money, we don't measure it."]].map(([t, p], i) => `<li class="r-fade" style="--i:${i + 1}"><h3>${t}</h3><p>${p}</p></li>`).join('')}</ul>
   <blockquote class="r-fade" style="--i:4">“We built the operating system on ourselves first, then carried the discipline into every client engagement.”<cite>Blaine McKenzie, Founder</cite></blockquote>
 </section>
 
-<section class="on-black r-pad h-reads" id="the-reveal" data-in>
+<section class="on-black r-pad h-reads" id="the-reveal" data-stop="rise" data-in>
   <div><h2 class="r-h">${lines('The', 'Reveal' + dot)}</h2><p class="r-say r-fade" style="margin:1.4em 0">We do the work, show the receipts and explain how it operates.</p>${more('Explore The Reveal', '/the-reveal')}</div>
   <div class="r-rows">${[['Announcements', "Revelation Agency is now live, and we're not here to play small", 'revelation-agency-is-now-live'], ['Marketing', 'Why AI answer engines are rewriting the SEO playbook', 'why-ai-answer-engines-are-rewriting-the-seo-playbook'], ['Branding', "Video is no longer optional. It's infrastructure", 'video-is-no-longer-optional-its-infrastructure']].map(([k, t, s], i) => `<a class="r-fade" style="--i:${i}" href="/the-reveal/${s}"><small>${k}</small><h3>${t}</h3>${arrow}</a>`).join('')}</div>
 </section>
@@ -134,13 +140,13 @@ ${faq(['Real questions.', 'Direct answers' + dot], 'No agency speak.', [
   ['How long does it take to see results?', ['Timing depends on the constraint, baseline, buying cycle and channel. The scope defines the sequence, leading indicators, decision gates and definition of done. We report what the evidence supports rather than promising a universal clock.']],
   ['Do you work with businesses outside of Fresno or California?', ["Yes. We're remote-first by design and work with founders and operators across the US. Most of our best work happens over video calls and shared docs."]],
   ["What's the first step to working with Revelation Agency?", ["Bring the real constraint. We'll read the connected system, name the highest-leverage next move, and be direct about whether Revelation is the right operator."]],
-], `<p style="margin-top:1.6em">${more('More questions', '/faq')}</p>`)}
+], `<p style="margin-top:1.6em">${more('More questions', '/faq')}</p>`).replace('<section ', '<section data-stop="side" ')}
 
-<section class="on-red r-pad r-write" id="contact" data-in>
+<section class="on-red r-pad r-write" id="contact" data-stop="open" data-in>
   <div><h2 class="r-h">${lines('Based in Clovis.', 'Building everywhere.')}</h2>
   <p class="r-say r-fade" style="margin-top:1.4em">Bring the real constraint. We'll give you a direct read and tell you whether Revelation is the right operator. Closer to home, we provide <a href="/locations/fresno-ca" style="border-bottom:2px solid">digital marketing for Fresno businesses</a> and companies across the Central Valley.</p>
   <address class="r-fade"><a href="mailto:connect@revelationagency.com">connect@revelationagency.com</a><a href="tel:+15592017039">(559) 201-7039</a><span>55 Shaw Ave. #201, Clovis, CA 93612</span></address></div>
   ${form}
 </section>`;
 
-export default [{ path: 'index.html', here: '/', cls: 'is-home', tone: 'dark', main, headExtra: `<noscript><style>.ra-open{background-color:#070707;background-image:url(/assets/motion/brand-open/poster-end-wide.webp)}.ra-open--tall{background-image:url(/assets/motion/brand-open/poster-end-tall.webp)}</style></noscript>\n${filmData('whole', 'Revelation Agency in one minute')}`, tailExtra: formScript(VER) }];
+export default [{ path: 'index.html', here: '/', cls: 'is-home', tone: 'dark', main, headExtra: `<noscript><style>.ra-open{background-color:#070707;background-image:url(/assets/motion/brand-open/poster-end-wide.webp)}.ra-open--tall{background-image:url(/assets/motion/brand-open/poster-end-tall.webp)}</style></noscript>\n${filmData('whole', 'Revelation Agency in one minute')}\n<link rel="stylesheet" href="/assets/site/steps.css?v=${STEPS_VER}">`, tailExtra: `${formScript(VER)}\n<script src="/assets/site/steps.js?v=${STEPS_VER}" defer></script>` }];

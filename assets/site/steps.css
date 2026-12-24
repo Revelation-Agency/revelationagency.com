@@ -1,0 +1,65 @@
+/* Section-by-section moves. Works with steps.js. Everything here is off when a visitor asks for less motion. */
+::view-transition{background:#0c0c0c}
+[data-move=slash]::view-transition,[data-move=open]::view-transition{background:var(--red)}
+.is-moving::view-transition-group(root){animation:none}
+.is-moving::view-transition-image-pair(root){isolation:auto}
+.is-moving::view-transition-old(root),.is-moving::view-transition-new(root){animation:none;mix-blend-mode:normal;opacity:1}
+.is-moving::view-transition-old(root){z-index:1}
+.is-moving::view-transition-new(root){z-index:2}
+.is-moving.from-front::view-transition-old(root){z-index:3}
+.is-moving .r-mast{view-transition-name:mast}
+.is-moving .s-steps{view-transition-name:steps}
+.is-moving .rac-btn{view-transition-name:chat}
+
+.s-steps{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;align-items:center;height:48px;padding:0 4px;translate:-50% 0;background:#0c0c0ce6;color:var(--paper);clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%);opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
+.s-steps.is-on{opacity:1;visibility:visible;transition:opacity .4s}
+.s-steps button{display:grid;place-items:center;width:52px;height:48px;transition:color .25s,opacity .25s}
+.s-steps button:hover{color:#ff5a5f}
+.s-steps button:disabled{opacity:.3;cursor:default}
+.s-steps button:focus-visible{outline-offset:-6px}
+.s-steps svg{width:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.s-steps span{display:flex;align-items:center;gap:7px;min-width:56px;justify-content:center;font:400 22px/1 var(--display)}
+.r .s-steps b{color:inherit}
+.s-steps em{font-style:normal;opacity:.6}
+.s-steps i{width:3px;height:17px;background:var(--bright);transform:skewX(-22deg)}
+.open-menu .s-steps{display:none}
+
+.s-said{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.s-word{display:inline-block;white-space:nowrap}
+.s-word i{display:inline-block;font-style:normal}
+
+@media (prefers-reduced-motion:no-preference){
+  .js [data-letters].r-rise,.js .seen [data-letters].r-rise{clip-path:none;transform:none;transition:none}
+  .js [data-letters] i{opacity:0}
+  /* build: each letter is set down like a block */
+  .js .seen [data-letters=build] i{animation:s-build .62s cubic-bezier(.3,0,.2,1.25) calc(var(--c)*48ms + .3s) both}
+  /* grow: the words swell out from the middle */
+  .js .seen [data-letters=grow] i{animation:s-grow .9s var(--out) calc(.95s + (var(--c) - var(--of)/2)*(var(--c) - var(--of)/2)*7ms) both}
+  /* lock: letters travel in and click into place */
+  .js .seen [data-letters=lock] i{animation:s-lock .8s var(--cut) calc(1.35s + var(--c)*24ms) both}
+  /* sag: the line gives way */
+  .js .seen [data-letters=sag] i{animation:s-sag 1.7s ease-in-out calc(var(--c)*16ms + .1s) both}
+  .js .seen [data-letters] .r-cut::after{transition-delay:2.3s}
+}
+@keyframes s-build{from{opacity:0;transform:translateY(-1.1em) rotate(-9deg)}55%{opacity:1}to{opacity:1;transform:none}}
+@keyframes s-grow{from{opacity:0;transform:scale(.1)}to{opacity:1;transform:none}}
+@keyframes s-lock{from{opacity:0;transform:translateX(2.4em)}40%{opacity:1}to{opacity:1;transform:none}}
+@keyframes s-sag{from{opacity:0;transform:translateY(-.3em)}30%{opacity:1;transform:none}52%{transform:none}70%{transform:translateY(.16em) rotate(calc(var(--lean)*2.4deg))}to{opacity:1;transform:none}}
+@media (max-width:760px),(max-aspect-ratio:4/5){.s-steps{height:44px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}.s-steps button{width:46px;height:44px}}
+
+/* Selected work: the pictures that pop up before the screens arrive. */
+.s-pop{display:none}
+@media (prefers-reduced-motion:no-preference){
+  .is-waiting .s-pop{display:block;position:absolute;inset:0;z-index:3;pointer-events:none}
+  .s-pop img{position:absolute;left:50%;top:50%;width:36%;height:auto;opacity:0;border-radius:8px;box-shadow:0 18px 40px #0009}
+  .is-waiting :is(.r-monitor,.r-mobile){opacity:0}
+  .js .seen .h-work__stage{transition:none}
+  .h-work__stage .r-monitor{transition:opacity .25s}
+  .h-work__stage .r-mobile{transition:opacity .5s .15s}
+  /* stamp: pressed into the page */
+  .js .seen [data-letters=stamp] i{animation:s-stamp .5s cubic-bezier(.5,0,.2,1) calc(var(--c)*42ms + .25s) both}
+}
+@keyframes s-stamp{from{opacity:0;transform:scale(2.6)}60%{opacity:1;transform:scale(.94)}to{opacity:1;transform:none}}
+@media (min-width:1001px) and (min-height:560px){.h-reads{min-height:100svh;align-content:center}}
+/* The step's name sits clear of the headline above it. */
+.r .h-ring__copy{margin-top:clamp(36px,6svh,72px)}
