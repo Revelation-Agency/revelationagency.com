@@ -59,10 +59,11 @@
       if (!on) sheet(false);
     };
     burger.addEventListener('click', () => menu(!root.classList.contains('open-menu')));
-    sheetButton.addEventListener('click', () => sheet(!root.classList.contains('open-sheet')));
-    let leave;
+    /* A mouse opens it on the way to the arrow, so that first click must not shut it again. */
+    let leave, opened = 0;
+    sheetButton.addEventListener('click', () => { if (performance.now() - opened > 700) sheet(!root.classList.contains('open-sheet')); });
     if (matchMedia('(hover:hover)').matches) {
-      has.addEventListener('pointerenter', () => { if (!small.matches) { clearTimeout(leave); sheet(true); } });
+      has.addEventListener('pointerenter', () => { if (!small.matches) { clearTimeout(leave); if (!root.classList.contains('open-sheet')) opened = performance.now(); sheet(true); } });
       mast.addEventListener('pointerleave', () => { if (!small.matches) leave = setTimeout(() => sheet(false), 220); });
       mast.addEventListener('pointerenter', () => clearTimeout(leave));
       $$('nav>a', mast).forEach(a => a.addEventListener('pointerenter', () => { if (!small.matches) sheet(false); }));

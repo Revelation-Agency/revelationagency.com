@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import videos from '../service-pages/videos.mjs';
 
 export const root = fileURLToPath(new URL('../../', import.meta.url));
-export const VER = '20261224r1';
+export const VER = '20261224r2';
 export const esc = s => String(s).replace(/&(?!#?\w+;)/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
 export const PILLARS = [
