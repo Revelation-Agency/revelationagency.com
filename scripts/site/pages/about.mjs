@@ -2,12 +2,12 @@ import { existsSync } from 'node:fs';
 import { root, lines, dot, arrow, cta, more, doors, band, PILLARS, VER } from '../shell.mjs';
 
 // The About film arrives from its own thread. Put the two files here and build again, and the
-// holding picture turns into the player.
+// film joins its section. Until then the section is words only.
 const FILM = '/assets/video/about/story.mp4', COVER = '/assets/video/about/story.webp', YOUTUBE = '';
 const ready = existsSync(root + FILM.slice(1));
 const film = ready
   ? `<a class="r-film is-big" href="${YOUTUBE ? `https://www.youtube.com/watch?v=${YOUTUBE}` : FILM}" target="_blank" rel="noopener" data-film-play data-title="The story behind Revelation"${YOUTUBE ? ` data-youtube="${YOUTUBE}"` : ''} data-file="${FILM}" aria-label="Play the film: the story behind Revelation"><span class="r-film__pic"><img src="${COVER}?v=${VER}" width="1600" height="900" alt="" decoding="async"><i class="r-play" aria-hidden="true"></i></span></a>`
-  : `<div class="r-film is-big a-hold"><span class="r-film__pic"><span>The story film<br>goes here${dot}</span></span></div>`;
+  : '';
 const yes = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 13l7 7L22 4"/></svg>', no = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg>';
 
 const main = `<section class="on-black a-open" data-stop="glide" data-in>
@@ -16,8 +16,8 @@ const main = `<section class="on-black a-open" data-stop="glide" data-in>
   <p class="r-say r-fade" style="--i:4">Revelation Agency is the growth partner for businesses done managing disconnected vendors.</p></div>
 </section>
 <section class="r-theater" id="film" data-stop="slash" data-in>
-  <div class="r-theater__words"><h2>${lines('Why it’s called', `<span class="r-cut">Revelation</span>.`)}</h2><p class="r-say r-fade" style="--i:2">Blaine McKenzie, Founder.<br>At this since 2014.</p></div>
-  <div class="r-open">${film}</div>
+  <div class="r-theater__words"><h2>${lines('Why it’s called', `<span class="r-cut">Revelation</span>.`)}</h2><p class="r-say r-fade" style="--i:2">Blaine McKenzie, Founder.<br>At this since 2014.</p></div>${ready ? `
+  <div class="r-open">${film}</div>` : ''}
 </section>
 <section class="on-black r-pad a-word" id="story" data-stop="open" data-in>
   <h2><span class="r-rise">Something hidden,</span> <span class="a-word__cover">revealed${dot}</span></h2>
