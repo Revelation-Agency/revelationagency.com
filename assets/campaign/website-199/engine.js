@@ -26,9 +26,50 @@
       label: 'Remodeling', headline: 'The kitchen you keep picturing.', sub: 'Kitchens, baths and built-ins, start to finish.',
       services: [{ name: 'Kitchens', line: 'Layout, cabinets, counters and lighting.' }, { name: 'Bathrooms', line: 'Tile, tubs, vanities and plumbing.' }, { name: 'Built-ins', line: 'Storage made for the room.' }, { name: 'Finish work', line: 'The details you touch every day.' }],
       photos: { hero: 'kitchen', a: 'bath', b: 'shop', c: 'drawer' }, ask: 'Which room is first?'
+    },
+    plumbing: {
+      label: 'Plumbing', headline: 'Drip, leak or clog?', sub: 'Plumbing repairs for kitchens, baths and laundry rooms.',
+      services: [{ name: 'Faucets', line: 'Fix a drip or put in a new faucet.' }, { name: 'Slow drains', line: 'Clear clogs in sinks, tubs and showers.' }, { name: 'Leak repairs', line: 'Find and fix leaks in pipes and fittings.' }, { name: 'Toilets', line: 'Fix a tank that keeps running.' }],
+      photos: { hero: 'faucet', a: 'kitchen', b: 'van', c: 'bath' }, ask: 'Where is the trouble?'
+    },
+    cleaning: {
+      label: 'House cleaning', headline: 'Come home to a clean house.', sub: 'One-time or regular cleaning, room by room.',
+      services: [{ name: 'Kitchens', line: 'Wipe down counters, sinks and stovetops.' }, { name: 'Bathrooms', line: 'Scrub tubs, showers, sinks and toilets.' }, { name: 'Living spaces', line: 'Dust shelves, tables and windowsills.' }, { name: 'Floors', line: 'Vacuum rugs and mop hard floors.' }],
+      photos: { hero: 'cloths', a: 'kitchen', b: 'living', c: 'bath' }, ask: 'Which rooms need a hand?'
+    },
+    roofing: {
+      label: 'Roofing', headline: 'A roof ready for rain.', sub: 'Roof repairs and replacement for your home.',
+      services: [{ name: 'Shingle repairs', line: 'Replace loose or missing shingles.' }, { name: 'Flashing', line: 'Repair the seals around vents and chimneys.' }, { name: 'Roof checks', line: 'Look for wear and trace signs of leaks.' }, { name: 'New roofs', line: 'Take off the old roof and put on the new one.' }],
+      photos: { hero: 'roof', a: 'shingles', b: 'van', c: 'flashing' }, ask: 'What needs a closer look?'
+    },
+    salon: {
+      label: 'Hair salon and barber', headline: 'A trim or a new look?', sub: 'Haircuts, fades and styling for long or short hair.',
+      services: [{ name: 'Haircuts', line: 'Keep the length or try a new shape.' }, { name: 'Clipper cuts', line: 'Short cuts, tapers and fades.' }, { name: 'Styling', line: 'A blowout with a round brush.' }, { name: 'Trims', line: 'Tidy up bangs, ends and necklines.' }],
+      photos: { hero: 'chair', a: 'shears', b: 'dryer', c: 'clippers' }, ask: 'What cut do you have in mind?'
+    },
+    autorepair: {
+      label: 'Auto repair', headline: 'What’s that noise?', sub: 'Car repairs and routine care, from brakes to oil changes.',
+      services: [{ name: 'Brake repairs', line: 'Replace worn brake pads and rotors.' }, { name: 'Batteries', line: 'Test the battery and replace it if needed.' }, { name: 'Tire rotation', line: 'Rotate tires to help them wear evenly.' }, { name: 'Oil changes', line: 'Replace the oil and filter.' }],
+      photos: { hero: 'engine', a: 'brakes', b: 'tire', c: 'jumper' }, ask: 'What is your car doing?'
+    },
+    roadside: {
+      label: 'Roadside assistance', headline: 'Stuck on the road?', sub: 'Help with a flat tire, a dead battery or keys locked inside.',
+      services: [{ name: 'Lockouts', line: 'Open the car when the keys are inside.' }, { name: 'Jump starts', line: 'Give a weak battery a boost.' }, { name: 'Fuel delivery', line: 'Bring fuel when the tank runs dry.' }, { name: 'Tire changes', line: 'Take off the flat and put on your spare.' }],
+      photos: { hero: 'tire', a: 'keys', b: 'van', c: 'jumper' }, ask: 'Where are you stopped?'
+    },
+    pest: {
+      label: 'Pest and bird control', headline: 'Pigeons on the roof?', sub: 'Help with birds, ants and other pests around your home.',
+      services: [{ name: 'Bird proofing', line: 'Fit mesh under solar panels to keep birds out.' }, { name: 'Ant control', line: 'Trace ant trails back to entry points.' }, { name: 'Outdoor pests', line: 'Check for pests along walls and walkways.' }, { name: 'Rodent control', line: 'Find and seal gaps where mice get in.' }],
+      photos: { hero: 'birdguard', a: 'roof', b: 'garden', c: 'kitchen' }, ask: 'What have you spotted?'
     }
   };
-  var ALT = { shop: 'Wood drawers being clamped on a workbench', drawer: 'A hand resting on a new countertop', van: 'A white work van in a driveway', kitchen: 'A finished kitchen in morning light', bath: 'A finished bathroom with a stone tub', hvac: 'Gloved hands tightening a fitting on an air conditioner', family: 'A family relaxing on the sofa', living: 'A warm modern living room', paver: 'Hands setting a stone paver', yard: 'A finished garden at dusk', night: 'A garden lit at night', garden: 'Planting beside a stone wall' };
+  var ALT = { shop: 'Wood drawers being clamped on a workbench', drawer: 'A hand resting on a new countertop', van: 'A white work van in a driveway', kitchen: 'A finished kitchen in morning light', bath: 'A finished bathroom with a stone tub', hvac: 'Gloved hands tightening a fitting on an air conditioner', family: 'A family relaxing on the sofa', living: 'A warm modern living room', paver: 'Hands setting a stone paver', yard: 'A finished garden at dusk', night: 'A garden lit at night', garden: 'Planting beside a stone wall',
+    faucet: 'Water running from a chrome faucet into a sink', cloths: 'Spray bottle, folded cloths and a scrub brush on a kitchen counter',
+    roof: 'A shingled roof with two gables', shingles: 'Overlapping rows of gray roof shingles', flashing: 'Metal flashing around a brick chimney',
+    chair: 'An empty salon chair facing a mirror', shears: 'Hair shears and a comb on a towel', clippers: 'Hair clippers with two guards', dryer: 'A blow dryer and a round brush',
+    engine: 'A gloved hand using a ratchet on a car engine', brakes: 'A brake rotor and caliper with the wheel off', tire: 'A car tire beside the road',
+    keys: 'Keys on a car seat', jumper: 'A red jumper cable clamped to a car battery', birdguard: 'A pigeon beside wire mesh under a rooftop solar panel'
+  };
 
   var LOOKS = {
     workshop: { label: 'Workshop', line: 'Clean and friendly', colors: [{ name: 'Forest', accent: '#1F5A41' }, { name: 'Navy', accent: '#1D3F72' }, { name: 'Brick', accent: '#A23B22' }] },
@@ -41,18 +82,78 @@
     var sv = lead.services && lead.services.length ? lead.services.slice(0, 6).map(function (s) { return typeof s === 'string' ? { name: s, line: '' } : s; }) : t.services;
     return { business: (lead.business || '').trim() || t.label, trade: TRADES[lead.trade] ? lead.trade : 'handyman', t: t, phone: lead.phone || '', area: lead.area || '', owner: lead.owner || '', hours: lead.hours || '', logo: lead.logo || '', services: sv, headline: lead.headline || t.headline, sub: lead.sub || t.sub };
   }
-  function missing(lead) {
+
+  // Home keeps its original filename so existing concept links still work.
+  function pages(count) {
+    if (count === undefined) count = 1;
+    if (!Number.isInteger(count) || count < 1 || count > 5) throw new Error('Choose a page count from 1 to 5.');
+    return ['Home', 'Services', 'About', 'Gallery', 'Contact'].slice(0, count).map(function (label, i) {
+      var id = label.toLowerCase();
+      return { id: id, label: label, file: (i ? id : 'site') + '.html' };
+    });
+  }
+
+  function missing(lead, opts) {
     var m = []; lead = lead || {};
     if (!lead.logo) m.push('Your logo, if you have one');
     m.push('Photos of your own work');
     if (!lead.services || !lead.services.length) m.push('The jobs you want more of');
     if (!lead.hours) m.push('Your hours');
-    if (!lead.area) m.push('The towns you serve');
+    if (!lead.area || (opts && opts.pages >= 3 && !lead.area.trim())) m.push('The towns you serve');
+    if (opts && opts.pages >= 3) {
+      if (!(lead.owner || '').trim()) m.push('The owner’s name');
+      if (!(lead.ownerWords || '').trim()) m.push('A note in the owner’s own words');
+    }
     if (!lead.phone) m.push('The best number for calls');
     return m;
   }
 
   var PHONE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.2.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1z"/></svg>';
+
+  function menu(list, current) {
+    return '<nav class="menu" aria-label="Main">' + list.map(function (page) {
+      return '<a href="' + page.file + '"' + (current === page ? ' aria-current="page"' : '') + '>' + page.label + '</a>';
+    }).join('') + '</nav>';
+  }
+
+  function required(value, label) {
+    return (value || '').trim() ? esc(value) : '<span class="blank">Blaine to set: ' + label + '</span>';
+  }
+
+  // The form has no destination or named fields. Even Enter cannot send a request.
+  var form = function (d) { return '<form method="dialog" autocomplete="off">' +
+    '<h2>Send a message</h2><p>Preview: once your website is set up, messages from this form come straight to you.' + (d.phone ? ' For now, call or text ' + esc(d.phone) + '.' : '') + '</p>' +
+    '<label>Name<input type="text"></label><label>Phone<input type="tel"></label>' +
+    '<label>Message<textarea rows="4"></textarea></label><button class="btn" type="button" disabled aria-disabled="true">Send</button></form>'; };
+
+  function innerPage(page, lead, d, look, pic, call) {
+    var area = required(d.area, 'service area');
+    var title = '<h1>' + page.label + '</h1>';
+    if (page.id === 'services') {
+      var cards = look === 'workshop';
+      var style = cards ? 'cards' : look === 'hearth' ? 'lines' : 'rows';
+      // Home previews up to six services. The full list belongs here.
+      var services = lead.services && lead.services.length ? lead.services : d.services;
+      return title + '<ul class="' + style + '">' + services.map(function (service, i) {
+        var s = typeof service === 'string' ? { name: service } : service || {};
+        return '<li>' + (cards && s.photo && d.t.photos[s.photo] ? pic(s.photo) : '') +
+          '<div><section><h3>' + required(s.name, 'service name') + '</h3>' +
+          (s.line ? '<p>' + esc(s.line) + '</p>' : '') + '</section></div></li>';
+      }).join('') + '</ul>';
+    }
+    if (page.id === 'gallery') {
+      return title + '<div class="gallery">' + ['hero', 'a', 'b', 'c'].map(function (key) { return pic(key); }).join('') + '</div>';
+    }
+    if (page.id === 'about') {
+      return title + '<div class="details"><div class="shot">' + pic('hero') + '</div><div>' +
+        '<h2>' + required(d.owner, 'owner name') + '</h2><p>Owner, ' + esc(d.business) + '</p>' +
+        '<p class="lead">' + required(lead.ownerWords, 'a note in the owner’s own words') + '</p>' +
+        '<h3>Service area</h3><p>' + area + '</p></div></div>';
+    }
+    return title + '<div class="details"><div>' + call('btn', 'Call ' + d.phone) +
+      '<h3>Service area</h3><p>' + area + '</p>' + (d.hours ? '<h3>Hours</h3><p>' + esc(d.hours) + '</p>' : '') +
+      '</div>' + form(d) + '</div>';
+  }
 
   function html(lead, look, opts) {
     var d = normalize(lead), o = opts || {}, base = o.base == null ? 'files/' : o.base, L = LOOKS[look] ? look : 'workshop';
@@ -62,12 +163,19 @@
     var tel = digits(d.phone), call = function (cls, txt) { return tel ? '<a class="' + cls + '" href="tel:' + tel + '">' + PHONE + '<span>' + esc(txt || d.phone) + '</span></a>' : ''; };
     var name = d.logo ? '<img class="logo" src="' + esc(d.logo) + '" alt="' + esc(d.business) + '">' : '<b class="name">' + esc(d.business) + '</b>';
     var inArea = d.area ? ' in ' + esc(d.area) : '';
-    var sv = function (withPics) { return d.services.map(function (s, i) { return '<li' + b() + '>' + (withPics && i < 3 ? pic(['a', 'c', 'b'][i]) : '') + '<div><h3>' + esc(s.name) + '</h3>' + (s.line ? '<p>' + esc(s.line) + '</p>' : '') + '</div></li>'; }).join(''); };
-    var steps = '<ol class="steps">' + [['Call', 'Tell us what you need.'], ['Talk it through', 'We ask a few questions and look at the job.'], ['Set a day', 'You know what is happening and when.']].map(function (s) { return '<li' + b() + '><h3>' + s[0] + '</h3><p>' + s[1] + '</p></li>'; }).join('') + '</ol>';
+    var sv = function (withPics) { return d.services.map(function (s, i) { return '<li' + b() + '>' + (withPics && s.photo && d.t.photos[s.photo] ? pic(s.photo) : '') + '<div><h3>' + esc(s.name) + '</h3>' + (s.line ? '<p>' + esc(s.line) + '</p>' : '') + '</div></li>'; }).join(''); };
+    var steps = '<ol class="steps">' + [['Call', 'Tell us what you need.'], ['Talk it through', 'We ask a few questions and look at the job.'], d.trade === 'roadside' ? ['On the way', 'We tell you when we can get there before we head out.'] : ['Set a day', 'You know what is happening and when.']].map(function (s) { return '<li' + b() + '><h3>' + s[0] + '</h3><p>' + s[1] + '</p></li>'; }).join('') + '</ol>';
     var foot = '<footer><span>' + esc(d.business) + '</span>' + (d.area ? '<span>' + esc(d.area) + '</span>' : '') + (d.hours ? '<span>' + esc(d.hours) + '</span>' : '') + '</footer>';
     var long = d.business.length > 22 ? ' long' : '', body;
 
-    if (L === 'workshop') body =
+    var list = pages(o.pages), current = list.find(function (p) { return p.id === (o.page || 'home'); });
+    if (!current) throw new Error('This page is outside the selected concept.');
+    if (current.id !== 'home') {
+      body = '<header>' + name + (L === 'hearth' ? '' : call('btn sm')) + '</header>' +
+        '<main class="how inner">' + innerPage(current, lead, d, L, pic, call) + '</main>' +
+        '<section class="end"><h2>' + esc(d.t.ask) + '</h2>' +
+        (L === 'workshop' ? '<p>' + esc(d.business) + '</p>' + call('btn inv') : call('big')) + '</section>' + foot;
+    } else if (L === 'workshop') body =
       '<header' + b() + '>' + name + call('btn sm') + '</header>' +
       '<section class="hero"><div class="copy"><p class="kick"' + b() + '>' + esc(d.t.label) + inArea + '</p><h1' + b() + '>' + esc(d.headline) + '</h1><p class="lead"' + b() + '>' + esc(d.sub) + '</p><div class="acts"' + b() + '>' + call('btn', 'Call ' + d.phone) + '</div></div><div class="shot"' + b() + '>' + pic('hero') + '</div></section>' +
       '<section class="serv"><h2' + b() + '>What we do</h2><ul class="cards">' + sv(true) + '</ul></section>' +
@@ -86,6 +194,7 @@
       '<section class="duo"><div' + b() + '>' + pic('a') + '</div><div' + b() + '>' + pic('b') + '</div></section>' +
       '<section class="how"><h2' + b() + '>Three steps</h2>' + steps + '</section>' +
       '<section class="end"' + b() + '><h2>' + esc(d.t.ask) + '</h2>' + call('big') + '</section>' + foot;
+    if (list.length > 1) body = menu(list, current) + body;
     return '<div class="s100 look-' + L + (o.animate ? ' anim' : '') + '" style="--ac:' + col.accent + '"><div class="pg' + long + '">' + body + '</div></div>';
   }
 
@@ -94,7 +203,7 @@
     return [['S100 DM', 'dm-sans', '100 1000'], ['S100 Fraunces', 'fraunces', '100 900'], ['S100 Archivo', 'archivo', '100 900']].map(function (f) { return '@font-face{font-family:"' + f[0] + '";src:url(' + file(f[1] + '.woff2', base) + ') format("woff2");font-weight:' + f[2] + ';font-display:swap}'; }).join('');
   }
 
-  function css() {
+  function css(opts) {
     return `
 .s100{container:s / inline-size;display:block;width:100%;text-align:left;-webkit-text-size-adjust:100%}
 .s100 *{box-sizing:border-box;margin:0;padding:0}
@@ -209,14 +318,35 @@
 .look-utility .end{margin-top:120px;padding:88px 48px}.look-utility footer{padding:26px 48px 36px}}
 .s100 .pg.long .name{font-size:16px}
 @container s (min-width:760px){.s100 .pg.long .name{font-size:22px}}
-`;
+` + (opts && opts.pages > 1 ? `
+.s100 header{flex-wrap:wrap}
+.s100 header .name:has(+.btn){flex:1 1 min-content}
+.s100 .menu{display:flex;flex-wrap:wrap;justify-content:space-evenly;border-bottom:1px solid color-mix(in srgb,currentColor 18%,transparent);font-size:clamp(14px,4cqw,18px);font-weight:650}
+.s100 .menu a{display:grid;place-items:center;min-width:44px;min-height:48px;padding:0 3px}
+.s100 .menu [aria-current]{color:var(--ac);box-shadow:inset 0 -3px}
+.s100 .inner{padding-top:32px;max-width:1200px;margin:auto}
+.s100 .inner .rows section{display:contents}
+.s100 .details,.s100 .gallery{display:grid;gap:24px;margin-top:28px}
+.s100 .gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.s100 .gallery .pic,.look-utility .details .pic{aspect-ratio:4/5}
+.look-workshop .gallery .pic{border-radius:18px}
+.look-hearth .gallery .pic{border-radius:10px}
+.look-hearth .details .shot{padding:0}
+.s100 .details h3,.s100 .details label,.s100 .details button{display:block;margin-top:22px}
+.s100 .details button{border:0;font-family:inherit;font-size:16px}
+.s100 .details p{margin-top:8px;color:var(--soft)}
+.s100 .details input,.s100 .details textarea{display:block;width:100%;min-height:48px;padding:10px;margin-top:6px;border:1px solid var(--soft);color:inherit;background:transparent;font:inherit;resize:vertical}
+@container s (min-width:760px){
+.s100 .details{grid-template-columns:1fr 1fr;gap:56px}
+.s100 .gallery{gap:18px}.s100 .gallery .pic{aspect-ratio:4/3}}
+` : '');
   }
 
   function mount(el, lead, look, opts) {
     var o = Object.assign({}, opts), doc = el.ownerDocument;
     if (!doc.getElementById('s100-fonts')) { var f = doc.createElement('style'); f.id = 's100-fonts'; f.textContent = fonts(o.base); doc.head.appendChild(f); }
     var r = el.shadowRoot || el.attachShadow({ mode: 'open' });
-    function draw() { r.innerHTML = '<style>:host{display:block}' + css() + '</style>' + html(lead, look, o); }
+    function draw() { r.innerHTML = '<style>:host{display:block}' + css(o) + '</style>' + html(lead, look, o); }
     draw();
     return {
       root: r,
@@ -224,5 +354,5 @@
       play: function () { o.animate = true; draw(); }
     };
   }
-  return { file: file, TRADES: TRADES, LOOKS: LOOKS, normalize: normalize, missing: missing, html: html, css: css, fonts: fonts, mount: mount };
+  return { file: file, pages: pages, TRADES: TRADES, LOOKS: LOOKS, normalize: normalize, missing: missing, html: html, css: css, fonts: fonts, mount: mount };
 });
