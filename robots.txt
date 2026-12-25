@@ -1,6 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /asset-review
-Disallow: /the-reveal/article-template
-
-Sitemap: https://www.revelationagency.com/sitemap.xml
