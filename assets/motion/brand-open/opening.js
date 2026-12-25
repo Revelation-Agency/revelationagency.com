@@ -421,6 +421,8 @@
       const pattern = Array(Math.floor(dashLength / 25)).fill('3 22');
       pattern.push(Math.min(dashLength % 25, 3), 2 * turn * r);
       dashes.firstChild.setAttribute('stroke-dasharray', pattern.join(' '));
+      // The canvas version inherited round caps from the red ring, so its dots were rounder and longer.
+      dashes.firstChild.setAttribute('stroke-linecap', 'round');
       const ringStyle = (ph, sc) => ({
         transform: `rotate(${-2.3 + ph * turn}rad) scale(${sc})`,
         filter: `drop-shadow(0 0 ${20 + 15 * (1 - Math.cos(ph * turn))}px ${RED})`
