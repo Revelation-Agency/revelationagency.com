@@ -25,6 +25,8 @@ main{overflow-x:clip}
 .s-said{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .s-word{display:inline-block;white-space:nowrap}
 .s-word i{display:inline-block;font-style:normal}
+/* Retire the opening headline's animation layers without changing its spacing. */
+.is-home #ra-next .s-set :is(.s-word,.s-word i){animation:none;transform:none;opacity:1;will-change:auto}
 
 @media (prefers-reduced-motion:no-preference){
   .js [data-letters].r-rise,.js .seen [data-letters].r-rise{clip-path:none;transform:none;transition:none}

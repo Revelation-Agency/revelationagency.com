@@ -151,4 +151,4 @@ ${faq(['Real questions.', 'Direct answers' + dot], 'No agency speak.', [
   ${form}
 </section>`;
 
-export default [{ path: 'index.html', here: '/', cls: 'is-home', tone: 'dark', steps: true, main, headExtra: `<noscript><style>.ra-open{background-color:#070707;background-image:url(/assets/motion/brand-open/poster-end-wide.webp)}.ra-open--tall{background-image:url(/assets/motion/brand-open/poster-end-tall.webp)}</style></noscript>\n${filmData('whole', 'Revelation Agency in one minute')}`, tailExtra: `${formScript(VER)}` }];
+export default [{ path: 'index.html', here: '/', cls: 'is-home', tone: 'dark', steps: true, stepsVer: '20261226', main, headExtra: `<noscript><style>.ra-open{background-color:#070707;background-image:url(/assets/motion/brand-open/poster-end-wide.webp)}.ra-open--tall{background-image:url(/assets/motion/brand-open/poster-end-tall.webp)}</style></noscript>\n${filmData('whole', 'Revelation Agency in one minute')}`, tailExtra: `${formScript(VER)}` }];

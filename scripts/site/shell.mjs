@@ -186,11 +186,11 @@ export const doors = (a = 'Tell us what', b = "isn't working", o = {}) => `<sect
 // Raise this when steps.css or steps.js changes.
 const STEPS_VER = '20261225n10';
 // steps: this page's parts are marked with data-stop, so it loads the section motion.
-export const page = ({ path, here, tone = 'dark', cls = '', headExtra = '', main, tailExtra = '', questions, steps }) => `${head(path, headExtra + (steps ? `\n<link rel="stylesheet" href="/assets/site/steps.css?v=${STEPS_VER}">` : ''), questions)}
+export const page = ({ path, here, tone = 'dark', cls = '', headExtra = '', main, tailExtra = '', questions, steps, stepsVer = STEPS_VER }) => `${head(path, headExtra + (steps ? `\n<link rel="stylesheet" href="/assets/site/steps.css?v=${stepsVer}">` : ''), questions)}
 <body id="top" class="r ${cls}" data-mast="${tone}">
 ${header(here)}
 <main id="main">
 ${main}
 </main>
 ${footer}
-${tail(tailExtra + (steps ? `\n<script src="/assets/site/steps.js?v=${STEPS_VER}" defer></script>` : ''))}`;
+${tail(tailExtra + (steps ? `\n<script src="/assets/site/steps.js?v=${stepsVer}" defer></script>` : ''))}`;

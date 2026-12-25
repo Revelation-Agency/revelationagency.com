@@ -277,5 +277,21 @@
     cut(line, shown);
     shown.style.setProperty('--of', n);
     line.replaceChildren(said, shown);
+    if (!line.closest('.is-home #ra-next')) return;
+
+    // Keep the inline boxes: joining the glyphs would change the kerning.
+    // Wait for every staggered letter, including the ones still in delay.
+    const finish = event => {
+      if (!event.target.matches('.s-word i')) return;
+      if (shown.getAnimations({ subtree: true }).some(a =>
+        a.effect.target.matches('.s-word i') && a.playState === 'running')) return;
+      shown.removeEventListener('animationend', finish);
+      shown.removeEventListener('animationcancel', finish);
+      line.classList.add('s-set');
+      shown.style.removeProperty('--of');
+      shown.querySelectorAll('.s-word i').forEach(letter => letter.removeAttribute('style'));
+    };
+    shown.addEventListener('animationend', finish);
+    shown.addEventListener('animationcancel', finish);
   });
 })();
