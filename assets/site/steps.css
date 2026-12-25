@@ -61,7 +61,7 @@ main{overflow-x:clip}
 /* Each part arrives in its own way. */
 @media (prefers-reduced-motion:no-preference){
   [data-stop=slash],[data-stop=open]{position:relative;overflow:clip}
-  :is([data-stop=slash],[data-stop=open]).s-go::before{content:"";position:absolute;inset:0 -40%;z-index:6;pointer-events:none;background:linear-gradient(100deg,#0000 41%,var(--red) 41.1% 56%,var(--black) 56.1% 58.5%,#0000 58.6%);animation:s-blade 1.15s cubic-bezier(.6,0,.2,1) both}
+  :is([data-stop=slash],[data-stop=open]).s-go::before{content:"";position:absolute;inset:0 -40% auto;height:min(100%,110vh);z-index:6;pointer-events:none;background:linear-gradient(100deg,#0000 41%,var(--red) 41.1% 56%,var(--black) 56.1% 58.5%,#0000 58.6%);animation:s-blade 1.15s cubic-bezier(.6,0,.2,1) both}
   .on-red.s-go::before{background:linear-gradient(100deg,#0000 41%,var(--black) 41.1% 56%,var(--paper) 56.1% 57.5%,#0000 57.6%)}
   /* problem: each picture is stood up from flat */
   .js .h-problem li{transform:perspective(1100px) rotateX(-62deg);transform-origin:50% 100%;opacity:0}
@@ -86,7 +86,7 @@ main{overflow-x:clip}
   .js .r-faq.seen details{opacity:1;transform:none;transition:opacity .5s,transform .9s var(--out)}
   .js .r-faq.seen details:nth-of-type(2){transition-delay:.08s}.js .r-faq.seen details:nth-of-type(3){transition-delay:.16s}.js .r-faq.seen details:nth-of-type(4){transition-delay:.24s}.js .r-faq.seen details:nth-of-type(5){transition-delay:.32s}
 }
-@keyframes s-blade{from{transform:translateX(70%)}to{transform:translateX(-70%)}}
+@keyframes s-blade{from{transform:translateX(70%)}99%{visibility:visible}to{transform:translateX(-70%);visibility:hidden}}
 
 /* ---------- Service pages, About and the portfolio ---------- */
 .r-doors{--wait:.35s}.s-two{--wait:.7s}
