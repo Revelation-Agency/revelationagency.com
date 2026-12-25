@@ -13,7 +13,7 @@ foreach ($file in $htmlFiles) {
   $next = [regex]::Replace($next, '(?is)(<a\b[^>]*\bclass="ra-nav__logo"[^>]*>\s*)<img\b[^>]*>', ('$1' + $logo))
   # Repoint the two legacy footer/schema destinations that belonged to an unrelated agency.
   $next = $next.Replace('https://www.linkedin.com/company/revelation-agency', 'https://www.linkedin.com/company/reviiiagency')
-  $next = $next.Replace('https://www.instagram.com/revelationagency/', 'https://www.instagram.com/reviiiagency/')
+  $next = $next.Replace('https://www.instagram.com/revelationagency/', 'https://www.instagram.com/revelation.agency/')
   if ($next -ne $text) {
     [IO.File]::WriteAllText($file.FullName, $next, [Text.UTF8Encoding]::new($false))
     $changed++
