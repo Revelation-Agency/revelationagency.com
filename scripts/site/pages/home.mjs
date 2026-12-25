@@ -86,12 +86,14 @@ const main = `<section class="ra-open" id="ra-open" data-stop="glide" aria-label
 </section>
 
 <section class="r-theater" data-in data-stop="open" id="growth-machine">
+  ${clip('assemble', 576, 'is-engine')}
   <div class="r-theater__words"><h2>${lines("Growth isn't a mystery.", "It's an engineering", `<span class="r-cut">problem</span>.`)}</h2><p class="r-say r-fade" style="--i:3">Great businesses stall. Not from bad products or lack of hustle, but because the infrastructure was never there.</p></div>
-  <div class="r-open">${film('whole', { name: 'Revelation Agency in one minute' })}</div>
+  <div class="r-open" data-rest>${film('whole', { name: 'Revelation Agency in one minute' })}</div>
 </section>
 
 <section class="on-paper h-problem" id="problem" data-stop="fold">
   <h2 data-in>${lines(['', `<span class="r-dim">Growth doesn't fail from lack of effort.</span>`], ['sag', 'It fails from lack of infrastructure' + dot])}</h2>
+  <div class="h-problem__clip" data-in>${clip('seized', 612, 'is-seized')}</div>
   <ul>${PROBLEMS.map(([art, t, p], i) => `<li${i ? '' : ' data-rest'} data-in style="--i:${i % 3}">${art}<h3>${t}</h3><p>${p}</p></li>`).join('\n')}</ul>
 </section>
 
@@ -108,6 +110,7 @@ ${pillar(2, { move: 'push', tone: 'red', cls: 'is-wide', name: 'Sales Systems', 
   <div><h2>${lines('Diagnose. Build.', `Operate. <span class="r-cut">Prove</span>.`)}</h2>
   <ol class="h-ring__copy">${STEPS.map(([t, p], i) => `<li${i ? '' : ' class="is-on"'}><h3>${t}</h3><p class="r-say">${p}</p></li>`).join('')}</ol></div>
   <div class="h-ring__dial"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="82"/><circle class="is-run" cx="100" cy="100" r="82" pathLength="1"/></svg><div class="h-ring__hand"></div>
+  <div class="h-ring__film" aria-hidden="true">${['scan', 'build', 'operate', 'gauge'].map((name, i) => `<video${i ? '' : ' class="is-on"'} src="/assets/video/home/${name}.mp4" poster="/assets/video/home/${name}.webp" width="640" height="640" muted playsinline preload="none" tabindex="-1"></video>`).join('')}</div>
   <div class="h-ring__no" aria-hidden="true">${STEPS.map((_, i) => `<span${i ? '' : ' class="is-on"'}>${i + 1}</span>`).join('')}</div>
   ${STEPS.map(([t], i) => `<button type="button" aria-pressed="${!i}">${t}</button>`).join('')}</div>
 </section>

@@ -164,14 +164,22 @@
     return go;
   }
   $$('[data-ring]').forEach(box => {
-    const buttons = $$('.h-ring__dial button', box), copy = $$('.h-ring__copy li', box), numbers = $$('.h-ring__no span', box);
+    const buttons = $$('.h-ring__dial button', box), copy = $$('.h-ring__copy li', box), numbers = $$('.h-ring__no span', box), films = $$('.h-ring__film video', box);
     let at = 1;
     const go = turns(box, buttons.length, i => {
       const step = ((i + 1) - ((at - 1) % 4 + 1) + 4) % 4; at += step;
       box.style.setProperty('--at', at / 4);
       $('.is-run', box).style.strokeDashoffset = 1 - ((i + 1) / 4);
       [buttons, copy, numbers].forEach((set, n) => set.forEach((el, k) => n ? el.classList.toggle('is-on', k === i) : el.setAttribute('aria-pressed', k === i)));
-    }, 4600);
+      /* Each step has its own moving picture. It starts when the step does. */
+      films.forEach((film, k) => {
+        film.classList.toggle('is-on', k === i);
+        if (k !== i || calm.matches || !box.classList.contains('seen')) { film.pause(); return; }
+        film.currentTime = 0;
+        film.play().catch(() => {});
+        films[(i + 1) % films.length].preload = 'auto';
+      });
+    }, films.length ? 6300 : 4600);
     buttons.forEach((b, i) => b.addEventListener('click', () => go(i, true)));
   });
   $$('[data-screens]').forEach(box => {

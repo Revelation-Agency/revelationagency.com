@@ -135,7 +135,15 @@ main{overflow-x:clip}
 .is-forge{position:absolute;top:0;right:0;width:35%;height:min(46svh,29vw);clip-path:polygon(24% 0,100% 0,100% 100%,0 100%)}
 .is-land video{object-position:50% 0}
 .is-land{grid-column:1/-1;margin:calc(var(--gap)*-1) calc(var(--edge)*-1) clamp(24px,5svh,60px);height:min(38svh,30vw);clip-path:polygon(0 0,100% 0,100% 78%,0 100%)}
+/* The engine comes together out of the dark, so its edges fade into the section. */
+.is-engine{height:min(54svh,42vw);margin:calc(var(--gap)*-1) calc(var(--edge)*-1) 0;-webkit-mask:linear-gradient(#000 78%,#0000);mask:linear-gradient(#000 78%,#0000)}
+.h-problem{position:relative}
+.h-problem__clip{position:absolute;top:0;right:0;width:31%;height:min(62svh,34vw)}
+.is-seized{height:100%;clip-path:polygon(24% 0,100% 0,100% 100%,0 100%)}
 @media (max-width:1000px){
+  .is-engine{height:56vw}
+  .h-problem__clip{position:static;width:auto;height:auto;margin:32px calc(var(--edge)*-1) 0}
+  .is-seized{height:auto;aspect-ratio:16/9;clip-path:polygon(0 12%,100% 0,100% 88%,0 100%)}
   .is-forge{position:static;width:auto;height:auto;margin:28px calc(var(--edge)*-1);aspect-ratio:16/9;clip-path:polygon(0 12%,100% 0,100% 88%,0 100%)}
   .is-land{height:58vw;margin-bottom:0}
 }

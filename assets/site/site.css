@@ -275,7 +275,10 @@ html:has(.r-player[open]){overflow:hidden}
 .h-ring__dial button:nth-of-type(3){left:9%;top:50%}
 .h-ring__dial button:nth-of-type(4){left:50%;top:9%}
 .h-ring__dial button[aria-pressed=true]{color:var(--paper)}
-.h-ring__no{position:absolute;inset:0;display:grid;place-items:center;font:400 min(24vw,44svh)/.8 var(--display);pointer-events:none}
+.h-ring__film{position:absolute;inset:18.5%;overflow:hidden;border-radius:50%;background:#0c0c0c}
+.h-ring__film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s}
+.h-ring__film .is-on{opacity:1}
+.h-ring__no{position:absolute;right:19%;bottom:19%;width:16%;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:var(--red);font:400 clamp(30px,4.4vw,72px)/.8 var(--display);pointer-events:none}
 .h-ring__no span{grid-area:1/1;clip-path:inset(0 0 100%);transform:translateY(20%);transition:clip-path .5s var(--cut),transform .7s var(--out)}
 .h-ring__no .is-on{clip-path:inset(-10%);transform:none;transition-delay:.3s}
 
@@ -657,6 +660,7 @@ html:has(.r-player[open]){overflow:hidden}
   .h-ring h2{font-size:17vw}
   .h-ring__dial{order:-1;width:min(94%,50svh);margin-block:10px}
   .h-ring__copy h3{font-size:11vw}
+  .h-ring__film{inset:21%}
   .h-ring__dial button{font-size:7vw}
   .h-ring>div:first-child{display:contents}
   .h-ring h2{order:-2}

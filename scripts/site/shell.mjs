@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import videos from '../service-pages/videos.mjs';
 
 export const root = fileURLToPath(new URL('../../', import.meta.url));
-export const VER = '20261225r5';
+export const VER = '20261225r6';
 export const esc = s => String(s).replace(/&(?!#?\w+;)/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
 export const PILLARS = [
@@ -184,7 +184,7 @@ export const doors = (a = 'Tell us what', b = "isn't working", o = {}) => `<sect
 </section>`;
 
 // Raise this when steps.css or steps.js changes.
-const STEPS_VER = '20261225n9';
+const STEPS_VER = '20261225n10';
 // steps: this page's parts are marked with data-stop, so it loads the section motion.
 export const page = ({ path, here, tone = 'dark', cls = '', headExtra = '', main, tailExtra = '', questions, steps }) => `${head(path, headExtra + (steps ? `\n<link rel="stylesheet" href="/assets/site/steps.css?v=${STEPS_VER}">` : ''), questions)}
 <body id="top" class="r ${cls}" data-mast="${tone}">
