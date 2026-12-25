@@ -10,6 +10,7 @@
   const scenes = new Map();
 
   const from = {
+    turn: { transform: 'perspective(900u) rotateX(-90deg)' },
     fade: { opacity: 0 },
     up: { opacity: 0, transform: 'translateY(46u)' },
     down: { opacity: 0, transform: 'translateY(-46u)' },
@@ -67,6 +68,18 @@
           const fx = p[3] || 'up';
           const easing = fx === 'type' ? `steps(${Math.max(2, el.textContent.trim().length)})` : fx === 'draw' ? SOFT : fx === 'pop' ? BACK : OUT;
           add(el, [from[fx], rest(fx)], { delay: t, duration: +p[2] || 700, easing, fill: 'backwards' });
+        } else if (p[0] === 'trace') { // reveal a drawn ring clockwise with a rotating clip
+          const corners = ['50% 0%', '100% 0%', '100% 100%', '0% 100%', '0% 0%', '50% 0%'];
+          const sweep = corners.map((_, i) => ({
+            clipPath: `polygon(50% 50%,${corners.map((c,j) => corners[Math.min(i,j)]).join(',')})`,
+            offset: [0, .125, .375, .625, .875, 1][i]
+          }));
+          add(el, sweep, { delay: t, duration: +p[2], fill: 'backwards' });
+        } else if (p[0] === 'flip') { // front face turns away, back enters with "turn"
+          add(el, [{ transform: 'none', opacity: 1 }, { transform: 'perspective(900u) rotateX(90deg)', opacity: 1 }],
+            { delay: t, duration: +p[2], easing: 'cubic-bezier(.6,0,1,1)', fill: 'backwards' });
+        } else if (p[0] === 'dim') {
+          add(el, [{ opacity: 1 }, { opacity: +p[3] }], { delay: t, duration: +p[2], fill: 'backwards' });
         } else if (p[0] === 'tmp') { // visible from t to end, hidden in the finished picture
           const end = +p[2], fx = p[3] || 'fade', gap = 260, len = end - t + gap;
           add(el, [
@@ -76,7 +89,7 @@
             { ...rest(fx), opacity: 0, offset: 1 },
           ], { delay: t, duration: len, fill: 'none' });
         } else if (p[0] === 'mv') { // from an offset to where it belongs
-          add(el, [{ transform: shift(p[3]) }, { transform: 'none' }], { delay: t, duration: +p[2], easing: p[4] === 'soft' ? SOFT : OUT, fill: 'backwards' });
+          add(el, [{ transform: shift(p[3]) }, { transform: 'none' }], { delay: t, duration: +p[2], easing: p[4] === 'cut' ? 'cubic-bezier(.6,0,.16,1)' : p[4] === 'soft' ? SOFT : OUT, fill: 'backwards' });
         } else if (p[0] === 'go') { // away from where it is; only for pieces that leave
           add(el, [{ transform: 'none' }, { transform: shift(p[3]) }], { delay: t, duration: +p[2], easing: SOFT, fill: 'both' });
         } else if (p[0] === 'path') { // a list of stops: path 0 4000 x,y,s,r|x,y,s,r|...
@@ -140,7 +153,7 @@
       for (const scene of all) {
         rewind(scene);
         waiting.add(scene);
-        if (!scene.closest('[data-steady]')) seen.observe(scene);
+        if (!scene.hasAttribute('data-cue') && !scene.closest('[data-steady]')) seen.observe(scene);
       }
     }
     root.classList.remove('sm-wait');

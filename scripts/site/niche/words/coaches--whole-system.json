@@ -1,0 +1,162 @@
+{
+ "path": "for/coaches/whole-system",
+ "kind": "package",
+ "niche": "Coaches and consultants",
+ "service": "Brand, website, courses and follow-up",
+ "tone": "red",
+ "title": "Brand, website, courses and follow-up for coaches | Revelation Agency",
+ "description": "One system for coaches and consultants: a brand, a website that explains how you work, a home for your courses and follow-up that leads to a call.",
+ "hero": {
+  "name": "The whole system for coaches and consultants",
+  "h1": "Your method works. Now give it a home.",
+  "p": "Right now it lives on a whiteboard, in a slide deck and in your head. We turn it into a brand, a website, a place for your courses and follow-up that leads to a call.",
+  "button": "Book a call",
+  "second": "See how it fits together"
+ },
+ "moments": {
+  "h": "You explain it well in person.",
+  "items": [
+   [
+    "The website doesn't",
+    "It says you help leaders reach their potential. So does everyone else's."
+   ],
+   [
+    "The course is in six places",
+    "Videos on one site, worksheets in a folder, payments somewhere else and a welcome email you send by hand."
+   ],
+   [
+    "The good talk that went nowhere",
+    "Forty people came up afterward. You have a stack of cards and no next step for them."
+   ]
+  ]
+ },
+ "how": {
+  "h": "Four pieces that know about each other.",
+  "steps": [
+   [
+    "Brand",
+    "We name the parts of your method and draw them, so people can repeat it after one conversation."
+   ],
+   [
+    "Website",
+    "One page walks a visitor through the method, who it's for and what happens on the first call."
+   ],
+   [
+    "Courses",
+    "Your lessons, worksheets and payments sit behind one sign-in, and new members get a welcome."
+   ],
+   [
+    "Follow-up",
+    "People who raised a hand hear from you with something useful, and a way to book."
+   ]
+  ]
+ },
+ "play": {
+  "type": "path",
+  "h": "How do you work with people?",
+  "p": "Pick one and see which pieces come first.",
+  "choices": [
+   {
+    "label": "One on one",
+    "path": [
+     "A page about your method",
+     "A short form with three good questions",
+     "A booked call",
+     "Notes and next steps by email"
+    ]
+   },
+   {
+    "label": "Groups",
+    "path": [
+     "A page for the next group",
+     "A sign-up with the start date",
+     "A welcome and a reminder",
+     "A home for replays and worksheets"
+    ]
+   },
+   {
+    "label": "Courses",
+    "path": [
+     "A free first lesson",
+     "Checkout",
+     "The course behind one sign-in",
+     "An invitation to talk after the last lesson"
+    ]
+   }
+  ]
+ },
+ "get": {
+  "h": "What you get.",
+  "items": [
+   "Logo, colors, type and a drawing of your method",
+   "A custom website, written with you",
+   "A course home with sign-in and payments, if you teach that way",
+   "Booking, contact list and follow-up emails set up together",
+   "Short videos planned from the things you already teach",
+   "Training, so your team can run it"
+  ]
+ },
+ "never": {
+  "h": "What we won't do.",
+  "items": [
+   "Write income claims you can't back up.",
+   "Invent testimonials or results.",
+   "Put a countdown clock on something that isn't ending.",
+   "Make you sound like somebody else."
+  ]
+ },
+ "start": {
+  "h": "How we work.",
+  "items": [
+   "You teach us your method the way you'd teach a client",
+   "We show you the brand and the page plan, and you say yes or change it",
+   "We build it and test sign-up, payment and follow-up from start to finish",
+   "We train you and your team, then turn it on when you say so"
+  ]
+ },
+ "film": {
+  "key": "brand",
+  "h": "Would a customer know you in a lineup?",
+  "name": "Brand Identity in 60 seconds"
+ },
+ "proof": {
+  "h": "Coaching work we've done.",
+  "p": "For Bill Gerard we built three brands and websites: Bill Gerard Coaching, Plan Grow Lead and Wealth Coach 360. Wealth Coach 360 has a course library of more than 60 videos, with member sign-in, payments and a welcome for new members.",
+  "href": "/portfolio/case-studies/wealth-coach-360",
+  "href2": "/portfolio/case-studies/plan-grow-lead"
+ },
+ "ask": {
+  "h": "Good questions.",
+  "items": [
+   [
+    "Do I need all four pieces?",
+    "No. We often start with the brand and website, then add the rest when you need it."
+   ],
+   [
+    "I already have a course platform.",
+    "We can keep it and build around it. We'll look at it with you first."
+   ],
+   [
+    "Do you work with coaches outside California?",
+    "Yes. We're based in Clovis, California, and we work by video call."
+   ],
+   [
+    "Will you write it for me?",
+    "We write it with you. It has to sound like you, because you're the one who shows up on the call."
+   ]
+  ]
+ },
+ "close": {
+  "h": "Teach us your method in ten minutes.",
+  "p": "Bring the whiteboard photo or the slide deck. We'll show you how it could look as a system.",
+  "button": "Book a call"
+ },
+ "booking": "/booking?src=coaches-whole-system",
+ "explainer": {
+  "place": "under the opening, before the moments",
+  "shape": "16:9",
+  "src": "",
+  "poster": "",
+  "h": "Watch the short version."
+ }
+}

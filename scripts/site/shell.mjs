@@ -56,12 +56,12 @@ export function meta(path, questions) {
   return [...new Set(tags), ...new Set(questions ? data.map(s => addQuestions(s, questions)) : data)].join('\n');
 }
 
-export const head = (path, extra = '', questions) => `<!DOCTYPE html>
+export const head = (path, extra = '', questions, metadata, motionVer = VER) => `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-${meta(path, questions)}
+${metadata ?? meta(path, questions)}
 <meta name="theme-color" content="#0c0c0c">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Revelation">
@@ -73,7 +73,7 @@ ${meta(path, questions)}
 <script>document.documentElement.classList.add('js','sm-wait');setTimeout(function(){document.documentElement.classList.remove('sm-wait')},2500)</script>
 <link rel="stylesheet" href="/assets/css/svc-motion.css?v=${VER}">
 <link rel="stylesheet" href="/assets/site/site.css?v=${VER}">
-<script src="/assets/js/svc-motion.js?v=${VER}" defer></script>
+<script src="/assets/js/svc-motion.js?v=${motionVer}" defer></script>
 <script src="/assets/site/site.js?v=${VER}" defer onerror="document.documentElement.classList.remove('js')"></script>
 ${extra}
 </head>`;
@@ -178,7 +178,7 @@ export const tail = (extra = '') => `<script src="/assets/js/analytics-events.js
 export const doors = (a = 'Tell us what', b = "isn't working", o = {}) => `<section class="r-doors" data-stop="rise" data-in aria-labelledby="doors-title">
   <h2 id="doors-title">${lines(a, ['lock', b + dot])}</h2>
   <div>
-    <a href="/booking" class="r-door r-fade" style="--i:2" data-cta="primary" data-cta-placement="doors" data-booking-open="1"><h3>${o.book || 'Start a growth conversation'}</h3><p>${o.bookLine || 'Book a 30-minute strategy session. We’ll tell you what we would fix first and why.'}</p>${arrow}</a>
+    <a href="${o.href || '/booking'}" class="r-door r-fade" style="--i:2" data-cta="primary" data-cta-placement="doors"${o.href ? '' : ' data-booking-open="1"'}><h3>${o.book || 'Start a growth conversation'}</h3><p>${o.bookLine || 'Book a 30-minute strategy session. We’ll tell you what we would fix first and why.'}</p>${arrow}</a>
     <a href="/contact" class="r-door r-fade" style="--i:3"><h3>Send a message</h3><p>${o.sendLine || 'Tell us where you’re stuck, in your own words.'}</p>${arrow}</a>
   </div>
 </section>`;
@@ -186,7 +186,7 @@ export const doors = (a = 'Tell us what', b = "isn't working", o = {}) => `<sect
 // Raise this when steps.css or steps.js changes.
 const STEPS_VER = '20261225n10';
 // steps: this page's parts are marked with data-stop, so it loads the section motion.
-export const page = ({ path, here, tone = 'dark', cls = '', headExtra = '', main, tailExtra = '', questions, steps, stepsVer = STEPS_VER }) => `${head(path, headExtra + (steps ? `\n<link rel="stylesheet" href="/assets/site/steps.css?v=${stepsVer}">` : ''), questions)}
+export const page = ({ path, here, tone = 'dark', cls = '', headExtra = '', main, tailExtra = '', questions, steps, metadata, motionVer, stepsVer = STEPS_VER }) => `${head(path, headExtra + (steps ? `\n<link rel="stylesheet" href="/assets/site/steps.css?v=${stepsVer}">` : ''), questions, metadata, motionVer)}
 <body id="top" class="r ${cls}" data-mast="${tone}">
 ${header(here)}
 <main id="main">

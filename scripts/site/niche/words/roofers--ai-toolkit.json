@@ -1,0 +1,143 @@
+{
+ "path": "for/roofers/ai-toolkit",
+ "kind": "toolkit",
+ "niche": "Roofers",
+ "service": "AI Toolkit",
+ "tone": "black",
+ "title": "The AI Toolkit for roofers | Revelation Agency",
+ "description": "Your brand, website, post designs and email designs set up as one system, with your own AI taught to follow it. You check every draft, then send or post it.",
+ "hero": {
+  "name": "The AI Toolkit for roofers",
+  "h1": "You finished a roof today. Show the whole street.",
+  "p": "Take three photos before you climb down. Your AI turns them into a draft post, an email and a page for your website, all in your colors and your words. You check every draft, then send or post it yourself.",
+  "button": "Book a call",
+  "second": "See one job become three"
+ },
+ "moments": {
+  "h": "Good roofs. Quiet page.",
+  "items": [
+   [
+    "The photos stay in the phone",
+    "Hundreds of finished jobs, and the last post is from two summers ago."
+   ],
+   [
+    "AI doesn't know your roof",
+    "Ask for a roofing post and you get a house nobody in your town lives in, with a slogan you'd never say."
+   ],
+   [
+    "Everything looks like a different company",
+    "The truck is one color, the yard sign is another, and the estimate is plain black and white."
+   ]
+  ]
+ },
+ "how": {
+  "h": "One job, three pieces.",
+  "steps": [
+   [
+    "You take three photos",
+    "The old roof, the work, the finished ridge line. Add one sentence about the job."
+   ],
+   [
+    "Your AI writes from your rules",
+    "It has your brand, your services, the towns you cover and a list of things you never say."
+   ],
+   [
+    "Three drafts come back",
+    "A post, an email to past customers and a job page for your website. They match."
+   ],
+   [
+    "You check them, then post",
+    "Fix a word, swap a photo, or throw it out. Nothing goes up until you put it up."
+   ]
+  ]
+ },
+ "play": {
+  "type": "compare",
+  "h": "Same request. Two results.",
+  "p": "Slide to compare. Both are examples we wrote for a made-up roofing company.",
+  "ask": "Write a post about the roof we finished today.",
+  "before": {
+   "label": "Plain AI",
+   "text": "Is your roof ready for anything? At our company, we deliver top-quality roofing solutions you can trust! Contact us today for all your roofing needs!"
+  },
+  "after": {
+   "label": "With the toolkit",
+   "text": "This one had three layers on it. We took it down to the wood, replaced the soft boards by the chimney and put new flashing all the way around. If your roof is older than your kids, ask us to take a look."
+  }
+ },
+ "get": {
+  "h": "What's in the kit.",
+  "items": [
+   "Your brand: logo use, colors, fonts and photo style",
+   "A website that shows your jobs and makes it easy to ask for an estimate",
+   "Post designs for finished jobs, storm season, reviews and hiring",
+   "Email designs for estimates, past customers and yearly roof checks",
+   "Your own AI, set up with your style, your services and your rules",
+   "A weekly plan, and we show you how to run it"
+  ]
+ },
+ "never": {
+  "h": "Rules we'd start a roofer with.",
+  "items": [
+   "Never promise what an insurance company will pay.",
+   "Never offer to cover or waive a deductible.",
+   "Never say a roof failed until somebody has been up there.",
+   "Never use a photo of a roof you didn't do.",
+   "Keep your license number on your ads."
+  ]
+ },
+ "start": {
+  "h": "How we set it up.",
+  "items": [
+   "We look at your truck, your signs, your site and your last ten jobs",
+   "We build the brand and the website, and you approve them",
+   "We make the post and email designs, then set up your AI with your rules",
+   "We make your first week with you, using a real job"
+  ]
+ },
+ "film": {
+  "key": "ai",
+  "h": "Fast is easy. Fast and right takes rules.",
+  "name": "AI in 60 seconds"
+ },
+ "proof": {
+  "h": "Roofing work we've done.",
+  "p": "For Infinite Roofing Solutions we built the logo and brand, made more than 20 videos, and ran the ads. Risen Sun Solar & Roofing is Blaine's own company, and we built its brand and website too.",
+  "href": "/portfolio/case-studies/infinite-roofing-solutions",
+  "href2": "/portfolio/case-studies/risen-sun-solar-roofing"
+ },
+ "ask": {
+  "h": "Good questions.",
+  "items": [
+   [
+    "Does it post by itself?",
+    "No. It writes the draft and you post it. If you'd rather not, we can run it for you each month."
+   ],
+   [
+    "I'm not good with computers.",
+    "If you can text a photo, you can do this. We make the first week with you."
+   ],
+   [
+    "I already have a logo and a website.",
+    "Bring them. If they're good, we build around them."
+   ],
+   [
+    "Which AI does it use?",
+    "We'll go over the choices on the call and set up the one that fits how you work."
+   ]
+  ]
+ },
+ "close": {
+  "h": "Bring three photos from your last job.",
+  "p": "On the call, we'll show you a sample and talk through what yours could look like.",
+  "button": "Book a call"
+ },
+ "booking": "/booking?src=roofers-ai-toolkit",
+ "explainer": {
+  "place": "under the opening, before the moments",
+  "shape": "16:9",
+  "src": "",
+  "poster": "",
+  "h": "Watch the short version."
+ }
+}

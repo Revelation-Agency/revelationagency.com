@@ -5,7 +5,8 @@
   const root = document.documentElement, calm = matchMedia('(prefers-reduced-motion: reduce)');
   const stops = [...document.querySelectorAll('[data-stop]')];
   if (stops.length < 3) return;
-  const CUT = 'cubic-bezier(.7,0,.16,1)', OUT = 'cubic-bezier(.16,1,.3,1)';
+  const fullTravel = stops[0].hasAttribute('data-travel');
+  const CUT = fullTravel ? 'cubic-bezier(.6,0,.16,1)' : 'cubic-bezier(.7,0,.16,1)', OUT = 'cubic-bezier(.16,1,.3,1)';
   let busy = false, running = [];
 
   /* ---------- Where each step lands ---------- */
@@ -104,7 +105,7 @@
         turn = document.startViewTransition(() => { if (!signal.aborted) jump(); });
         turn.finished.catch(() => {});
         await turn.ready;
-        const play = (which, frames) => root.animate(frames, { duration: move.ms, easing: back ? 'cubic-bezier(.84,0,.3,1)' : CUT, fill: 'both', direction: back ? 'reverse' : 'normal', pseudoElement: `::view-transition-${which}(root)` });
+        const play = (which, frames) => root.animate(fullTravel ? frames.map(({ filter, ...rest }) => rest) : frames, { duration: move.ms, easing: back ? 'cubic-bezier(.84,0,.3,1)' : CUT, fill: 'both', direction: back ? 'reverse' : 'normal', pseudoElement: `::view-transition-${which}(root)` });
         running = [play(back ? 'new' : 'old', move.from), play(back ? 'old' : 'new', move.to)];
         await turn.finished;
       }
@@ -172,7 +173,10 @@
     /* A sheet steps back while the next one covers it, however the reader got there. */
     const tops = sheets.map(el => el.getBoundingClientRect().top);
     sheets.forEach((el, i) => el.classList.toggle('is-under', tops[i + 1] < innerHeight * .55));
-    const wanted = scrollY > innerHeight * .5 && scrollY < root.scrollHeight - innerHeight * 2.1 && !document.activeElement?.matches('input,textarea,select');
+    const between = fullTravel
+      ? (scrollY > innerHeight * .5 || calm.matches || stops[0].querySelector('.is-done')) && stops[stops.length - 1].getBoundingClientRect().top > 8
+      : scrollY > innerHeight * .5 && scrollY < root.scrollHeight - innerHeight * 2.1;
+    const wanted = !!between && !document.activeElement?.matches('input,textarea,select');
     down.classList.toggle('is-on', wanted && !covers());
     clearTimeout(still);
     if (wanted) still = setTimeout(settle, 160);
@@ -184,6 +188,10 @@
     down.classList.toggle('is-on', !covers());
   }
   addEventListener('scroll', () => { if (!busy) asked ||= requestAnimationFrame(mark); }, { passive: true });
+  if (fullTravel) {
+    stops[0].querySelector('[data-scene]')?.addEventListener('scenedone', mark);
+    calm.addEventListener('change', mark);
+  }
   addEventListener('resize', mark);
   /* Something may slide in under it after the page has come to rest. */
   document.addEventListener('transitionend', () => { if (!busy && down.classList.contains('is-on') && covers()) settle(); });
