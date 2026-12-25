@@ -184,7 +184,7 @@ export const doors = (a = 'Tell us what', b = "isn't working", o = {}) => `<sect
 </section>`;
 
 // Raise this when steps.css or steps.js changes.
-const STEPS_VER = '20261225n7';
+const STEPS_VER = '20261225n8';
 // steps: this page's parts are marked with data-stop, so it loads the section motion.
 export const page = ({ path, here, tone = 'dark', cls = '', headExtra = '', main, tailExtra = '', questions, steps }) => `${head(path, headExtra + (steps ? `\n<link rel="stylesheet" href="/assets/site/steps.css?v=${STEPS_VER}">` : ''), questions)}
 <body id="top" class="r ${cls}" data-mast="${tone}">

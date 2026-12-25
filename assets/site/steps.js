@@ -129,10 +129,11 @@
   });
   document.body.append(down);
   let asked = 0, still = 0;
-  /* It never sits on top of something the reader may want to press. It waits in the middle, or in the left corner if the middle is taken. */
+  /* It never covers a small link or button. It waits in the middle, or in the left corner if the middle is taken.
+     A wide card or row can still be pressed on either side of it, so it stays for those. */
   const covers = () => {
     const { left, top, right, bottom } = down.getBoundingClientRect();
-    return [[left, top], [right, top], [(left + right) / 2, (top + bottom) / 2], [left, bottom], [right, bottom]].some(([x, y]) => document.elementsFromPoint(x, y).some(el => !down.contains(el) && el.closest(TAPS)));
+    return [[left, top], [right, top], [(left + right) / 2, (top + bottom) / 2], [left, bottom], [right, bottom]].some(([x, y]) => document.elementsFromPoint(x, y).some(el => !down.contains(el) && el.closest(TAPS)?.getBoundingClientRect().width < 240));
   };
   const sheets = [...document.querySelectorAll('.r-sheet-card')];
   /* It steps aside for the opening, the footer's own links, and anyone filling in a form. */
