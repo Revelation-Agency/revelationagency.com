@@ -43,6 +43,7 @@ main{overflow-x:clip}
 @keyframes s-build{from{opacity:0;transform:translateY(-1.1em) rotate(-9deg)}55%{opacity:1}to{opacity:1;transform:none}}
 @keyframes s-grow{from{opacity:0;transform:scale(.1)}to{opacity:1;transform:none}}
 @keyframes s-lock{from{opacity:0;transform:translateX(2.4em)}40%{opacity:1}to{opacity:1;transform:none}}
+@keyframes s-lock-up{from{opacity:0;transform:translateY(.8em)}40%{opacity:1}to{opacity:1;transform:none}}
 @keyframes s-sag{from{opacity:0;transform:translateY(-.3em)}30%{opacity:1;transform:none}52%{transform:none}70%{transform:translateY(.16em) rotate(calc(var(--lean)*2.4deg))}to{opacity:1;transform:none}}
 
 /* Selected work: the pictures that pop up before the screens arrive. */
@@ -91,6 +92,7 @@ main{overflow-x:clip}
   .js .r-faq.seen details{opacity:1;transform:none;transition:opacity .5s,transform .9s var(--out)}
   .js .r-faq.seen details:nth-of-type(2){transition-delay:.08s}.js .r-faq.seen details:nth-of-type(3){transition-delay:.16s}.js .r-faq.seen details:nth-of-type(4){transition-delay:.24s}.js .r-faq.seen details:nth-of-type(5){transition-delay:.32s}
 }
+@keyframes s-blade-up{from{transform:translateY(70%)}99%{visibility:visible}to{transform:translateY(-75%);visibility:hidden}}
 @keyframes s-blade{from{transform:translateX(70%)}99%{visibility:visible}to{transform:translateX(-70%);visibility:hidden}}
 
 /* ---------- Service pages, About and the portfolio ---------- */
@@ -144,6 +146,10 @@ main{overflow-x:clip}
 
 /* On a phone nothing travels sideways: the same parts come up from below. */
 @media (max-width:760px) and (prefers-reduced-motion:no-preference){
+  :is([data-stop=slash],[data-stop=open]).s-go::before{inset:0 0 auto;height:110svh;background:linear-gradient(172deg,#0000 41%,var(--red) 41.1% 56%,var(--black) 56.1% 58.5%,#0000 58.6%);animation-name:s-blade-up}
+  .on-red.s-go::before{background:linear-gradient(172deg,#0000 41%,var(--black) 41.1% 56%,var(--paper) 56.1% 57.5%,#0000 57.6%)}
+  .js .seen [data-letters=lock] i{animation-name:s-lock-up}
+  .js .sm-tour:not(.seen) .r-mobile,.js .w-job:not(.seen) .r-mobile{translate:0 30%}
   .js [data-stop=side]:not(.seen)>.sm-scene{transform:translateY(34%)}
   .js [data-stop=side]:not(.seen)>.h-pillar__foot,.js .h-reads:not(.seen) .r-rows a{transform:translateY(28px)}
   .js .p-step:not(.seen)>.sm-pic{transform:translateY(24%) rotate(3deg) scale(.9)}

@@ -24,7 +24,8 @@
   }
   /* Tabbing back to a covered sheet brings it out from under the others. */
   sheets.forEach(sheet => sheet.addEventListener('focusin', ({ target }) => {
-    if (!target.matches(':focus-visible')) return;
+    /* Going to a whole sheet has already put it in place, and sheets that don't stack are never covered. */
+    if (target === sheet || !target.matches(':focus-visible') || getComputedStyle(sheet).position !== 'sticky') return;
     const { top, bottom } = target.getBoundingClientRect(), next = sheet.nextElementSibling;
     if (top >= 8 && bottom + 8 <= Math.min(innerHeight, next?.getBoundingClientRect().top ?? Infinity)) return;
     sheet.style.position = 'relative'; sheet.style.top = 'auto';
@@ -123,9 +124,14 @@
       const pic = $('.r-film__pic', link), box = document.createElement('div');
       box.className = link.className + ' is-playing';
       const stage = pic.cloneNode(false);
-      stage.append(film); box.append(stage);
+      const shut = document.createElement('button');
+      Object.assign(shut, { type: 'button', className: 'r-film__close', textContent: 'Close film' });
+      stage.append(film); box.append(stage, shut);
+      const back = () => { quiet(); link.focus({ preventScroll: true }); };
+      shut.addEventListener('click', back);
+      box.addEventListener('keydown', e => { if (e.key === 'Escape' && !document.fullscreenElement) back(); });
       link.replaceWith(box);
-      film.focus?.();
+      shut.focus({ preventScroll: true });
       playing = () => box.replaceWith(link);
       return;
     }
@@ -194,11 +200,13 @@
       }).sort((a, b) => a.d - b.d);
       const go = () => {
         if (wall.classList.contains('is-set')) return;
+        if (calm.matches) { ready(); return; }
         /* Begin close on one site. Then pull back while the others pop in around it, faster and faster. */
         const tall = innerHeight > innerWidth;
         const zoom = Math.min(innerWidth * (tall ? .86 : .62) / first.offsetWidth, innerHeight * .7 / first.offsetHeight);
         const ox = board.offsetWidth / 2 - (first.offsetLeft + first.offsetWidth / 2), oy = board.offsetHeight / 2 - (first.offsetTop + first.offsetHeight / 2);
         wall.classList.add('is-set');
+        calm.addEventListener('change', () => { if (!calm.matches) return; ready(); board.getAnimations({ subtree: true }).forEach(a => a instanceof CSSAnimation || a.cancel()); });
         board.animate([
           { transform: `rotate(9deg) scale(${zoom}) translate(${ox}px,${oy}px)`, easing: 'cubic-bezier(.3,0,.2,1)' },
           { transform: `rotate(9deg) scale(${zoom}) translate(${ox}px,${oy}px)`, offset: .2, easing: 'cubic-bezier(.62,0,.12,1)' },
@@ -236,6 +244,7 @@
       if (none) none.hidden = n > 0;
     };
     tabs.forEach(t => t.addEventListener('click', () => { go(t.dataset.filter, true); history.replaceState(null, '', t.dataset.filter === 'all' ? location.pathname : '?filter=' + t.dataset.filter); }));
+    calm.addEventListener('change', () => { if (calm.matches) rows.forEach(row => row.getAnimations().forEach(a => a instanceof CSSTransition || a.cancel())); });
     const asked = new URLSearchParams(location.search).get('filter');
     go(asked || 'all');
     if (asked) addEventListener('load', () => ($('#all-work') || list).scrollIntoView({ behavior: 'instant' }));

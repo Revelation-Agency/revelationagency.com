@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import videos from '../service-pages/videos.mjs';
 
 export const root = fileURLToPath(new URL('../../', import.meta.url));
-export const VER = '20261225r4';
+export const VER = '20261225r5';
 export const esc = s => String(s).replace(/&(?!#?\w+;)/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
 export const PILLARS = [
@@ -124,7 +124,7 @@ export const laptop = (key, name) => `<div class="r-laptop"><div class="r-screen
 export const mobile = (key, name) => `<div class="r-mobile"><div class="r-screen">${pic(key, 'phone', `${name} website on a phone`)}</div></div>`;
 export const monitor = inner => `<div class="r-monitor"><div class="r-screen">${inner}</div></div>`;
 
-export const band = (a, b) => `<section class="r-band" data-in aria-hidden="true">${[a, b].filter(Boolean).map((row, n) => { const run = row.map(w => `<span>${w}</span>`).join('') ; const even = row.length % 2 ? run + run : run; return `<div class="${n ? 'is-back' : ''}"><p>${even}${even}</p><p>${even}${even}</p></div>`; }).join('')}</section>`;
+export const band = (a, b) => `<section class="r-band" data-in aria-hidden="true">${[a, b].filter(Boolean).map((row, n) => { const run = row.map(w => `<span>${w}</span>`).join('') ; const even = row.length % 2 ? run + run : run; const more = run => run.replaceAll('<span>', '<span class="is-more">'); return `<div class="${n ? 'is-back' : ''}"><p>${run}${more(even.slice(run.length) + even)}</p><p>${even}${even}</p></div>`; }).join('')}</section>`;
 
 /* ---------- Menu ---------- */
 export function header(here = '') {
@@ -184,7 +184,7 @@ export const doors = (a = 'Tell us what', b = "isn't working", o = {}) => `<sect
 </section>`;
 
 // Raise this when steps.css or steps.js changes.
-const STEPS_VER = '20261225n8';
+const STEPS_VER = '20261225n9';
 // steps: this page's parts are marked with data-stop, so it loads the section motion.
 export const page = ({ path, here, tone = 'dark', cls = '', headExtra = '', main, tailExtra = '', questions, steps }) => `${head(path, headExtra + (steps ? `\n<link rel="stylesheet" href="/assets/site/steps.css?v=${STEPS_VER}">` : ''), questions)}
 <body id="top" class="r ${cls}" data-mast="${tone}">

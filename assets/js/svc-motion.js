@@ -98,7 +98,10 @@
     scene.classList.add('is-set');
     scene.classList.remove('is-done');
   }
+  // Scenes nobody has reached yet. Only these are ever set back to their first frame.
+  const waiting = new Set();
   function play(scene, fresh) {
+    waiting.delete(scene);
     if (reduced.matches || !canMove) return;
     if (fresh || !scenes.has(scene)) rewind(scene);
     const list = scenes.get(scene);
@@ -114,6 +117,7 @@
   // Asked for less motion part way through a visit: every scene shows its finished picture.
   reduced.addEventListener('change', () => {
     root.classList.toggle('sm-still', !canMove || reduced.matches);
+    document.querySelectorAll('[data-again]').forEach(button => { button.hidden = !canMove || reduced.matches; });
     if (!reduced.matches) return;
     scenes.forEach(list => list.forEach(a => a.cancel()));
     scenes.clear();
@@ -135,6 +139,7 @@
       }, { threshold: .3, rootMargin: '0px 0px -6% 0px' });
       for (const scene of all) {
         rewind(scene);
+        waiting.add(scene);
         if (!scene.closest('[data-steady]')) seen.observe(scene);
       }
     }
@@ -286,7 +291,7 @@
     clearTimeout(wait);
     wait = setTimeout(() => {
       if (root.classList.contains('sm-still')) return;
-      document.querySelectorAll('[data-scene]').forEach(s => { if (!s.classList.contains('is-playing')) rewind(s); });
+      waiting.forEach(rewind);
     }, 160);
   });
 

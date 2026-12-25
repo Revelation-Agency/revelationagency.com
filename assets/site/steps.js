@@ -10,8 +10,9 @@
 
   /* ---------- Where each step lands ---------- */
   const topOf = el => {
-    const stack = el.matches('.r-sheet-card') && getComputedStyle(el).position === 'sticky' && el.parentElement;
-    if (!stack) return el.getBoundingClientRect().top + scrollY - (parseFloat(el.dataset.lead) || 0) * innerHeight;
+    const sheet = el.matches('.r-sheet-card'), stack = sheet && getComputedStyle(el).position === 'sticky' && el.parentElement;
+    /* On a phone held sideways the sheets don't stack, so the top bar needs its own room above each one. */
+    if (!stack) return el.getBoundingClientRect().top + scrollY - (sheet ? document.querySelector('.r-mast')?.offsetHeight || 0 : (parseFloat(el.dataset.lead) || 0) * innerHeight);
     let y = stack.getBoundingClientRect().top + scrollY;
     const gap = parseFloat(getComputedStyle(stack).rowGap) || 0;
     for (const s of stack.children) { if (s === el) break; y += s.offsetHeight + gap; }
@@ -53,6 +54,14 @@
     fold: { ms: 1250, from: [{ transform: 'perspective(150vw) translateZ(-50vh) rotateX(0deg) translateZ(50vh)', filter: 'none' }, { transform: 'perspective(150vw) translateZ(-50vh) rotateX(90deg) translateZ(50vh)', filter: 'brightness(.25)' }], to: [{ transform: 'perspective(150vw) translateZ(-50vh) rotateX(-90deg) translateZ(50vh)', filter: 'brightness(.4)' }, { transform: 'perspective(150vw) translateZ(-50vh) rotateX(0deg) translateZ(50vh)', filter: 'none' }] },
   };
 
+  /* On a phone the page only ever travels up and down, so the same cuts run up the screen. */
+  const level = (t, b, lean = 12) => `polygon(0% ${t + lean}%,100% ${t}%,100% ${b}%,0% ${b + lean}%)`;
+  const UPRIGHT = {
+    slash: { ms: 1050, from: [{ clipPath: level(-40, 104), transform: 'none' }, { clipPath: level(-40, -15), transform: 'translateY(-7%)' }], to: [{ clipPath: level(107, 150) }, { clipPath: level(-12, 150) }] },
+    open: { ms: 1150, from: MOVES.open.from, to: [{ clipPath: level(50, 50), transform: 'scale(1.16)' }, { clipPath: level(-14, 112), transform: 'none' }] },
+    side: MOVES.rise,
+  };
+
   /* Resolves true on arrival, false as soon as the reader takes over or the screen turns. */
   const glide = (y, stop) => new Promise(done => {
     const a = scrollY, d = y - a, ms = Math.min(1100, 520 + Math.abs(d) * .55), t0 = performance.now();
@@ -73,32 +82,33 @@
     busy = true;
     const stop = new AbortController(), wide = innerWidth, { signal } = stop;
     let turn, arrived = true;
-    const take = () => { stop.abort(); turn?.skipTransition(); };
-    ['wheel', 'touchstart', 'pointerdown'].forEach(type => addEventListener(type, take, { passive: true, signal }));
+    const jump = () => scrollTo({ top: spot.y, behavior: 'instant' });
+    /* The reader took over: wherever they go from here is where they are. */
+    const take = () => { arrived = false; stop.abort(); turn?.skipTransition(); };
+    ['wheel', 'touchstart', 'pointerdown', 'popstate'].forEach(type => addEventListener(type, take, { passive: true, signal }));
     addEventListener('keydown', e => { if (/^(Arrow(Up|Down)|Page(Up|Down)|Home|End| )$/.test(e.key)) take(); }, { signal });
     /* Only a real change of shape counts. A phone's address bar sliding away does not. */
     addEventListener('resize', () => { if (innerWidth !== wide) take(); }, { signal });
-    const jump = () => scrollTo({ top: spot.y, behavior: 'instant' });
+    /* Less motion was asked for on the way: be there at once. */
+    calm.addEventListener('change', () => { if (!calm.matches) return; take(); jump(); arrived = true; }, { signal });
     try {
-      /* On a phone the page only ever travels up and down. */
-      if (name === 'side' && innerWidth <= 760) name = 'rise';
-      const move = MOVES[name];
+      const move = innerWidth <= 760 && UPRIGHT[name] || MOVES[name];
       if (calm.matches) jump();
-      else if (!move || !document.startViewTransition) arrived = await glide(spot.y, signal);
+      else if (!move || !document.startViewTransition) await glide(spot.y, signal);
       else {
         /* The screen's own cut has already happened, so the part doesn't repeat it. */
         if (!back) stops[spot.i].classList.add('s-went');
         root.classList.add('is-moving'); root.dataset.move = name;
         /* Whichever screen is drawn on top going down is also on top coming back up. */
         root.classList.toggle('from-front', back);
-        turn = document.startViewTransition(jump);
+        turn = document.startViewTransition(() => { if (!signal.aborted) jump(); });
         turn.finished.catch(() => {});
         await turn.ready;
         const play = (which, frames) => root.animate(frames, { duration: move.ms, easing: back ? 'cubic-bezier(.84,0,.3,1)' : CUT, fill: 'both', direction: back ? 'reverse' : 'normal', pseudoElement: `::view-transition-${which}(root)` });
         running = [play(back ? 'new' : 'old', move.from), play(back ? 'old' : 'new', move.to)];
         await turn.finished;
       }
-    } catch { await turn?.updateCallbackDone.catch(jump); }
+    } catch { await turn?.updateCallbackDone.catch(() => {}); if (arrived) jump(); }
     /* A finished move would otherwise still be holding the next one. */
     running.forEach(a => a.cancel()); running = [];
     root.classList.remove('is-moving', 'from-front'); delete root.dataset.move;
@@ -111,12 +121,29 @@
   }
   /* The keyboard carries on from the part that was reached, not from the button that was pressed. */
   const TAPS = 'a[href],button,input,select,textarea,summary,label,[tabindex]:not([tabindex="-1"])';
-  const carry = spot => {
-    const part = stops[spot.i];
-    const next = !spot.top && [...part.querySelectorAll(TAPS)].find(el => { const r = el.getBoundingClientRect(); return r.width && r.top >= 0 && r.bottom <= innerHeight && el.checkVisibility?.({ visibilityProperty: true }) !== false; });
-    if (!next) part.tabIndex = -1;
-    (next || part).focus({ preventScroll: true });
-  };
+  let placed = null;
+  const place = el => { if (!el.matches(TAPS)) el.tabIndex = -1; el.focus({ preventScroll: true }); placed = el; };
+  const inView = area => [...area.querySelectorAll(TAPS)].find(el => {
+    const r = el.getBoundingClientRect();
+    if (!r.width || r.top < 0 || r.bottom > innerHeight || el.checkVisibility?.({ visibilityProperty: true }) === false) return false;
+    const over = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+    return el.contains(over) || !!over?.closest('.r-mast,.s-down,.rac-btn');
+  });
+  const carry = spot => place(!spot.top && inView(stops[spot.i]) || stops[spot.i]);
+  /* Someone who has scrolled on since then carries on from what they are looking at. Tab never pulls them back. */
+  addEventListener('keydown', event => {
+    if (event.key !== 'Tab' || !placed) return;
+    const from = placed, now = document.activeElement;
+    placed = null;
+    if (now !== from && now !== document.body) return;
+    const { top } = from.getBoundingClientRect();
+    if (from !== down && top >= -8 && top < innerHeight) return;
+    const main = document.querySelector('main') || document.body, next = inView(main);
+    if (next) { event.preventDefault(); place(next); return; }
+    /* No link on the screen: start from the words in the middle of it. */
+    const words = document.elementsFromPoint(innerWidth / 2, innerHeight / 2).find(el => main.contains(el))?.closest('h1,h2,h3,p,li,[data-stop]');
+    if (words) place(words);
+  });
   /* ---------- One small button that carries people down the page ---------- */
   const down = document.createElement('button');
   down.type = 'button';
@@ -125,15 +152,18 @@
   down.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5.500 12.500 12 19l6.500-6.500"/></svg>';
   down.addEventListener('click', async event => {
     const to = busy ? null : spots().find(s => s.y > scrollY + 8);
-    if (to && await land(to, to.move, false) && !event.detail) carry(to);
+    if (!to) return;
+    const there = await land(to, to.move, false);
+    if (event.detail) return;
+    if (there) carry(to); else placed = down;
   });
   document.body.append(down);
   let asked = 0, still = 0;
-  /* It never covers a small link or button. It waits in the middle, or in the left corner if the middle is taken.
+  /* It never covers a small link or button, or a film that is playing. It waits in the middle, or in the left corner if the middle is taken.
      A wide card or row can still be pressed on either side of it, so it stays for those. */
   const covers = () => {
     const { left, top, right, bottom } = down.getBoundingClientRect();
-    return [[left, top], [right, top], [(left + right) / 2, (top + bottom) / 2], [left, bottom], [right, bottom]].some(([x, y]) => document.elementsFromPoint(x, y).some(el => !down.contains(el) && el.closest(TAPS)?.getBoundingClientRect().width < 240));
+    return [[left, top], [right, top], [(left + right) / 2, (top + bottom) / 2], [left, bottom], [right, bottom]].some(([x, y]) => document.elementsFromPoint(x, y).some(el => !down.contains(el) && (el.closest('.r-film.is-playing,video[controls]') || el.closest(TAPS)?.getBoundingClientRect().width < 240)));
   };
   const sheets = [...document.querySelectorAll('.r-sheet-card')];
   /* It steps aside for the opening, the footer's own links, and anyone filling in a form. */
@@ -145,9 +175,9 @@
     const wanted = scrollY > innerHeight * .5 && scrollY < root.scrollHeight - innerHeight * 2.1 && !document.activeElement?.matches('input,textarea,select');
     down.classList.toggle('is-on', wanted && !covers());
     clearTimeout(still);
-    if (wanted) still = setTimeout(place, 160);
+    if (wanted) still = setTimeout(settle, 160);
   }
-  function place() {
+  function settle() {
     if (busy) return;
     down.classList.remove('is-left');
     if (covers()) down.classList.add('is-left');
@@ -156,7 +186,7 @@
   addEventListener('scroll', () => { if (!busy) asked ||= requestAnimationFrame(mark); }, { passive: true });
   addEventListener('resize', mark);
   /* Something may slide in under it after the page has come to rest. */
-  document.addEventListener('transitionend', () => { if (!busy && down.classList.contains('is-on') && covers()) place(); });
+  document.addEventListener('transitionend', () => { if (!busy && down.classList.contains('is-on') && covers()) settle(); });
   addEventListener('focusin', mark);
   addEventListener('focusout', () => setTimeout(mark));
   mark();
@@ -176,13 +206,17 @@
     const link = event.target.closest?.('a[href^="#"]'), i = link ? stops.findIndex(s => '#' + s.id === link.hash) : -1;
     if (i < 0 || event.metaKey || event.ctrlKey) return;
     event.preventDefault(); event.stopPropagation();
-    const to = spots().find(s => s.i === i);
-    if (to) land(to, to.y > scrollY ? to.move : 'glide', false).then(there => {
-      if (!there) return;
-      carry(to);
-      if (location.hash !== link.hash) history.pushState(null, '', link.hash);
-    });
+    const to = busy ? null : spots().find(s => s.i === i);
+    if (!to) return;
+    /* The page's history gets its new entry before anything moves, so Back returns to this spot and this link. */
+    if (location.hash !== link.hash) { left.set(location.href, link); history.pushState(null, '', link.hash); }
+    land(to, to.y > scrollY ? to.move : 'glide', false).then(there => { if (there) carry(to); else placed = link; });
   }, true);
+  const left = new Map();
+  addEventListener('popstate', () => {
+    const el = left.get(location.href) || stops.find(s => s.id && '#' + s.id === location.hash);
+    if (el) place(el);
+  });
 
   /* ---------- Selected work: every site pops up, then they all fly into the screen. Later, the screens turn to change site ---------- */
   const work = document.querySelector('[data-screens]'), pop = work?.querySelector('.s-pop');

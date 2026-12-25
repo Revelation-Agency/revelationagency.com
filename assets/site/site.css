@@ -113,6 +113,9 @@ a:hover>.r-arrow,button:hover>.r-arrow{transform:translate(14%,-14%)}
 .r-film:not(.is-big) .r-play{width:clamp(46px,3.6vw,64px);left:auto;top:auto;right:14px;bottom:14px;translate:none}
 .r-film__words{display:flex;align-items:baseline;justify-content:space-between;gap:1em;padding-top:14px;font:400 clamp(26px,2vw,40px)/1 var(--display);text-transform:uppercase}
 .r-film__pic :is(iframe,video){position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;object-fit:contain}
+.r .r-film__close{display:block;min-height:44px;margin:12px 0 0 auto;padding:0 20px;border:1px solid #ffffff80;border-radius:99px;color:#fff;background:#0c0c0c;font-weight:600}
+.r .r-film__close:hover{background:var(--red)}
+@media (max-width:760px){.r .r-film__close{margin-right:var(--edge)}}
 .r-player{width:min(94vw,150svh);max-width:none;max-height:none;margin:auto;padding:0;border:0;color:var(--paper);background:none;overflow:visible}
 .r-player::backdrop{background:#0c0c0cf2}
 .r-player :is(iframe,video){display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
@@ -163,6 +166,13 @@ html:has(.r-player[open]){overflow:hidden}
 .r-band span:nth-child(even){color:transparent;-webkit-text-stroke:max(1px,.011em) var(--paper)}
 @keyframes r-band{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.r-band>div{animation:none}}
+/* On a phone the words stand still and wrap, each one once. */
+@media (max-width:760px){
+  .r-band{padding-inline:var(--edge)}
+  .r-band>div{width:auto;animation:none}
+  .r-band p{flex:1;flex-wrap:wrap}
+  .r-band p+p,.r-band .is-more{display:none}
+}
 
 /* ---------- The end of every page ---------- */
 .r-doors{display:grid;grid-template-columns:1.25fr 1fr;gap:5vw;align-items:center;min-height:86svh;padding:var(--gap) var(--edge);background:var(--paper);color:var(--black)}
@@ -824,6 +834,11 @@ html:has(.r-player[open]){overflow:hidden}
   .h-trio__steps i:nth-child(1){--n:0;--o:.45}.h-trio__steps i:nth-child(2){--n:1;--o:.45}.h-trio__steps i:nth-child(3){--n:2;--o:1}
   .h-trio__steps path{stroke-dasharray:40}
   .h-trio.seen .h-trio__steps path{animation:h-tick .6s ease-out 3.6s both}
+}
+@media (max-width:760px) and (prefers-reduced-motion:no-preference){
+  .js .h-work:not(.seen) .h-work__stage,.js .h-work__stage{transform:none}
+  .js .a-open__line{transform:translateY(100%)}
+  .js .k-funnel li:not(.seen){transform:translateY(24px)}
 }
 @keyframes h-step{0%{opacity:0;transform:translateX(-.5em)}40%{opacity:1}100%{opacity:var(--o);transform:none}}
 @keyframes h-tick{from{stroke-dashoffset:40}to{stroke-dashoffset:0}}
