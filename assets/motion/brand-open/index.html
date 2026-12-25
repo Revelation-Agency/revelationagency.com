@@ -11,7 +11,7 @@
 @font-face{font-family:"Bebas Neue";src:url("/assets/motion/brand-open/bebas.woff2") format("woff2")}
 @font-face{font-family:"Inter";src:url("/assets/motion/brand-open/inter.woff2") format("woff2");font-weight:100 900}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent}
-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#c:not([hidden]){position:absolute;inset:0;width:100%;height:100%;display:block}
 /* spot for a looping end shot (for example a Muse clip) that may replace the last frame later:
    set data-loop on <body> to its address; it fades in over the last frame and loops, muted */
 #endloop{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s ease;pointer-events:none}
@@ -21,7 +21,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 <body>
 <canvas id="c" aria-hidden="true"></canvas>
 <script>window.RA_OPENING_BASE='/assets/motion/brand-open/';</script>
-<script src="/assets/motion/brand-open/opening.js?v=20261224"></script>
+<script src="/assets/motion/brand-open/opening.js?v=20261226"></script>
 <script>
 (function(){
   var END=5, SETTLE=3.9;
@@ -31,7 +31,14 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
     /* one design for computers (1920x1080), one for phones (1080x1920); the canvas takes the screen's shape */
     var w=innerWidth||1, h=innerHeight||1, tall=w/h<.9, W=tall?1080:1920, H=tall?1920:1080, a=w/h;
     var cw=W, ch=H; if(a>W/H) cw=Math.round(H*a); else ch=Math.round(W/a);
-    if(c.width!==cw||c.height!==ch||mode!==(tall?'t':'w')){c.width=cw;c.height=ch;mode=tall?'t':'w';o=RAOpening.create(c,{tall:tall,text:true})}
+    // Keep the design coordinates. On phones never draw more pixels than the display can show.
+    var scale=Math.min(w,h)<=600 ? Math.min(1,w*devicePixelRatio/cw) : 1;
+    var key=[w,h,scale].join('/');
+    if(mode===key)return;
+    mode=key;
+    if(o)o.destroy();
+    c.width=Math.round(cw*scale); c.height=Math.round(ch*scale);
+    o=RAOpening.create(c,{tall:tall,text:true,width:cw,height:ch});
   }
   /* after the opening, the last frame keeps a slow loop going; it pauses while the opening is off screen */
   var paused=false, waiting=null;
