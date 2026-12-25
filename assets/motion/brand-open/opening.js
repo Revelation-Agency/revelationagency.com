@@ -336,6 +336,28 @@
       g.scale(c.width / w, c.height / h);
       return g;
     }
+    // The five-second drawing ends, but the approved eight-second lighting
+    // cycle continues on the prepared layers. Sample the same motion curves
+    // for Web Animations so there is no frame callback during the hold.
+    const cycles = [], playing = [];
+    function cycle(el, at, steps = 32) {
+      const frames = Array.from({ length: steps + 1 }, (_, i) => at(i / steps));
+      if (frames.some(frame => frame.opacity !== 0)) {
+        cycles.push(new KeyframeEffect(el, frames, { duration: LOOP * 1000, iterations: Infinity }));
+      }
+    }
+    function hold(offset) {
+      for (const effect of cycles) {
+        const animation = new Animation(effect, document.timeline);
+        animation.play();
+        animation.currentTime = offset;
+        playing.push(animation);
+      }
+    }
+    function stop() {
+      for (const animation of playing) animation.cancel();
+      playing.length = 0;
+    }
     function* makeStage() {
       buildMark();
       yield;
@@ -368,7 +390,9 @@
       for (let i = 0; i < 5; i++) {
         const el = layer(document.createElement('img'), mx + (i - 2) * ms * .26 - half - 80, -ms * .9, 2 * half + 160, length, true);
         el.style.transformOrigin = '50% 0'; el.src = src;
-        rays.push(el);
+        const rotation = (ph, sweep) => `rotate(${lerp(.5, .12, sweep) * (i - 2) * .5 + lerp(-.25, 0, sweep) + .07 * wave(ph, i * .13)}rad)`;
+        cycle(el, ph => ({ transform: rotation(ph, 1) }));
+        rays.push({ el, rotation });
       }
       yield;
       const r = ms * .74;
@@ -397,6 +421,13 @@
       const pattern = Array(Math.floor(dashLength / 25)).fill('3 22');
       pattern.push(Math.min(dashLength % 25, 3), 2 * turn * r);
       dashes.firstChild.setAttribute('stroke-dasharray', pattern.join(' '));
+      const ringStyle = (ph, sc) => ({
+        transform: `rotate(${-2.3 + ph * turn}rad) scale(${sc})`,
+        filter: `drop-shadow(0 0 ${20 + 15 * (1 - Math.cos(ph * turn))}px ${RED})`
+      });
+      const dashRotation = (ph, k, sc) => `rotate(${1.2 - k - ph * turn}rad) scale(${sc})`;
+      cycle(ring, ph => ringStyle(ph, 1));
+      cycle(dashes, ph => ({ transform: dashRotation(ph, 1, 1) }), 1);
       const floor = box(mx - ms * .9, fy - ms * .9 * .12, ms * 1.8, ms * 1.8 * .12);
       floor.style.background = 'radial-gradient(ellipse closest-side,rgba(212,32,31,.42),rgba(212,32,31,0))';
 
@@ -448,34 +479,43 @@
           position: 'absolute', width: '200%', height: '100%', left: '-100%',
           background: 'linear-gradient(114.775deg, transparent 40%, rgba(255,235,225,.75) 50%, transparent 60%)'
         });
+        const pulse = ph => 1 + .015 * (1 - Math.cos(ph * turn * 2));
+        const sweep = ph => `translateX(${(lerp(-260, 900, cl(ph / .45)) - 120) / 12.8}%)`;
+        cycle(glow, ph => ({ transform: `scale(${pulse(ph)})` }));
+        cycle(shine, ph => ({ transform: sweep(ph) }), 20);
         updates.push((t, ph, a) => {
           const km = pr(t, 3.38, 3.95), strength = cl(km * 3);
           const sc = lerp(.72, 1, back(km)) * lerp(1.04, 1, eo(pr(t, 3.9, 5)));
           mirror.style.opacity = .2 * strength * a;
           mirror.style.transform = `scale(${sc},${-sc})`;
           fade.style.opacity = glow.style.opacity = gloss.style.opacity = strength;
-          glow.style.transform = `scale(${sc * (1 + .015 * (1 - Math.cos(ph * turn * 2)))})`;
+          glow.style.transform = `scale(${sc * pulse(ph)})`;
           gloss.style.transform = `scale(${sc})`;
-          shine.style.transform = `translateX(${(lerp(-260, 900, cl(ph / .45)) - 120) / 12.8}%)`;
+          shine.style.transform = sweep(ph);
         });
       }
       yield;
       const flash = box(mx - ms * 1.5, my - ms * 1.5, ms * 3, ms * 3, true);
-      flash.style.background = 'radial-gradient(circle closest-side,rgba(255,235,225,1),rgba(255,80,60,.6) 25%,rgba(255,60,50,0))';
+      flash.style.background = 'radial-gradient(circle closest-side,rgba(255,235,225,1),rgba(255,157.5,142.5,.8) 12.5%,rgba(255,80,60,.6) 25%,rgba(255,70,55,.3) 62.5%,rgba(255,60,50,0))';
       yield;
       const specks = box(0, 0, W, H, true);
-      for (const p of dots) {
+      for (const [i, p] of dots.entries()) {
+        if (i % 10 === 0) yield;
         const radius = p[2] * (p[4] ? .5 : 1.4);
         const el = box(-radius, -radius, 2 * radius, 2 * radius);
         specks.append(el);
         el.style.background = p[4] ? '#ffd9d0' : RED; el.style.borderRadius = '50%';
-        updates.push((t, ph, a, drift) => {
+        const position = (ph, a, drift) => {
           const x = p[0] * W + (p[3] - .5) * 160 * (1 - drift) + 26 * wave(ph, p[3]);
           const y = p[1] * H - 120 * (1 - drift) * p[3] - 34 * wave(ph, p[0] + .25);
           const hidden = (tall ? y > H * .58 : (x < W * .62 && y > H * .5)) || Math.hypot(x - mx, y - my) < ms * .78;
-          el.style.opacity = hidden ? 0 : a * (.1 + p[3] * .3) * (1 + .3 * wave(ph, p[1]));
-          el.style.transform = `translate(${x}px,${y}px)`;
-        });
+          return {
+            opacity: hidden ? 0 : a * (.1 + p[3] * .3) * (1 + .3 * wave(ph, p[1])),
+            transform: `translate(${x}px,${y}px)`
+          };
+        };
+        cycle(el, ph => position(ph, 1, 1));
+        updates.push((t, ph, a, drift) => Object.assign(el.style, position(ph, a, drift)));
       }
       const vignette = box(-OX, -OY, CW, CH);
       vignette.style.background = `radial-gradient(circle,transparent ${Math.min(W, H) * .45}px,rgba(0,0,0,.6) ${Math.max(W, H) * .75}px)`;
@@ -486,10 +526,12 @@
       let lastK, lastText;
       return (t, ph) => {
         const a = eo(pr(t, 3.3, 4.1)), sweep = eo(pr(t, 3.3, 5));
+        // The streak adds light to the map until black has fully covered it.
+        stage.style.mixBlendMode = t < 3.4 ? 'plus-lighter' : 'normal';
         studio.style.opacity = floor.style.opacity = vignette.style.opacity = a;
-        rays.forEach((el, i) => {
+        rays.forEach(({ el, rotation }) => {
           el.style.opacity = a;
-          el.style.transform = `rotate(${lerp(.5, .12, sweep) * (i - 2) * .5 + lerp(-.25, 0, sweep) + .07 * wave(ph, i * .13)}rad)`;
+          el.style.transform = rotation(ph, sweep);
         });
         const k = eo(pr(t, 3.4, 4.2)), sc = lerp(.86, 1, k);
         if (k !== lastK) {
@@ -498,9 +540,8 @@
           disc.style.transform = rim.style.transform = `scale(${sc})`;
           ring.firstChild.setAttribute('stroke-dasharray', `${r * 2.5 * k} ${r * turn}`);
         }
-        ring.style.transform = `rotate(${-2.3 + ph * turn}rad) scale(${sc})`;
-        ring.style.filter = `drop-shadow(0 0 ${20 + 15 * (1 - Math.cos(ph * turn))}px ${RED})`;
-        dashes.style.transform = `rotate(${1.2 - k - ph * turn}rad) scale(${sc})`;
+        Object.assign(ring.style, ringStyle(ph, sc));
+        dashes.style.transform = dashRotation(ph, k, sc);
         const sp = pr(t, 3, 3.42), sf = 1 - pr(t, 3.42, 3.85);
         streak.style.opacity = sp > 0 ? sf : 0;
         if (sp > 0 && sf > 0) drawStreak(Math.max(2, Math.ceil(pts.length * eio(sp))));
@@ -574,7 +615,13 @@
         ctx.fillRect(-OX, -OY, CW, CH); ctx.restore();
       }
     }
-    return { render, destroy: () => stage?.remove(), duration: 5, loop: LOOP };
+    return {
+      render, hold, stop, duration: 5, loop: LOOP,
+      pause: () => playing.forEach(a => a.pause()),
+      resume: () => playing.forEach(a => a.play()),
+      offset: () => playing[0]?.currentTime || 0,
+      destroy() { stop(); stage?.remove(); }
+    };
   }
   window.RAOpening = { load, create };
 })();
