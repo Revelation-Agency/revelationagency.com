@@ -495,7 +495,7 @@ def local_business_ld(page_url: str, city: str | None, service_name: str | None)
         }],
         "sameAs": [
             "https://www.linkedin.com/company/reviiiagency",
-            "https://www.instagram.com/reviiiagency/",
+            "https://www.instagram.com/revelation.agency/",
             "https://www.facebook.com/revelationagency/",
         ],
         "hasOfferCatalog": {
