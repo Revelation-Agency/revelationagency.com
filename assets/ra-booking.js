@@ -39,7 +39,7 @@
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
-  var q = new URLSearchParams(location.search), pre = { name: q.get('name') || '', phone: q.get('phone') || '', email: q.get('email') || '', business: '', when: '' };
+  var q = new URLSearchParams(location.search), pre = { name: q.get('name') || '', phone: q.get('phone') || '', email: q.get('email') || '', business: '', when: '', notes: '' };
   try { pre.name = pre.name || sessionStorage.getItem('ra_lead_name') || ''; pre.phone = pre.phone || sessionStorage.getItem('ra_lead_phone') || ''; } catch (e) {}
   var source = q.get('src') || (function () { try { return sessionStorage.getItem('ra_lead_source') || ''; } catch (e) { return ''; } })() || 'booking-page';
 
@@ -73,15 +73,15 @@
     var h = '<button type="button" class="rb-link" data-back="1">&larr; Back to open times</button>' +
       '<form novalidate>' + fieldsHtml() +
       '<label for="rb-when">What days and times work for you?</label><textarea id="rb-when" name="preferred_times" maxlength="500">' + esc(pre.when) + '</textarea>' +
-      '<label for="rb-notes">What would you like to talk about?</label><textarea id="rb-notes" name="notes"></textarea>' +
+      '<label for="rb-notes">What would you like to talk about?</label><textarea id="rb-notes" name="notes">' + esc(pre.notes) + '</textarea>' +
       '<input class="rb-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">' +
       '<button class="rb-go" type="submit">Request a time</button><div class="rb-msg" role="status"></div></form>';
     body.innerHTML = h;
-    body.querySelector('[data-back]').onclick = function () { keep(); asking = false; if (data && data.days && data.days.length) render(); else load(); };
+    body.querySelector('[data-back]').onclick = function () { keep(); asking = false; if (data && data.days && data.days.length) render(true); else load(); };
     body.querySelector('form').onsubmit = submitRequest;
   }
 
-  function render() {
+  function render(focusDay) {
     if (asking) { renderRequest(); return; }
     if (!data || !data.days || !data.days.length) { body.innerHTML = '<p class="rb-msg">No open times in the next two weeks. Please call <a href="tel:+15592017039">(559) 201-7039</a>.</p>' + askLink(); wireAsk(); return; }
     var d = data.days[day];
@@ -94,13 +94,27 @@
     d.slots.forEach(function (s) { h += '<button type="button" class="rb-slot" data-s="' + esc(s.start) + '" aria-pressed="' + (slot === s.start) + '">' + esc(s.label) + '</button>'; });
     h += '</div>' + askLink();
     h += '<form novalidate>' + fieldsHtml() +
-      '<label for="rb-notes">What would you like to talk about?</label><textarea id="rb-notes" name="notes"></textarea>' +
+      '<label for="rb-notes">What would you like to talk about?</label><textarea id="rb-notes" name="notes">' + esc(pre.notes) + '</textarea>' +
       '<input class="rb-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">' +
       '<button class="rb-go" type="submit">' + (slot ? 'Book ' + esc(labelFor(slot)) : 'Pick a time above') + '</button><div class="rb-msg" role="status"></div></form>';
     body.innerHTML = h;
 
-    body.querySelectorAll('.rb-day').forEach(function (b) { b.onclick = function () { keep(); day = +b.dataset.i; slot = null; render(); }; });
-    body.querySelectorAll('.rb-slot').forEach(function (b) { b.onclick = function () { keep(); slot = b.dataset.s; render(); var f = body.querySelector('#rb-name'); if (f && !f.value) f.focus(); }; });
+    // Rendering replaces the scrollable row. Keep the selected date in view.
+    var selected = body.querySelector('.rb-day[aria-pressed="true"]');
+    var row = selected.parentElement;
+    var overflow = selected.getBoundingClientRect().right - row.getBoundingClientRect().right;
+    if (overflow > 0) row.scrollLeft = Math.ceil(overflow);
+    if (focusDay) selected.focus();
+
+    body.querySelectorAll('.rb-day').forEach(function (b) { b.onclick = function () { keep(); day = +b.dataset.i; slot = null; render(true); }; });
+    body.querySelectorAll('.rb-slot').forEach(function (b) {
+      b.onclick = function () {
+        keep(); slot = b.dataset.s; render();
+        var f = body.querySelector('#rb-name');
+        if (f && !f.value) f.focus();
+        else body.querySelector('.rb-slot[aria-pressed="true"]').focus();
+      };
+    });
     wireAsk();
     body.querySelector('form').onsubmit = submit;
   }
@@ -113,6 +127,7 @@
   function keep() {
     var f = body.querySelector('form'); if (!f) return;
     pre.name = f.name.value; pre.phone = f.phone.value; pre.email = f.email.value; pre.business = f.business.value;
+    pre.notes = f.notes.value;
     if (f.preferred_times) pre.when = f.preferred_times.value;
   }
 

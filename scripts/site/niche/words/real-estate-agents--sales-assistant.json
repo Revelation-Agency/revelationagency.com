@@ -1,0 +1,157 @@
+{
+ "path": "for/real-estate-agents/sales-assistant",
+ "kind": "service",
+ "niche": "Real estate agents",
+ "service": "Sales Assistant",
+ "tone": "paper",
+ "title": "Sales assistant for real estate agents | Revelation Agency",
+ "description": "An idea for real estate agents: an assistant that remembers everyone you've met, suggests who to call and drafts the message for you to check.",
+ "hero": {
+  "name": "Sales Assistant for real estate agents",
+  "h1": "They said after the holidays. Who remembers?",
+  "p": "Picture an assistant that remembers every buyer and seller you talk to. It would tell you who to call, why, and what you last talked about, with a message drafted for you to check and send.",
+  "button": "Book a call",
+  "second": "See the idea"
+ },
+ "moments": {
+  "h": "You know these people.",
+  "items": [
+   [
+    "The open house couple",
+    "Fourteen names on the sign-in sheet. You meant to write to all of them Monday. It's Thursday."
+   ],
+   [
+    "The not-yet seller",
+    "They want to list after school lets out. That's five months of staying in touch without being a pest."
+   ],
+   [
+    "The lender's maybe",
+    "Turned down in spring, working on their credit. By fall they're ready, and they call whoever called them."
+   ]
+  ]
+ },
+ "how": {
+  "h": "The idea: one Tuesday, start to finish.",
+  "steps": [
+   [
+    "It remembers",
+    "After an open house or a call, you tell it what happened, in your own words. It keeps the person, the timing and the detail that matters."
+   ],
+   [
+    "It picks who's next",
+    "In the morning you get a short list: who to reach today and the reason. Not all two hundred contacts."
+   ],
+   [
+    "It drafts the message",
+    "Written around what that person told you. The yard, the school calendar, the lease that ends in June."
+   ],
+   [
+    "You check and send",
+    "Change a word or rewrite it. Nothing goes to a client until you send it."
+   ]
+  ]
+ },
+ "play": {
+  "type": "pick",
+  "h": "Pick a person. See the draft.",
+  "p": "These are made-up people. The drafts show the idea, not a finished product.",
+  "choices": [
+   {
+    "label": "Dana and Luis, open house",
+    "know": [
+     "Met Sunday at the open house",
+     "Need a yard for the dog",
+     "Lease ends in June"
+    ],
+    "draft": "Hi Dana, it was good meeting you and Luis on Sunday. You mentioned the lease is up in June and you need a yard for the dog. Want me to send you a few that fit, or would you rather start with a quick call about timing?"
+   },
+   {
+    "label": "Pat, thinking of selling",
+    "know": [
+     "Wants to list after school lets out",
+     "Worried about the old kitchen",
+     "Asked to be contacted in March"
+    ],
+    "draft": "Hi Pat, you asked me to check in around March. You were wondering whether to touch the kitchen before you list. Want me to stop by one afternoon so we can talk it through?"
+   },
+   {
+    "label": "Marcus, not ready last spring",
+    "know": [
+     "Lender said not yet in April",
+     "Working on his credit",
+     "Wants to stay near his job"
+    ],
+    "draft": "Hi Marcus, checking in like I said I would. Last time, your lender had given you a few things to work on. How is that going? No rush. I'm glad to start a list near your work whenever you're ready."
+   }
+  ]
+ },
+ "get": {
+  "h": "What it's meant to do.",
+  "items": [
+   "One list of your contacts, with what they told you and when to reach out",
+   "A follow-up plan built around how you sell",
+   "A short list each morning with who to call and why",
+   "Drafts for texts and emails that sound like you"
+  ]
+ },
+ "never": {
+  "h": "What would stay with you.",
+  "items": [
+   "Sending. You press send.",
+   "Questions about who lives in a neighborhood, or whether it's a good area for families. Those come to you.",
+   "Prices, offers, loan answers and legal advice.",
+   "Promises about what a home will sell for."
+  ]
+ },
+ "start": {
+  "h": "What happens on the call.",
+  "items": [
+   "You show us how you follow up today",
+   "We show you this idea with made-up people",
+   "We tell you plainly what's ready and what isn't",
+   "You decide if there's a next step"
+  ]
+ },
+ "film": {
+  "key": "assistant",
+  "h": "The idea, in one minute.",
+  "name": "Sales Assistant in 60 seconds"
+ },
+ "proof": {
+  "h": "Real estate work we've done.",
+  "p": "For El Camino Del Mar, a new home development in Avenal, California, we made property videos, ran Facebook ads and set up how new leads reached the sales team. That was marketing and lead follow-up, not a sales assistant.",
+  "href": "/portfolio/case-studies/el-camino-del-mar"
+ },
+ "ask": {
+  "h": "Good questions.",
+  "items": [
+   [
+    "Can I have this today?",
+    "Not as a finished setup. On the call, we'll tell you what we can help with now."
+   ],
+   [
+    "Would it send messages by itself?",
+    "No. The idea is that it writes a draft, and you read it and press send."
+   ],
+   [
+    "Would it work with the system I have?",
+    "That isn't settled. Tell us which one you use so we can answer you honestly."
+   ]
+  ]
+ },
+ "close": {
+  "h": "Bring your last open house list.",
+  "p": "We'll go through how you follow up now, and where people slip away.",
+  "button": "Book a call"
+ },
+ "booking": "/booking?src=real-estate-agents-sales-assistant",
+ "hold": "Don't show or send this page until Blaine decides how to offer the sales assistant.",
+ "label": "Concept with made-up people. This isn't running for clients yet.",
+ "explainer": {
+  "place": "under the opening, before the moments",
+  "shape": "16:9",
+  "src": "",
+  "poster": "",
+  "h": "Watch the short version."
+ }
+}

@@ -2253,3 +2253,13 @@ body[data-ra-visual^='reveal-'] .ar-hero__bg {
     box-sizing: border-box;
   }
 }
+
+/* Phones and tablets: the page moves up and down only, never sideways
+   (Blaine, Dec 23 2026). iPhone Safari ignores a sideways lock on the page
+   alone, so it is set on both html and body, and body becomes the box that
+   clips anything positioned against it. */
+@media (max-width: 1024px) {
+  html, body { overflow-x: hidden; }
+  @supports (overflow: clip) { html, body { overflow-x: clip; } }
+  body { position: relative; overscroll-behavior-x: none; }
+}

@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Revelation Agency opening</title>
-<link rel="preload" href="/assets/motion/brand-open/bebas.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/motion/brand-open/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/webfonts/bebas.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/webfonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:"Bebas Neue";src:url("/assets/motion/brand-open/bebas.woff2") format("woff2")}
-@font-face{font-family:"Inter";src:url("/assets/motion/brand-open/inter.woff2") format("woff2");font-weight:100 900}
+@font-face{font-family:"Bebas Neue";src:url("/assets/webfonts/bebas.woff2") format("woff2")}
+@font-face{font-family:"Inter";src:url("/assets/webfonts/inter.woff2") format("woff2");font-weight:100 900}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent}
-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#c:not([hidden]){position:absolute;inset:0;width:100%;height:100%;display:block}
 /* spot for a looping end shot (for example a Muse clip) that may replace the last frame later:
    set data-loop on <body> to its address; it fades in over the last frame and loops, muted */
 #endloop{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s ease;pointer-events:none}
@@ -21,7 +21,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 <body>
 <canvas id="c" aria-hidden="true"></canvas>
 <script>window.RA_OPENING_BASE='/assets/motion/brand-open/';</script>
-<script src="/assets/motion/brand-open/opening.js"></script>
+<script src="/assets/motion/brand-open/opening.js?v=20261226"></script>
 <script>
 (function(){
   var END=5, SETTLE=3.9;
@@ -31,23 +31,89 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
     /* one design for computers (1920x1080), one for phones (1080x1920); the canvas takes the screen's shape */
     var w=innerWidth||1, h=innerHeight||1, tall=w/h<.9, W=tall?1080:1920, H=tall?1920:1080, a=w/h;
     var cw=W, ch=H; if(a>W/H) cw=Math.round(H*a); else ch=Math.round(W/a);
-    if(c.width!==cw||c.height!==ch||mode!==(tall?'t':'w')){c.width=cw;c.height=ch;mode=tall?'t':'w';o=RAOpening.create(c,{tall:tall,text:true})}
+    // Keep the design coordinates. On phones never draw more pixels than the display can show.
+    var scale=Math.min(w,h)<=600 ? Math.min(1,w*devicePixelRatio/cw) : 1;
+    var key=[w,h,scale].join('/');
+    if(mode===key)return;
+    mode=key;
+    if(o)o.destroy();
+    c.width=Math.round(cw*scale); c.height=Math.round(ch*scale);
+    o=RAOpening.create(c,{tall:tall,text:true,width:cw,height:ch});
+    return true;
   }
-  /* after the opening, the last frame keeps a slow loop going; it pauses while the opening is off screen */
-  var paused=false, waiting=null;
-  addEventListener('message',function(e){if(e.data==='ra-open-pause')paused=true;if(e.data==='ra-open-play'){paused=false;if(waiting){var w=waiting;waiting=null;requestAnimationFrame(w)}}});
-  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  RAOpening.load().then(function(){
-    size(); window.__render=function(t){T=t;o.render(t)};
-    addEventListener('resize',function(){size();o.render(T)});
-    if(reduce){T=END;o.render(END);tell('ra-open-start');tell('ra-open-settle');return}
-    o.render(0);tell('ra-open-start');
-    if(/[?&]film\b/.test(location.search))return;
-    var t0=null,told=false,looped=false;
-    (function f(now){if(t0===null)t0=now;T=(now-t0)/1000;o.render(T);
-      if(!told&&T>=SETTLE){told=true;tell('ra-open-settle')}
-      if(T<END||!paused)requestAnimationFrame(f);else{waiting=f}
-      if(T>=END&&!looped){looped=true;loop()}})(performance.now());
+  const less = matchMedia('(prefers-reduced-motion: reduce)');
+  const film = /[?&]film\b/.test(location.search);
+  let ready = false, away = false, outside = false, still = less.matches;
+  let started = false, settled = false, holding = false, looped = false;
+  let frame = null, origin = null, dirty = true, offset = 0;
+  function show(time) {
+    T = Math.min(time, END);
+    o.render(T);
+    if (!started) { started = true; tell('ra-open-start'); }
+    if (!settled && T >= SETTLE) { settled = true; tell('ra-open-settle'); }
+    if (T === END && !still && !film && !holding) {
+      holding = true;
+      o.hold(offset + (time - END) * 1000);
+      if (!looped) { looped = true; loop(); }
+    }
+  }
+  function tick(now) {
+    frame = null;
+    show(Math.max(T, (now - origin) / 1000));
+    if (T < END) frame = requestAnimationFrame(tick);
+  }
+  function sync() {
+    if (!ready) return;
+    if (outside || away || document.hidden) {
+      cancelAnimationFrame(frame);
+      frame = origin = null;
+      if (holding) o.pause();
+      return;
+    }
+    if (dirty) {
+      if (holding) offset = o.offset();
+      if (size()) holding = false;
+      dirty = false;
+    }
+    if (still) {
+      cancelAnimationFrame(frame);
+      frame = null;
+      if (holding) { o.stop(); holding = false; }
+      show(END);
+      return;
+    }
+    if (holding) { o.resume(); return; }
+    if (film) { o.render(T); return; }
+    show(T);
+    if (T < END && frame === null) {
+      origin = performance.now() - T * 1000;
+      frame = requestAnimationFrame(tick);
+    }
+  }
+  addEventListener('message', e => {
+    if (e.source !== parent || (e.data !== 'ra-open-pause' && e.data !== 'ra-open-play')) return;
+    outside = e.data === 'ra-open-pause';
+    sync();
+  });
+  document.addEventListener('visibilitychange', sync);
+  addEventListener('pagehide', () => { away = true; sync(); });
+  addEventListener('pageshow', () => { away = false; sync(); });
+  addEventListener('resize', () => { dirty = true; sync(); });
+  less.addEventListener('change', () => {
+    // Once reduced motion is requested, keep the finished image for this visit.
+    if (less.matches) { still = true; sync(); }
+  });
+  RAOpening.load().then(() => {
+    ready = true;
+    window.__render = t => {
+      if (!o) size();
+      T = still ? END : t;
+      o.render(T);
+    };
+    // Announce readiness even on a restored page scrolled past the iframe.
+    if (film && !still) { size(); dirty = false; show(0); }
+    sync();
+    if (!started) tell('ra-open-start');
   });
   function loop(){
     var src=document.body.getAttribute('data-loop');if(!src)return;

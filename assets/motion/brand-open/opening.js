@@ -31,16 +31,24 @@
     const r = rng(seed); let ox = 0, oy = 0;
     return pts.map(p => { ox = ox * .7 + (r() - .5) * amp; oy = oy * .7 + (r() - .5) * amp; return [p[0] + ox, p[1] + oy]; });
   }
+  // The seed identifies a stroke in this drawing. Retain its two ink paths
+  // once finished so the zoom still rasterizes crisp lines at each scale.
+  const inkPaths = new Map();
   function hand(ctx, pts, p, o = {}) {
     if (p <= 0) return;
     const col = o.col || INK, w = o.w || 5;
     for (let pass = 0; pass < 2; pass++) {
-      const q = wob(pts, (o.seed || 1) * 31 + pass * 7, pass ? 2.6 : 1.6);
-      const n = Math.max(2, Math.ceil(q.length * cl(p)));
-      ctx.beginPath(); ctx.moveTo(q[0][0], q[0][1]);
-      for (let i = 1; i < n; i++) ctx.lineTo(q[i][0], q[i][1]);
+      const seed = (o.seed || 1) * 31 + pass * 7;
+      let path = p >= 1 && inkPaths.get(seed);
+      if (!path) {
+        const q = wob(pts, seed, pass ? 2.6 : 1.6);
+        const n = Math.max(2, Math.ceil(q.length * cl(p)));
+        path = new Path2D(); path.moveTo(q[0][0], q[0][1]);
+        for (let i = 1; i < n; i++) path.lineTo(q[i][0], q[i][1]);
+        if (p >= 1) inkPaths.set(seed, path);
+      }
       ctx.lineWidth = pass ? w * .55 : w; ctx.strokeStyle = col; ctx.globalAlpha = (o.a || 1) * (pass ? .5 : .92);
-      ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke();
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke(path);
     }
     ctx.globalAlpha = 1;
   }
@@ -183,7 +191,7 @@
     const ctx = canvas.getContext('2d'), tall = !!opt.tall, W = tall ? 1080 : 1920, H = tall ? 1920 : 1080;
     /* the canvas can be wider or taller than the design so it always fills the screen without cutting anything off;
        the design sits in the middle and the extra space is painted as background */
-    const CW = canvas.width, CH = canvas.height, OX = (CW - W) / 2, OY = (CH - H) / 2;
+    const CW = opt.width || canvas.width, CH = opt.height || canvas.height, scale = canvas.width / CW, OX = (CW - W) / 2, OY = (CH - H) / 2;
     const L = tall ? {
       sk: [540, 900, 1.12], idea: [290, 610], plan: [770, 1010], done: [300, 1420],
       sat: [['megaphone', 800, 500, .1], ['chat', 560, 330, .02], ['target', 250, 1010, .42], ['chart', 880, 760, .3], ['screen', 540, 1700, .96, .82], ['play', 800, 1400, .72], ['mail', 150, 1230, .6], ['phone', 900, 1680, .88]],
@@ -208,6 +216,21 @@
 
     // glossy mark, built once
     let gloss = null;
+    // the mark's red glow and its blurred reflection, built once
+    let glow = null, mirror = null;
+    function sprite(source) {
+      const image = new Image();
+      image.src = source.toDataURL();
+      return image;
+    }
+    function* buildSoft() {
+      const k = L.mark[2] * 1.245 / 4; glow = document.createElement('canvas'); glow.width = glow.height = Math.ceil(k * 2);
+      const q = glow.getContext('2d'); q.shadowColor = 'rgba(212,32,31,.75)'; q.shadowBlur = 110 / 4; q.shadowOffsetX = 4000; q.drawImage(gloss, k / 2 - 4000, k / 2, k, k);
+      glow = sprite(glow);
+      yield;
+      mirror = document.createElement('canvas'); mirror.width = mirror.height = Math.ceil(k * 2 * 1.2); const m = mirror.getContext('2d'); m.filter = 'blur(3px)'; m.drawImage(gloss, k * .2, k * .2, k * 2, k * 2);
+      mirror = sprite(mirror);
+    }
     function buildMark() {
       if (!mark) return; const s = 640, c = document.createElement('canvas'); c.width = c.height = s; const g = c.getContext('2d');
       g.drawImage(mark, 0, 0);
@@ -216,9 +239,10 @@
       gr = g.createLinearGradient(60, 120, 420, 420); gr.addColorStop(0, 'rgba(255,255,255,.34)'); gr.addColorStop(.35, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, s, s);
       gloss = c;
     }
-    buildMark();
-    let sheen = null; const dots = []; { const r = rng(77); for (let i = 0; i < 46; i++) dots.push([r(), r(), 2 + r() * 9, r(), r() < .3]); }
-    const grain = []; { const r = rng(5); for (let i = 0; i < 260; i++) grain.push([r() * W, r() * H, r()]); }
+    const dots = []; { const r = rng(77); for (let i = 0; i < 46; i++) dots.push([r(), r(), 2 + r() * 9, r(), r() < .3]); }
+    const grain = new Path2D();
+    const random = rng(5);
+    for (let i = 0; i < 260; i++) grain.rect(random() * W, random() * H, 2 + random() * 2, 2);
 
     function label(x, y, n, word, k) {
       if (k <= 0) return; ctx.save(); ctx.globalAlpha = cl(k * 1.4); ctx.translate(x, y + (1 - eo(k)) * 26); ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
@@ -274,117 +298,312 @@
         ctx.globalAlpha = m; ctx.fillStyle = 'rgba(24,24,24,.14)'; rr(ctx, -430, -300, 920, 680, 40); ctx.fill();
         ctx.fillStyle = WHITE; rr(ctx, -460, -340, 920, 680, 40); ctx.fill(); ctx.globalAlpha = 1;
       }
-      sketch(ctx, t, eo(pr(t, .78, 1.08)));
+      if (t < 1.08) sketch(ctx, t, eo(pr(t, .78, 1.08)));
+      else {
+        // Once complete, only the position, rotation and size of this drawing change.
+        if (!card) {
+          card = document.createElement('canvas'); card.width = 1320; card.height = 960;
+          const pen = card.getContext('2d'); pen.setTransform(1.5, 0, 0, 1.5, 660, 480);
+          sketch(pen, 1.08, 1);
+        }
+        ctx.drawImage(card, -440, -320, 880, 640);
+      }
       ctx.restore();
       // flat bulb badge lifts off the card
       const kb = pr(t, 1.2, 1.55);
       pop(L.idea[0] + 118, L.idea[1] - 122, kb, .78, () => icons.bulb(ctx), -.6);
     }
 
-    let ph = 0; const S = k => Math.sin((ph + (k || 0)) * Math.PI * 2);
-    function drawCine(t, from) {
-      const d = pr(t, 2.98, 3.4); if (d <= 0) return;
-      const [mx, my, ms] = L.mark;
-      ctx.save(); ctx.globalAlpha = eio(d); ctx.fillStyle = BLACK; ctx.fillRect(-OX, -OY, CW, CH); ctx.restore();
-      const a = eo(pr(t, 3.3, 4.1));
-      // red studio glow
-      ctx.save(); ctx.globalAlpha = a;
-      let g = ctx.createRadialGradient(mx, my + ms * .1, 0, mx, my + ms * .1, ms * 1.7); g.addColorStop(0, 'rgba(150,18,16,.62)'); g.addColorStop(.45, 'rgba(90,10,10,.26)'); g.addColorStop(1, 'rgba(11,11,11,0)');
-      ctx.fillStyle = g; ctx.fillRect(-OX, -OY, CW, CH);
-      // light rays from above
-      ctx.globalCompositeOperation = 'lighter'; ctx.filter = 'blur(26px)';
-      const sweep = eo(pr(t, 3.3, 5));
-      for (let i = 0; i < 5; i++) {
-        ctx.save(); ctx.translate(mx + (i - 2) * ms * .26, -ms * .9); ctx.rotate(lerp(.5, .12, sweep) * (i - 2) * .5 + lerp(-.25, 0, sweep) + .07 * S(i * .13) - .07 * Math.sin(i * .13 * Math.PI * 2));
-        const lg = ctx.createLinearGradient(0, 0, 0, H * 1.1); lg.addColorStop(0, 'rgba(255,90,70,.11)'); lg.addColorStop(1, 'rgba(255,60,50,0)');
-        ctx.fillStyle = lg; ctx.beginPath(); ctx.moveTo(-18, 0); ctx.lineTo(18, 0); ctx.lineTo(ms * .32, H * 1.1); ctx.lineTo(-ms * .32, H * 1.1); ctx.fill(); ctx.restore();
-      }
-      ctx.restore();
-      // stage disc behind the mark
-      const kb = eo(pr(t, 3.4, 4.2));
-      if (kb > 0) {
-        const r = ms * .74 * lerp(.86, 1, kb);
-        ctx.save(); ctx.globalAlpha = kb;
-        let dg = ctx.createLinearGradient(mx - r, my - r, mx + r, my + r); dg.addColorStop(0, '#242424'); dg.addColorStop(1, '#0e0e0e');
-        ctx.fillStyle = dg; ctx.beginPath(); ctx.arc(mx, my, r, 0, 7); ctx.fill();
-        ctx.lineCap = 'round'; ctx.shadowColor = RED; ctx.shadowBlur = 40 + 30 * (1 - Math.cos(ph * Math.PI * 2)); ctx.strokeStyle = RED; ctx.lineWidth = 7;
-        ctx.beginPath(); ctx.arc(mx, my, r, -2.3 + ph * Math.PI * 2, -2.3 + 2.5 * kb + ph * Math.PI * 2); ctx.stroke(); ctx.shadowBlur = 0;
-        ctx.strokeStyle = 'rgba(255,255,255,.10)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(mx, my, r * 1.22, 0, 7); ctx.stroke();
-        ctx.setLineDash([3, 22]); ctx.strokeStyle = 'rgba(255,255,255,.22)'; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(mx, my, r * 1.42, 1.2 - kb - ph * Math.PI * 2, 1.2 - kb + 3.3 - ph * Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
-        ctx.restore();
-      }
-      // floor
-      ctx.save(); ctx.globalAlpha = a;
-      const fy = my + ms * .47; g = ctx.createRadialGradient(mx, fy, 0, mx, fy, ms * .9); g.addColorStop(0, 'rgba(212,32,31,.42)'); g.addColorStop(1, 'rgba(212,32,31,0)');
-      ctx.translate(mx, fy); ctx.scale(1, .12); ctx.translate(-mx, -fy); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(mx, fy, ms * .9, 0, 7); ctx.fill(); ctx.restore();
-      // light streak from DONE to the mark
-      const sp = pr(t, 3.0, 3.42), sf = 1 - pr(t, 3.42, 3.85);
-      if (sp > 0 && sf > 0) {
-        const c = [lerp(from[0], mx, .5) + (tall ? 380 : 0), lerp(from[1], my, .5) - (tall ? 0 : 420)], pts = sampleQ(from, c, [mx, my], 40), n = Math.max(2, Math.ceil(pts.length * eio(sp)));
-        ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round'; ctx.globalAlpha = sf;
-        for (const [w, col] of [[46, 'rgba(212,32,31,.25)'], [18, 'rgba(255,70,60,.7)'], [6, 'rgba(255,230,220,.95)']]) {
-          ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < n; i++) ctx.lineTo(pts[i][0], pts[i][1]); ctx.strokeStyle = col; ctx.lineWidth = w; ctx.stroke();
-        }
-        const h = pts[n - 1]; g = ctx.createRadialGradient(h[0], h[1], 0, h[0], h[1], 90); g.addColorStop(0, 'rgba(255,240,230,1)'); g.addColorStop(.3, 'rgba(255,70,60,.6)'); g.addColorStop(1, 'rgba(255,70,60,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(h[0], h[1], 90, 0, 7); ctx.fill();
-        ctx.restore();
-      }
-      // the mark
-      const km = pr(t, 3.38, 3.95);
-      if (km > 0 && gloss) {
-        const sc = lerp(.72, 1, back(km)) * lerp(1.04, 1, eo(pr(t, 3.9, 5))), s = ms * 1.245 * sc;
-        ctx.save(); ctx.globalAlpha = cl(km * 3);
-        // reflection
-        ctx.save(); ctx.translate(mx, fy); ctx.scale(1, -1); ctx.globalAlpha = .2 * cl(km * 3) * a; ctx.filter = 'blur(6px)'; ctx.drawImage(gloss, -s / 2, -(fy - my) - s / 2 + s * .2, s, s); ctx.restore();
-        g = ctx.createLinearGradient(0, fy, 0, fy + ms * .5); g.addColorStop(0, 'rgba(11,11,11,.25)'); g.addColorStop(1, 'rgba(11,11,11,1)'); ctx.fillStyle = g; ctx.fillRect(mx - ms, fy, ms * 2, ms * .6);
-        ctx.shadowColor = 'rgba(212,32,31,.75)'; ctx.shadowBlur = 90 + 40 * (1 - Math.cos(ph * Math.PI * 4)) / 2; ctx.drawImage(gloss, mx - s / 2, my - s / 2, s, s);
-        ctx.shadowBlur = 0; ctx.restore();
-        if (ph > 0 && ph < .45) { // a light sweep across the mark, once per loop
-          const o = sheen || (sheen = document.createElement('canvas')); o.width = o.height = 640; const q = o.getContext('2d');
-          q.drawImage(gloss, 0, 0); q.globalCompositeOperation = 'source-in';
-          const bx = lerp(-260, 900, ph / .45), bg = q.createLinearGradient(bx - 130, 0, bx + 130, 120); bg.addColorStop(0, 'rgba(255,255,255,0)'); bg.addColorStop(.5, 'rgba(255,235,225,.75)'); bg.addColorStop(1, 'rgba(255,255,255,0)');
-          q.fillStyle = bg; q.fillRect(0, 0, 640, 640);
-          ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.drawImage(o, mx - s / 2, my - s / 2, s, s); ctx.restore();
-        }
-      }
-      // flash
-      const fl = pr(t, 3.36, 3.5) * (1 - pr(t, 3.5, 3.95));
-      if (fl > 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; g = ctx.createRadialGradient(mx, my, 0, mx, my, ms * 1.5); g.addColorStop(0, `rgba(255,235,225,${fl})`); g.addColorStop(.25, `rgba(255,80,60,${fl * .6})`); g.addColorStop(1, 'rgba(255,60,50,0)'); ctx.fillStyle = g; ctx.fillRect(-OX, -OY, CW, CH); ctx.restore(); }
-      // bokeh, drifting to a stop
-      ctx.save(); ctx.globalCompositeOperation = 'lighter'; const drift = eo(pr(t, 3.3, 5));
-      dots.forEach(p => { const x = p[0] * W + (p[3] - .5) * 160 * (1 - drift) + 26 * (S(p[3]) - Math.sin(p[3] * Math.PI * 2)), y = p[1] * H - 120 * (1 - drift) * p[3] - 34 * (S(p[0] + .25) - Math.sin((p[0] + .25) * Math.PI * 2)); if ((tall ? y > H * .58 : (x < W * .62 && y > H * .5)) || Math.hypot(x - mx, y - my) < ms * .78) return; ctx.globalAlpha = a * (.1 + p[3] * .3) * (1 + .5 * (S(p[1]) - Math.sin(p[1] * Math.PI * 2)) * .6); ctx.fillStyle = p[4] ? '#ffd9d0' : RED; ctx.beginPath(); ctx.arc(x, y, p[2] * (p[4] ? .5 : 1.4), 0, 7); ctx.fill(); });
-      ctx.restore();
-      // vignette
-      ctx.save(); ctx.globalAlpha = a; g = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * .45, W / 2, H / 2, Math.max(W, H) * .75); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.6)'); ctx.fillStyle = g; ctx.fillRect(-OX, -OY, CW, CH); ctx.restore();
-      // name and what we do
-      if (opt.text !== false) {
-        const [tx, ty, mw] = L.text;
-        const k1 = eo(pr(t, 3.95, 4.35)), k2 = eo(pr(t, 4.05, 4.5)), k3 = eo(pr(t, 4.2, 4.7));
-        const fit = (txt, px) => { ctx.font = px + 'px "Bebas Neue"'; return Math.min(px, px * mw / ctx.measureText(txt).width); };
-        ctx.save(); ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
-        ctx.globalAlpha = k1; ctx.fillStyle = RED; ctx.fillRect(tx, ty - 11, 64 * k1, 4);
-        ctx.font = '600 26px "Inter"'; try { ctx.letterSpacing = '7px'; } catch (e) { } ctx.fillStyle = WHITE; ctx.fillText('IDEA. PLAN. DONE.', tx + 88, ty);
-        try { ctx.letterSpacing = '0px'; } catch (e) { }
-        const f1 = fit('REVELATION AGENCY', 190), y1 = ty + 36 + f1 * .86;
-        ctx.font = f1 + 'px "Bebas Neue"'; ctx.globalAlpha = k2; ctx.fillStyle = WHITE; ctx.fillText('REVELATION AGENCY', tx, y1 + (1 - k2) * 30);
-        const f2 = fit('WE HELP WITH MARKETING & SALES.', 120), y2 = y1 + f2 * .98 + 8;
-        ctx.font = f2 + 'px "Bebas Neue"'; ctx.globalAlpha = k3; ctx.fillStyle = RED; ctx.fillText('WE HELP WITH MARKETING & SALES.', tx, y2 + (1 - k3) * 30);
-        // what we do, as chips
-        const chips = ['WEBSITES', 'VIDEO', 'ADS', 'SOCIAL', 'AI SYSTEMS'];
-        ctx.font = '600 22px "Inter"'; ctx.textBaseline = 'middle'; try { ctx.letterSpacing = '3px'; } catch (e) { }
-        const pad = 22, gap = 14, ws = chips.map(c => ctx.measureText(c).width + pad * 2), tw = ws.reduce((x, y) => x + y, 0) + gap * (chips.length - 1);
-        const sc = Math.min(tall ? 1.5 : 1.15, mw / tw), cy = (y2 + (tall ? 84 : 66)) / sc; let x = tx / sc; ctx.scale(sc, sc);
-        chips.forEach((c, i) => { const k = eo(pr(t, 4.35 + i * .06, 4.7 + i * .06)); if (k > 0) { ctx.globalAlpha = k; ctx.strokeStyle = 'rgba(255,255,255,.3)'; ctx.lineWidth = 1.5; ctx.fillStyle = 'rgba(255,255,255,.06)'; rr(ctx, x, cy - 24 + (1 - k) * 14, ws[i], 48, 24); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#f2efea'; ctx.fillText(c, x + pad, cy + 1 + (1 - k) * 14); } x += ws[i] + gap; });
-        ctx.restore();
+    // Keep the lights and the mark as separate plates. The browser can move
+    // them without repainting a screenful of gradients, shadows and type.
+    let stage, updateStage, lastTime, card;
+    const preparation = makeStage();
+    const [mx, my, ms] = L.mark, fy = my + ms * .47;
+    const turn = Math.PI * 2;
+    const wave = (phase, seed) => Math.sin((phase + seed) * turn) - Math.sin(seed * turn);
+    function layer(el, x, y, w, h, additive = false) {
+      Object.assign(el.style, {
+        position: 'absolute', left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px'
+      });
+      if (additive) el.style.mixBlendMode = 'plus-lighter';
+      stage.append(el);
+      return el;
+    }
+    function plate(x, y, w, h, scale = 1, additive = false) {
+      const c = layer(document.createElement('canvas'), x, y, w, h, additive);
+      c.width = Math.ceil(w * scale); c.height = Math.ceil(h * scale);
+      const g = c.getContext('2d');
+      g.scale(c.width / w, c.height / h);
+      return g;
+    }
+    // The five-second drawing ends, but the approved eight-second lighting
+    // cycle continues on the prepared layers. Sample the same motion curves
+    // for Web Animations so there is no frame callback during the hold.
+    const cycles = [], playing = [];
+    function cycle(el, at, steps = 32) {
+      const frames = Array.from({ length: steps + 1 }, (_, i) => at(i / steps));
+      if (frames.some(frame => frame.opacity !== 0)) {
+        cycles.push(new KeyframeEffect(el, frames, { duration: LOOP * 1000, iterations: Infinity }));
       }
     }
+    function hold(offset) {
+      for (const effect of cycles) {
+        const animation = new Animation(effect, document.timeline);
+        animation.play();
+        animation.currentTime = offset;
+        playing.push(animation);
+      }
+    }
+    function stop() {
+      for (const animation of playing) animation.cancel();
+      playing.length = 0;
+    }
+    function* makeStage() {
+      buildMark();
+      yield;
+      if (gloss) yield* buildSoft();
+      yield;
+      stage = document.createElement('div');
+      stage.setAttribute('aria-hidden', 'true');
+      Object.assign(stage.style, {
+        position: 'absolute', left: '0', top: '0', transformOrigin: '0 0',
+        transform: `scale(${innerWidth / CW},${innerHeight / CH}) translate(${OX}px,${OY}px)`
+      });
+      stage.hidden = true;
+      canvas.after(stage);
+      const box = (...args) => layer(document.createElement('div'), ...args);
+      const updates = [];
+      // Only the soft light fields need to be sampled below design resolution.
+      const studio = box(-OX, -OY, CW, CH);
+      studio.style.background = `radial-gradient(circle ${ms * 1.7}px at ${mx + OX}px ${my + ms * .1 + OY}px,rgba(150,18,16,.62),rgba(120,14,13,.44) 22.5%,rgba(90,10,10,.26) 45%,rgba(50.5,10.5,10.5,.13) 72.5%,rgba(11,11,11,0))`;
+      const rays = [];
+      const half = ms * .32, length = H * 1.1;
+      const beam = document.createElement('canvas');
+      beam.width = Math.ceil((2 * half + 160) / 4); beam.height = Math.ceil(length / 4);
+      const q = beam.getContext('2d');
+      q.setTransform(.25, 0, 0, .25, beam.width / 2, 0);
+      const lg = q.createLinearGradient(0, 0, 0, length);
+      lg.addColorStop(0, 'rgba(255,90,70,.11)'); lg.addColorStop(1, 'rgba(255,60,50,0)');
+      q.filter = 'blur(6.5px)'; q.fillStyle = lg;
+      q.beginPath(); q.moveTo(-18, 0); q.lineTo(18, 0); q.lineTo(half, length); q.lineTo(-half, length); q.fill();
+      const src = beam.toDataURL();
+      for (let i = 0; i < 5; i++) {
+        const el = layer(document.createElement('img'), mx + (i - 2) * ms * .26 - half - 80, -ms * .9, 2 * half + 160, length, true);
+        el.style.transformOrigin = '50% 0'; el.src = src;
+        const rotation = (ph, sweep) => `rotate(${lerp(.5, .12, sweep) * (i - 2) * .5 + lerp(-.25, 0, sweep) + .07 * wave(ph, i * .13)}rad)`;
+        cycle(el, ph => ({ transform: rotation(ph, 1) }));
+        rays.push({ el, rotation });
+      }
+      yield;
+      const r = ms * .74;
+      const disc = box(mx - r, my - r, 2 * r, 2 * r);
+      disc.style.borderRadius = '50%';
+      disc.style.background = 'linear-gradient(135deg,#242424,#0e0e0e)';
+      // Stroke lengths are in radians of the original circle. Only the
+      // exposed arc changes during the entrance, then both rings just turn.
+      function arc(radius, color, width) {
+        const size = Math.ceil(radius + 8), ns = 'http://www.w3.org/2000/svg';
+        const svg = layer(document.createElementNS(ns, 'svg'), mx - size, my - size, size * 2, size * 2);
+        svg.style.overflow = 'visible';
+        const path = document.createElementNS(ns, 'circle');
+        for (const [key, value] of Object.entries({
+          fill: 'none', stroke: color, 'stroke-width': width,
+          cx: size, cy: size, r: radius
+        })) path.setAttribute(key, value);
+        svg.append(path);
+        return svg;
+      }
+      const ring = arc(r, RED, 7);
+      ring.firstChild.setAttribute('stroke-linecap', 'round');
+      const rim = arc(r * 1.22, 'rgba(255,255,255,.10)', 2);
+      const dashes = arc(r * 1.42, 'rgba(255,255,255,.22)', 5);
+      const dashLength = r * 1.42 * 3.3;
+      const pattern = Array(Math.floor(dashLength / 25)).fill('3 22');
+      pattern.push(Math.min(dashLength % 25, 3), 2 * turn * r);
+      dashes.firstChild.setAttribute('stroke-dasharray', pattern.join(' '));
+      // The canvas version inherited round caps from the red ring, so its dots were rounder and longer.
+      dashes.firstChild.setAttribute('stroke-linecap', 'round');
+      const ringStyle = (ph, sc) => ({
+        transform: `rotate(${-2.3 + ph * turn}rad) scale(${sc})`,
+        filter: `drop-shadow(0 0 ${20 + 15 * (1 - Math.cos(ph * turn))}px ${RED})`
+      });
+      const dashRotation = (ph, k, sc) => `rotate(${1.2 - k - ph * turn}rad) scale(${sc})`;
+      cycle(ring, ph => ringStyle(ph, 1));
+      cycle(dashes, ph => ({ transform: dashRotation(ph, 1, 1) }), 1);
+      const floor = box(mx - ms * .9, fy - ms * .9 * .12, ms * 1.8, ms * 1.8 * .12);
+      floor.style.background = 'radial-gradient(ellipse closest-side,rgba(212,32,31,.42),rgba(212,32,31,0))';
 
-    function render(t) {
-      ph = t > 5 ? ((t - 5) % LOOP) / LOOP : 0; t = cl(t, 0, 5);
-      if (!gloss) buildMark();
-      ctx.setTransform(1, 0, 0, 1, OX, OY); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; ctx.filter = 'none';
+      yield;
+      const from = L.done;
+      const control = [lerp(from[0], mx, .5) + (tall ? 380 : 0), lerp(from[1], my, .5) - (tall ? 0 : 420)];
+      const pts = sampleQ(from, control, [mx, my], 40);
+      // Keep the original discrete path samples. Reveal the next segment
+      // without clearing or uploading a new transparent bitmap.
+      const streak = box(0, 0, W, H, true);
+      const ns = 'http://www.w3.org/2000/svg';
+      const lines = document.createElementNS(ns, 'svg');
+      Object.assign(lines.style, { width: '100%', height: '100%', overflow: 'visible' });
+      streak.append(lines);
+      for (const [width, color] of [[46, 'rgba(212,32,31,.25)'], [18, 'rgba(255,70,60,.7)'], [6, 'rgba(255,230,220,.95)']]) {
+        const path = document.createElementNS(ns, 'polyline');
+        Object.assign(path.style, { fill: 'none', stroke: color, strokeWidth: width, strokeLinecap: 'round', mixBlendMode: 'plus-lighter' });
+        lines.append(path);
+      }
+      const hot = box(-90, -90, 180, 180, true);
+      hot.style.background = 'radial-gradient(circle closest-side,rgba(255,240,230,1),rgba(255,70,60,.6) 30%,rgba(255,70,60,0))';
+      streak.append(hot);
+      let count = 0;
+      function drawStreak(n) {
+        if (count === n) return;
+        count = n;
+        const points = pts.slice(0, n).join(' ');
+        for (const line of lines.children) line.setAttribute('points', points);
+        const [x, y] = pts[n - 1];
+        hot.style.transform = `translate(${x}px,${y}px)`;
+      }
+
+      const s = ms * 1.245;
+      if (gloss) {
+        gloss = sprite(gloss);
+        yield;
+        layer(mirror, mx - s * .6, 2 * fy - my - s * .4, s * 1.2, s * 1.2);
+        mirror.style.transformOrigin = '50% 33.333333%';
+        const fade = box(mx - ms, fy, ms * 2, ms * .6);
+        fade.style.background = 'linear-gradient(rgba(11,11,11,.25),#0b0b0b 83.333333%)';
+        layer(glow, mx - s, my - s, s * 2, s * 2);
+        layer(gloss, mx - s / 2, my - s / 2, s, s);
+        const mask = box(mx - s / 2, my - s / 2, s, s, true);
+        mask.style.mask = `url("${mark.src}") center/contain no-repeat`;
+        const shine = document.createElement('div');
+        mask.append(shine);
+        // Same gradient vector as (-130,0) -> (130,120) in the 640px mark.
+        Object.assign(shine.style, {
+          position: 'absolute', width: '200%', height: '100%', left: '-100%',
+          background: 'linear-gradient(114.775deg, transparent 40%, rgba(255,235,225,.75) 50%, transparent 60%)'
+        });
+        const pulse = ph => 1 + .015 * (1 - Math.cos(ph * turn * 2));
+        const sweep = ph => `translateX(${(lerp(-260, 900, cl(ph / .45)) - 120) / 12.8}%)`;
+        cycle(glow, ph => ({ transform: `scale(${pulse(ph)})` }));
+        cycle(shine, ph => ({ transform: sweep(ph) }), 20);
+        updates.push((t, ph, a) => {
+          const km = pr(t, 3.38, 3.95), strength = cl(km * 3);
+          const sc = lerp(.72, 1, back(km)) * lerp(1.04, 1, eo(pr(t, 3.9, 5)));
+          mirror.style.opacity = .2 * strength * a;
+          mirror.style.transform = `scale(${sc},${-sc})`;
+          fade.style.opacity = glow.style.opacity = gloss.style.opacity = strength;
+          glow.style.transform = `scale(${sc * pulse(ph)})`;
+          gloss.style.transform = `scale(${sc})`;
+          shine.style.transform = sweep(ph);
+        });
+      }
+      yield;
+      const flash = box(mx - ms * 1.5, my - ms * 1.5, ms * 3, ms * 3, true);
+      flash.style.background = 'radial-gradient(circle closest-side,rgba(255,235,225,1),rgba(255,157.5,142.5,.8) 12.5%,rgba(255,80,60,.6) 25%,rgba(255,70,55,.3) 62.5%,rgba(255,60,50,0))';
+      yield;
+      const specks = box(0, 0, W, H, true);
+      for (const [i, p] of dots.entries()) {
+        if (i % 10 === 0) yield;
+        const radius = p[2] * (p[4] ? .5 : 1.4);
+        const el = box(-radius, -radius, 2 * radius, 2 * radius);
+        specks.append(el);
+        el.style.background = p[4] ? '#ffd9d0' : RED; el.style.borderRadius = '50%';
+        const position = (ph, a, drift) => {
+          const x = p[0] * W + (p[3] - .5) * 160 * (1 - drift) + 26 * wave(ph, p[3]);
+          const y = p[1] * H - 120 * (1 - drift) * p[3] - 34 * wave(ph, p[0] + .25);
+          const hidden = (tall ? y > H * .58 : (x < W * .62 && y > H * .5)) || Math.hypot(x - mx, y - my) < ms * .78;
+          return {
+            opacity: hidden ? 0 : a * (.1 + p[3] * .3) * (1 + .3 * wave(ph, p[1])),
+            transform: `translate(${x}px,${y}px)`
+          };
+        };
+        cycle(el, ph => position(ph, 1, 1));
+        updates.push((t, ph, a, drift) => Object.assign(el.style, position(ph, a, drift)));
+      }
+      const vignette = box(-OX, -OY, CW, CH);
+      vignette.style.background = `radial-gradient(circle,transparent ${Math.min(W, H) * .45}px,rgba(0,0,0,.6) ${Math.max(W, H) * .75}px)`;
+      const top = Math.floor(L.text[1] - 50 + OY) - OY;
+      const type = plate(0, 0, CW, 540, scale);
+      type.canvas.style.transform = `translate(${-OX}px,${top}px)`;
+      type.translate(OX, -top);
+      let lastK, lastText;
+      return (t, ph) => {
+        const a = eo(pr(t, 3.3, 4.1)), sweep = eo(pr(t, 3.3, 5));
+        // The streak adds light to the map until black has fully covered it.
+        stage.style.mixBlendMode = t < 3.4 ? 'plus-lighter' : 'normal';
+        studio.style.opacity = floor.style.opacity = vignette.style.opacity = a;
+        rays.forEach(({ el, rotation }) => {
+          el.style.opacity = a;
+          el.style.transform = rotation(ph, sweep);
+        });
+        const k = eo(pr(t, 3.4, 4.2)), sc = lerp(.86, 1, k);
+        if (k !== lastK) {
+          lastK = k;
+          disc.style.opacity = rim.style.opacity = ring.style.opacity = dashes.style.opacity = k;
+          disc.style.transform = rim.style.transform = `scale(${sc})`;
+          ring.firstChild.setAttribute('stroke-dasharray', `${r * 2.5 * k} ${r * turn}`);
+        }
+        Object.assign(ring.style, ringStyle(ph, sc));
+        dashes.style.transform = dashRotation(ph, k, sc);
+        const sp = pr(t, 3, 3.42), sf = 1 - pr(t, 3.42, 3.85);
+        streak.style.opacity = sp > 0 ? sf : 0;
+        if (sp > 0 && sf > 0) drawStreak(Math.max(2, Math.ceil(pts.length * eio(sp))));
+        flash.style.opacity = pr(t, 3.36, 3.5) * (1 - pr(t, 3.5, 3.95));
+        for (const update of updates) update(t, ph, a, sweep);
+        const textTime = cl(t, 3.95, 4.94);
+        if (opt.text !== false && textTime !== lastText) {
+          lastText = textTime;
+          type.clearRect(-OX, top, CW, 540);
+          drawText(type, textTime);
+        }
+      };
+    }
+
+    function drawText(ctx, t) {
+      const [tx, ty, mw] = L.text;
+      const k1 = eo(pr(t, 3.95, 4.35)), k2 = eo(pr(t, 4.05, 4.5)), k3 = eo(pr(t, 4.2, 4.7));
+      const fit = (txt, px) => { ctx.font = px + 'px "Bebas Neue"'; return Math.min(px, px * mw / ctx.measureText(txt).width); };
+      ctx.save(); ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+      ctx.globalAlpha = k1; ctx.fillStyle = RED; ctx.fillRect(tx, ty - 11, 64 * k1, 4);
+      ctx.font = '600 26px "Inter"'; try { ctx.letterSpacing = '7px'; } catch (e) { } ctx.fillStyle = WHITE; ctx.fillText('IDEA. PLAN. DONE.', tx + 88, ty);
+      try { ctx.letterSpacing = '0px'; } catch (e) { }
+      const f1 = fit('REVELATION AGENCY', 190), y1 = ty + 36 + f1 * .86;
+      ctx.font = f1 + 'px "Bebas Neue"'; ctx.globalAlpha = k2; ctx.fillStyle = WHITE; ctx.fillText('REVELATION AGENCY', tx, y1 + (1 - k2) * 30);
+      const f2 = fit('WE HELP WITH MARKETING & SALES.', 120), y2 = y1 + f2 * .98 + 8;
+      ctx.font = f2 + 'px "Bebas Neue"'; ctx.globalAlpha = k3; ctx.fillStyle = RED; ctx.fillText('WE HELP WITH MARKETING & SALES.', tx, y2 + (1 - k3) * 30);
+      // what we do, as chips
+      const chips = ['WEBSITES', 'VIDEO', 'ADS', 'SOCIAL', 'AI SYSTEMS'];
+      ctx.font = '600 22px "Inter"'; ctx.textBaseline = 'middle'; try { ctx.letterSpacing = '3px'; } catch (e) { }
+      const pad = 22, gap = 14, ws = chips.map(c => ctx.measureText(c).width + pad * 2), tw = ws.reduce((x, y) => x + y, 0) + gap * (chips.length - 1);
+      const sc = Math.min(tall ? 1.5 : 1.15, mw / tw), cy = (y2 + (tall ? 84 : 66)) / sc; let x = tx / sc; ctx.scale(sc, sc);
+      chips.forEach((c, i) => { const k = eo(pr(t, 4.35 + i * .06, 4.7 + i * .06)); if (k > 0) { ctx.globalAlpha = k; ctx.strokeStyle = 'rgba(255,255,255,.3)'; ctx.lineWidth = 1.5; ctx.fillStyle = 'rgba(255,255,255,.06)'; rr(ctx, x, cy - 24 + (1 - k) * 14, ws[i], 48, 24); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#f2efea'; ctx.fillText(c, x + pad, cy + 1 + (1 - k) * 14); } x += ws[i] + gap; });
+      ctx.restore();
+    }
+
+    function render(time) {
+      if (time === lastTime) return;
+      lastTime = time;
+      const t = cl(time, 0, 5), ph = time > 5 ? (time - 5) % LOOP / LOOP : 0;
+      // Spread one-time lighting work over the map, catching up on a seek.
+      if (t >= 1.25 && !updateStage) {
+        do { updateStage = preparation.next().value; } while (t > 2.98 && !updateStage);
+      }
+      if (updateStage) {
+        stage.hidden = t <= 2.98;
+        if (!stage.hidden) updateStage(t, ph);
+      }
+      if (t >= 3.4) {
+        if (canvas.hidden) return;
+        card = null;
+        canvas.hidden = true;
+        document.body.style.background = BLACK;
+        return;
+      }
+      canvas.hidden = false;
+      document.body.style.background = '';
+      ctx.setTransform(scale, 0, 0, canvas.height / CH, OX * scale, OY * canvas.height / CH);
       ctx.fillStyle = PAPER; ctx.fillRect(-OX, -OY, CW, CH);
       // paper grain
-      ctx.fillStyle = 'rgba(24,24,24,.05)'; grain.forEach(g => ctx.fillRect(g[0], g[1], 2 + g[2] * 2, 2));
+      ctx.fillStyle = 'rgba(24,24,24,.05)'; ctx.fill(grain);
       // the whole flat world pulls back slowly, then tips away as the lights go down
       const out = eio(pr(t, 2.95, 3.5)), zoom = lerp(1.06, 1, eo(pr(t, 1.05, 2.9)));
       ctx.save();
@@ -393,9 +612,18 @@
       // travelling red dot
       if (m.rf > 0 && t < T1 + .12) { const h = m.head; ctx.globalAlpha = 1 - pr(t, T1 - .02, T1 + .12); ctx.fillStyle = 'rgba(212,32,31,.25)'; ctx.beginPath(); ctx.arc(h[0], h[1], 34, 0, 7); ctx.fill(); ctx.fillStyle = RED; ctx.beginPath(); ctx.arc(h[0], h[1], 19, 0, 7); ctx.fill(); ctx.fillStyle = WHITE; ctx.beginPath(); ctx.arc(h[0], h[1], 7, 0, 7); ctx.fill(); ctx.globalAlpha = 1; }
       ctx.restore();
-      drawCine(t, L.done);
+      if (t > 2.98) {
+        ctx.save(); ctx.globalAlpha = eio(pr(t, 2.98, 3.4)); ctx.fillStyle = BLACK;
+        ctx.fillRect(-OX, -OY, CW, CH); ctx.restore();
+      }
     }
-    return { render, duration: 5, loop: LOOP };
+    return {
+      render, hold, stop, duration: 5, loop: LOOP,
+      pause: () => playing.forEach(a => a.pause()),
+      resume: () => playing.forEach(a => a.play()),
+      offset: () => playing[0]?.currentTime || 0,
+      destroy() { stop(); stage?.remove(); }
+    };
   }
   window.RAOpening = { load, create };
 })();

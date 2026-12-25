@@ -2,18 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-  <!-- RA-PWA-HEAD:start -->
-
-
-<link rel="manifest" href="/manifest.webmanifest">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Revelation">
-  <!-- RA-PWA-HEAD:end -->
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Video | Branding Services | Revelation Agency</title>
 <meta name="description" content="Video that makes the business easier to understand and the brand harder to forget.">
-<link rel="canonical" href="https://www.revelationagency.com/services/branding/video-visual-content">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Revelation Agency">
 <meta property="og:title" content="Video | Branding Services | Revelation Agency">
@@ -21,379 +12,140 @@
 <meta property="og:url" content="https://www.revelationagency.com/services/branding/video-visual-content">
 <meta property="og:image" content="https://www.revelationagency.com/assets/brand/current/ra-social-card.png">
 <meta name="twitter:card" content="summary_large_image">
-
-<link rel="preload" as="font" type="font/woff2" href="/assets/webfonts/Orbitron-VF.woff2" crossorigin>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Orbitron:wght@400;500;600;700;800;900&display=swap">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-<style>
-@font-face { font-family: 'Orbitron'; src: url('../../assets/webfonts/Orbitron-VF.woff2') format('woff2'); font-weight: 400 900; font-style: normal; font-display: swap; }
-
-:root {
-  --red: #C91C1D; --red-deep: #9E1115; --red-dark: #780A0E;
-  --charcoal: #2B2B2B; --black: #181818; --off-black: #1E1E1E;
-  --grey-light: #F7F7F5; --grey-mid: #EDECE9; --white: #FFFFFF;
-  --font-head: 'Bebas Neue', 'Orbitron', sans-serif;
-  --font-body: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  --btn-radius: 45px 0 45px 45px;
-  --section-pad: 110px 0;
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; font-size: 16px; }
-body { font-family: var(--font-body); font-size: 1rem; line-height: 1.65; color: var(--charcoal); background: var(--white); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
-img { display: block; max-width: 100%; }
-a { color: inherit; text-decoration: none; }
-.container { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
-.eyebrow { font-family: var(--font-body); font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--red); display: inline-block; margin-bottom: 16px; }
-h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
-.highlight { color: var(--red); }
-
-.btn { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-body); font-size: 14px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 16px 36px; border-radius: var(--btn-radius); border: none; cursor: pointer; transition: transform .25s var(--ease-out), background .25s, box-shadow .25s; text-decoration: none; position: relative; overflow: hidden; }
-.btn--primary { background: var(--red); color: var(--white); }
-.btn--primary:hover { background: var(--red-deep); transform: translateY(-2px); box-shadow: 0 12px 32px rgba(201,28,29,0.4); }
-.btn--outline { background: transparent; color: var(--charcoal); border: 1.5px solid rgba(43,43,43,0.3); }
-.btn--outline:hover { border-color: var(--charcoal); background: var(--charcoal); color: var(--white); }
-.btn--white { background: var(--white); color: var(--charcoal); }
-.btn--white:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(0,0,0,0.15); }
-.btn--ghost-dark { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,0.25); }
-.btn--ghost-dark:hover { border-color: #fff; background: #fff; color: var(--charcoal); }
-
-/* Pillar page skeleton */
-.p-hero { background: var(--off-black); color: var(--white); padding: 160px 0 100px; position: relative; overflow: hidden; }
-.p-hero::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px); background-size: 44px 44px; }
-.p-hero__inner { position: relative; max-width: 900px; }
-.p-hero h1 { font-size: clamp(44px, 6vw, 84px); line-height: 1.02; color: var(--white); margin-bottom: 22px; }
-.p-hero p.lead { font-size: 19px; line-height: 1.65; color: rgba(255,255,255,0.7); max-width: 720px; margin-bottom: 36px; }
-.p-hero__cta { display: flex; flex-wrap: wrap; gap: 16px; }
-
-.p-section { padding: var(--section-pad); }
-.p-section--dark { background: var(--off-black); color: var(--white); }
-.p-section--grey { background: var(--grey-light); }
-.p-section h2 { font-size: clamp(30px, 3.6vw, 50px); margin-bottom: 18px; }
-.p-section p.lead { font-size: 18px; color: #555; line-height: 1.7; max-width: 780px; margin-bottom: 42px; }
-.p-section--dark p.lead { color: rgba(255,255,255,0.7); }
-
-.p-leaves { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
-.p-leaf { background: var(--white); border: 1px solid rgba(0,0,0,0.08); border-radius: 20px; padding: 32px 28px; display: flex; flex-direction: column; gap: 12px; transition: transform .25s var(--ease-out), box-shadow .25s, border-color .25s; }
-.p-leaf:hover { transform: translateY(-3px); box-shadow: 0 18px 44px rgba(0,0,0,0.08); border-color: rgba(201,28,29,0.4); }
-.p-leaf__num { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--red); }
-.p-leaf h3 { font-size: 22px; }
-.p-leaf p { font-size: 15px; color: #555; line-height: 1.6; }
-.p-leaf__cta { margin-top: 8px; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--red); }
-
-.p-two { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
-.p-two h2 { margin-bottom: 20px; }
-.p-two ul { list-style: none; display: flex; flex-direction: column; gap: 14px; }
-.p-two li { padding-left: 28px; position: relative; font-size: 16px; color: #333; line-height: 1.6; }
-.p-two li::before { content: ""; position: absolute; left: 0; top: 10px; width: 14px; height: 2px; background: var(--red); }
-
-.p-crosscut { background: linear-gradient(135deg, #1a1a1a 0%, #2a1518 100%); color: #fff; padding: 90px 0; }
-.p-crosscut h2 { margin-bottom: 18px; }
-.p-crosscut p { font-size: 17px; line-height: 1.65; color: rgba(255,255,255,0.72); max-width: 760px; margin-bottom: 24px; }
-
-.p-cta { background: var(--red); color: var(--white); padding: 100px 0; text-align: center; }
-.p-cta h2 { font-size: clamp(30px, 3.8vw, 48px); color: var(--white); margin-bottom: 18px; }
-.p-cta p { font-size: 17px; color: rgba(255,255,255,0.85); max-width: 620px; margin: 0 auto 32px; }
-.p-cta .btn--white { background: var(--white); color: var(--red); }
-.p-cta .btn--white:hover { background: var(--charcoal); color: var(--white); }
-
-@media (max-width: 780px) {
-  .p-two { grid-template-columns: 1fr; gap: 32px; }
-  .p-hero { padding: 130px 0 72px; }
-}
-</style>
-<!-- RA-NAV-FOOTER-CSS:start -->
-<link rel="stylesheet" href="/assets/css/ra-nav-footer.css">
-<!-- RA-NAV-FOOTER-CSS:end -->
-<!-- RA-REFRESH-2026:css -->
-<link rel="stylesheet" href="/assets/css/ra-refresh-2026.css?v=20261221a">
 <meta name="twitter:image" content="https://www.revelationagency.com/assets/brand/current/ra-social-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:title" content="Video | Branding Services | Revelation Agency">
-  <meta name="twitter:description" content="Video that makes the business easier to understand and the brand harder to forget.">
-<meta name="theme-color" content="#C91C1D">
-<!-- RA-REFRESH-2026:favicons -->
+<meta name="twitter:description" content="Video that makes the business easier to understand and the brand harder to forget.">
+<link rel="canonical" href="https://www.revelationagency.com/services/branding/video-visual-content">
+<meta name="theme-color" content="#0c0c0c">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Revelation">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<!-- /RA-REFRESH-2026:favicons -->
-<link rel="stylesheet" href="/assets/css/ra-premium-brand-2026.css?v=20260820a">
+<link rel="preload" href="/assets/webfonts/bebas.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/webfonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js','sm-wait');setTimeout(function(){document.documentElement.classList.remove('sm-wait')},2500)</script>
+<link rel="stylesheet" href="/assets/css/svc-motion.css?v=20261225r6">
+<link rel="stylesheet" href="/assets/site/site.css?v=20261225r6">
+<script src="/assets/js/svc-motion.js?v=20261225r6" defer></script>
+<script src="/assets/site/site.js?v=20261225r6" defer onerror="document.documentElement.classList.remove('js')"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Video in 60 seconds","description":"A thumb blocks the first take. A leaf blower interrupts another. The perfect take never records, the owner gets the company name wrong and the finished video is sideways. The narrator explains how one idea becomes several videos and how to mark a change at an exact second. The owner makes it home for dinner.","thumbnailUrl":"https://www.revelationagency.com/assets/site/film/video.webp","uploadDate":"2026-12-24","embedUrl":"https://www.youtube-nocookie.com/embed/-EILXlR_mv8"}</script>
+<style>.sm-yt{position:relative;background:#262222!important;color:#fff}.sm-yt img{position:absolute;inset:0}.sm-yt img.sm-yt__mark{inset:9% 24% 39%;width:52%;height:52%;object-fit:contain}.sm-yt span{position:absolute;left:16px;bottom:16px;background:#c91c1d;color:#fff;border-radius:99px;padding:10px 18px;font-size:14px;font-weight:700}</style>
+<link rel="stylesheet" href="/assets/site/steps.css?v=20261225n10">
 </head>
-<body data-ra-service="video-visual-content" data-ra-visual="branding">
+<body id="top" class="r is-leaf" data-mast="dark">
+<a class="r-skip" href="#main">Skip to content</a>
+<header class="r-mast" id="ra-nav">
+  <a class="r-mark" href="/" aria-label="Revelation Agency home"><img src="/assets/site/mark.webp" width="400" height="297" alt=""></a>
+  <nav id="r-nav" aria-label="Main">
+    <div class="r-has"><a href="/services" aria-current="page">Services</a><button type="button" aria-label="Show all services" aria-expanded="false" aria-controls="r-sheet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button></div>
+    <div class="r-sheet" id="r-sheet"><div>
+      <section><a class="r-sheet__top" href="/services/branding">Branding</a><p>Look clear and professional.</p><ul><li><a href="/services/branding/websites-landing-pages">Websites</a></li><li><a href="/services/branding/apps-digital-products">Apps</a></li><li><a href="/services/branding/brand-strategy-identity">Brand Identity</a></li><li><a href="/services/branding/design">Design</a></li><li><a href="/services/branding/video-visual-content" aria-current="page">Video</a></li></ul></section>
+      <section><a class="r-sheet__top" href="/services/marketing">Marketing</a><p>Reach and nurture customers.</p><ul><li><a href="/services/marketing/seo-ai-visibility">SEO / AI Answers</a></li><li><a href="/services/marketing/social-media">Social Media</a></li><li><a href="/services/marketing/digital-ads">Digital Advertising</a></li><li><a href="/services/marketing/email-lifecycle-marketing">Customer Nurture</a></li></ul></section>
+      <section><a class="r-sheet__top" href="/services/sales">Sales Systems</a><p>Create and manage opportunities.</p><ul><li><a href="/services/sales/lead-generation-outreach">Outreach</a></li><li><a href="/services/sales/lead-gen-ads">Lead Gen Ads</a></li><li><a href="/services/sales/crm-sales-infrastructure">CRMs / Sales Tools</a></li><li><a href="/services/sales/ai-automation-systems">AI Automation Systems</a></li></ul></section>
+    </div></div>
+    <a href="/portfolio">Portfolio</a>
+    <a href="/about">About</a>
+    <a href="/the-reveal">The Reveal</a>
+    <a href="/contact">Contact</a>
+  </nav>
+  <a class="r-talk" href="/booking" data-cta="primary" data-cta-placement="menu" data-booking-open="1"><span>Start a growth conversation</span><span>Start here</span></a>
+  <button class="r-menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="r-nav"><i></i><i></i></button>
+</header>
+<main id="main">
+<div class="sm">
+<section data-stop="glide" class="sm-hero is-ink is-wide">
+<div class="sm-hero__words"><div class="sm-hero__name">Video</div>
+<h1><span data-a="in 100 500 lit">Video that</span> <span data-a="in 1500 500 lit" class="tred">shows people</span> <span data-a="in 2700 500 lit">what you</span> <span data-a="in 4500 500 lit">actually do.</span></h1>
+<p>We plan, film and edit brand films, customer stories, how-to videos, short ads and drone footage, each made for where it will be watched: your website, social, ads or sales calls.</p>
+<div class="sm-acts"><a href="/booking" class="btn btn--primary" data-cta="primary" data-cta-placement="service-top" data-booking-open="1">Book a strategy session</a><a href="#work" class="sm-ghost">See the work</a></div></div>
+<div class="sm-scene is-band" data-scene data-with=".sm-hero h1" role="img" aria-label="A pencil sketch of a sign maker at work turns into the real shot. More shots follow in the same frame, then the video is cut for a phone and a square post."><div class="sm-cv" style="--w:1600;--h:720"><div class="b" style="--x:420;--y:90;--bw:760;--bh:428;background:#fff"></div><div class="b ph" data-a="in 100 1300 wipe" style="--x:420;--y:90;--bw:760;--bh:428"><img src="/assets/img/services/motion/excel-shop-sketch.webp" alt="" loading="eager" decoding="async"></div><div class="b ph" data-a="in 1500 500 fade" style="--x:420;--y:90;--bw:760;--bh:428"><div class="b" data-a="mv 1500 2600 0,0,1.09" style="--x:0;--y:0;--bw:760;--bh:428"><img src="/assets/img/services/motion/excel-shop.webp" alt="" loading="eager" decoding="async"></div></div><div class="b ph" data-a="in 2700 500 wipe" style="--x:420;--y:90;--bw:760;--bh:428"><div class="b" data-a="mv 2700 2600 0,0,1.09" style="--x:0;--y:0;--bw:760;--bh:428"><img src="/assets/img/services/motion/excel-truck.webp" alt="" loading="eager" decoding="async"></div></div><div class="b ph" data-a="in 3600 500 wipeup" style="--x:420;--y:90;--bw:760;--bh:428"><div class="b" data-a="mv 3600 2600 0,0,1.09" style="--x:0;--y:0;--bw:760;--bh:428"><img src="/assets/img/services/motion/excel-jewelers.webp" alt="" loading="eager" decoding="async"></div></div><div class="b ph" data-a="in 4500 500 wipe" style="--x:420;--y:90;--bw:760;--bh:428"><div class="b" data-a="mv 4500 2600 0,0,1.09" style="--x:0;--y:0;--bw:760;--bh:428"><img src="/assets/img/services/motion/excel-juju.webp" alt="" loading="eager" decoding="async"></div><div class="b t big is-mid" data-a="in 4900 500 up" style="--x:380;--y:340;--fs:58;color:#fff;text-shadow:0 2px 14px #000c">Made right here</div></div><svg class="" viewBox="0 0 1600 720" aria-hidden="true"><path class="ln " pathLength="1" d="M402 150v-78h78M1120 72h78v78M1198 458v78h-78M480 536h-78v-78" data-a="in 0 900 draw" style="stroke:#fff;stroke-width:6"/></svg><div class="b" style="--x:1052;--y:110;--bw:104;--bh:44;background:#000a;border-radius:99em"><div class="b" style="--x:16;--y:14;--bw:16;--bh:16;background:#ed2a31;border-radius:50%"></div><div class="b t" style="--x:42;--y:9;--fs:24;color:#fff">REC</div></div><div class="b ph" data-a="in 1500 500 wipe" style="--x:420;--y:574;--bw:200;--bh:74;border-radius:calc(8*var(--u))"><img src="/assets/img/services/motion/excel-shop.webp" alt="" loading="eager" decoding="async"></div><div class="b ph" data-a="in 2700 500 wipe" style="--x:628;--y:574;--bw:170;--bh:74;border-radius:calc(8*var(--u))"><img src="/assets/img/services/motion/excel-truck.webp" alt="" loading="eager" decoding="async"></div><div class="b ph" data-a="in 3600 500 wipe" style="--x:806;--y:574;--bw:170;--bh:74;border-radius:calc(8*var(--u))"><img src="/assets/img/services/motion/excel-jewelers.webp" alt="" loading="eager" decoding="async"></div><div class="b ph" data-a="in 4500 500 wipe" style="--x:984;--y:574;--bw:196;--bh:74;border-radius:calc(8*var(--u))"><img src="/assets/img/services/motion/excel-juju.webp" alt="" loading="eager" decoding="async"></div><div class="b" data-a="mv 1500 4300 -760,0 soft" style="--x:1180;--y:560;--bw:6;--bh:150;background:#fff;z-index:3"></div><svg class="" viewBox="0 0 1600 720" aria-hidden="true"><path class="ln " pathLength="1" d="M420.0 678.5v23.0M430.0 670.2v39.6M440.0 674.8v30.3M450.0 678.4v23.3M460.0 672.8v34.3M470.0 674.3v31.3M480.0 685.3v9.5M490.0 686.7v6.6M500.0 678.9v22.1M510.0 679.4v21.2M520.0 683.4v13.2M530.0 676.1v27.8M540.0 668.2v43.5M550.0 674.1v31.8M560.0 680.6v18.8M570.0 676.7v26.5M580.0 677.1v25.9M590.0 686.6v6.9M600.0 687.2v5.6M610.0 677.4v25.3M620.0 675.5v28.9M630.0 680.0v20.0M640.0 675.0v30.0M650.0 668.4v43.2M660.0 675.4v29.3M670.0 683.9v12.2M680.0 680.6v18.8M690.0 678.6v22.8M700.0 685.8v8.4M710.0 685.7v8.7M720.0 674.7v30.6M730.0 671.8v36.4M740.0 677.8v24.4M750.0 675.9v28.3M760.0 670.7v38.7M770.0 677.8v24.4M780.0 687.0v5.9M790.0 683.2v13.6M800.0 678.2v23.6M810.0 683.0v14.1M820.0 682.8v14.3M830.0 672.2v35.6M840.0 669.4v41.1M850.0 677.5v24.9M860.0 678.7v22.7M870.0 674.2v31.6M880.0 680.1v19.7M890.0 688.7v2.6M900.0 683.7v12.5M910.0 676.0v28.1M920.0 679.0v22.1M930.0 680.0v19.9M940.0 671.2v37.7M950.0 669.2v41.5M960.0 679.1v21.7M970.0 682.5v15.0M980.0 677.7v24.7M990.0 681.1v17.7M1000.0 688.2v3.6M1010.0 682.3v15.4M1020.0 672.7v34.5M1030.0 675.1v29.8M1040.0 678.5v22.9M1050.0 672.2v35.6M1060.0 671.1v37.8M1070.0 681.8v16.5M1080.0 686.1v7.8M1090.0 679.8v20.3M1100.0 680.1v19.8M1110.0 685.6v8.8M1120.0 679.8v20.4M1130.0 669.8v40.3M1140.0 672.7v34.6M1150.0 679.0v22.1M1160.0 675.2v29.5M1170.0 674.1v31.8" data-a="in 1500 3600 draw" style="stroke:#ed2a31;stroke-width:6"/></svg><div class="b phone " data-a="in 5300 800 right" style="--x:120;--y:130;--bw:226;--bh:420"><div class="glass"><div class="ph b" style="--x:0;--y:0;--bw:206;--bh:400"><img src="/assets/img/services/motion/excel-juju.webp" alt="" loading="eager" decoding="async"></div></div></div><div class="b ph" data-a="in 5500 800 left" style="--x:1254;--y:180;--bw:300;--bh:300;border:calc(8*var(--u)) solid #fff"><img src="/assets/img/services/motion/excel-jewelers.webp" alt="" loading="eager" decoding="async"></div></div></div>
+<button type="button" class="sm-again " data-again hidden>Play it again</button></section>
 
-<!-- RA-NAV-CANONICAL-START -->
-<nav class="ra-nav" id="ra-nav">
-  <div class="ra-nav__inner">
-    <a href="/" class="ra-nav__logo" aria-label="Revelation Agency">
-      <img src="/assets/brand/current/ra-mark-red.png" alt="Revelation Agency" width="640" height="640">
-    </a>
-
-    <ul class="ra-nav__links">
-      <li><a href="/">Home</a></li>
-      <li><a href="/about">About</a></li>
-      <li class="has-drop">
-        <a href="/services" class="is-current">Services <i class="fa-solid fa-chevron-down" style="font-size:9px;margin-left:3px;"></i></a>
-        <button class="ra-nav__services-toggle" type="button" aria-label="Toggle Services menu" aria-expanded="false">&#9662;</button>
-        <ul class="ra-drop ra-drop--l2">
-          <li class="has-drop-l3">
-            <a href="/services/branding">Branding <i class="fa-solid fa-chevron-right ra-drop__arrow"></i></a>
-            <button class="ra-nav__l2-toggle" type="button" aria-label="Toggle Branding menu" aria-expanded="false">&#9662;</button>
-            <ul class="ra-drop ra-drop--l3">
-              <li><a href="/services/branding/websites-landing-pages">Websites</a></li>
-              <li><a href="/services/branding/apps-digital-products">Apps</a></li>
-              <li><a href="/services/branding/brand-strategy-identity">Brand Identity</a></li>
-              <li><a href="/services/branding/design">Design</a></li>
-              <li><a href="/services/branding/video-visual-content">Video</a></li>
-            </ul>
-          </li>
-          <li class="has-drop-l3">
-            <a href="/services/marketing">Marketing <i class="fa-solid fa-chevron-right ra-drop__arrow"></i></a>
-            <button class="ra-nav__l2-toggle" type="button" aria-label="Toggle Marketing menu" aria-expanded="false">&#9662;</button>
-            <ul class="ra-drop ra-drop--l3">
-              <li><a href="/services/marketing/seo-ai-visibility">SEO / AI Answers</a></li>
-              <li><a href="/services/marketing/social-media">Social Media</a></li>
-              <li><a href="/services/marketing/digital-ads">Digital Advertising</a></li>
-              <li><a href="/services/marketing/email-lifecycle-marketing">Customer Nurture</a></li>
-            </ul>
-          </li>
-          <li class="has-drop-l3">
-            <a href="/services/sales">Sales Systems <i class="fa-solid fa-chevron-right ra-drop__arrow"></i></a>
-            <button class="ra-nav__l2-toggle" type="button" aria-label="Toggle Sales Systems menu" aria-expanded="false">&#9662;</button>
-            <ul class="ra-drop ra-drop--l3">
-              <li><a href="/services/sales/lead-generation-outreach">Outreach</a></li>
-              <li><a href="/services/sales/lead-gen-ads">Lead Gen Ads</a></li>
-              <li><a href="/services/sales/crm-sales-infrastructure">CRMs / Sales Tools</a></li>
-              <li><a href="/services/sales/ai-automation-systems">AI Automation Systems</a></li>
-            </ul>
-          </li>
-        </ul>
-      </li>
-      <li><a href="/the-reveal">The Reveal</a></li>
-      <li class="has-drop">
-        <a href="/portfolio">Portfolio <i class="fa-solid fa-chevron-down" style="font-size:9px;margin-left:3px;"></i></a>
-        <button class="ra-nav__services-toggle" type="button" aria-label="Toggle Portfolio menu" aria-expanded="false">&#9662;</button>
-        <ul class="ra-drop ra-drop--l2">
-          <li class="has-drop-l3">
-            <a href="/portfolio/branding">Branding Work <i class="fa-solid fa-chevron-right ra-drop__arrow"></i></a>
-            <button class="ra-nav__l2-toggle" type="button" aria-label="Toggle Branding portfolio menu" aria-expanded="false">&#9662;</button>
-            <ul class="ra-drop ra-drop--l3">
-              <li><a href="/portfolio?filter=b1">Websites</a></li>
-              <li><a href="/portfolio?filter=b2">Apps</a></li>
-              <li><a href="/portfolio?filter=b3">Brand Identity</a></li>
-              <li><a href="/portfolio?filter=b4">Design</a></li>
-              <li><a href="/portfolio?filter=b5">Video</a></li>
-            </ul>
-          </li>
-          <li class="has-drop-l3">
-            <a href="/portfolio/marketing">Marketing Work <i class="fa-solid fa-chevron-right ra-drop__arrow"></i></a>
-            <button class="ra-nav__l2-toggle" type="button" aria-label="Toggle Marketing portfolio menu" aria-expanded="false">&#9662;</button>
-            <ul class="ra-drop ra-drop--l3">
-              <li><a href="/portfolio?filter=m1">SEO / AI Answers</a></li>
-              <li><a href="/portfolio?filter=m2">Social Media</a></li>
-              <li><a href="/portfolio?filter=m3">Digital Advertising</a></li>
-              <li><a href="/portfolio?filter=m4">Customer Nurture</a></li>
-            </ul>
-          </li>
-          <li class="has-drop-l3">
-            <a href="/portfolio/sales">Sales Systems Work <i class="fa-solid fa-chevron-right ra-drop__arrow"></i></a>
-            <button class="ra-nav__l2-toggle" type="button" aria-label="Toggle Sales Systems portfolio menu" aria-expanded="false">&#9662;</button>
-            <ul class="ra-drop ra-drop--l3">
-              <li><a href="/portfolio?filter=s1">Outreach</a></li>
-              <li><a href="/portfolio?filter=s2">Lead Gen Ads</a></li>
-              <li><a href="/portfolio?filter=s3">CRMs / Sales Tools</a></li>
-              <li><a href="/portfolio?filter=s4">AI Automation Systems</a></li>
-            </ul>
-          </li>
-          <li><a href="/portfolio" style="padding:10px 12px;font-size:13px;color:var(--charcoal);opacity:0.7;">All Work</a></li>
-        </ul>
-      </li>
-      <li><a href="/contact">Contact</a></li>
-    </ul>
-
-    <div class="ra-nav__right">
-      <a href="/booking" class="btn btn--primary ra-nav__cta" style="padding: 12px 24px; font-size: 13px;" data-cta="primary" data-cta-placement="nav" data-booking-open="1">Start a Growth Conversation <i class="fa-solid fa-arrow-right btn-arrow"></i></a>
-      <a href="/booking" class="btn btn--primary ra-nav__cta-mobile" style="padding: 10px 16px; font-size: 12px;" data-cta="primary" data-cta-placement="nav-mobile" data-booking-open="1">Start Here</a>
-    </div>
-
-    <button class="ra-nav__hamburger" id="ra-nav-hamburger" aria-label="Toggle menu" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-</nav>
-<!-- RA-NAV-CANONICAL-END -->
-
-<section class="p-hero ra-service-hero" data-service-code="B5">
-  <div class="container">
-    <div class="p-hero__inner fade-up">
-      <div class="eyebrow" style="color:rgba(255,255,255,0.62);">Branding Service</div>
-      <h1>Video</h1>
-      <p class="lead">Video that makes the business easier to understand and the brand harder to forget.</p>
-      <div class="p-hero__cta">
-        <a href="/booking" class="btn btn--primary" data-cta="primary" data-cta-placement="leaf-hero" data-booking-open="1">Start a Conversation <i class="fa-solid fa-arrow-right"></i></a>
-        <a href="/services/branding" class="btn btn--ghost-dark">See all Branding services</a>
-      </div>
-    </div>
-  </div>
+<section class="r-theater" data-in data-stop="slash">
+  <div class="r-theater__words"><h2><span class="r-rise" style="--i:0">See it in</span> <span class="r-rise" data-letters="stamp" style="--i:1">one minute<b>.</b></span></h2><p class="r-say r-fade" style="--i:2">People believe what they can see.</p></div>
+  <div class="r-open"><a class="r-film is-big" href="https://www.youtube.com/watch?v=-EILXlR_mv8" target="_blank" rel="noopener" data-film-play data-title="Video in 60 seconds" data-youtube="-EILXlR_mv8" data-file="/assets/video/services/story-video-v3.mp4" aria-label="Play the film: Video in 60 seconds">
+<span class="r-film__pic"><img src="/assets/site/film/video.webp" width="1280" height="720" alt="" loading="lazy" decoding="async"><i class="r-play" aria-hidden="true"></i></span></a></div>
 </section>
 
-<section class="p-section ra-service-intro">
-  <div class="container">
-    <div class="ra-service-intro__lede fade-up">
-      <div class="eyebrow">What It Is</div>
-      <h2>Video, explained plainly.</h2>
-      <p class="lead">We plan, direct, film, and edit brand, customer, educational, and campaign video. Each production is designed for the places it will actually be used—your website, social channels, advertising, sales process, and training.</p>
-    </div>
-    <div class="p-two">
-      <div class="fade-up fade-up-d1"><div class="eyebrow">What We Do</div><h2>Included in the work.</h2><ul><li>Brand and company story videos</li><li>Customer stories and testimonials</li><li>Educational and social video</li><li>Advertising creative and short-form cuts</li><li>Planning, production, editing, and distribution formats</li></ul></div>
-      <div class="fade-up fade-up-d2"><div class="eyebrow">How We Work</div><h2>Clear and accountable.</h2><ul><li>Define the business job before the shot list</li><li>Capture multiple useful assets in each production</li><li>Edit for the platform and attention window</li><li>Organize footage so it can keep compounding</li></ul></div>
-    </div>
-  </div>
+<section class="p-road on-paper" id="steps" data-stop="push" data-in style="--steps:5" aria-labelledby="road-title">
+  <div class="p-road__top"><h2 id="road-title"><span class="r-rise" data-letters="lock" style="--i:0;--wait:.2s">How it <span class="r-glue"><span class="r-cut">goes</span>.</span></span></h2><p class="r-say r-fade" style="--i:1">Changes are easy on paper and hard after a shoot. So you see every scene first.</p></div>
+  <ol><li style="--n:0"><a href="#step-1"><i class="is-yes" aria-hidden="true"></i><h3>We pick the type of video and the idea</h3><small>You say yes</small></a></li><li style="--n:1"><a href="#step-2"><i class="is-yes" aria-hidden="true"></i><h3>You see every scene before we make it</h3><small>You say yes</small></a></li><li style="--n:2"><a href="#step-3"><i aria-hidden="true"></i><h3>We check it, then build it scene by scene</h3></a></li><li style="--n:3"><a href="#step-4"><i class="is-yes" aria-hidden="true"></i><h3>You review the cut</h3><small>You say yes</small></a></li><li style="--n:4"><a href="#step-5"><i class="is-yes" aria-hidden="true"></i><h3>You get every size, and we can post it</h3><small>You say yes</small></a></li></ol>
 </section>
 
-<section class="p-section p-section--grey ra-service-proof-section">
-  <div class="container">
-    <div class="ra-service-proof-heading fade-up"><div class="eyebrow">Related Work</div><h2>See Video in real projects.</h2><p class="lead">These are real client engagements. Generated concept art is never presented as client proof.</p></div>
-    <div class="ra-service-proof-grid">
-      <a class="ra-service-proof fade-up fade-up-d1" href="/portfolio/case-studies/net-metering-systems">
-        <img src="/assets/img/portfolio/net-metering-systems/thumbnail.png" alt="Net Metering Systems case study" loading="lazy" width="1600" height="900">
-        <span>Related work</span>
-        <strong>Net Metering Systems</strong>
-        <p>Website, content, SEO, paid media, CRM, and automation.</p>
-      </a>
-      <a class="ra-service-proof fade-up fade-up-d2" href="/portfolio/case-studies/trust-energy">
-        <img src="/assets/img/portfolio/trust-energy/thumbnail.png" alt="Trust Energy case study" loading="lazy" width="1600" height="900">
-        <span>Related work</span>
-        <strong>Trust Energy</strong>
-        <p>Brand, video, social, paid media, CRM, and sales tools.</p>
-      </a>
-      <a class="ra-service-proof fade-up fade-up-d3" href="/portfolio/case-studies/the-whole-vine">
-        <img src="/assets/img/portfolio/the-whole-vine/thumbnail.png" alt="The Whole Vine Festival case study" loading="lazy" width="1600" height="900">
-        <span>Related work</span>
-        <strong>The Whole Vine Festival</strong>
-        <p>Website, social media, video, and campaign delivery.</p>
-      </a>
-    </div>
-    <div class="ra-service-proof-more fade-up"><a href="/portfolio" class="btn btn--outline">Explore the full portfolio <i class="fa-solid fa-arrow-right"></i></a></div>
+<ol class="r-stack" aria-label="Each step up close"><li class="r-sheet-card p-step on-paper" id="step-1" data-stop="rise" data-in style="--n:0">
+  <div class="p-step__words"><span class="p-step__no" aria-hidden="true">1</span><h3>We pick the type of video and the idea</h3><p>What it has to do, who will watch it and where. You get the idea in words and pictures first.</p>
+  <dl><div><dt>You get</dt><dd>A short brief and the idea shown in words and pictures.</dd></div><div><dt>Your yes</dt><dd>Tell us who will watch it, where, and what they should do next.</dd></div></dl></div>
+  <div class="sm-scene sm-pic " data-scene role="img" aria-label="One idea is picked from three kinds of video."><div class="sm-cv" style="--w:1000;--h:700"><div class="b dark" data-a="in 100 700 left" style="--x:60;--y:60;--bw:880;--bh:172;border-radius:calc(16*var(--u))"><div class="b t big" style="--x:44;--y:42;--fs:98">Company story</div></div><div class="b red" data-a="in 300 700 left" style="--x:60;--y:260;--bw:880;--bh:172;border-radius:calc(16*var(--u))"><div class="b t big" style="--x:44;--y:42;--fs:98">Customer story</div></div><div class="b dark" data-a="in 500 700 left" style="--x:60;--y:460;--bw:880;--bh:172;border-radius:calc(16*var(--u))"><div class="b t big" style="--x:44;--y:42;--fs:98">Short ad</div></div><div class="b" data-a="in 1200 500 pop" style="--x:820;--y:300;--bw:92;--bh:92;border-radius:50%;background:#fff;"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="ln" pathLength="1" d="M11 21l6 6 12-14" style="stroke:#c91c1d;stroke-width:4.5"/></svg></div></div></div>
+</li>
+<li class="r-sheet-card p-step on-black" id="step-2" data-stop="side" data-in style="--n:1">
+  <div class="p-step__words"><span class="p-step__no" aria-hidden="true">2</span><h3>You see every scene before we make it</h3><p>A scene-by-scene layout, so changes happen on paper and not after the shoot.</p>
+  <dl><div><dt>You get</dt><dd>A layout of every scene: what we see, what we hear and how long it runs.</dd></div><div><dt>Your yes</dt><dd>Change anything while it is still on paper.</dd></div></dl></div>
+  <div class="sm-scene sm-pic on-paper" data-scene role="img" aria-label="A storyboard of six scenes, sketched and filled in."><div class="sm-cv" style="--w:1000;--h:700"><div class="b card ph" data-a="in 100 600 pop" style="--x:50;--y:90;--bw:280;--bh:176;border-radius:calc(8*var(--u))"><img src="/assets/img/services/motion/excel-shop-sketch.webp" alt="" loading="lazy" decoding="async"></div><div class="b t" data-a="in 250 400 fade" style="--x:54;--y:276;--fs:28">Scene 1</div><div class="b card ph" data-a="in 330 600 pop" style="--x:360;--y:90;--bw:280;--bh:176;border-radius:calc(8*var(--u))"><img src="/assets/img/services/motion/excel-shop.webp" alt="" loading="lazy" decoding="async"></div><div class="b t" data-a="in 480 400 fade" style="--x:364;--y:276;--fs:28">Scene 2</div><div class="b card ph" data-a="in 560 600 pop" style="--x:670;--y:90;--bw:280;--bh:176;border-radius:calc(8*var(--u))"><img src="/assets/img/services/motion/excel-truck.webp" alt="" loading="lazy" decoding="async"></div><div class="b t" data-a="in 710 400 fade" style="--x:674;--y:276;--fs:28">Scene 3</div><div class="b card ph" data-a="in 790 600 pop" style="--x:50;--y:360;--bw:280;--bh:176;border-radius:calc(8*var(--u))"><img src="/assets/img/services/motion/excel-jewelers.webp" alt="" loading="lazy" decoding="async"></div><div class="b t" data-a="in 940 400 fade" style="--x:54;--y:546;--fs:28">Scene 4</div><div class="b card ph" data-a="in 1020 600 pop" style="--x:360;--y:360;--bw:280;--bh:176;border-radius:calc(8*var(--u))"><img src="/assets/img/services/motion/excel-daniels.webp" alt="" loading="lazy" decoding="async"></div><div class="b t" data-a="in 1170 400 fade" style="--x:364;--y:546;--fs:28">Scene 5</div><div class="b card ph" data-a="in 1250 600 pop" style="--x:670;--y:360;--bw:280;--bh:176;border-radius:calc(8*var(--u))"><img src="/assets/img/services/motion/excel-juju.webp" alt="" loading="lazy" decoding="async"></div><div class="b t" data-a="in 1400 400 fade" style="--x:674;--y:546;--fs:28">Scene 6</div></div></div>
+</li>
+<li class="r-sheet-card p-step on-red" id="step-3" data-stop="push" data-in style="--n:2">
+  <div class="p-step__words"><span class="p-step__no" aria-hidden="true">3</span><h3>We check it, then build it scene by scene</h3><p>A second set of eyes goes over the plan. Then clips, voice and music get matched up one scene at a time.</p>
+  <dl><div><dt>You get</dt><dd>Clips, voice and music matched up one scene at a time.</dd></div><div><dt>Your part</dt><dd>Show up for the shoot, or send us what you have.</dd></div></dl></div>
+  <div class="sm-scene sm-pic on-ink" data-scene role="img" aria-label="Clips and music line up on an editing timeline."><div class="sm-cv" style="--w:1000;--h:700"><div class="b ph" style="--x:180;--y:40;--bw:640;--bh:370"><img src="/assets/img/services/motion/excel-shop.webp" alt="" loading="lazy" decoding="async"></div><div class="b ph" data-a="mv 200 700 -300,-80" style="--x:50;--y:450;--bw:216;--bh:92;border-radius:8px"><img src="/assets/img/services/motion/excel-shop.webp" alt="" loading="lazy" decoding="async"></div><div class="b ph" data-a="mv 460 700 200,160" style="--x:276;--y:450;--bw:216;--bh:92;border-radius:8px"><img src="/assets/img/services/motion/excel-truck.webp" alt="" loading="lazy" decoding="async"></div><div class="b ph" data-a="mv 720 700 320,-120" style="--x:502;--y:450;--bw:216;--bh:92;border-radius:8px"><img src="/assets/img/services/motion/excel-jewelers.webp" alt="" loading="lazy" decoding="async"></div><div class="b ph" data-a="mv 980 700 420,100" style="--x:728;--y:450;--bw:216;--bh:92;border-radius:8px"><img src="/assets/img/services/motion/excel-juju.webp" alt="" loading="lazy" decoding="async"></div><svg class="" viewBox="0 0 1000 700" aria-hidden="true"><path class="ln " pathLength="1" d="M54 595v10M66.2 569.6363905840751v60.72721883184977M78.4 568.0518173673172v63.89636526536551M90.6 586.3129246645116v27.374150670976814M102.8 590.1132141438075v19.773571712385042M115 594.3088626040478v11.3822747919044M127.19999999999999 587.5069447743822v24.986110451235565M139.39999999999998 594.6775851864905v10.644829627018996M151.6 573.7086679347092v52.58266413058162M163.8 564.0410554119011v71.91788917619786M176 581.0000898007978v37.99982039840448M188.2 580.0007780996613v39.99844380067745M200.39999999999998 567.0733638797258v65.85327224054853M212.6 578.6615020061048v42.67699598779032M224.79999999999998 594.5840621224935v10.83187575501292M237 593.2960979879693v13.407804024061377M249.2 586.9531636554366v26.093672689126926M261.4 587.8620575787592v24.275884842481602M273.6 582.7478616830911v34.50427663381781M285.79999999999995 564.0948736643754v71.81025267124909M298 569.5547262049917v60.89054759001663M310.2 593.3295377241361v13.340924551727708M322.4 571.226383190946v57.54723361810796M334.59999999999997 573.3541899564392v53.29162008712151M346.79999999999995 589.7857265677685v20.42854686446306M359 593.280757177269v13.438485645462023M371.2 588.1358253540574v23.728349291885223M383.4 582.5892454353951v34.8215091292097M395.59999999999997 593.3199254587659v13.360149082468334M407.79999999999995 569.6110761717148v60.77784765657045M420 562.7360258282495v74.52794834350118M432.2 582.7804587425726v34.43908251485483M444.4 579.9887978228935v40.02240435421304M456.59999999999997 571.6873482701991v56.62530345960184M468.79999999999995 584.1042652148392v31.791469570321624M481 594.585832721781v10.828334556437891M493.2 590.3654288559329v19.269142288134155M505.4 580.2238283585885v39.55234328282286M517.5999999999999 586.5947840706862v26.81043185862772M529.8 579.4013374520558v41.197325095888274M542 561.7451211918291v76.50975761634196M554.2 570.8818689289827v58.23626214203458M566.4 591.9219520054231v16.156095989153673M578.6 574.3223265892296v51.35534682154068M590.8 579.6595822353573v40.6808355292854M603 592.885963772475v14.228072455050123M615.1999999999999 592.7896557464168v14.4206885071664M627.4 580.8274528143583v38.34509437128355M639.5999999999999 578.7892905106276v42.42141897874499M651.8 591.5310570939254v16.93788581214928M664 566.6926369964232v66.6147260071537M676.1999999999999 563.1917225019897v73.61655499602051M688.4 585.0848965994177v29.83020680116462M700.5999999999999 581.0999218395655v37.80015632086902M712.8 577.6337028642365v44.732594271526956M725 589.657741529006v20.684516941988072M737.1999999999999 594.629966072563v10.740067854873997M749.4 583.8547327310292v32.290534537941525M761.5999999999999 574.4994007086285v51.001198582743015M773.8 586.290129553891v27.41974089221791M786 576.5897143567104v46.8205712865793M798.1999999999999 561.1649374550663v77.67012508986745M810.4 573.4272818925203v53.145436214959226M822.5999999999999 591.0158432188516v17.968313562296718M834.8 578.8164321589758v42.36713568204835M847 586.5691497937759v26.861700412448346M859.1999999999999 594.6142943559888v10.771411288022295M871.4 588.3301418568867v23.33971628622656M883.5999999999999 574.2023160446374v51.59536791072522M895.8 576.2627277509836v47.47454449803285M908 589.5493748921483v20.901250215703413M920.1999999999999 565.2107779778199v69.5784440443602M932.4 565.3289373955645v69.34212520887098M944.5999999999999 587.629084189498v24.741831621003993" data-a="in 1300 1500 draw" style="color:#ed2a31;stroke-width:6"/></svg></div></div>
+</li>
+<li class="r-sheet-card p-step on-paper" id="step-4" data-stop="fold" data-in style="--n:3">
+  <div class="p-step__words"><span class="p-step__no" aria-hidden="true">4</span><h3>You review the cut</h3><p>Watch it, tap where something should change, and we fix it. Nothing is final until you say so.</p>
+  <dl><div><dt>You get</dt><dd>A full cut with captions, sound and brand checked.</dd></div><div><dt>Your yes</dt><dd>Leave a note on the exact second it belongs to.</dd></div></dl></div>
+  <div class="sm-scene sm-pic " data-scene role="img" aria-label="Notes are left on a cut and get checked off."><div class="sm-cv" style="--w:1000;--h:700"><div class="b ph" style="--x:70;--y:60;--bw:860;--bh:484;border-radius:14px"><img src="/assets/img/services/motion/excel-trucks.webp" alt="" loading="lazy" decoding="async"></div><div class="b bar" style="--x:70;--y:590;--bw:860;--bh:14"></div><div class="b red" data-a="in 100 1800 grow" style="--x:70;--y:590;--bw:520;--bh:14;border-radius:9em;transform-origin:left"></div><div class="b red" data-a="in 700 500 pop" style="--x:300;--y:200;--bw:78;--bh:78;border-radius:50% 50% 50% 6%;border:calc(5*var(--u)) solid #fff"><div class="b t big is-mid" style="--x:34;--y:9;--fs:50">1</div></div><div class="b" data-a="in 2100 450 pop" style="--x:300;--y:200;--bw:78;--bh:78;border-radius:50%;background:#1b8f4d;border:calc(5*var(--u)) solid #fff"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="ln" pathLength="1" d="M11 21l6 6 12-14" style="stroke:#fff;stroke-width:4.5"/></svg></div><div class="b red" data-a="in 1300 500 pop" style="--x:610;--y:360;--bw:78;--bh:78;border-radius:50% 50% 50% 6%;border:calc(5*var(--u)) solid #fff"><div class="b t big is-mid" style="--x:34;--y:9;--fs:50">2</div></div><div class="b" data-a="in 2400 450 pop" style="--x:610;--y:360;--bw:78;--bh:78;border-radius:50%;background:#1b8f4d;border:calc(5*var(--u)) solid #fff"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="ln" pathLength="1" d="M11 21l6 6 12-14" style="stroke:#fff;stroke-width:4.5"/></svg></div></div></div>
+</li>
+<li class="r-sheet-card p-step on-black" id="step-5" data-stop="rise" data-in style="--n:3">
+  <div class="p-step__words"><span class="p-step__no" aria-hidden="true">5</span><h3>You get every size, and we can post it</h3><p>Wide for your website, upright for phones, square for feeds. The files are yours, and we can publish them for you.</p>
+  <dl><div><dt>You get</dt><dd>Wide, upright and square versions. The files are yours.</dd></div><div><dt>Your yes</dt><dd>Give a separate yes before anything is published.</dd></div></dl></div>
+  <div class="sm-scene sm-pic on-red" data-scene role="img" aria-label="The same video in wide, upright and square."><div class="sm-cv" style="--w:1000;--h:700"><div class="b ph" data-a="in 100 700 up" style="--x:40;--y:150;--bw:520;--bh:293;border-radius:12px"><img src="/assets/img/services/motion/excel-juju.webp" alt="" loading="lazy" decoding="async"></div><div class="b ph" data-a="in 450 700 up" style="--x:590;--y:60;--bw:220.07999999999998;--bh:391.44;border-radius:12px"><img src="/assets/img/services/motion/excel-juju.webp" alt="" loading="lazy" decoding="async"></div><div class="b ph" data-a="in 800 700 up" style="--x:590;--y:474;--bw:180;--bh:180;border-radius:12px"><img src="/assets/img/services/motion/excel-juju.webp" alt="" loading="lazy" decoding="async"></div><div class="b t" data-a="in 900 500 fade" style="--x:40;--y:464;--fs:34">Website</div><div class="b t" data-a="in 1100 500 fade" style="--x:826;--y:240;--fs:34">Phone</div><div class="b t" data-a="in 1300 500 fade" style="--x:790;--y:548;--fs:34">Feed</div></div></div>
+</li></ol>
+
+<section class="r-band" data-in aria-hidden="true"><div class=""><p><span>Company stories</span><span>Customer stories</span><span>How-to videos</span><span>Short ads</span><span>Drone</span><span class="is-more">Company stories</span><span class="is-more">Customer stories</span><span class="is-more">How-to videos</span><span class="is-more">Short ads</span><span class="is-more">Drone</span><span class="is-more">Company stories</span><span class="is-more">Customer stories</span><span class="is-more">How-to videos</span><span class="is-more">Short ads</span><span class="is-more">Drone</span><span class="is-more">Company stories</span><span class="is-more">Customer stories</span><span class="is-more">How-to videos</span><span class="is-more">Short ads</span><span class="is-more">Drone</span></p><p><span>Company stories</span><span>Customer stories</span><span>How-to videos</span><span>Short ads</span><span>Drone</span><span>Company stories</span><span>Customer stories</span><span>How-to videos</span><span>Short ads</span><span>Drone</span><span>Company stories</span><span>Customer stories</span><span>How-to videos</span><span>Short ads</span><span>Drone</span><span>Company stories</span><span>Customer stories</span><span>How-to videos</span><span>Short ads</span><span>Drone</span></p></div></section>
+
+<section class="p-get on-paper" data-stop="fold" data-in><h2><span class="r-rise" data-letters="stamp" style="--i:0;--wait:.2s">What</span> <span class="r-rise" style="--i:1">you <span class="r-glue"><span class="r-cut">get</span>.</span></span></h2><ul><li class="r-fade" style="--i:0">Your company story on film</li><li class="r-fade" style="--i:1">Customer stories and reviews on camera</li><li class="r-fade" style="--i:2">How-to and social videos</li><li class="r-fade" style="--i:3">Short ads and quick cuts for every platform</li><li class="r-fade" style="--i:4">Planning, filming, editing and every size you need</li></ul></section>
+
+<section id="work" data-stop="open" data-in class="sm-work is-ink" aria-labelledby="work-title"><div class="sm-in"><div class="sm-work__top"><h2 id="work-title">Real clients, real work.</h2><p>Every name here is a real client. Example sites we built to show a trade are kept separate and always labelled.</p></div><div class="sm-mosaic"><figure style="--c:7;--cm:6;--ar:16/9"><a class="sm-m sm-yt" href="https://www.youtube.com/watch?v=QuLm8_c20mc" target="_blank" rel="noopener" style="background:#fff!important"><img class="sm-yt__mark" src="/assets/img/portfolio/net-metering-systems/logo.png" alt="" loading="lazy" decoding="async"><img src="https://i.ytimg.com/vi/QuLm8_c20mc/hqdefault.jpg" alt="Net Metering Systems: Ad" loading="lazy" decoding="async" onerror="this.remove()"><span>Watch on YouTube</span></a><figcaption><a href="/portfolio/case-studies/net-metering-systems-video">Net Metering Systems</a> · Ad</figcaption></figure><figure style="--c:5;--cm:6;--ar:16/9"><a class="sm-m sm-yt" href="https://www.youtube.com/watch?v=Gad3_XYV46s" target="_blank" rel="noopener" style="background:#f4f2ee!important"><img class="sm-yt__mark" src="/assets/img/portfolio/trust-energy/logo.png" alt="" loading="lazy" decoding="async"><img src="https://i.ytimg.com/vi/Gad3_XYV46s/hqdefault.jpg" alt="Trust Energy: Brand film" loading="lazy" decoding="async" onerror="this.remove()"><span>Watch on YouTube</span></a><figcaption><a href="/portfolio/case-studies/trust-energy-video">Trust Energy</a> · Brand film</figcaption></figure><figure style="--c:5;--cm:6;--ar:16/9"><a class="sm-m sm-yt" href="https://www.youtube.com/watch?v=BHHD9jxc0Yc" target="_blank" rel="noopener" style="background:#4a2545!important"><img class="sm-yt__mark" src="/assets/img/portfolio/the-whole-vine/logo.png" alt="" loading="lazy" decoding="async"><img src="https://i.ytimg.com/vi/BHHD9jxc0Yc/hqdefault.jpg" alt="The Whole Vine Festival: Festival film" loading="lazy" decoding="async" onerror="this.remove()"><span>Watch on YouTube</span></a><figcaption><a href="/portfolio/case-studies/the-whole-vine-video">The Whole Vine Festival</a> · Festival film</figcaption></figure><figure style="--c:7;--cm:6;--ar:16/9"><a class="sm-m sm-yt" href="https://www.youtube.com/watch?v=6oK3rmfmB70" target="_blank" rel="noopener" style="background:#2a2727!important"><img class="sm-yt__mark" src="/assets/img/portfolio/hope-now-for-youth/logo.png" alt="" loading="lazy" decoding="async"><img src="https://i.ytimg.com/vi/6oK3rmfmB70/hqdefault.jpg" alt="Hope Now For Youth: Banquet story" loading="lazy" decoding="async" onerror="this.remove()"><span>Watch on YouTube</span></a><figcaption><a href="/portfolio/case-studies/hope-now-for-youth-video">Hope Now For Youth</a> · Banquet story</figcaption></figure></div><a class="r-link" href="/portfolio">See the full portfolio</a></div></section>
+
+<section class="p-more on-red" data-stop="slash" data-in><h2 data-in><span class="r-rise" data-letters="lock" style="--i:0;--wait:.2s">Works well</span> <span class="r-rise" style="--i:1">with<b>.</b></span></h2><ul class="s-films"><li data-in style="--i:0"><a class="r-film is-small" href="/assets/video/services/story-social-v4.mp4" target="_blank" rel="noopener" data-film-play data-title="Social Media in one minute" data-file="/assets/video/services/story-social-v4.mp4" aria-label="Play the film: Social Media in one minute">
+<span class="r-film__pic"><img src="/assets/site/film/social-s.webp" width="640" height="360" alt="" loading="lazy" decoding="async"><i class="r-play" aria-hidden="true"></i></span></a><a class="s-films__row" href="/services/marketing/social-media"><h3>Social Media</h3><svg class="r-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21 21 3M5 3h16v16"/></svg></a></li><li data-in style="--i:1"><a class="r-film is-small" href="https://www.youtube.com/watch?v=nexDu9XWfjg" target="_blank" rel="noopener" data-film-play data-title="Digital Advertising in one minute" data-youtube="nexDu9XWfjg" data-file="/assets/video/services/story-paid-ads-v3.mp4" aria-label="Play the film: Digital Advertising in one minute">
+<span class="r-film__pic"><img src="/assets/site/film/ads-s.webp" width="640" height="360" alt="" loading="lazy" decoding="async"><i class="r-play" aria-hidden="true"></i></span></a><a class="s-films__row" href="/services/marketing/digital-ads"><h3>Digital Advertising</h3><svg class="r-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21 21 3M5 3h16v16"/></svg></a></li><li data-in style="--i:2"><a class="r-film is-small" href="https://www.youtube.com/watch?v=Djs0oPgmI5A" target="_blank" rel="noopener" data-film-play data-title="Websites in one minute" data-youtube="Djs0oPgmI5A" data-file="/assets/video/services/story-website-v3.mp4" aria-label="Play the film: Websites in one minute">
+<span class="r-film__pic"><img src="/assets/site/film/websites-s.webp" width="640" height="360" alt="" loading="lazy" decoding="async"><i class="r-play" aria-hidden="true"></i></span></a><a class="s-films__row" href="/services/branding/websites-landing-pages"><h3>Websites</h3><svg class="r-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21 21 3M5 3h16v16"/></svg></a></li></ul></section>
+</div>
+<section class="r-doors" data-stop="rise" data-in aria-labelledby="doors-title">
+  <h2 id="doors-title"><span class="r-rise" style="--i:0">Tell us what</span> <span class="r-rise" data-letters="lock" style="--i:1">isn't working<b>.</b></span></h2>
+  <div>
+    <a href="/booking" class="r-door r-fade" style="--i:2" data-cta="primary" data-cta-placement="doors" data-booking-open="1"><h3>Start a growth conversation</h3><p>Book a 30-minute strategy session. We’ll tell you what we would fix first and why.</p><svg class="r-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21 21 3M5 3h16v16"/></svg></a>
+    <a href="/contact" class="r-door r-fade" style="--i:3"><h3>Send a message</h3><p>Tell us where you’re stuck, in your own words.</p><svg class="r-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21 21 3M5 3h16v16"/></svg></a>
   </div>
 </section>
-
 <!-- RA-LOCAL-SERVICE-LINKS-START -->
-<section class="p-section p-section--grey" aria-labelledby="local-video-production-heading">
-  <div class="container">
-    <div class="ra-service-intro__lede fade-up">
-      <div class="eyebrow">Local Service Areas</div>
-      <h2 id="local-video-production-heading">Video in Fresno and Clovis.</h2>
-      <p class="lead">Meet with our Clovis-based team and see how this service applies in each local market.</p>
-    </div>
-    <div class="p-two">
-      <div class="fade-up fade-up-d1">
-        <div class="eyebrow">Clovis Service</div>
-        <h3><a href="/locations/clovis-ca/video-production">Clovis Video</a></h3>
-        <p>See the local approach, scope, process, proof, and common questions for Clovis businesses.</p>
-      </div>
-      <div class="fade-up fade-up-d2">
-        <div class="eyebrow">Fresno Service</div>
-        <h3><a href="/locations/fresno-ca/video-production">Fresno Video</a></h3>
-        <p>See the local approach, scope, process, proof, and common questions for Fresno businesses.</p>
-      </div>
-    </div>
-  </div>
-</section>
+<section class="p-local" aria-label="Video by city"><p>Video in Clovis and Fresno. We're based in Clovis and work with owners across the Central Valley and around the country.</p><nav><a href="/locations/clovis-ca/video-production">Clovis</a><a href="/locations/fresno-ca/video-production">Fresno</a></nav></section>
 <!-- RA-LOCAL-SERVICE-LINKS-END -->
-
-<section class="p-cta">
-  <div class="container fade-up"><h2>Need Video?</h2><p>Tell us what you are trying to improve. We will ask a few direct questions, explain the right next step, and be honest about fit.</p><a href="/booking" class="btn btn--white" data-booking-open="1">Start a Conversation <i class="fa-solid fa-arrow-right"></i></a></div>
-</section>
-
-<!-- RA-FOOTER-CANONICAL-START -->
-<footer class="ra-footer">
-  <div class="container">
-    <div class="ra-footer__inner">
-      <div class="ra-footer__brand">
-        <div class="ra-footer__logo">
-          <img src="/assets/brand/current/ra-lockup-red.png" alt="Revelation Agency" width="960" height="960">
-        </div>
-        <p>We run Branding, Marketing, and Sales as one connected growth system &mdash; and make the receipts visible.</p>
-        <div class="ra-footer__tagline">Branding. Marketing. Sales Systems.</div>
-        <div class="ra-footer__social">
-          <a href="https://www.linkedin.com/company/reviiiagency" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-          <a href="https://www.instagram.com/reviiiagency/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-          <a href="https://www.facebook.com/revelationagency/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
-        </div>
-        <address style="font-style:normal; margin-top:18px; font-size:12.5px; line-height:1.55; color:rgba(255,255,255,0.5); letter-spacing:0.01em;">
-          <div style="color:rgba(255,255,255,0.72); font-weight:600; letter-spacing:0.08em; font-size:11px; text-transform:uppercase; margin-bottom:6px;">Revelation Agency</div>
-          <div>55 Shaw Ave. #201</div>
-          <div>Clovis, CA 93612</div>
-          <div style="margin-top:6px; font-style:italic; color:rgba(255,255,255,0.55);">We work remotely across the globe.</div>
-        </address>
-      </div>
-
-      <div class="ra-footer__nav ra-footer__nav--services">
-        <h5>Services</h5>
-        <ul class="ra-footer__svc">
-          <li class="ra-footer__svc-group">
-            <a class="ra-footer__svc-parent" href="/services/branding">Branding<span class="ra-footer__svc-caret" aria-hidden="true">&#9662;</span></a>
-            <ul class="ra-footer__svc-children">
-              <li><a href="/services/branding/websites-landing-pages">Websites</a></li>
-              <li><a href="/services/branding/apps-digital-products">Apps</a></li>
-              <li><a href="/services/branding/brand-strategy-identity">Brand Identity</a></li>
-              <li><a href="/services/branding/design">Design</a></li>
-              <li><a href="/services/branding/video-visual-content">Video</a></li>
-            </ul>
-          </li>
-          <li class="ra-footer__svc-group">
-            <a class="ra-footer__svc-parent" href="/services/marketing">Marketing<span class="ra-footer__svc-caret" aria-hidden="true">&#9662;</span></a>
-            <ul class="ra-footer__svc-children">
-              <li><a href="/services/marketing/seo-ai-visibility">SEO / AI Answers</a></li>
-              <li><a href="/services/marketing/social-media">Social Media</a></li>
-              <li><a href="/services/marketing/digital-ads">Digital Advertising</a></li>
-              <li><a href="/services/marketing/email-lifecycle-marketing">Customer Nurture</a></li>
-            </ul>
-          </li>
-          <li class="ra-footer__svc-group">
-            <a class="ra-footer__svc-parent" href="/services/sales">Sales Systems<span class="ra-footer__svc-caret" aria-hidden="true">&#9662;</span></a>
-            <ul class="ra-footer__svc-children">
-              <li><a href="/services/sales/lead-generation-outreach">Outreach</a></li>
-              <li><a href="/services/sales/lead-gen-ads">Lead Gen Ads</a></li>
-              <li><a href="/services/sales/crm-sales-infrastructure">CRMs / Sales Tools</a></li>
-              <li><a href="/services/sales/ai-automation-systems">AI Automation Systems</a></li>
-            </ul>
-          </li>
-        </ul>
-      </div>
-
-
-      <div class="ra-footer__nav">
-        <h5>Connect</h5>
-        <ul>
-          <li><a href="/the-reveal">The Reveal</a></li>
-          <li><a href="/portfolio">Portfolio</a></li>
-          <li><a href="/contact">Contact</a></li>
-          <li><a href="tel:+15592017039">(559) 201-7039</a></li>
-          <li><a href="mailto:connect@revelationagency.com">connect@revelationagency.com</a></li>
-        </ul>
-      </div>
-
-      <div class="ra-footer__cta">
-        <h4>Ready to connect your growth system?</h4>
-        <p>Bring the constraint. We'll read the connected system, name the highest-leverage next move, and be direct about fit.</p>
-        <a href="/booking" class="btn btn--primary" style="width:100%; justify-content:center;">Start a Growth Conversation <i class="fa-solid fa-arrow-right btn-arrow"></i></a>
-      </div>
-    </div>
-
-    <div class="ra-footer__bottom">
-      <p class="ra-footer__copyright">&copy; 2026 <a href="/">Revelation Agency</a>. Branding. Marketing. Sales Systems.</p>
-    </div>
+</main>
+<footer class="r-foot">
+  <div class="r-foot__top">
+    <a class="r-foot__mark" href="/" aria-label="Revelation Agency home"><img src="/assets/site/mark.webp" width="400" height="297" alt="" loading="lazy"></a>
+    <p>We help with Marketing &amp; Sales.</p>
+    <form class="r-mini ra-footer__miniform" data-booking-url="/booking" novalidate>
+      <h2>Let's connect<b>.</b></h2>
+      <label><span>Your name</span><input type="text" name="name" autocomplete="name" required maxlength="80"></label>
+      <label><span>Phone number</span><input type="tel" name="phone" autocomplete="tel" required maxlength="30"></label>
+      <button class="r-btn" type="submit">Start the conversation<svg class="r-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21 21 3M5 3h16v16"/></svg></button>
+      <p class="ra-footer__miniform-status" role="status" aria-live="polite"></p>
+    </form>
   </div>
+  <div class="r-foot__links">
+    <section><h2><a href="/services/branding">Branding</a></h2><ul><li><a href="/services/branding/websites-landing-pages">Websites</a></li><li><a href="/services/branding/apps-digital-products">Apps</a></li><li><a href="/services/branding/brand-strategy-identity">Brand Identity</a></li><li><a href="/services/branding/design">Design</a></li><li><a href="/services/branding/video-visual-content">Video</a></li></ul></section>
+    <section><h2><a href="/services/marketing">Marketing</a></h2><ul><li><a href="/services/marketing/seo-ai-visibility">SEO / AI Answers</a></li><li><a href="/services/marketing/social-media">Social Media</a></li><li><a href="/services/marketing/digital-ads">Digital Advertising</a></li><li><a href="/services/marketing/email-lifecycle-marketing">Customer Nurture</a></li></ul></section>
+    <section><h2><a href="/services/sales">Sales Systems</a></h2><ul><li><a href="/services/sales/lead-generation-outreach">Outreach</a></li><li><a href="/services/sales/lead-gen-ads">Lead Gen Ads</a></li><li><a href="/services/sales/crm-sales-infrastructure">CRMs / Sales Tools</a></li><li><a href="/services/sales/ai-automation-systems">AI Automation Systems</a></li></ul></section>
+    <section><h2>Connect</h2><ul><li><a href="/portfolio">Portfolio</a></li><li><a href="/about">About</a></li><li><a href="/the-reveal">The Reveal</a></li><li><a href="/faq">Questions</a></li><li><a href="/contact">Contact</a></li></ul></section>
+    <section><h2>Clovis, California</h2><ul><li>55 Shaw Ave. #201<br>Clovis, CA 93612</li><li><a href="tel:+15592017039">(559) 201-7039</a></li><li><a href="mailto:connect@revelationagency.com">connect@revelationagency.com</a></li></ul></section>
+  </div>
+  <div class="r-foot__end"><p>&copy; <span data-ra-current-year>2026</span> Revelation Agency</p><p><a href="/privacy">Privacy</a> <a href="/sms-terms">Text terms</a></p><p><a href="https://www.linkedin.com/company/reviiiagency" target="_blank" rel="noopener">LinkedIn</a> <a href="https://www.instagram.com/revelation.agency/" target="_blank" rel="noopener">Instagram</a> <a href="https://www.facebook.com/revelationagency/" target="_blank" rel="noopener">Facebook</a></p><a href="#top">Back to top <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V2M3 11l9-9 9 9"/></svg></a></div>
 </footer>
-<!-- RA-FOOTER-CANONICAL-END -->
-
-<script src="../../assets/js/analytics-events.js" defer></script>
-<!-- RA-REFRESH-2026:js -->
-<script src="/assets/js/ra-refresh-2026.js?v=20260817g" defer></script>
+<script src="/assets/js/analytics-events.js" defer></script>
+<script src="/assets/ra-chat.js?v=20261223a" defer></script>
+<script src="/assets/site/steps.js?v=20261225n10" defer></script>
 </body>
 </html>
