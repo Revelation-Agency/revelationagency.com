@@ -1088,3 +1088,9 @@ html:has(.r-player[open]){overflow:hidden}
 }
 .r .t-note{margin-top:clamp(30px,5svh,60px)}
 .k-more__top .r-say+.r-say{margin-top:1em}
+.r-mast:has(:focus-visible){transform:none}
+/* Less motion means none: everything simply appears. */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .r *,.r *::before,.r *::after{transition:none!important;animation:none!important}
+}

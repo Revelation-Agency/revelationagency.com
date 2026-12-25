@@ -22,7 +22,7 @@
     stops.forEach((el, i) => {
       const y = tops[i], room = (tops[i + 1] ?? root.scrollHeight) - y - innerHeight;
       if (all.length && y - all[all.length - 1].y < 24) return;
-      all.push({ y, i, move: el.dataset.stop });
+      all.push({ y, i, move: el.dataset.stop, top: true });
       if (room < innerHeight * .12) return;
       /* A part can name its own resting place, so a row of pictures is never cut in half. */
       const rest = [...el.querySelectorAll('[data-rest]')].map(r => Math.round(r.getBoundingClientRect().top + scrollY - innerHeight * .11)).filter(t => t > y + 24 && t < y + room - 24);
@@ -53,53 +53,87 @@
     fold: { ms: 1250, from: [{ transform: 'perspective(150vw) translateZ(-50vh) rotateX(0deg) translateZ(50vh)', filter: 'none' }, { transform: 'perspective(150vw) translateZ(-50vh) rotateX(90deg) translateZ(50vh)', filter: 'brightness(.25)' }], to: [{ transform: 'perspective(150vw) translateZ(-50vh) rotateX(-90deg) translateZ(50vh)', filter: 'brightness(.4)' }, { transform: 'perspective(150vw) translateZ(-50vh) rotateX(0deg) translateZ(50vh)', filter: 'none' }] },
   };
 
-  const glide = y => new Promise(done => {
+  /* Resolves true on arrival, false as soon as the reader takes over or the screen turns. */
+  const glide = (y, stop) => new Promise(done => {
     const a = scrollY, d = y - a, ms = Math.min(1100, 520 + Math.abs(d) * .55), t0 = performance.now();
     const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    stop.addEventListener('abort', () => done(false));
     const tick = now => {
+      if (stop.aborted) return;
       const t = Math.min(1, (now - t0) / ms);
       scrollTo({ top: a + d * ease(t), behavior: 'instant' });
-      t < 1 ? requestAnimationFrame(tick) : done();
+      t < 1 ? requestAnimationFrame(tick) : done(true);
     };
     requestAnimationFrame(tick);
   });
 
-  async function land(y, name, back) {
-    if (busy) return;
+  /* Travel to one of the spots. Resolves true if the reader ended up there. */
+  async function land(spot, name, back) {
+    if (busy) return false;
     busy = true;
+    const stop = new AbortController(), wide = innerWidth, { signal } = stop;
+    let turn, arrived = true;
+    const take = () => { stop.abort(); turn?.skipTransition(); };
+    ['wheel', 'touchstart', 'pointerdown'].forEach(type => addEventListener(type, take, { passive: true, signal }));
+    addEventListener('keydown', e => { if (/^(Arrow(Up|Down)|Page(Up|Down)|Home|End| )$/.test(e.key)) take(); }, { signal });
+    /* Only a real change of shape counts. A phone's address bar sliding away does not. */
+    addEventListener('resize', () => { if (innerWidth !== wide) take(); }, { signal });
+    const jump = () => scrollTo({ top: spot.y, behavior: 'instant' });
     try {
+      /* On a phone the page only ever travels up and down. */
+      if (name === 'side' && innerWidth <= 760) name = 'rise';
       const move = MOVES[name];
-      if (calm.matches) scrollTo({ top: y, behavior: 'instant' });
-      else if (!move || !document.startViewTransition) await glide(y);
+      if (calm.matches) jump();
+      else if (!move || !document.startViewTransition) arrived = await glide(spot.y, signal);
       else {
+        /* The screen's own cut has already happened, so the part doesn't repeat it. */
+        if (!back) stops[spot.i].classList.add('s-went');
         root.classList.add('is-moving'); root.dataset.move = name;
         /* Whichever screen is drawn on top going down is also on top coming back up. */
         root.classList.toggle('from-front', back);
-        const turn = document.startViewTransition(() => scrollTo({ top: y, behavior: 'instant' }));
+        turn = document.startViewTransition(jump);
+        turn.finished.catch(() => {});
         await turn.ready;
         const play = (which, frames) => root.animate(frames, { duration: move.ms, easing: back ? 'cubic-bezier(.84,0,.3,1)' : CUT, fill: 'both', direction: back ? 'reverse' : 'normal', pseudoElement: `::view-transition-${which}(root)` });
         running = [play(back ? 'new' : 'old', move.from), play(back ? 'old' : 'new', move.to)];
         await turn.finished;
       }
-    } catch { scrollTo({ top: y, behavior: 'instant' }); }
+    } catch { await turn?.updateCallbackDone.catch(jump); }
     /* A finished move would otherwise still be holding the next one. */
     running.forEach(a => a.cancel()); running = [];
     root.classList.remove('is-moving', 'from-front'); delete root.dataset.move;
+    /* The screen was turned on the way: go to where that part starts now. */
+    if (innerWidth !== wide && spot.top) { const now = spots().find(s => s.top && s.i === spot.i); if (now) { spot = now; jump(); arrived = true; } }
+    stop.abort();
     busy = false;
     mark();
+    return arrived;
   }
+  /* The keyboard carries on from the part that was reached, not from the button that was pressed. */
+  const TAPS = 'a[href],button,input,select,textarea,summary,label,[tabindex]:not([tabindex="-1"])';
+  const carry = spot => {
+    const part = stops[spot.i];
+    const next = !spot.top && [...part.querySelectorAll(TAPS)].find(el => { const r = el.getBoundingClientRect(); return r.width && r.top >= 0 && r.bottom <= innerHeight && el.checkVisibility?.({ visibilityProperty: true }) !== false; });
+    if (!next) part.tabIndex = -1;
+    (next || part).focus({ preventScroll: true });
+  };
   /* ---------- One small button that carries people down the page ---------- */
   const down = document.createElement('button');
   down.type = 'button';
   down.className = 's-down';
   down.setAttribute('aria-label', 'Go to the next part');
   down.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5.500 12.500 12 19l6.500-6.500"/></svg>';
-  down.addEventListener('click', () => {
+  down.addEventListener('click', async event => {
     const to = busy ? null : spots().find(s => s.y > scrollY + 8);
-    if (to) land(to.y, to.move, false);
+    if (to && await land(to, to.move, false) && !event.detail) carry(to);
   });
   document.body.append(down);
-  let asked = 0;
+  let asked = 0, still = 0;
+  /* It never sits on top of something the reader may want to press. It waits in the middle, or in the left corner if the middle is taken. */
+  const covers = () => {
+    const { left, top, right, bottom } = down.getBoundingClientRect();
+    return [[left, top], [right, top], [(left + right) / 2, (top + bottom) / 2], [left, bottom], [right, bottom]].some(([x, y]) => document.elementsFromPoint(x, y).some(el => !down.contains(el) && el.closest(TAPS)));
+  };
   const sheets = [...document.querySelectorAll('.r-sheet-card')];
   /* It steps aside for the opening, the footer's own links, and anyone filling in a form. */
   function mark() {
@@ -107,10 +141,21 @@
     /* A sheet steps back while the next one covers it, however the reader got there. */
     const tops = sheets.map(el => el.getBoundingClientRect().top);
     sheets.forEach((el, i) => el.classList.toggle('is-under', tops[i + 1] < innerHeight * .55));
-    down.classList.toggle('is-on', scrollY > innerHeight * .5 && scrollY < root.scrollHeight - innerHeight * 2.1 && !document.activeElement?.matches('input,textarea,select'));
+    const wanted = scrollY > innerHeight * .5 && scrollY < root.scrollHeight - innerHeight * 2.1 && !document.activeElement?.matches('input,textarea,select');
+    down.classList.toggle('is-on', wanted && !covers());
+    clearTimeout(still);
+    if (wanted) still = setTimeout(place, 160);
+  }
+  function place() {
+    if (busy) return;
+    down.classList.remove('is-left');
+    if (covers()) down.classList.add('is-left');
+    down.classList.toggle('is-on', !covers());
   }
   addEventListener('scroll', () => { if (!busy) asked ||= requestAnimationFrame(mark); }, { passive: true });
   addEventListener('resize', mark);
+  /* Something may slide in under it after the page has come to rest. */
+  document.addEventListener('transitionend', () => { if (!busy && down.classList.contains('is-on') && covers()) place(); });
   addEventListener('focusin', mark);
   addEventListener('focusout', () => setTimeout(mark));
   mark();
@@ -130,8 +175,12 @@
     const link = event.target.closest?.('a[href^="#"]'), i = link ? stops.findIndex(s => '#' + s.id === link.hash) : -1;
     if (i < 0 || event.metaKey || event.ctrlKey) return;
     event.preventDefault(); event.stopPropagation();
-    const y = spots().find(s => s.i === i)?.y;
-    if (y != null) land(y, y > scrollY ? stops[i].dataset.stop : 'glide', false);
+    const to = spots().find(s => s.i === i);
+    if (to) land(to, to.y > scrollY ? to.move : 'glide', false).then(there => {
+      if (!there) return;
+      carry(to);
+      if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+    });
   }, true);
 
   /* ---------- Selected work: every site pops up, then they all fly into the screen. Later, the screens turn to change site ---------- */
@@ -159,7 +208,7 @@
     start.observe(work.querySelector('.h-work__stage'));
     /* Edge-on is the moment to swap the picture. */
     new MutationObserver(list => {
-      if (work.classList.contains('is-waiting') || work.classList.contains('gone') || !list.some(m => m.target.getAttribute('aria-pressed') === 'true' && m.oldValue === 'false')) return;
+      if (calm.matches || work.classList.contains('is-waiting') || work.classList.contains('gone') || !list.some(m => m.target.getAttribute('aria-pressed') === 'true' && m.oldValue === 'false')) return;
       frames.forEach((f, i) => f.animate([{ transform: 'perspective(1600px) rotateY(-78deg)', filter: 'brightness(.35)' }, { transform: 'none', filter: 'none' }], { duration: 900 + i * 180, easing: OUT }));
     }).observe(work.querySelector('.h-work__list'), { subtree: true, attributeFilter: ['aria-pressed'], attributeOldValue: true });
   }
@@ -167,11 +216,12 @@
   /* ---------- Silent moving pictures: play once on arrival, hold the last frame, start again next time ---------- */
   if (!calm.matches && 'IntersectionObserver' in window) {
     const reel = new IntersectionObserver(list => list.forEach(({ target, isIntersecting }) => {
-      if (!isIntersecting) { target.pause(); return; }
+      if (calm.matches || !isIntersecting) { target.pause(); return; }
       if (target.ended) target.currentTime = 0;
       target.play().catch(() => {});
     }), { threshold: .3 });
     document.querySelectorAll('[data-clip]').forEach(film => reel.observe(film));
+    calm.addEventListener('change', () => { if (calm.matches) document.querySelectorAll('[data-clip]').forEach(film => film.pause()); });
   }
 
   /* ---------- Headlines whose letters act out the words ---------- */

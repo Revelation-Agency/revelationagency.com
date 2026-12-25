@@ -111,6 +111,13 @@
       scene.dispatchEvent(new CustomEvent('scenedone'));
     }).catch(() => {});
   }
+  // Asked for less motion part way through a visit: every scene shows its finished picture.
+  reduced.addEventListener('change', () => {
+    root.classList.toggle('sm-still', !canMove || reduced.matches);
+    if (!reduced.matches) return;
+    scenes.forEach(list => list.forEach(a => a.cancel()));
+    scenes.clear();
+  });
   // Used by the camera script to step a scene frame by frame.
   window.svcMotion = { scenes, rewind, play, at: (scene, ms) => scenes.get(scene).forEach(a => { a.pause(); a.currentTime = ms; }) };
 

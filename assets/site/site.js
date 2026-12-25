@@ -153,6 +153,7 @@
       if (visible && !held && !calm.matches) timer = setTimeout(() => go((now + 1) % count), hold);
     };
     onView.set(box, on => { if (on === visible) return; visible = on; clearTimeout(timer); if (on) go(now); });
+    calm.addEventListener('change', () => { clearTimeout(timer); if (visible) go(now); });
     show(0, true);
     return go;
   }
