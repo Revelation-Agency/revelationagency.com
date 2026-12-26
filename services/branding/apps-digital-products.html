@@ -2,18 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-  <!-- RA-PWA-HEAD:start -->
-
-
-<link rel="manifest" href="/manifest.webmanifest">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Revelation">
-  <!-- RA-PWA-HEAD:end -->
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Apps | Branding Services | Revelation Agency</title>
 <meta name="description" content="Custom apps, portals, and digital tools built around the way your business actually works.">
-<link rel="canonical" href="https://www.revelationagency.com/services/branding/apps-digital-products">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Revelation Agency">
 <meta property="og:title" content="Apps | Branding Services | Revelation Agency">
@@ -21,355 +12,141 @@
 <meta property="og:url" content="https://www.revelationagency.com/services/branding/apps-digital-products">
 <meta property="og:image" content="https://www.revelationagency.com/assets/brand/current/ra-social-card.png">
 <meta name="twitter:card" content="summary_large_image">
-
-<link rel="preload" as="font" type="font/woff2" href="/assets/webfonts/Orbitron-VF.woff2" crossorigin>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Orbitron:wght@400;500;600;700;800;900&display=swap">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-<style>
-@font-face { font-family: 'Orbitron'; src: url('../../assets/webfonts/Orbitron-VF.woff2') format('woff2'); font-weight: 400 900; font-style: normal; font-display: swap; }
-
-:root {
-  --red: #C91C1D; --red-deep: #9E1115; --red-dark: #780A0E;
-  --charcoal: #2B2B2B; --black: #181818; --off-black: #1E1E1E;
-  --grey-light: #F7F7F5; --grey-mid: #EDECE9; --white: #FFFFFF;
-  --font-head: 'Bebas Neue', 'Orbitron', sans-serif;
-  --font-body: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  --btn-radius: 45px 0 45px 45px;
-  --section-pad: 110px 0;
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; font-size: 16px; }
-body { font-family: var(--font-body); font-size: 1rem; line-height: 1.65; color: var(--charcoal); background: var(--white); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
-img { display: block; max-width: 100%; }
-a { color: inherit; text-decoration: none; }
-.container { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
-.eyebrow { font-family: var(--font-body); font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--red); display: inline-block; margin-bottom: 16px; }
-h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
-.highlight { color: var(--red); }
-
-.btn { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-body); font-size: 14px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 16px 36px; border-radius: var(--btn-radius); border: none; cursor: pointer; transition: transform .25s var(--ease-out), background .25s, box-shadow .25s; text-decoration: none; position: relative; overflow: hidden; }
-.btn--primary { background: var(--red); color: var(--white); }
-.btn--primary:hover { background: var(--red-deep); transform: translateY(-2px); box-shadow: 0 12px 32px rgba(201,28,29,0.4); }
-.btn--outline { background: transparent; color: var(--charcoal); border: 1.5px solid rgba(43,43,43,0.3); }
-.btn--outline:hover { border-color: var(--charcoal); background: var(--charcoal); color: var(--white); }
-.btn--white { background: var(--white); color: var(--charcoal); }
-.btn--white:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(0,0,0,0.15); }
-.btn--ghost-dark { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,0.25); }
-.btn--ghost-dark:hover { border-color: #fff; background: #fff; color: var(--charcoal); }
-
-/* Pillar page skeleton */
-.p-hero { background: var(--off-black); color: var(--white); padding: 160px 0 100px; position: relative; overflow: hidden; }
-.p-hero::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px); background-size: 44px 44px; }
-.p-hero__inner { position: relative; max-width: 900px; }
-.p-hero h1 { font-size: clamp(44px, 6vw, 84px); line-height: 1.02; color: var(--white); margin-bottom: 22px; }
-.p-hero p.lead { font-size: 19px; line-height: 1.65; color: rgba(255,255,255,0.7); max-width: 720px; margin-bottom: 36px; }
-.p-hero__cta { display: flex; flex-wrap: wrap; gap: 16px; }
-
-.p-section { padding: var(--section-pad); }
-.p-section--dark { background: var(--off-black); color: var(--white); }
-.p-section--grey { background: var(--grey-light); }
-.p-section h2 { font-size: clamp(30px, 3.6vw, 50px); margin-bottom: 18px; }
-.p-section p.lead { font-size: 18px; color: #555; line-height: 1.7; max-width: 780px; margin-bottom: 42px; }
-.p-section--dark p.lead { color: rgba(255,255,255,0.7); }
-
-.p-leaves { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
-.p-leaf { background: var(--white); border: 1px solid rgba(0,0,0,0.08); border-radius: 20px; padding: 32px 28px; display: flex; flex-direction: column; gap: 12px; transition: transform .25s var(--ease-out), box-shadow .25s, border-color .25s; }
-.p-leaf:hover { transform: translateY(-3px); box-shadow: 0 18px 44px rgba(0,0,0,0.08); border-color: rgba(201,28,29,0.4); }
-.p-leaf__num { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--red); }
-.p-leaf h3 { font-size: 22px; }
-.p-leaf p { font-size: 15px; color: #555; line-height: 1.6; }
-.p-leaf__cta { margin-top: 8px; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--red); }
-
-.p-two { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
-.p-two h2 { margin-bottom: 20px; }
-.p-two ul { list-style: none; display: flex; flex-direction: column; gap: 14px; }
-.p-two li { padding-left: 28px; position: relative; font-size: 16px; color: #333; line-height: 1.6; }
-.p-two li::before { content: ""; position: absolute; left: 0; top: 10px; width: 14px; height: 2px; background: var(--red); }
-
-.p-crosscut { background: linear-gradient(135deg, #1a1a1a 0%, #2a1518 100%); color: #fff; padding: 90px 0; }
-.p-crosscut h2 { margin-bottom: 18px; }
-.p-crosscut p { font-size: 17px; line-height: 1.65; color: rgba(255,255,255,0.72); max-width: 760px; margin-bottom: 24px; }
-
-.p-cta { background: var(--red); color: var(--white); padding: 100px 0; text-align: center; }
-.p-cta h2 { font-size: clamp(30px, 3.8vw, 48px); color: var(--white); margin-bottom: 18px; }
-.p-cta p { font-size: 17px; color: rgba(255,255,255,0.85); max-width: 620px; margin: 0 auto 32px; }
-.p-cta .btn--white { background: var(--white); color: var(--red); }
-.p-cta .btn--white:hover { background: var(--charcoal); color: var(--white); }
-
-@media (max-width: 780px) {
-  .p-two { grid-template-columns: 1fr; gap: 32px; }
-  .p-hero { padding: 130px 0 72px; }
-}
-</style>
-<!-- RA-NAV-FOOTER-CSS:start -->
-<link rel="stylesheet" href="/assets/css/ra-nav-footer.css">
-<!-- RA-NAV-FOOTER-CSS:end -->
-<!-- RA-REFRESH-2026:css -->
-<link rel="stylesheet" href="/assets/css/ra-refresh-2026.css?v=20261221a">
 <meta name="twitter:image" content="https://www.revelationagency.com/assets/brand/current/ra-social-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:title" content="Apps | Branding Services | Revelation Agency">
-  <meta name="twitter:description" content="Custom apps, portals, and digital tools built around the way your business actually works.">
-<meta name="theme-color" content="#C91C1D">
-<!-- RA-REFRESH-2026:favicons -->
+<meta name="twitter:description" content="Custom apps, portals, and digital tools built around the way your business actually works.">
+<link rel="canonical" href="https://www.revelationagency.com/services/branding/apps-digital-products">
+<meta name="theme-color" content="#0c0c0c">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Revelation">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<!-- /RA-REFRESH-2026:favicons -->
-<link rel="stylesheet" href="/assets/css/ra-premium-brand-2026.css?v=20260820a">
+<link rel="preload" href="/assets/webfonts/bebas.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/webfonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js','sm-wait');setTimeout(function(){document.documentElement.classList.remove('sm-wait')},2500)</script>
+<link rel="stylesheet" href="/assets/css/svc-motion.css?v=20261225r6">
+<link rel="stylesheet" href="/assets/site/site.css?v=20261225r6">
+<script src="/assets/js/svc-motion.js?v=20261225r6" defer></script>
+<script src="/assets/site/site.js?v=20261225r6" defer onerror="document.documentElement.classList.remove('js')"></script>
+<link rel="stylesheet" href="/assets/site/motion/branding.css">
+<script src="/assets/site/motion/branding.js" defer></script><script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Apps in 60 seconds","description":"A spreadsheet has forty tabs. One warns everyone to ask Steve, whose vacation keeps getting interrupted. The narrator walks through trying one task before building the app, filling a form from a photo and checking each piece with a second AI. Four days pass without a call to Steve. He's a little hurt.","thumbnailUrl":"https://www.revelationagency.com/assets/site/film/apps.webp","uploadDate":"2026-12-23","contentUrl":"https://www.revelationagency.com/assets/video/services/story-app-v4.mp4"}</script>
+<link rel="stylesheet" href="/assets/site/steps.css?v=20261225n10">
 </head>
-<body data-ra-service="apps-digital-products" data-ra-visual="branding">
+<body id="top" class="r is-leaf" data-mast="dark">
+<a class="r-skip" href="#main">Skip to content</a>
+<header class="r-mast" id="ra-nav">
+  <a class="r-mark" href="/" aria-label="Revelation Agency home"><img src="/assets/site/mark.webp" width="400" height="297" alt=""></a>
+  <nav id="r-nav" aria-label="Main">
+    <div class="r-has"><a href="/services" aria-current="page">Services</a><button type="button" aria-label="Show all services" aria-expanded="false" aria-controls="r-sheet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button></div>
+    <div class="r-sheet" id="r-sheet"><div>
+      <section><a class="r-sheet__top" href="/services/branding">Branding</a><p>Look clear and professional.</p><ul><li><a href="/services/branding/websites-landing-pages">Websites</a></li><li><a href="/services/branding/apps-digital-products" aria-current="page">Apps</a></li><li><a href="/services/branding/brand-strategy-identity">Brand Identity</a></li><li><a href="/services/branding/design">Design</a></li><li><a href="/services/branding/video-visual-content">Video</a></li></ul></section>
+      <section><a class="r-sheet__top" href="/services/marketing">Marketing</a><p>Reach and nurture customers.</p><ul><li><a href="/services/marketing/seo-ai-visibility">SEO / AI Answers</a></li><li><a href="/services/marketing/social-media">Social Media</a></li><li><a href="/services/marketing/digital-ads">Digital Advertising</a></li><li><a href="/services/marketing/email-lifecycle-marketing">Customer Nurture</a></li></ul></section>
+      <section><a class="r-sheet__top" href="/services/sales">Sales Systems</a><p>Create and manage opportunities.</p><ul><li><a href="/services/sales/lead-generation-outreach">Outreach</a></li><li><a href="/services/sales/lead-gen-ads">Lead Gen Ads</a></li><li><a href="/services/sales/crm-sales-infrastructure">CRMs / Sales Tools</a></li><li><a href="/services/sales/ai-automation-systems">AI Automation Systems</a></li></ul></section>
+    </div></div>
+    <a href="/portfolio">Portfolio</a>
+    <a href="/about">About</a>
+    <a href="/the-reveal">The Reveal</a>
+    <a href="/contact">Contact</a>
+  </nav>
+  <a class="r-talk" href="/booking" data-cta="primary" data-cta-placement="menu" data-booking-open="1"><span>Start a growth conversation</span><span>Start here</span></a>
+  <button class="r-menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="r-nav"><i></i><i></i></button>
+</header>
+<main id="main">
+<div class="sm">
+<section data-stop="glide" class="sm-hero is-ink ">
+<div class="sm-hero__words"><div class="sm-hero__name">Apps</div>
+<h1><span>Custom apps and portals</span> <span>built around</span> <span>how your business</span> <span><span class="bm-mark">really runs<i></i></span><b>.</b></span></h1>
+<p>When a website isn't enough, we build focused tools for your customers, your staff and your sales team. Simple to use, clear about who can see what, and easy to keep up.</p>
+<div class="sm-acts"><a href="/booking" class="btn btn--primary" data-cta="primary" data-cta-placement="service-top" data-booking-open="1">Book a strategy session</a><a href="#work" class="sm-ghost">See the work</a></div></div>
+<div class="bm bm-app" role="img" aria-label="A sample deposit row moves to a phone for review. A tap reveals the real ReservWise product on desktop and mobile."><div class="bm-object r-laptop" style="left:9%;top:12%;width:82%;rotate:0deg"><div class="r-screen"><img class="" src="/assets/img/services/motion/reservwise-page.webp" alt="" decoding="async" loading="eager"><img class="bm-over" src="/assets/img/services/motion/reservwise-split.webp" alt="" decoding="async" loading="eager" data-bm="wipe 4330 1560"><div class="bm-grid" data-bm="retract 980 1850"><div class="bm-sample">Your business <br>Sample</div><div class="bm-row"><span>In</span><span>For</span><span>Status</span></div><div class="bm-row"><span>Invoice</span><span>—</span><span>Ask</span></div><div class="bm-row" data-bm="select 380 1150"><span>Deposit</span><span>Reserve</span><span>Review</span></div><div class="bm-row"><span>Refund</span><span>?</span><span>Open</span></div><div class="bm-row"><span>Transfer</span><span>Rent</span><span>—</span></div></div></div></div><div class="bm-object r-mobile" data-bm="unpack 1430 990" style="left:7%;top:11%;width:30%;rotate:0deg"><div class="r-screen"><img class="" src="/assets/img/services/motion/reservwise-phone.webp" alt="" decoding="async" loading="eager"><div class="bm-temp" data-bm="lift 3890 990"><div class="bm-proto"><div class="bm-sample">Your business <br>Sample</div><div class="bm-job" data-bm="down 1750 680">Deposit</div><div class="bm-line" data-bm="wipe 2240 690">Expenses</div><div class="bm-line" data-bm="wipe 2610 700">Reserve</div><div class="bm-submit" data-bm="press 3330 620">Split<div class="bm-touch" data-bm="touch 3140 810"></div></div></div></div></div></div></div>
+<button type="button" class="sm-again " data-bm-replay hidden>Play it again</button></section>
 
-<!-- RA-NAV-CANONICAL-START -->
-<nav class="ra-nav" id="ra-nav">
-  <div class="ra-nav__inner">
-    <a href="/" class="ra-nav__logo" aria-label="Revelation Agency">
-      <img src="/assets/brand/current/ra-mark-red.png" alt="Revelation Agency" width="640" height="640">
-    </a>
-
-    <ul class="ra-nav__links">
-      <li><a href="/">Home</a></li>
-      <li><a href="/about">About</a></li>
-      <li class="has-drop">
-        <a href="/services" class="is-current">Services <i class="fa-solid fa-chevron-down" style="font-size:9px;margin-left:3px;"></i></a>
-        <button class="ra-nav__services-toggle" type="button" aria-label="Toggle Services menu" aria-expanded="false">&#9662;</button>
-        <ul class="ra-drop ra-drop--l2">
-          <li class="has-drop-l3">
-            <a href="/services/branding">Branding <i class="fa-solid fa-chevron-right ra-drop__arrow"></i></a>
-            <button class="ra-nav__l2-toggle" type="button" aria-label="Toggle Branding menu" aria-expanded="false">&#9662;</button>
-            <ul class="ra-drop ra-drop--l3">
-              <li><a href="/services/branding/websites-landing-pages">Websites</a></li>
-              <li><a href="/services/branding/apps-digital-products">Apps</a></li>
-              <li><a href="/services/branding/brand-strategy-identity">Brand Identity</a></li>
-              <li><a href="/services/branding/design">Design</a></li>
-              <li><a href="/services/branding/video-visual-content">Video</a></li>
-            </ul>
-          </li>
-          <li class="has-drop-l3">
-            <a href="/services/marketing">Marketing <i class="fa-solid fa-chevron-right ra-drop__arrow"></i></a>
-            <button class="ra-nav__l2-toggle" type="button" aria-label="Toggle Marketing menu" aria-expanded="false">&#9662;</button>
-            <ul class="ra-drop ra-drop--l3">
-              <li><a href="/services/marketing/seo-ai-visibility">SEO / AI Answers</a></li>
-              <li><a href="/services/marketing/social-media">Social Media</a></li>
-              <li><a href="/services/marketing/digital-ads">Digital Advertising</a></li>
-              <li><a href="/services/marketing/email-lifecycle-marketing">Customer Nurture</a></li>
-            </ul>
-          </li>
-          <li class="has-drop-l3">
-            <a href="/services/sales">Sales Systems <i class="fa-solid fa-chevron-right ra-drop__arrow"></i></a>
-            <button class="ra-nav__l2-toggle" type="button" aria-label="Toggle Sales Systems menu" aria-expanded="false">&#9662;</button>
-            <ul class="ra-drop ra-drop--l3">
-              <li><a href="/services/sales/lead-generation-outreach">Outreach</a></li>
-              <li><a href="/services/sales/lead-gen-ads">Lead Gen Ads</a></li>
-              <li><a href="/services/sales/crm-sales-infrastructure">CRMs / Sales Tools</a></li>
-              <li><a href="/services/sales/ai-automation-systems">AI Automation Systems</a></li>
-            </ul>
-          </li>
-        </ul>
-      </li>
-      <li><a href="/the-reveal">The Reveal</a></li>
-      <li class="has-drop">
-        <a href="/portfolio">Portfolio <i class="fa-solid fa-chevron-down" style="font-size:9px;margin-left:3px;"></i></a>
-        <button class="ra-nav__services-toggle" type="button" aria-label="Toggle Portfolio menu" aria-expanded="false">&#9662;</button>
-        <ul class="ra-drop ra-drop--l2">
-          <li class="has-drop-l3">
-            <a href="/portfolio/branding">Branding Work <i class="fa-solid fa-chevron-right ra-drop__arrow"></i></a>
-            <button class="ra-nav__l2-toggle" type="button" aria-label="Toggle Branding portfolio menu" aria-expanded="false">&#9662;</button>
-            <ul class="ra-drop ra-drop--l3">
-              <li><a href="/portfolio?filter=b1">Websites</a></li>
-              <li><a href="/portfolio?filter=b2">Apps</a></li>
-              <li><a href="/portfolio?filter=b3">Brand Identity</a></li>
-              <li><a href="/portfolio?filter=b4">Design</a></li>
-              <li><a href="/portfolio?filter=b5">Video</a></li>
-            </ul>
-          </li>
-          <li class="has-drop-l3">
-            <a href="/portfolio/marketing">Marketing Work <i class="fa-solid fa-chevron-right ra-drop__arrow"></i></a>
-            <button class="ra-nav__l2-toggle" type="button" aria-label="Toggle Marketing portfolio menu" aria-expanded="false">&#9662;</button>
-            <ul class="ra-drop ra-drop--l3">
-              <li><a href="/portfolio?filter=m1">SEO / AI Answers</a></li>
-              <li><a href="/portfolio?filter=m2">Social Media</a></li>
-              <li><a href="/portfolio?filter=m3">Digital Advertising</a></li>
-              <li><a href="/portfolio?filter=m4">Customer Nurture</a></li>
-            </ul>
-          </li>
-          <li class="has-drop-l3">
-            <a href="/portfolio/sales">Sales Systems Work <i class="fa-solid fa-chevron-right ra-drop__arrow"></i></a>
-            <button class="ra-nav__l2-toggle" type="button" aria-label="Toggle Sales Systems portfolio menu" aria-expanded="false">&#9662;</button>
-            <ul class="ra-drop ra-drop--l3">
-              <li><a href="/portfolio?filter=s1">Outreach</a></li>
-              <li><a href="/portfolio?filter=s2">Lead Gen Ads</a></li>
-              <li><a href="/portfolio?filter=s3">CRMs / Sales Tools</a></li>
-              <li><a href="/portfolio?filter=s4">AI Automation Systems</a></li>
-            </ul>
-          </li>
-          <li><a href="/portfolio" style="padding:10px 12px;font-size:13px;color:var(--charcoal);opacity:0.7;">All Work</a></li>
-        </ul>
-      </li>
-      <li><a href="/contact">Contact</a></li>
-    </ul>
-
-    <div class="ra-nav__right">
-      <a href="/booking" class="btn btn--primary ra-nav__cta" style="padding: 12px 24px; font-size: 13px;" data-cta="primary" data-cta-placement="nav" data-booking-open="1">Start a Growth Conversation <i class="fa-solid fa-arrow-right btn-arrow"></i></a>
-      <a href="/booking" class="btn btn--primary ra-nav__cta-mobile" style="padding: 10px 16px; font-size: 12px;" data-cta="primary" data-cta-placement="nav-mobile" data-booking-open="1">Start Here</a>
-    </div>
-
-    <button class="ra-nav__hamburger" id="ra-nav-hamburger" aria-label="Toggle menu" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-</nav>
-<!-- RA-NAV-CANONICAL-END -->
-
-<section class="p-hero ra-service-hero" data-service-code="B2">
-  <div class="container">
-    <div class="p-hero__inner fade-up">
-      <div class="eyebrow" style="color:rgba(255,255,255,0.62);">Branding Service</div>
-      <h1>Apps</h1>
-      <p class="lead">Custom apps, portals, and digital tools built around the way your business actually works.</p>
-      <div class="p-hero__cta">
-        <a href="/booking" class="btn btn--primary" data-cta="primary" data-cta-placement="leaf-hero" data-booking-open="1">Start a Conversation <i class="fa-solid fa-arrow-right"></i></a>
-        <a href="/services/branding" class="btn btn--ghost-dark">See all Branding services</a>
-      </div>
-    </div>
-  </div>
+<section class="r-theater" data-in data-stop="slash">
+  <div class="r-theater__words"><h2><span class="r-rise" style="--i:0">See it in</span> <span class="r-rise" data-letters="stamp" style="--i:1">one minute<b>.</b></span></h2><p class="r-say r-fade" style="--i:2">Every office has one spreadsheet only one person understands.</p></div>
+  <div class="r-open"><a class="r-film is-big" href="/assets/video/services/story-app-v4.mp4" target="_blank" rel="noopener" data-film-play data-title="Apps in 60 seconds" data-file="/assets/video/services/story-app-v4.mp4" aria-label="Play the film: Apps in 60 seconds">
+<span class="r-film__pic"><img src="/assets/site/film/apps.webp" width="1280" height="720" alt="" loading="lazy" decoding="async"><i class="r-play" aria-hidden="true"></i></span></a></div>
 </section>
 
-<section class="p-section ra-service-intro">
-  <div class="container">
-    <div class="ra-service-intro__lede fade-up">
-      <div class="eyebrow">What It Is</div>
-      <h2>Apps, explained plainly.</h2>
-      <p class="lead">When a website is not enough, we design and build focused software for customers, staff, and sales teams. We keep the experience simple, the permissions clear, and the product maintainable.</p>
-    </div>
-    <div class="p-two">
-      <div class="fade-up fade-up-d1"><div class="eyebrow">What We Do</div><h2>Included in the work.</h2><ul><li>Customer and employee portals</li><li>Operational dashboards and internal tools</li><li>Mobile-friendly web applications</li><li>Product design, prototyping, and development</li><li>Integrations, permissions, reporting, and launch support</li></ul></div>
-      <div class="fade-up fade-up-d2"><div class="eyebrow">How We Work</div><h2>Clear and accountable.</h2><ul><li>Start with the job the tool must do</li><li>Prototype the high-risk decisions first</li><li>Build in small, testable releases</li><li>Document ownership, maintenance, and rollback</li></ul></div>
-    </div>
-  </div>
+<section class="p-road on-paper" id="steps" data-stop="push" data-in style="--steps:6" aria-labelledby="road-title">
+  <div class="p-road__top"><h2 id="road-title"><span class="r-rise" data-letters="lock" style="--i:0;--wait:.2s">How it <span class="r-glue"><span class="r-cut">goes</span>.</span></span></h2><p class="r-say r-fade" style="--i:1">We settle the one job first. Then you click it, try it and approve it before anyone else gets in.</p></div>
+  <ol><li style="--n:0"><a href="#step-1"><i class="is-yes" aria-hidden="true"></i><h3>We start with the one job it has to do</h3><small>You say yes</small></a></li><li style="--n:1"><a href="#step-2"><i class="is-yes" aria-hidden="true"></i><h3>You click through the whole thing</h3><small>You say yes</small></a></li><li style="--n:2"><a href="#step-3"><i aria-hidden="true"></i><h3>We build it in pieces you can try</h3></a></li><li style="--n:3"><a href="#step-4"><i aria-hidden="true"></i><h3>We connect it and test it</h3></a></li><li style="--n:4"><a href="#step-5"><i aria-hidden="true"></i><h3>You walk the finished app</h3></a></li><li style="--n:5"><a href="#step-6"><i class="is-yes" aria-hidden="true"></i><h3>It goes live, and we look after it</h3><small>You say yes</small></a></li></ol>
 </section>
 
-<section class="p-section p-section--grey ra-service-proof-section">
-  <div class="container">
-    <div class="ra-service-proof-heading fade-up"><div class="eyebrow">Related Work</div><h2>See Apps in real projects.</h2><p class="lead">These are real client engagements. Generated concept art is never presented as client proof.</p></div>
-    <div class="ra-service-proof-grid">
-      <a class="ra-service-proof fade-up fade-up-d1" href="/portfolio/case-studies/life-os">
-        <img src="/assets/img/portfolio/life-os/thumbnail.png" alt="Life OS case study" loading="lazy" width="1600" height="900">
-        <span>Related work</span>
-        <strong>Life OS</strong>
-        <p>A custom AI-enabled digital product.</p>
-      </a>
-      <a class="ra-service-proof fade-up fade-up-d2" href="/portfolio/case-studies/reservwise">
-        <img src="/assets/img/portfolio/reservwise/thumbnail.png" alt="ReservWise case study" loading="lazy" width="1600" height="900">
-        <span>Related work</span>
-        <strong>ReservWise</strong>
-        <p>Brand, app, website, CRM, and automation system.</p>
-      </a>
-      <a class="ra-service-proof fade-up fade-up-d3" href="/portfolio/case-studies/revelation-portal">
-        <img src="/assets/img/portfolio/revelation-portal/thumbnail.png" alt="Revelation Portal case study" loading="lazy" width="1600" height="900">
-        <span>Related work</span>
-        <strong>Revelation Portal</strong>
-        <p>A purpose-built operations and sales platform.</p>
-      </a>
-    </div>
-    <div class="ra-service-proof-more fade-up"><a href="/portfolio" class="btn btn--outline">Explore the full portfolio <i class="fa-solid fa-arrow-right"></i></a></div>
+<ol class="r-stack" aria-label="Each step up close"><li class="r-sheet-card p-step on-paper" id="step-1" data-stop="rise" data-in style="--n:0">
+  <div class="p-step__words"><span class="p-step__no" aria-hidden="true">1</span><h3>We start with the one job it has to do</h3><p>One sentence on what it does, the three to five main screens, and what is in the first version. The rest can wait.</p>
+  <dl><div><dt>You get</dt><dd>One plain sentence for the job, the main screens, and a line between now and later.</dd></div><div><dt>Your yes</dt><dd>Tell us who will use it and what it replaces.</dd></div></dl></div>
+  <div class="bm bm-scope" role="img" aria-label="One deposit row in a sample ledger becomes a plan for splitting a deposit."><div class="bm-object bm-ledger bm-paper" data-bm="pull 0 1900" style="left:6%;top:15%;width:77%;rotate:-6deg"><div class="bm-grid"><div class="bm-sample">Your business <br>Sample</div><div class="bm-row"><span>In</span><span>For</span><span>Status</span></div><div class="bm-row"><span>Invoice</span><span>—</span><span>Ask</span></div><div class="bm-row" data-bm="select 380 1150"><span>Deposit</span><span>Reserve</span><span>Review</span></div><div class="bm-row"><span>Refund</span><span>?</span><span>Open</span></div><div class="bm-row"><span>Transfer</span><span>Rent</span><span>—</span></div></div></div><div class="bm-object r-mobile" data-bm="right 820 1200" style="left:59%;top:7%;width:32%;rotate:6deg"><div class="r-screen"><div class="bm-proto"><div class="bm-sample">Your business <br>Sample</div><div class="bm-job" data-bm="down 1370 680">Deposit</div><div class="bm-line" data-bm="wipe 1860 690">Expenses</div><div class="bm-line" data-bm="wipe 2230 700">Reserve</div><div class="bm-submit" data-bm="press 2950 620">Plan split<div class="bm-touch" data-bm="touch 2760 810"></div></div></div></div></div></div>
+</li>
+<li class="r-sheet-card p-step on-black" id="step-2" data-stop="side" data-in style="--n:1">
+  <div class="p-step__words"><span class="p-step__no" aria-hidden="true">2</span><h3>You click through the whole thing</h3><p>Every screen, laid out and tappable, before we build it. We also settle who can open what.</p>
+  <dl><div><dt>You get</dt><dd>Clickable screens, shown empty, full and when something goes wrong.</dd></div><div><dt>Your yes</dt><dd>Tap through every screen and settle who can see what.</dd></div></dl></div>
+  <div class="bm bm-flow" role="img" aria-label="The same sample deposit moves through three tappable screens from intake to review."><div class="bm-object r-mobile" data-bm="left 0 800" style="left:3%;top:14%;width:28%;rotate:-5deg"><div class="r-screen"><div class="bm-proto"><div class="bm-sample">Your business <br>Sample</div><div class="bm-job" data-bm="down 0 680">Deposit</div><div class="bm-line" data-bm="wipe 490 690">Expenses</div><div class="bm-line" data-bm="wipe 860 700">Reserve</div><div class="bm-submit" data-bm="press 1580 620">Open<div class="bm-touch" data-bm="touch 1390 810"></div></div></div></div></div><div class="bm-object r-mobile" data-bm="right 1630 920" style="left:66%;top:14%;width:28%;rotate:5deg"><div class="r-screen"><div class="bm-proto"><div class="bm-sample">Your business <br>Sample</div><div class="bm-job" data-bm="down 1740 680">Split</div><div class="bm-line" data-bm="wipe 2230 690">Expenses</div><div class="bm-line" data-bm="wipe 2600 700">Reserve</div><div class="bm-submit" data-bm="press 3320 620">Review<div class="bm-touch" data-bm="touch 3130 810"></div></div></div></div></div><div class="bm-object r-mobile" data-bm="rise 750 970" style="left:32%;top:5%;width:33%;rotate:0deg"><div class="r-screen"><div class="bm-proto"><div class="bm-sample">Your business <br>Sample</div><div class="bm-job" data-bm="down 840 680">Deposit</div><div class="bm-line" data-bm="wipe 1330 690">Expenses</div><div class="bm-line" data-bm="wipe 1700 700">Reserve</div><div class="bm-submit" data-bm="press 2420 620">Allocate<div class="bm-touch" data-bm="touch 2230 810"></div></div></div></div></div></div>
+</li>
+<li class="r-sheet-card p-step on-red" id="step-3" data-stop="push" data-in style="--n:2">
+  <div class="p-step__words"><span class="p-step__no" aria-hidden="true">3</span><h3>We build it in pieces you can try</h3><p>Each piece works before the next one starts. You try it as it goes, and a second reviewer checks every piece.</p>
+  <dl><div><dt>You get</dt><dd>Working pieces, each one checked by a second reviewer.</dd></div><div><dt>Your part</dt><dd>Try each piece as it lands and tell us what feels off.</dd></div></dl></div>
+  <div class="bm bm-build" role="img" aria-label="The original ReservWise demo fills in, one allocation at a time."><div class="bm-object r-laptop" data-bm="pull 0 3470" style="left:8%;top:14%;width:84%;rotate:0deg"><div class="r-screen"><img class="" src="/assets/img/services/motion/reservwise-page.webp" alt="" decoding="async" loading="lazy"><img class="bm-over" src="/assets/img/services/motion/reservwise-split.webp" alt="" decoding="async" loading="lazy" data-bm="down 280 3280"></div></div></div>
+</li>
+<li class="r-sheet-card p-step on-paper" id="step-4" data-stop="fold" data-in style="--n:3">
+  <div class="p-step__words"><span class="p-step__no" aria-hidden="true">4</span><h3>We connect it and test it</h3><p>It gets hooked to your other tools and tested with made-up records, never with your real customers.</p>
+  <dl><div><dt>You get</dt><dd>Sign-in, payments and messages connected and proven with made-up records.</dd></div><div><dt>Your part</dt><dd>Open the accounts in your name. You own them.</dd></div></dl></div>
+  <div class="bm bm-test" role="img" aria-label="A sample deposit goes through a test on the phone and reaches the connected ledger."><div class="bm-object bm-console" data-bm="left 0 900" style="left:6%;top:18%;width:57%;rotate:-3deg"><div class="bm-sample">Your business <br>Sample</div><div class="bm-entry" data-bm="ink 0 710">Test deposit</div><div class="bm-entry" data-bm="wipe 2080 810">Split recorded</div><div class="bm-entry" data-bm="wipe 2810 750">Ledger synced</div></div><div class="bm-object r-mobile" data-bm="lay 420 930" style="left:60%;top:5%;width:33%;rotate:4deg"><div class="r-screen"><div class="bm-proto"><div class="bm-sample">Your business <br>Sample</div><div class="bm-job" data-bm="down 270 680">Deposit</div><div class="bm-line" data-bm="wipe 760 690">Expenses</div><div class="bm-line" data-bm="wipe 1130 700">Reserve</div><div class="bm-submit" data-bm="press 1850 620">Test split<div class="bm-touch" data-bm="touch 1660 810"></div></div></div></div></div></div>
+</li>
+<li class="r-sheet-card p-step on-black" id="step-5" data-stop="rise" data-in style="--n:3">
+  <div class="p-step__words"><span class="p-step__no" aria-hidden="true">5</span><h3>You walk the finished app</h3><p>We go through the finished thing together, screen by screen, before anyone else gets in.</p>
+  <dl><div><dt>You get</dt><dd>Your real records copied over and checked before the real move.</dd></div><div><dt>Your part</dt><dd>Walk the finished app with us, screen by screen.</dd></div></dl></div>
+  <div class="bm bm-walk" role="img" aria-label="The real ReservWise walkthrough goes from the phone to the income split view."><div class="bm-object bm-tablet" data-bm="hinge 580 1150" style="left:24%;top:9%;width:70%;rotate:5deg"><div class="bm-glass"><img class="" src="/assets/img/services/motion/reservwise-page.webp" alt="" decoding="async" loading="lazy"><img class="bm-over" src="/assets/img/services/motion/reservwise-split.webp" alt="" decoding="async" loading="lazy" data-bm="develop 1400 1730"></div></div><div class="bm-object r-mobile" data-bm="lay 0 1400" style="left:7%;top:8%;width:32%;rotate:-6deg"><div class="r-screen"><img class="" src="/assets/img/services/motion/reservwise-phone.webp" alt="" decoding="async" loading="lazy"></div></div></div>
+</li>
+<li class="r-sheet-card p-step on-red" id="step-6" data-stop="side" data-in style="--n:3">
+  <div class="p-step__words"><span class="p-step__no" aria-hidden="true">6</span><h3>It goes live, and we look after it</h3><p>It opens when you say yes. After that we keep it fast, safe and up to date, with a written way to undo any change.</p>
+  <dl><div><dt>You get</dt><dd>A check right after launch and a week later, and a backup we have restored once to be sure.</dd></div><div><dt>Your yes</dt><dd>One yes: the launch time, the real records and who gets a sign-in.</dd></div></dl></div>
+  <div class="bm bm-release" role="img" aria-label="The real ReservWise page opens on computer and phone after review."><div class="bm-object r-laptop" style="left:8%;top:9%;width:82%;rotate:0deg"><div class="r-screen"><img class="" src="/assets/site/work/reservwise-computer-top.webp" alt="" decoding="async" loading="lazy"><img class="bm-over" src="/assets/site/work/reservwise-computer.webp" alt="" decoding="async" loading="lazy" data-bm="read 0 3550"></div></div><div class="bm-object r-mobile" data-bm="right 2150 1300" style="left:64%;top:21%;width:28%;rotate:0deg"><div class="r-screen"><img class="" src="/assets/img/services/motion/reservwise-phone.webp" alt="" decoding="async" loading="lazy"></div></div></div>
+</li></ol>
+
+<section class="p-get on-paper" data-stop="fold" data-in><h2><span class="r-rise" data-letters="stamp" style="--i:0;--wait:.2s">What</span> <span class="r-rise" style="--i:1">you <span class="r-glue"><span class="r-cut">get</span>.</span></span></h2><ul><li class="r-fade" style="--i:0">Customer and staff portals</li><li class="r-fade" style="--i:1">Dashboards and in-house tools</li><li class="r-fade" style="--i:2">Web apps that work well on a phone</li><li class="r-fade" style="--i:3">Design, clickable samples and the build</li><li class="r-fade" style="--i:4">Connections to your other tools, access rules, reports and launch help</li></ul></section>
+
+<section id="work" data-stop="open" data-in class="sm-work is-ink" aria-labelledby="work-title"><div class="sm-in"><div class="sm-work__top"><h2 id="work-title">Apps we run ourselves.</h2><p>These are our own products, built in-house. They are not client projects.</p></div><div class="sm-tours"><figure class="sm-tour" data-rest data-in><figcaption class="sm-name"><a href="/portfolio/case-studies/reservwise">ReservWise</a> <small>Built in-house</small></figcaption>
+<div class="r-tour sm-tour__set"><div class="r-laptop"><div class="r-screen"><img src="/assets/site/work/reservwise-computer.webp" alt="ReservWise on a computer" width="1200" height="3600" loading="lazy" decoding="async"></div></div><div class="r-mobile"><div class="r-screen"><img src="/assets/site/work/reservwise-phone.webp" alt="ReservWise on a phone" width="440" height="3400" loading="lazy" decoding="async"></div></div></div></figure></div><p class="sm-house">Also built in-house: <a href="/portfolio/case-studies/revelation-portal">Revelation Portal</a> and <a href="/portfolio/case-studies/life-os">Life OS</a></p><a class="r-link" href="/portfolio">See the full portfolio</a></div></section>
+
+<section class="p-more on-red" data-stop="slash" data-in><h2 data-in><span class="r-rise" data-letters="lock" style="--i:0;--wait:.2s">Works well</span> <span class="r-rise" style="--i:1">with<b>.</b></span></h2><ul class="s-films"><li data-in style="--i:0"><a class="r-film is-small" href="https://www.youtube.com/watch?v=Djs0oPgmI5A" target="_blank" rel="noopener" data-film-play data-title="Websites in one minute" data-youtube="Djs0oPgmI5A" data-file="/assets/video/services/story-website-v3.mp4" aria-label="Play the film: Websites in one minute">
+<span class="r-film__pic"><img src="/assets/site/film/websites-s.webp" width="640" height="360" alt="" loading="lazy" decoding="async"><i class="r-play" aria-hidden="true"></i></span></a><a class="s-films__row" href="/services/branding/websites-landing-pages"><h3>Websites</h3><svg class="r-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21 21 3M5 3h16v16"/></svg></a></li><li data-in style="--i:1"><a class="r-film is-small" href="https://www.youtube.com/watch?v=FmxUbeWPFIg" target="_blank" rel="noopener" data-film-play data-title="AI Automation Systems in one minute" data-youtube="FmxUbeWPFIg" data-file="/assets/video/services/story-ai-video-slop-v3.mp4" aria-label="Play the film: AI Automation Systems in one minute">
+<span class="r-film__pic"><img src="/assets/site/film/ai-s.webp" width="640" height="360" alt="" loading="lazy" decoding="async"><i class="r-play" aria-hidden="true"></i></span></a><a class="s-films__row" href="/services/sales/ai-automation-systems"><h3>AI Automation Systems</h3><svg class="r-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21 21 3M5 3h16v16"/></svg></a></li><li data-in style="--i:2"><a class="r-film is-small" href="https://www.youtube.com/watch?v=8jos6SgBG9s" target="_blank" rel="noopener" data-film-play data-title="CRMs / Sales Tools in one minute" data-youtube="8jos6SgBG9s" data-file="/assets/video/services/story-crm-v3.mp4" aria-label="Play the film: CRMs / Sales Tools in one minute">
+<span class="r-film__pic"><img src="/assets/site/film/crm-s.webp" width="640" height="360" alt="" loading="lazy" decoding="async"><i class="r-play" aria-hidden="true"></i></span></a><a class="s-films__row" href="/services/sales/crm-sales-infrastructure"><h3>CRMs / Sales Tools</h3><svg class="r-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21 21 3M5 3h16v16"/></svg></a></li></ul></section>
+</div>
+<section class="r-doors" data-stop="rise" data-in aria-labelledby="doors-title">
+  <h2 id="doors-title"><span class="r-rise" style="--i:0">Tell us what</span> <span class="r-rise" data-letters="lock" style="--i:1">isn't working<b>.</b></span></h2>
+  <div>
+    <a href="/booking" class="r-door r-fade" style="--i:2" data-cta="primary" data-cta-placement="doors" data-booking-open="1"><h3>Start a growth conversation</h3><p>Book a 30-minute strategy session. We’ll tell you what we would fix first and why.</p><svg class="r-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21 21 3M5 3h16v16"/></svg></a>
+    <a href="/contact" class="r-door r-fade" style="--i:3"><h3>Send a message</h3><p>Tell us where you’re stuck, in your own words.</p><svg class="r-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21 21 3M5 3h16v16"/></svg></a>
   </div>
 </section>
-
-<section class="p-cta">
-  <div class="container fade-up"><h2>Need Apps?</h2><p>Tell us what you are trying to improve. We will ask a few direct questions, explain the right next step, and be honest about fit.</p><a href="/booking" class="btn btn--white" data-booking-open="1">Start a Conversation <i class="fa-solid fa-arrow-right"></i></a></div>
-</section>
-
-<!-- RA-FOOTER-CANONICAL-START -->
-<footer class="ra-footer">
-  <div class="container">
-    <div class="ra-footer__inner">
-      <div class="ra-footer__brand">
-        <div class="ra-footer__logo">
-          <img src="/assets/brand/current/ra-lockup-red.png" alt="Revelation Agency" width="960" height="960">
-        </div>
-        <p>We run Branding, Marketing, and Sales as one connected growth system &mdash; and make the receipts visible.</p>
-        <div class="ra-footer__tagline">Branding. Marketing. Sales Systems.</div>
-        <div class="ra-footer__social">
-          <a href="https://www.linkedin.com/company/reviiiagency" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-          <a href="https://www.instagram.com/reviiiagency/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-          <a href="https://www.facebook.com/revelationagency/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
-        </div>
-        <address style="font-style:normal; margin-top:18px; font-size:12.5px; line-height:1.55; color:rgba(255,255,255,0.5); letter-spacing:0.01em;">
-          <div style="color:rgba(255,255,255,0.72); font-weight:600; letter-spacing:0.08em; font-size:11px; text-transform:uppercase; margin-bottom:6px;">Revelation Agency</div>
-          <div>55 Shaw Ave. #201</div>
-          <div>Clovis, CA 93612</div>
-          <div style="margin-top:6px; font-style:italic; color:rgba(255,255,255,0.55);">We work remotely across the globe.</div>
-        </address>
-      </div>
-
-      <div class="ra-footer__nav ra-footer__nav--services">
-        <h5>Services</h5>
-        <ul class="ra-footer__svc">
-          <li class="ra-footer__svc-group">
-            <a class="ra-footer__svc-parent" href="/services/branding">Branding<span class="ra-footer__svc-caret" aria-hidden="true">&#9662;</span></a>
-            <ul class="ra-footer__svc-children">
-              <li><a href="/services/branding/websites-landing-pages">Websites</a></li>
-              <li><a href="/services/branding/apps-digital-products">Apps</a></li>
-              <li><a href="/services/branding/brand-strategy-identity">Brand Identity</a></li>
-              <li><a href="/services/branding/design">Design</a></li>
-              <li><a href="/services/branding/video-visual-content">Video</a></li>
-            </ul>
-          </li>
-          <li class="ra-footer__svc-group">
-            <a class="ra-footer__svc-parent" href="/services/marketing">Marketing<span class="ra-footer__svc-caret" aria-hidden="true">&#9662;</span></a>
-            <ul class="ra-footer__svc-children">
-              <li><a href="/services/marketing/seo-ai-visibility">SEO / AI Answers</a></li>
-              <li><a href="/services/marketing/social-media">Social Media</a></li>
-              <li><a href="/services/marketing/digital-ads">Digital Advertising</a></li>
-              <li><a href="/services/marketing/email-lifecycle-marketing">Customer Nurture</a></li>
-            </ul>
-          </li>
-          <li class="ra-footer__svc-group">
-            <a class="ra-footer__svc-parent" href="/services/sales">Sales Systems<span class="ra-footer__svc-caret" aria-hidden="true">&#9662;</span></a>
-            <ul class="ra-footer__svc-children">
-              <li><a href="/services/sales/lead-generation-outreach">Outreach</a></li>
-              <li><a href="/services/sales/lead-gen-ads">Lead Gen Ads</a></li>
-              <li><a href="/services/sales/crm-sales-infrastructure">CRMs / Sales Tools</a></li>
-              <li><a href="/services/sales/ai-automation-systems">AI Automation Systems</a></li>
-            </ul>
-          </li>
-        </ul>
-      </div>
-
-
-      <div class="ra-footer__nav">
-        <h5>Connect</h5>
-        <ul>
-          <li><a href="/the-reveal">The Reveal</a></li>
-          <li><a href="/portfolio">Portfolio</a></li>
-          <li><a href="/contact">Contact</a></li>
-          <li><a href="tel:+15592017039">(559) 201-7039</a></li>
-          <li><a href="mailto:connect@revelationagency.com">connect@revelationagency.com</a></li>
-        </ul>
-      </div>
-
-      <div class="ra-footer__cta">
-        <h4>Ready to connect your growth system?</h4>
-        <p>Bring the constraint. We'll read the connected system, name the highest-leverage next move, and be direct about fit.</p>
-        <a href="/booking" class="btn btn--primary" style="width:100%; justify-content:center;">Start a Growth Conversation <i class="fa-solid fa-arrow-right btn-arrow"></i></a>
-      </div>
-    </div>
-
-    <div class="ra-footer__bottom">
-      <p class="ra-footer__copyright">&copy; 2026 <a href="/">Revelation Agency</a>. Branding. Marketing. Sales Systems.</p>
-    </div>
+</main>
+<footer class="r-foot">
+  <div class="r-foot__top">
+    <a class="r-foot__mark" href="/" aria-label="Revelation Agency home"><img src="/assets/site/mark.webp" width="400" height="297" alt="" loading="lazy"></a>
+    <p>We help with Marketing &amp; Sales.</p>
+    <form class="r-mini ra-footer__miniform" data-booking-url="/booking" novalidate>
+      <h2>Let's connect<b>.</b></h2>
+      <label><span>Your name</span><input type="text" name="name" autocomplete="name" required maxlength="80"></label>
+      <label><span>Phone number</span><input type="tel" name="phone" autocomplete="tel" required maxlength="30"></label>
+      <button class="r-btn" type="submit">Start the conversation<svg class="r-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21 21 3M5 3h16v16"/></svg></button>
+      <p class="ra-footer__miniform-status" role="status" aria-live="polite"></p>
+    </form>
   </div>
+  <div class="r-foot__links">
+    <section><h2><a href="/services/branding">Branding</a></h2><ul><li><a href="/services/branding/websites-landing-pages">Websites</a></li><li><a href="/services/branding/apps-digital-products">Apps</a></li><li><a href="/services/branding/brand-strategy-identity">Brand Identity</a></li><li><a href="/services/branding/design">Design</a></li><li><a href="/services/branding/video-visual-content">Video</a></li></ul></section>
+    <section><h2><a href="/services/marketing">Marketing</a></h2><ul><li><a href="/services/marketing/seo-ai-visibility">SEO / AI Answers</a></li><li><a href="/services/marketing/social-media">Social Media</a></li><li><a href="/services/marketing/digital-ads">Digital Advertising</a></li><li><a href="/services/marketing/email-lifecycle-marketing">Customer Nurture</a></li></ul></section>
+    <section><h2><a href="/services/sales">Sales Systems</a></h2><ul><li><a href="/services/sales/lead-generation-outreach">Outreach</a></li><li><a href="/services/sales/lead-gen-ads">Lead Gen Ads</a></li><li><a href="/services/sales/crm-sales-infrastructure">CRMs / Sales Tools</a></li><li><a href="/services/sales/ai-automation-systems">AI Automation Systems</a></li></ul></section>
+    <section><h2>Connect</h2><ul><li><a href="/portfolio">Portfolio</a></li><li><a href="/about">About</a></li><li><a href="/the-reveal">The Reveal</a></li><li><a href="/faq">Questions</a></li><li><a href="/contact">Contact</a></li></ul></section>
+    <section><h2>Clovis, California</h2><ul><li>55 Shaw Ave. #201<br>Clovis, CA 93612</li><li><a href="tel:+15592017039">(559) 201-7039</a></li><li><a href="mailto:connect@revelationagency.com">connect@revelationagency.com</a></li></ul></section>
+  </div>
+  <div class="r-foot__end"><p>&copy; <span data-ra-current-year>2026</span> Revelation Agency</p><p><a href="/privacy">Privacy</a> <a href="/sms-terms">Text terms</a></p><p><a href="https://www.linkedin.com/company/reviiiagency" target="_blank" rel="noopener">LinkedIn</a> <a href="https://www.instagram.com/revelation.agency/" target="_blank" rel="noopener">Instagram</a> <a href="https://www.facebook.com/revelationagency/" target="_blank" rel="noopener">Facebook</a></p><a href="#top">Back to top <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V2M3 11l9-9 9 9"/></svg></a></div>
 </footer>
-<!-- RA-FOOTER-CANONICAL-END -->
-
-<script src="../../assets/js/analytics-events.js" defer></script>
-<!-- RA-REFRESH-2026:js -->
-<script src="/assets/js/ra-refresh-2026.js?v=20260817g" defer></script>
+<script src="/assets/js/analytics-events.js" defer></script>
+<script src="/assets/site/ra-chat.js?v=20261223a" defer></script>
+<script src="/assets/site/steps.js?v=20261225n10" defer></script>
 </body>
 </html>

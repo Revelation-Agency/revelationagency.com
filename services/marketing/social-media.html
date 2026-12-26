@@ -2,18 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-  <!-- RA-PWA-HEAD:start -->
-
-
-<link rel="manifest" href="/manifest.webmanifest">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Revelation">
-  <!-- RA-PWA-HEAD:end -->
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Social Media | Marketing Services | Revelation Agency</title>
 <meta name="description" content="Consistent social content that builds familiarity, trust, and demand.">
-<link rel="canonical" href="https://www.revelationagency.com/services/marketing/social-media">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Revelation Agency">
 <meta property="og:title" content="Social Media | Marketing Services | Revelation Agency">
@@ -21,379 +12,155 @@
 <meta property="og:url" content="https://www.revelationagency.com/services/marketing/social-media">
 <meta property="og:image" content="https://www.revelationagency.com/assets/brand/current/ra-social-card.png">
 <meta name="twitter:card" content="summary_large_image">
-
-<link rel="preload" as="font" type="font/woff2" href="/assets/webfonts/Orbitron-VF.woff2" crossorigin>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Orbitron:wght@400;500;600;700;800;900&display=swap">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-<style>
-@font-face { font-family: 'Orbitron'; src: url('../../assets/webfonts/Orbitron-VF.woff2') format('woff2'); font-weight: 400 900; font-style: normal; font-display: swap; }
-
-:root {
-  --red: #C91C1D; --red-deep: #9E1115; --red-dark: #780A0E;
-  --charcoal: #2B2B2B; --black: #181818; --off-black: #1E1E1E;
-  --grey-light: #F7F7F5; --grey-mid: #EDECE9; --white: #FFFFFF;
-  --font-head: 'Bebas Neue', 'Orbitron', sans-serif;
-  --font-body: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  --btn-radius: 45px 0 45px 45px;
-  --section-pad: 110px 0;
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; font-size: 16px; }
-body { font-family: var(--font-body); font-size: 1rem; line-height: 1.65; color: var(--charcoal); background: var(--white); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
-img { display: block; max-width: 100%; }
-a { color: inherit; text-decoration: none; }
-.container { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
-.eyebrow { font-family: var(--font-body); font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--red); display: inline-block; margin-bottom: 16px; }
-h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
-.highlight { color: var(--red); }
-
-.btn { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-body); font-size: 14px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 16px 36px; border-radius: var(--btn-radius); border: none; cursor: pointer; transition: transform .25s var(--ease-out), background .25s, box-shadow .25s; text-decoration: none; position: relative; overflow: hidden; }
-.btn--primary { background: var(--red); color: var(--white); }
-.btn--primary:hover { background: var(--red-deep); transform: translateY(-2px); box-shadow: 0 12px 32px rgba(201,28,29,0.4); }
-.btn--outline { background: transparent; color: var(--charcoal); border: 1.5px solid rgba(43,43,43,0.3); }
-.btn--outline:hover { border-color: var(--charcoal); background: var(--charcoal); color: var(--white); }
-.btn--white { background: var(--white); color: var(--charcoal); }
-.btn--white:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(0,0,0,0.15); }
-.btn--ghost-dark { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,0.25); }
-.btn--ghost-dark:hover { border-color: #fff; background: #fff; color: var(--charcoal); }
-
-/* Pillar page skeleton */
-.p-hero { background: var(--off-black); color: var(--white); padding: 160px 0 100px; position: relative; overflow: hidden; }
-.p-hero::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px); background-size: 44px 44px; }
-.p-hero__inner { position: relative; max-width: 900px; }
-.p-hero h1 { font-size: clamp(44px, 6vw, 84px); line-height: 1.02; color: var(--white); margin-bottom: 22px; }
-.p-hero p.lead { font-size: 19px; line-height: 1.65; color: rgba(255,255,255,0.7); max-width: 720px; margin-bottom: 36px; }
-.p-hero__cta { display: flex; flex-wrap: wrap; gap: 16px; }
-
-.p-section { padding: var(--section-pad); }
-.p-section--dark { background: var(--off-black); color: var(--white); }
-.p-section--grey { background: var(--grey-light); }
-.p-section h2 { font-size: clamp(30px, 3.6vw, 50px); margin-bottom: 18px; }
-.p-section p.lead { font-size: 18px; color: #555; line-height: 1.7; max-width: 780px; margin-bottom: 42px; }
-.p-section--dark p.lead { color: rgba(255,255,255,0.7); }
-
-.p-leaves { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
-.p-leaf { background: var(--white); border: 1px solid rgba(0,0,0,0.08); border-radius: 20px; padding: 32px 28px; display: flex; flex-direction: column; gap: 12px; transition: transform .25s var(--ease-out), box-shadow .25s, border-color .25s; }
-.p-leaf:hover { transform: translateY(-3px); box-shadow: 0 18px 44px rgba(0,0,0,0.08); border-color: rgba(201,28,29,0.4); }
-.p-leaf__num { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--red); }
-.p-leaf h3 { font-size: 22px; }
-.p-leaf p { font-size: 15px; color: #555; line-height: 1.6; }
-.p-leaf__cta { margin-top: 8px; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--red); }
-
-.p-two { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
-.p-two h2 { margin-bottom: 20px; }
-.p-two ul { list-style: none; display: flex; flex-direction: column; gap: 14px; }
-.p-two li { padding-left: 28px; position: relative; font-size: 16px; color: #333; line-height: 1.6; }
-.p-two li::before { content: ""; position: absolute; left: 0; top: 10px; width: 14px; height: 2px; background: var(--red); }
-
-.p-crosscut { background: linear-gradient(135deg, #1a1a1a 0%, #2a1518 100%); color: #fff; padding: 90px 0; }
-.p-crosscut h2 { margin-bottom: 18px; }
-.p-crosscut p { font-size: 17px; line-height: 1.65; color: rgba(255,255,255,0.72); max-width: 760px; margin-bottom: 24px; }
-
-.p-cta { background: var(--red); color: var(--white); padding: 100px 0; text-align: center; }
-.p-cta h2 { font-size: clamp(30px, 3.8vw, 48px); color: var(--white); margin-bottom: 18px; }
-.p-cta p { font-size: 17px; color: rgba(255,255,255,0.85); max-width: 620px; margin: 0 auto 32px; }
-.p-cta .btn--white { background: var(--white); color: var(--red); }
-.p-cta .btn--white:hover { background: var(--charcoal); color: var(--white); }
-
-@media (max-width: 780px) {
-  .p-two { grid-template-columns: 1fr; gap: 32px; }
-  .p-hero { padding: 130px 0 72px; }
-}
-</style>
-<!-- RA-NAV-FOOTER-CSS:start -->
-<link rel="stylesheet" href="/assets/css/ra-nav-footer.css">
-<!-- RA-NAV-FOOTER-CSS:end -->
-<!-- RA-REFRESH-2026:css -->
-<link rel="stylesheet" href="/assets/css/ra-refresh-2026.css?v=20261221a">
 <meta name="twitter:image" content="https://www.revelationagency.com/assets/brand/current/ra-social-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:title" content="Social Media | Marketing Services | Revelation Agency">
-  <meta name="twitter:description" content="Consistent social content that builds familiarity, trust, and demand.">
-<meta name="theme-color" content="#C91C1D">
-<!-- RA-REFRESH-2026:favicons -->
+<meta name="twitter:description" content="Consistent social content that builds familiarity, trust, and demand.">
+<link rel="canonical" href="https://www.revelationagency.com/services/marketing/social-media">
+<meta name="theme-color" content="#0c0c0c">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Revelation">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<!-- /RA-REFRESH-2026:favicons -->
-<link rel="stylesheet" href="/assets/css/ra-premium-brand-2026.css?v=20260820a">
+<link rel="preload" href="/assets/webfonts/bebas.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/webfonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js','sm-wait');setTimeout(function(){document.documentElement.classList.remove('sm-wait')},2500)</script>
+<link rel="stylesheet" href="/assets/css/svc-motion.css?v=20261225r6">
+<link rel="stylesheet" href="/assets/site/site.css?v=20261225r6">
+<script src="/assets/js/svc-motion.js?v=20261225r6" defer></script>
+<script src="/assets/site/site.js?v=20261225r6" defer onerror="document.documentElement.classList.remove('js')"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Social Media in 60 seconds","description":"An old post promises big things. One person asks if the business is still open and the owner's mom leaves a heart. A customer drives by to check. The baker is busy through March. The narrator describes planning, approving and scheduling posts. The question gets a reply offering Tuesday, and Mom leaves another heart.","thumbnailUrl":"https://www.revelationagency.com/assets/site/film/social.webp","uploadDate":"2026-12-23","contentUrl":"https://www.revelationagency.com/assets/video/services/story-social-v4.mp4"}</script>
+<link rel="stylesheet" href="/assets/site/steps.css?v=20261225n10">
 </head>
-<body data-ra-service="social-media" data-ra-visual="marketing">
+<body id="top" class="r is-leaf" data-mast="light">
+<a class="r-skip" href="#main">Skip to content</a>
+<header class="r-mast" id="ra-nav">
+  <a class="r-mark" href="/" aria-label="Revelation Agency home"><img src="/assets/site/mark.webp" width="400" height="297" alt=""></a>
+  <nav id="r-nav" aria-label="Main">
+    <div class="r-has"><a href="/services" aria-current="page">Services</a><button type="button" aria-label="Show all services" aria-expanded="false" aria-controls="r-sheet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button></div>
+    <div class="r-sheet" id="r-sheet"><div>
+      <section><a class="r-sheet__top" href="/services/branding">Branding</a><p>Look clear and professional.</p><ul><li><a href="/services/branding/websites-landing-pages">Websites</a></li><li><a href="/services/branding/apps-digital-products">Apps</a></li><li><a href="/services/branding/brand-strategy-identity">Brand Identity</a></li><li><a href="/services/branding/design">Design</a></li><li><a href="/services/branding/video-visual-content">Video</a></li></ul></section>
+      <section><a class="r-sheet__top" href="/services/marketing">Marketing</a><p>Reach and nurture customers.</p><ul><li><a href="/services/marketing/seo-ai-visibility">SEO / AI Answers</a></li><li><a href="/services/marketing/social-media" aria-current="page">Social Media</a></li><li><a href="/services/marketing/digital-ads">Digital Advertising</a></li><li><a href="/services/marketing/email-lifecycle-marketing">Customer Nurture</a></li></ul></section>
+      <section><a class="r-sheet__top" href="/services/sales">Sales Systems</a><p>Create and manage opportunities.</p><ul><li><a href="/services/sales/lead-generation-outreach">Outreach</a></li><li><a href="/services/sales/lead-gen-ads">Lead Gen Ads</a></li><li><a href="/services/sales/crm-sales-infrastructure">CRMs / Sales Tools</a></li><li><a href="/services/sales/ai-automation-systems">AI Automation Systems</a></li></ul></section>
+    </div></div>
+    <a href="/portfolio">Portfolio</a>
+    <a href="/about">About</a>
+    <a href="/the-reveal">The Reveal</a>
+    <a href="/contact">Contact</a>
+  </nav>
+  <a class="r-talk" href="/booking" data-cta="primary" data-cta-placement="menu" data-booking-open="1"><span>Start a growth conversation</span><span>Start here</span></a>
+  <button class="r-menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="r-nav"><i></i><i></i></button>
+</header>
+<main id="main">
+<div class="sm">
+<section data-stop="glide" data-travel class="sm-hero is-white ">
+<link rel="stylesheet" href="/assets/site/motion/marketing.css">
+<script src="/assets/site/motion/marketing.js" defer></script>
+<div class="sm-hero__words"><div class="sm-hero__name">Social Media</div>
+<h1>A steady social presence that looks like your business on its <span class="mk-mark">best day<i class="mk-line"></i></span><b>.</b></h1>
+<p>We plan the posts, capture the photos and video, make the content and keep it going out on schedule, aimed at the customers you want and not just posting to stay busy.</p>
+<div class="sm-acts"><a href="/booking" class="btn btn--primary" data-cta="primary" data-cta-placement="service-top" data-booking-open="1">Book a strategy session</a><a href="#work" class="sm-ghost">See the work</a></div></div>
+<div class="mk mk-social" role="img" aria-label="Sample. Your business crops a photo of our Ivory Pool Services cap design. The owner approves a sample portfolio post for Monday, then the content calendar fills."><div class="mk-set"><div class="mk-tablet" data-mk="tilt 0 760"><div><div class="mk-label"><span>Your business</span><span>Sample</span></div><div class="mk-editor"><div><div class="mk-proof" data-mk="crop 260 1370"><img width="1376" height="768" loading="eager" decoding="async" src="/assets/img/services/motion/ivory-hat.webp" alt=""></div><small class="mk-credit">Our design · Ivory Pool Services</small></div><div><div class="mk-caption" data-mk="read 1810 1000">From sketch to stitch.</div><div class="mk-approved" data-mk="press 3080 600">Owner approved</div></div></div><div class="mk-calendar" data-mk="read 3540 780"><div class="mk-month"><strong>June</strong><span>Mon 3 · Design</span></div>
+    <div class="mk-days"><small>M</small><small>T</small><small>W</small><small>T</small><small>F</small><small>S</small><small>S</small>
+    <i></i><i></i><i></i><i></i><i></i><span>1</span><span>2</span><span>3<div class="mk-day" data-mk="slot 4210 470"><img width="1376" height="768" loading="eager" decoding="async" src="/assets/img/services/motion/ivory-hat.webp" alt=""></div></span><span>4</span><span>5<div class="mk-ink" data-mk="slot 4936 470">5</div></span><span>6</span><span>7</span><span>8<div class="mk-ink" data-mk="slot 5062 470">8</div></span><span>9</span><span>10<div class="mk-ink" data-mk="slot 5188 470">10</div></span><span>11</span><span>12<div class="mk-ink" data-mk="slot 5314 470">12</div></span><span>13</span><span>14</span><span>15<div class="mk-ink" data-mk="slot 5440 470">15</div></span><span>16</span><span>17<div class="mk-ink" data-mk="slot 5566 470">17</div></span><span>18</span><span>19<div class="mk-ink" data-mk="slot 5692 470">19</div></span><span>20</span><span>21</span><span>22<div class="mk-ink" data-mk="slot 5818 470">22</div></span><span>23</span><span>24<div class="mk-ink" data-mk="slot 5944 470">24</div></span><span>25</span><span>26<div class="mk-ink" data-mk="slot 6070 470">26</div></span><span>27</span><span>28</span><span>29<div class="mk-ink" data-mk="slot 6196 470">29</div></span><span>30</span></div></div></div></div></div></div>
+<button type="button" class="sm-again is-chip" data-replay hidden>Play it again</button></section>
 
-<!-- RA-NAV-CANONICAL-START -->
-<nav class="ra-nav" id="ra-nav">
-  <div class="ra-nav__inner">
-    <a href="/" class="ra-nav__logo" aria-label="Revelation Agency">
-      <img src="/assets/brand/current/ra-mark-red.png" alt="Revelation Agency" width="640" height="640">
-    </a>
-
-    <ul class="ra-nav__links">
-      <li><a href="/">Home</a></li>
-      <li><a href="/about">About</a></li>
-      <li class="has-drop">
-        <a href="/services" class="is-current">Services <i class="fa-solid fa-chevron-down" style="font-size:9px;margin-left:3px;"></i></a>
-        <button class="ra-nav__services-toggle" type="button" aria-label="Toggle Services menu" aria-expanded="false">&#9662;</button>
-        <ul class="ra-drop ra-drop--l2">
-          <li class="has-drop-l3">
-            <a href="/services/branding">Branding <i class="fa-solid fa-chevron-right ra-drop__arrow"></i></a>
-            <button class="ra-nav__l2-toggle" type="button" aria-label="Toggle Branding menu" aria-expanded="false">&#9662;</button>
-            <ul class="ra-drop ra-drop--l3">
-              <li><a href="/services/branding/websites-landing-pages">Websites</a></li>
-              <li><a href="/services/branding/apps-digital-products">Apps</a></li>
-              <li><a href="/services/branding/brand-strategy-identity">Brand Identity</a></li>
-              <li><a href="/services/branding/design">Design</a></li>
-              <li><a href="/services/branding/video-visual-content">Video</a></li>
-            </ul>
-          </li>
-          <li class="has-drop-l3">
-            <a href="/services/marketing">Marketing <i class="fa-solid fa-chevron-right ra-drop__arrow"></i></a>
-            <button class="ra-nav__l2-toggle" type="button" aria-label="Toggle Marketing menu" aria-expanded="false">&#9662;</button>
-            <ul class="ra-drop ra-drop--l3">
-              <li><a href="/services/marketing/seo-ai-visibility">SEO / AI Answers</a></li>
-              <li><a href="/services/marketing/social-media">Social Media</a></li>
-              <li><a href="/services/marketing/digital-ads">Digital Advertising</a></li>
-              <li><a href="/services/marketing/email-lifecycle-marketing">Customer Nurture</a></li>
-            </ul>
-          </li>
-          <li class="has-drop-l3">
-            <a href="/services/sales">Sales Systems <i class="fa-solid fa-chevron-right ra-drop__arrow"></i></a>
-            <button class="ra-nav__l2-toggle" type="button" aria-label="Toggle Sales Systems menu" aria-expanded="false">&#9662;</button>
-            <ul class="ra-drop ra-drop--l3">
-              <li><a href="/services/sales/lead-generation-outreach">Outreach</a></li>
-              <li><a href="/services/sales/lead-gen-ads">Lead Gen Ads</a></li>
-              <li><a href="/services/sales/crm-sales-infrastructure">CRMs / Sales Tools</a></li>
-              <li><a href="/services/sales/ai-automation-systems">AI Automation Systems</a></li>
-            </ul>
-          </li>
-        </ul>
-      </li>
-      <li><a href="/the-reveal">The Reveal</a></li>
-      <li class="has-drop">
-        <a href="/portfolio">Portfolio <i class="fa-solid fa-chevron-down" style="font-size:9px;margin-left:3px;"></i></a>
-        <button class="ra-nav__services-toggle" type="button" aria-label="Toggle Portfolio menu" aria-expanded="false">&#9662;</button>
-        <ul class="ra-drop ra-drop--l2">
-          <li class="has-drop-l3">
-            <a href="/portfolio/branding">Branding Work <i class="fa-solid fa-chevron-right ra-drop__arrow"></i></a>
-            <button class="ra-nav__l2-toggle" type="button" aria-label="Toggle Branding portfolio menu" aria-expanded="false">&#9662;</button>
-            <ul class="ra-drop ra-drop--l3">
-              <li><a href="/portfolio?filter=b1">Websites</a></li>
-              <li><a href="/portfolio?filter=b2">Apps</a></li>
-              <li><a href="/portfolio?filter=b3">Brand Identity</a></li>
-              <li><a href="/portfolio?filter=b4">Design</a></li>
-              <li><a href="/portfolio?filter=b5">Video</a></li>
-            </ul>
-          </li>
-          <li class="has-drop-l3">
-            <a href="/portfolio/marketing">Marketing Work <i class="fa-solid fa-chevron-right ra-drop__arrow"></i></a>
-            <button class="ra-nav__l2-toggle" type="button" aria-label="Toggle Marketing portfolio menu" aria-expanded="false">&#9662;</button>
-            <ul class="ra-drop ra-drop--l3">
-              <li><a href="/portfolio?filter=m1">SEO / AI Answers</a></li>
-              <li><a href="/portfolio?filter=m2">Social Media</a></li>
-              <li><a href="/portfolio?filter=m3">Digital Advertising</a></li>
-              <li><a href="/portfolio?filter=m4">Customer Nurture</a></li>
-            </ul>
-          </li>
-          <li class="has-drop-l3">
-            <a href="/portfolio/sales">Sales Systems Work <i class="fa-solid fa-chevron-right ra-drop__arrow"></i></a>
-            <button class="ra-nav__l2-toggle" type="button" aria-label="Toggle Sales Systems portfolio menu" aria-expanded="false">&#9662;</button>
-            <ul class="ra-drop ra-drop--l3">
-              <li><a href="/portfolio?filter=s1">Outreach</a></li>
-              <li><a href="/portfolio?filter=s2">Lead Gen Ads</a></li>
-              <li><a href="/portfolio?filter=s3">CRMs / Sales Tools</a></li>
-              <li><a href="/portfolio?filter=s4">AI Automation Systems</a></li>
-            </ul>
-          </li>
-          <li><a href="/portfolio" style="padding:10px 12px;font-size:13px;color:var(--charcoal);opacity:0.7;">All Work</a></li>
-        </ul>
-      </li>
-      <li><a href="/contact">Contact</a></li>
-    </ul>
-
-    <div class="ra-nav__right">
-      <a href="/booking" class="btn btn--primary ra-nav__cta" style="padding: 12px 24px; font-size: 13px;" data-cta="primary" data-cta-placement="nav" data-booking-open="1">Start a Growth Conversation <i class="fa-solid fa-arrow-right btn-arrow"></i></a>
-      <a href="/booking" class="btn btn--primary ra-nav__cta-mobile" style="padding: 10px 16px; font-size: 12px;" data-cta="primary" data-cta-placement="nav-mobile" data-booking-open="1">Start Here</a>
-    </div>
-
-    <button class="ra-nav__hamburger" id="ra-nav-hamburger" aria-label="Toggle menu" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-</nav>
-<!-- RA-NAV-CANONICAL-END -->
-
-<section class="p-hero ra-service-hero" data-service-code="M2">
-  <div class="container">
-    <div class="p-hero__inner fade-up">
-      <div class="eyebrow" style="color:rgba(255,255,255,0.62);">Marketing Service</div>
-      <h1>Social Media</h1>
-      <p class="lead">Consistent social content that builds familiarity, trust, and demand.</p>
-      <div class="p-hero__cta">
-        <a href="/booking" class="btn btn--primary" data-cta="primary" data-cta-placement="leaf-hero" data-booking-open="1">Start a Conversation <i class="fa-solid fa-arrow-right"></i></a>
-        <a href="/services/marketing" class="btn btn--ghost-dark">See all Marketing services</a>
-      </div>
-    </div>
-  </div>
+<section class="r-theater" data-in data-stop="slash">
+  <div class="r-theater__words"><h2><span class="r-rise" style="--i:0">See it in</span> <span class="r-rise" data-letters="stamp" style="--i:1">one minute<b>.</b></span></h2><p class="r-say r-fade" style="--i:2">What does your last post say about you?</p></div>
+  <div class="r-open"><a class="r-film is-big" href="/assets/video/services/story-social-v4.mp4" target="_blank" rel="noopener" data-film-play data-title="Social Media in 60 seconds" data-file="/assets/video/services/story-social-v4.mp4" aria-label="Play the film: Social Media in 60 seconds">
+<span class="r-film__pic"><img src="/assets/site/film/social.webp" width="1280" height="720" alt="" loading="lazy" decoding="async"><i class="r-play" aria-hidden="true"></i></span></a></div>
 </section>
 
-<section class="p-section ra-service-intro">
-  <div class="container">
-    <div class="ra-service-intro__lede fade-up">
-      <div class="eyebrow">What It Is</div>
-      <h2>Social Media, explained plainly.</h2>
-      <p class="lead">We plan the content, capture the material, produce the posts, and manage the publishing rhythm. The work is tied to a clear audience and business objective—not posting simply to stay busy.</p>
-    </div>
-    <div class="p-two">
-      <div class="fade-up fade-up-d1"><div class="eyebrow">What We Do</div><h2>Included in the work.</h2><ul><li>Channel and content strategy</li><li>Content capture, writing, design, and editing</li><li>Publishing and community support</li><li>Short-form video and campaign content</li><li>Reporting tied to useful business signals</li></ul></div>
-      <div class="fade-up fade-up-d2"><div class="eyebrow">How We Work</div><h2>Clear and accountable.</h2><ul><li>Choose channels based on the audience</li><li>Build repeatable content pillars</li><li>Turn one production into many useful pieces</li><li>Review what creates attention, trust, and action</li></ul></div>
-    </div>
-  </div>
+<section class="p-road on-paper" id="steps" data-stop="push" data-in style="--steps:6" aria-labelledby="road-title">
+  <div class="p-road__top"><h2 id="road-title"><span class="r-rise" data-letters="lock" style="--i:0;--wait:.2s">How it <span class="r-glue"><span class="r-cut">goes</span>.</span></span></h2><p class="r-say r-fade" style="--i:1">You see a whole month at once, and it goes out only after your yes.</p></div>
+  <ol><li style="--n:0"><a href="#step-1"><i class="is-yes" aria-hidden="true"></i><h3>We set your goals and what to post</h3><small>You say yes</small></a></li><li style="--n:1"><a href="#step-2"><i class="is-yes" aria-hidden="true"></i><h3>You approve how your posts look</h3><small>You say yes</small></a></li><li style="--n:2"><a href="#step-3"><i aria-hidden="true"></i><h3>You see the whole month at once</h3></a></li><li style="--n:3"><a href="#step-4"><i class="is-yes" aria-hidden="true"></i><h3>You say yes before anything posts</h3><small>You say yes</small></a></li><li style="--n:4"><a href="#step-5"><i aria-hidden="true"></i><h3>It posts on schedule, and we answer people</h3></a></li><li style="--n:5"><a href="#step-6"><i aria-hidden="true"></i><h3>You see what worked</h3></a></li></ol>
 </section>
 
-<section class="p-section p-section--grey ra-service-proof-section">
-  <div class="container">
-    <div class="ra-service-proof-heading fade-up"><div class="eyebrow">Related Work</div><h2>See Social Media in real projects.</h2><p class="lead">These are real client engagements. Generated concept art is never presented as client proof.</p></div>
-    <div class="ra-service-proof-grid">
-      <a class="ra-service-proof fade-up fade-up-d1" href="/portfolio/case-studies/net-metering-systems">
-        <img src="/assets/img/portfolio/net-metering-systems/thumbnail.png" alt="Net Metering Systems case study" loading="lazy" width="1600" height="900">
-        <span>Related work</span>
-        <strong>Net Metering Systems</strong>
-        <p>Website, content, SEO, paid media, CRM, and automation.</p>
-      </a>
-      <a class="ra-service-proof fade-up fade-up-d2" href="/portfolio/case-studies/trust-energy">
-        <img src="/assets/img/portfolio/trust-energy/thumbnail.png" alt="Trust Energy case study" loading="lazy" width="1600" height="900">
-        <span>Related work</span>
-        <strong>Trust Energy</strong>
-        <p>Brand, video, social, paid media, CRM, and sales tools.</p>
-      </a>
-      <a class="ra-service-proof fade-up fade-up-d3" href="/portfolio/case-studies/the-whole-vine">
-        <img src="/assets/img/portfolio/the-whole-vine/thumbnail.png" alt="The Whole Vine Festival case study" loading="lazy" width="1600" height="900">
-        <span>Related work</span>
-        <strong>The Whole Vine Festival</strong>
-        <p>Website, social media, video, and campaign delivery.</p>
-      </a>
-    </div>
-    <div class="ra-service-proof-more fade-up"><a href="/portfolio" class="btn btn--outline">Explore the full portfolio <i class="fa-solid fa-arrow-right"></i></a></div>
+<ol class="r-stack" aria-label="Each step up close"><li class="r-sheet-card p-step on-paper" id="step-1" data-stop="rise" data-in style="--n:0">
+  <div class="p-step__words"><span class="p-step__no" aria-hidden="true">1</span><h3>We set your goals and what to post</h3><p>Who you want to reach, which channels, a few kinds of post you can repeat, and the first words written out.</p>
+  <dl><div><dt>You get</dt><dd>Who you want to reach, which channels, and the kinds of post worth repeating.</dd></div><div><dt>Your yes</dt><dd>Tell us what customers ask and what you are proud of.</dd></div></dl></div>
+  <div class="mk mk-brief" role="img" aria-label="Sample. A portfolio post brief pairs the design with the audience and its first line."><div class="mk-set"><div class="mk-stock" data-mk="focus 0 630"><div class="mk-sheet"><div class="mk-label"><span>Your business</span><span>Sample</span></div><div class="mk-title" data-mk="">Post brief</div><div class="mk-contact" data-mk="lay 200 820"><div class="mk-proof" data-mk=""><img width="1376" height="768" loading="lazy" decoding="async" src="/assets/img/services/motion/ivory-hat.webp" alt=""></div><small class="mk-credit">Our design · Ivory Pool Services</small></div><div class="mk-row" data-mk="wipe 1050 660"><span>For</span><strong>Local owners</strong></div><div class="mk-row" data-mk="scan 1770 710"><span>Feed</span><strong>Design process</strong></div><div class="mk-rule" data-mk="type 2470 1050">From sketch to stitch.</div></div></div></div></div>
+</li>
+<li class="r-sheet-card p-step on-black" id="step-2" data-stop="side" data-in style="--n:1">
+  <div class="p-step__words"><span class="p-step__no" aria-hidden="true">2</span><h3>You approve how your posts look</h3><p>The style, the templates and your profile pages, worked out before a month of posts gets made.</p>
+  <dl><div><dt>You get</dt><dd>The style, the templates and finished profile pages.</dd></div><div><dt>Your yes</dt><dd>Say whether it looks like you.</dd></div></dl></div>
+  <div class="mk mk-style" role="img" aria-label="Sample. A photo proof is reframed in the portfolio template. The owner approves the style."><div class="mk-set"><div class="mk-tablet" data-mk=""><div><div class="mk-label"><span>Your business</span><span>Sample</span></div><div class="mk-proof" data-mk="crop 330 1550"><img width="1376" height="768" loading="lazy" decoding="async" src="/assets/img/services/motion/ivory-hat.webp" alt=""></div><small class="mk-credit">Our design · Ivory Pool Services</small><div class="mk-caption" data-mk="wipe 1830 760">From sketch to stitch.</div><div class="mk-approved" data-mk="press 2740 670">Style approved by owner</div></div></div></div></div>
+</li>
+<li class="r-sheet-card p-step on-red" id="step-3" data-stop="push" data-in style="--n:2">
+  <div class="p-step__words"><span class="p-step__no" aria-hidden="true">3</span><h3>You see the whole month at once</h3><p>Every post, picture and caption laid out on a calendar, so you can see how it reads together.</p>
+  <dl><div><dt>You get</dt><dd>A full month laid out: every post, picture and caption.</dd></div><div><dt>Your part</dt><dd>Read it the way a customer would scroll it.</dd></div></dl></div>
+  <div class="mk mk-schedule" role="img" aria-label="Sample. The cap design takes Monday the third. The month is filled in around it for review."><div class="mk-set"><div class="mk-laptop" data-mk="tilt 0 780"><div class="mk-display"><div class="mk-chrome"></div><div class="mk-label"><span>Your business</span><span>Sample</span></div><div class="mk-month"><strong>June</strong><span>Mon 3 · Design</span></div>
+    <div class="mk-days"><small>M</small><small>T</small><small>W</small><small>T</small><small>F</small><small>S</small><small>S</small>
+    <i></i><i></i><i></i><i></i><i></i><span>1</span><span>2</span><span>3<div class="mk-day" data-mk="slot 650 470"><img width="1376" height="768" loading="lazy" decoding="async" src="/assets/img/services/motion/ivory-hat.webp" alt=""></div></span><span>4</span><span>5<div class="mk-ink" data-mk="slot 1376 470">5</div></span><span>6</span><span>7</span><span>8<div class="mk-ink" data-mk="slot 1502 470">8</div></span><span>9</span><span>10<div class="mk-ink" data-mk="slot 1628 470">10</div></span><span>11</span><span>12<div class="mk-ink" data-mk="slot 1754 470">12</div></span><span>13</span><span>14</span><span>15<div class="mk-ink" data-mk="slot 1880 470">15</div></span><span>16</span><span>17<div class="mk-ink" data-mk="slot 2006 470">17</div></span><span>18</span><span>19<div class="mk-ink" data-mk="slot 2132 470">19</div></span><span>20</span><span>21</span><span>22<div class="mk-ink" data-mk="slot 2258 470">22</div></span><span>23</span><span>24<div class="mk-ink" data-mk="slot 2384 470">24</div></span><span>25</span><span>26<div class="mk-ink" data-mk="slot 2510 470">26</div></span><span>27</span><span>28</span><span>29<div class="mk-ink" data-mk="slot 2636 470">29</div></span><span>30</span></div><div class="mk-credit" data-mk="wipe 3000 740">Our design · Ivory Pool Services</div></div></div></div></div>
+</li>
+<li class="r-sheet-card p-step on-paper" id="step-4" data-stop="fold" data-in style="--n:3">
+  <div class="p-step__words"><span class="p-step__no" aria-hidden="true">4</span><h3>You say yes before anything posts</h3><p>Swipe through on your phone. Yes, no or change this. Nothing goes out without your okay.</p>
+  <dl><div><dt>You get</dt><dd>One place to approve the month, or flag a single post.</dd></div><div><dt>Your yes</dt><dd>Yes, no, or change this.</dd></div></dl></div>
+  <div class="mk mk-ok" role="img" aria-label="Sample. The owner reviews the caption and photo on a phone and approves the post for Monday."><div class="mk-set"><div class="mk-phone " data-mk="">
+  <div class="mk-glass"><div class="mk-status">9:41<i></i><span></span></div><div class="mk-label"><span>Your business</span><span>Sample</span></div><div class="mk-title" data-mk="">Review post</div><div class="" data-mk="scroll 220 930"><div class="mk-proof" data-mk=""><img width="1376" height="768" loading="lazy" decoding="async" src="/assets/img/services/motion/ivory-hat.webp" alt=""></div><small class="mk-credit">Our design · Ivory Pool Services</small><div class="mk-caption" data-mk="rise 1270 640">From sketch to stitch.</div></div><div class="mk-row" data-mk="wipe 1920 620"><span>June 3</span><strong>Monday</strong></div><div class="mk-approved" data-mk="press 2650 750">Owner approved</div></div></div></div></div>
+</li>
+<li class="r-sheet-card p-step on-black" id="step-5" data-stop="rise" data-in style="--n:3">
+  <div class="p-step__words"><span class="p-step__no" aria-hidden="true">5</span><h3>It posts on schedule, and we answer people</h3><p>Posts go out on the days we set. We check comments and messages a couple of times a day, and you okay the replies.</p>
+  <dl><div><dt>You get</dt><dd>Posts on schedule, with comments and messages checked a couple of times a day.</dd></div><div><dt>Your part</dt><dd>Okay the replies we draft.</dd></div></dl></div>
+  <div class="mk mk-comment" role="img" aria-label="Sample. A customer asks about the design process under a sample portfolio post. The owner approves a reply."><div class="mk-set"><div class="mk-tablet" data-mk=""><div><div class="mk-label"><span>Your business</span><span>Sample</span></div><div class="mk-post" data-mk="read 0 820"><div><div class="mk-proof" data-mk=""><img width="1376" height="768" loading="lazy" decoding="async" src="/assets/img/services/motion/ivory-hat.webp" alt=""></div><small class="mk-credit">Our design · Ivory Pool Services</small></div><div class="mk-title" data-mk="">From sketch to stitch.</div></div><div class="mk-incoming" data-mk="rise 970 730"><small>Your customer</small><div>How do you match the thread?</div></div><div class="mk-dark" data-mk="scroll 2240 1050"><small>Owner-approved reply</small><div>We can compare thread swatches with your logo.</div></div></div></div></div></div>
+</li>
+<li class="r-sheet-card p-step on-red" id="step-6" data-stop="side" data-in style="--n:3">
+  <div class="p-step__words"><span class="p-step__no" aria-hidden="true">6</span><h3>You see what worked</h3><p>A plain report at the end of the month. What people liked and asked about shapes the next one.</p>
+  <dl><div><dt>You get</dt><dd>A plain report on what people liked and asked about.</dd></div><div><dt>Your part</dt><dd>Tell us what turned into real business.</dd></div></dl></div>
+  <div class="mk mk-report" role="img" aria-label="Sample. The portfolio proof and the question about thread become the brief for the next month."><div class="mk-set"><div class="mk-stock" data-mk="lay 0 890"><div class="mk-sheet"><div class="mk-label"><span>Your business</span><span>Sample</span></div><div class="mk-title" data-mk="wipe 200 690">June review</div><div class="mk-proof" data-mk="focus 900 760"><img width="1376" height="768" loading="lazy" decoding="async" src="/assets/img/services/motion/ivory-hat.webp" alt=""></div><small class="mk-credit">Our design · Ivory Pool Services</small><div class="mk-row" data-mk="scan 1700 730"><span>Question</span><strong>Thread color</strong></div><div class="mk-rule" data-mk="read 2520 890">Next post · Matching gold thread to a logo</div></div></div></div></div>
+</li></ol>
+
+<section class="r-band" data-in aria-hidden="true"><div class=""><p><span>Plan it</span><span>Shoot it</span><span>Post it</span><span>Answer it</span><span class="is-more">Plan it</span><span class="is-more">Shoot it</span><span class="is-more">Post it</span><span class="is-more">Answer it</span></p><p><span>Plan it</span><span>Shoot it</span><span>Post it</span><span>Answer it</span><span>Plan it</span><span>Shoot it</span><span>Post it</span><span>Answer it</span></p></div></section>
+
+<section class="p-get on-paper" data-stop="fold" data-in><h2><span class="r-rise" data-letters="stamp" style="--i:0;--wait:.2s">What</span> <span class="r-rise" style="--i:1">you <span class="r-glue"><span class="r-cut">get</span>.</span></span></h2><ul><li class="r-fade" style="--i:0">A plan for which channels and what to post</li><li class="r-fade" style="--i:1">Photos, video, writing, design and editing</li><li class="r-fade" style="--i:2">Posting and replying to comments</li><li class="r-fade" style="--i:3">Short videos and campaign content</li><li class="r-fade" style="--i:4">Reports tied to calls, messages and leads</li></ul></section>
+
+<section id="work" data-stop="open" data-in class="sm-work is-ink" aria-labelledby="work-title"><div class="sm-in"><div class="sm-work__top"><h2 id="work-title">Real clients, real work.</h2><p>Real photos and pieces from clients we work with.</p></div><div class="sm-mosaic"><figure style="--c:5;--cm:6;--ar:1/1"><div class="sm-m"><img src="/assets/img/services/motion/excel-juju.webp" alt="Lit sign made by Excel Sign Company" loading="lazy" decoding="async"></div><figcaption>Excel Sign Company</figcaption></figure>
+<figure style="--c:7;--cm:6;--ar:1.418/1"><div class="sm-m"><img src="/assets/img/services/motion/excel-shop.webp" alt="Excel Sign Company shop" loading="lazy" decoding="async"></div><figcaption>Excel Sign Company</figcaption></figure>
+<figure style="--c:4;--cm:3;--ar:1/1"><div class="sm-m"><img src="/assets/img/services/motion/excel-truck.webp" alt="Excel Sign Company truck" loading="lazy" decoding="async"></div><figcaption>Excel Sign Company</figcaption></figure>
+<figure style="--c:4;--cm:3;--ar:1/1"><div class="sm-m"><img src="/assets/img/services/motion/ivory-signage.webp" alt="Ivory Pool Services sign" loading="lazy" decoding="async"></div><figcaption>Ivory Pool Services</figcaption></figure>
+<figure style="--c:4;--cm:6;--ar:1/1"><div class="sm-m"><img src="/assets/img/services/motion/ivory-hat.webp" alt="Ivory Pool Services hat" loading="lazy" decoding="async"></div><figcaption>Ivory Pool Services</figcaption></figure></div><p class="sm-house">Case studies: <a href="/portfolio/case-studies/net-metering-systems">Net Metering Systems</a>, <a href="/portfolio/case-studies/trust-energy">Trust Energy</a> and <a href="/portfolio/case-studies/the-whole-vine-marketing">The Whole Vine Festival</a></p><a class="r-link" href="/portfolio">See the full portfolio</a></div></section>
+
+<section class="p-more on-red" data-stop="slash" data-in><h2 data-in><span class="r-rise" data-letters="lock" style="--i:0;--wait:.2s">Works well</span> <span class="r-rise" style="--i:1">with<b>.</b></span></h2><ul class="s-films"><li data-in style="--i:0"><a class="r-film is-small" href="https://www.youtube.com/watch?v=-EILXlR_mv8" target="_blank" rel="noopener" data-film-play data-title="Video in one minute" data-youtube="-EILXlR_mv8" data-file="/assets/video/services/story-video-v3.mp4" aria-label="Play the film: Video in one minute">
+<span class="r-film__pic"><img src="/assets/site/film/video-s.webp" width="640" height="360" alt="" loading="lazy" decoding="async"><i class="r-play" aria-hidden="true"></i></span></a><a class="s-films__row" href="/services/branding/video-visual-content"><h3>Video</h3><svg class="r-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21 21 3M5 3h16v16"/></svg></a></li><li data-in style="--i:1"><a class="r-film is-small" href="https://www.youtube.com/watch?v=nexDu9XWfjg" target="_blank" rel="noopener" data-film-play data-title="Digital Advertising in one minute" data-youtube="nexDu9XWfjg" data-file="/assets/video/services/story-paid-ads-v3.mp4" aria-label="Play the film: Digital Advertising in one minute">
+<span class="r-film__pic"><img src="/assets/site/film/ads-s.webp" width="640" height="360" alt="" loading="lazy" decoding="async"><i class="r-play" aria-hidden="true"></i></span></a><a class="s-films__row" href="/services/marketing/digital-ads"><h3>Digital Advertising</h3><svg class="r-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21 21 3M5 3h16v16"/></svg></a></li><li data-in style="--i:2"><a class="r-film is-small" href="https://www.youtube.com/watch?v=fbyc82bqNzc" target="_blank" rel="noopener" data-film-play data-title="Design in one minute" data-youtube="fbyc82bqNzc" data-file="/assets/video/services/story-branding-v3.mp4" aria-label="Play the film: Design in one minute">
+<span class="r-film__pic"><img src="/assets/site/film/branding-s.webp" width="640" height="360" alt="" loading="lazy" decoding="async"><i class="r-play" aria-hidden="true"></i></span></a><a class="s-films__row" href="/services/branding/design"><h3>Design</h3><svg class="r-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21 21 3M5 3h16v16"/></svg></a></li></ul></section>
+</div>
+<section class="r-doors" data-stop="rise" data-in aria-labelledby="doors-title">
+  <h2 id="doors-title"><span class="r-rise" style="--i:0">Tell us what</span> <span class="r-rise" data-letters="lock" style="--i:1">isn't working<b>.</b></span></h2>
+  <div>
+    <a href="/booking" class="r-door r-fade" style="--i:2" data-cta="primary" data-cta-placement="doors" data-booking-open="1"><h3>Start a growth conversation</h3><p>Book a 30-minute strategy session. We’ll tell you what we would fix first and why.</p><svg class="r-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21 21 3M5 3h16v16"/></svg></a>
+    <a href="/contact" class="r-door r-fade" style="--i:3"><h3>Send a message</h3><p>Tell us where you’re stuck, in your own words.</p><svg class="r-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21 21 3M5 3h16v16"/></svg></a>
   </div>
 </section>
-
 <!-- RA-LOCAL-SERVICE-LINKS-START -->
-<section class="p-section p-section--grey" aria-labelledby="local-social-media-heading">
-  <div class="container">
-    <div class="ra-service-intro__lede fade-up">
-      <div class="eyebrow">Local Service Areas</div>
-      <h2 id="local-social-media-heading">Social Media in Fresno and Clovis.</h2>
-      <p class="lead">Meet with our Clovis-based team and see how this service applies in each local market.</p>
-    </div>
-    <div class="p-two">
-      <div class="fade-up fade-up-d1">
-        <div class="eyebrow">Clovis Service</div>
-        <h3><a href="/locations/clovis-ca/social-media">Clovis Social Media</a></h3>
-        <p>See the local approach, scope, process, proof, and common questions for Clovis businesses.</p>
-      </div>
-      <div class="fade-up fade-up-d2">
-        <div class="eyebrow">Fresno Service</div>
-        <h3><a href="/locations/fresno-ca/social-media">Fresno Social Media</a></h3>
-        <p>See the local approach, scope, process, proof, and common questions for Fresno businesses.</p>
-      </div>
-    </div>
-  </div>
-</section>
+<section class="p-local" aria-label="Social Media by city"><p>Social Media in Clovis and Fresno. We're based in Clovis and work with owners across the Central Valley and around the country.</p><nav><a href="/locations/clovis-ca/social-media">Clovis</a><a href="/locations/fresno-ca/social-media">Fresno</a></nav></section>
 <!-- RA-LOCAL-SERVICE-LINKS-END -->
-
-<section class="p-cta">
-  <div class="container fade-up"><h2>Need Social Media?</h2><p>Tell us what you are trying to improve. We will ask a few direct questions, explain the right next step, and be honest about fit.</p><a href="/booking" class="btn btn--white" data-booking-open="1">Start a Conversation <i class="fa-solid fa-arrow-right"></i></a></div>
-</section>
-
-<!-- RA-FOOTER-CANONICAL-START -->
-<footer class="ra-footer">
-  <div class="container">
-    <div class="ra-footer__inner">
-      <div class="ra-footer__brand">
-        <div class="ra-footer__logo">
-          <img src="/assets/brand/current/ra-lockup-red.png" alt="Revelation Agency" width="960" height="960">
-        </div>
-        <p>We run Branding, Marketing, and Sales as one connected growth system &mdash; and make the receipts visible.</p>
-        <div class="ra-footer__tagline">Branding. Marketing. Sales Systems.</div>
-        <div class="ra-footer__social">
-          <a href="https://www.linkedin.com/company/reviiiagency" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-          <a href="https://www.instagram.com/reviiiagency/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-          <a href="https://www.facebook.com/revelationagency/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
-        </div>
-        <address style="font-style:normal; margin-top:18px; font-size:12.5px; line-height:1.55; color:rgba(255,255,255,0.5); letter-spacing:0.01em;">
-          <div style="color:rgba(255,255,255,0.72); font-weight:600; letter-spacing:0.08em; font-size:11px; text-transform:uppercase; margin-bottom:6px;">Revelation Agency</div>
-          <div>55 Shaw Ave. #201</div>
-          <div>Clovis, CA 93612</div>
-          <div style="margin-top:6px; font-style:italic; color:rgba(255,255,255,0.55);">We work remotely across the globe.</div>
-        </address>
-      </div>
-
-      <div class="ra-footer__nav ra-footer__nav--services">
-        <h5>Services</h5>
-        <ul class="ra-footer__svc">
-          <li class="ra-footer__svc-group">
-            <a class="ra-footer__svc-parent" href="/services/branding">Branding<span class="ra-footer__svc-caret" aria-hidden="true">&#9662;</span></a>
-            <ul class="ra-footer__svc-children">
-              <li><a href="/services/branding/websites-landing-pages">Websites</a></li>
-              <li><a href="/services/branding/apps-digital-products">Apps</a></li>
-              <li><a href="/services/branding/brand-strategy-identity">Brand Identity</a></li>
-              <li><a href="/services/branding/design">Design</a></li>
-              <li><a href="/services/branding/video-visual-content">Video</a></li>
-            </ul>
-          </li>
-          <li class="ra-footer__svc-group">
-            <a class="ra-footer__svc-parent" href="/services/marketing">Marketing<span class="ra-footer__svc-caret" aria-hidden="true">&#9662;</span></a>
-            <ul class="ra-footer__svc-children">
-              <li><a href="/services/marketing/seo-ai-visibility">SEO / AI Answers</a></li>
-              <li><a href="/services/marketing/social-media">Social Media</a></li>
-              <li><a href="/services/marketing/digital-ads">Digital Advertising</a></li>
-              <li><a href="/services/marketing/email-lifecycle-marketing">Customer Nurture</a></li>
-            </ul>
-          </li>
-          <li class="ra-footer__svc-group">
-            <a class="ra-footer__svc-parent" href="/services/sales">Sales Systems<span class="ra-footer__svc-caret" aria-hidden="true">&#9662;</span></a>
-            <ul class="ra-footer__svc-children">
-              <li><a href="/services/sales/lead-generation-outreach">Outreach</a></li>
-              <li><a href="/services/sales/lead-gen-ads">Lead Gen Ads</a></li>
-              <li><a href="/services/sales/crm-sales-infrastructure">CRMs / Sales Tools</a></li>
-              <li><a href="/services/sales/ai-automation-systems">AI Automation Systems</a></li>
-            </ul>
-          </li>
-        </ul>
-      </div>
-
-
-      <div class="ra-footer__nav">
-        <h5>Connect</h5>
-        <ul>
-          <li><a href="/the-reveal">The Reveal</a></li>
-          <li><a href="/portfolio">Portfolio</a></li>
-          <li><a href="/contact">Contact</a></li>
-          <li><a href="tel:+15592017039">(559) 201-7039</a></li>
-          <li><a href="mailto:connect@revelationagency.com">connect@revelationagency.com</a></li>
-        </ul>
-      </div>
-
-      <div class="ra-footer__cta">
-        <h4>Ready to connect your growth system?</h4>
-        <p>Bring the constraint. We'll read the connected system, name the highest-leverage next move, and be direct about fit.</p>
-        <a href="/booking" class="btn btn--primary" style="width:100%; justify-content:center;">Start a Growth Conversation <i class="fa-solid fa-arrow-right btn-arrow"></i></a>
-      </div>
-    </div>
-
-    <div class="ra-footer__bottom">
-      <p class="ra-footer__copyright">&copy; 2026 <a href="/">Revelation Agency</a>. Branding. Marketing. Sales Systems.</p>
-    </div>
+</main>
+<footer class="r-foot">
+  <div class="r-foot__top">
+    <a class="r-foot__mark" href="/" aria-label="Revelation Agency home"><img src="/assets/site/mark.webp" width="400" height="297" alt="" loading="lazy"></a>
+    <p>We help with Marketing &amp; Sales.</p>
+    <form class="r-mini ra-footer__miniform" data-booking-url="/booking" novalidate>
+      <h2>Let's connect<b>.</b></h2>
+      <label><span>Your name</span><input type="text" name="name" autocomplete="name" required maxlength="80"></label>
+      <label><span>Phone number</span><input type="tel" name="phone" autocomplete="tel" required maxlength="30"></label>
+      <button class="r-btn" type="submit">Start the conversation<svg class="r-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21 21 3M5 3h16v16"/></svg></button>
+      <p class="ra-footer__miniform-status" role="status" aria-live="polite"></p>
+    </form>
   </div>
+  <div class="r-foot__links">
+    <section><h2><a href="/services/branding">Branding</a></h2><ul><li><a href="/services/branding/websites-landing-pages">Websites</a></li><li><a href="/services/branding/apps-digital-products">Apps</a></li><li><a href="/services/branding/brand-strategy-identity">Brand Identity</a></li><li><a href="/services/branding/design">Design</a></li><li><a href="/services/branding/video-visual-content">Video</a></li></ul></section>
+    <section><h2><a href="/services/marketing">Marketing</a></h2><ul><li><a href="/services/marketing/seo-ai-visibility">SEO / AI Answers</a></li><li><a href="/services/marketing/social-media">Social Media</a></li><li><a href="/services/marketing/digital-ads">Digital Advertising</a></li><li><a href="/services/marketing/email-lifecycle-marketing">Customer Nurture</a></li></ul></section>
+    <section><h2><a href="/services/sales">Sales Systems</a></h2><ul><li><a href="/services/sales/lead-generation-outreach">Outreach</a></li><li><a href="/services/sales/lead-gen-ads">Lead Gen Ads</a></li><li><a href="/services/sales/crm-sales-infrastructure">CRMs / Sales Tools</a></li><li><a href="/services/sales/ai-automation-systems">AI Automation Systems</a></li></ul></section>
+    <section><h2>Connect</h2><ul><li><a href="/portfolio">Portfolio</a></li><li><a href="/about">About</a></li><li><a href="/the-reveal">The Reveal</a></li><li><a href="/faq">Questions</a></li><li><a href="/contact">Contact</a></li></ul></section>
+    <section><h2>Clovis, California</h2><ul><li>55 Shaw Ave. #201<br>Clovis, CA 93612</li><li><a href="tel:+15592017039">(559) 201-7039</a></li><li><a href="mailto:connect@revelationagency.com">connect@revelationagency.com</a></li></ul></section>
+  </div>
+  <div class="r-foot__end"><p>&copy; <span data-ra-current-year>2026</span> Revelation Agency</p><p><a href="/privacy">Privacy</a> <a href="/sms-terms">Text terms</a></p><p><a href="https://www.linkedin.com/company/reviiiagency" target="_blank" rel="noopener">LinkedIn</a> <a href="https://www.instagram.com/revelation.agency/" target="_blank" rel="noopener">Instagram</a> <a href="https://www.facebook.com/revelationagency/" target="_blank" rel="noopener">Facebook</a></p><a href="#top">Back to top <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V2M3 11l9-9 9 9"/></svg></a></div>
 </footer>
-<!-- RA-FOOTER-CANONICAL-END -->
-
-<script src="../../assets/js/analytics-events.js" defer></script>
-<!-- RA-REFRESH-2026:js -->
-<script src="/assets/js/ra-refresh-2026.js?v=20260817g" defer></script>
+<script src="/assets/js/analytics-events.js" defer></script>
+<script src="/assets/site/ra-chat.js?v=20261223a" defer></script>
+<script src="/assets/site/steps.js?v=20261225n10" defer></script>
 </body>
 </html>

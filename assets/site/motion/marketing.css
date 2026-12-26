@@ -1,0 +1,297 @@
+/* Marketing only. Keep each device in document flow so the sticky sheet can
+   measure its entire contents before it starts to overlap the previous one. */
+.sm { --ink:#0c0c0c }
+.sm .sm-hero { grid-template-columns:1fr 1fr; color:var(--ink); background:radial-gradient(ellipse at 72% 44%,white,transparent 54%),var(--paper) }
+.sm .sm-hero.is-flip { background-position:100% 50%; background-size:170% 100% }
+.sm .sm-hero.is-ink { color:var(--paper); background:radial-gradient(ellipse at 30% 50%,#323130,transparent 54%),var(--ink) }
+.sm .sm-hero h1 { font-size:min(6.65vw,11.6svh); line-height:.9; text-wrap:pretty }
+.sm .sm-hero__words { padding-block:110px 80px }
+.sm .sm-hero__words>p { margin-top:1.55em }
+.sm .sm-hero__name { font-size:17px }
+.sm .sm-hero .mk { align-self:center; margin:100px auto 68px; width:94% }
+.sm .sm-hero.is-flip .mk { order:-1 }
+.sm h1 .mk-mark { display:inline-block; position:relative; white-space:nowrap }
+.mk-line { position:absolute; inset:auto -.02em -.05em; height:.065em; background:var(--red); transform-origin:left; transform:skewX(-28deg) }
+.sm .sm-again { right:100px; opacity:.85 }
+.sm .sm-again[hidden] { display:none }
+.sm .sm-again.is-chip { background:none; color:inherit; text-decoration:underline }
+.sm .r-stack .p-step { background:radial-gradient(ellipse at 72% 50%,#fff,transparent 48%),var(--paper); color:var(--ink) }
+.sm .r-stack .p-step:nth-child(even) { background:radial-gradient(ellipse at 28% 50%,#333230,transparent 54%),var(--ink); color:var(--paper) }
+.sm .p-step .p-step__no { color:inherit }
+.sm .p-step dl>div:first-child { border-color:var(--red) }
+.sm .p-step dd { font-size:clamp(16px,1.22vw,21px) }
+html:not(.js) .sm .p-step { position:relative; top:auto }
+.sm .p-road li i { transition-timing-function:var(--out)!important }
+.sm .r-band>div,.sm .r-tour img { animation:none!important }
+.sm .r-band { padding-inline:var(--edge); font-size:clamp(44px,6vw,96px) }
+.sm .r-band>div { width:auto }
+.sm .r-band p { flex-wrap:wrap }
+.sm .r-band :is(p+p,.is-more) { display:none }
+.sm .sm-tours.is-pair { grid-template-columns:1fr }
+.sm .sm-tour { justify-self:center; width:min(100%,118svh); overflow:visible; padding-block:1em 2em }
+.sm .sm-tour__set .r-mobile { width:22%; padding:1.1%; box-shadow:0 0 0 2px #999,0 0 0 4px #333,0 1.2em 1.7em -.7em #000b }
+.sm .sm-tour__set .r-laptop { box-shadow:0 0 0 2px #999,inset 0 1px 2px #ddd,0 1em 2em #0008 }
+.sm .sm-name a,.sm .sm-house a,.sm-work .r-link { display:inline-flex; align-items:center; min-height:44px }
+.sm:has(.mk-social) .sm-mosaic .sm-m { padding:clamp(5px,.7vw,14px); background:var(--paper); border-radius:2px; box-shadow:0 .7em 1.6em #0009 }
+.sm:has(.mk-social) .sm-mosaic .sm-m img { object-fit:contain; transform:none }
+.sm:has(.mk-social) .sm-mosaic figure { min-width:0 }
+
+/* Typography and surfaces inside the sample artwork. */
+.mk { container-type:inline-size; position:relative; width:100%; max-width:720px; justify-self:center; isolation:isolate; color:var(--ink) }
+.mk-set { position:relative; display:grid; place-items:center; font:500 clamp(16px,3.25cqw,23px)/1.36 var(--text); letter-spacing:-.025em }
+.mk-set>* { grid-area:1/1 }
+.mk-set strong { font-weight:700 }
+.mk-set small,.mk-label,.mk-status { font:650 max(13px,.78em)/1.25 var(--text); letter-spacing:-.015em }
+.mk-label,.mk-row,.mk-status { display:flex; align-items:center; justify-content:space-between; gap:.35em }
+.mk-label { margin-bottom:1em }
+.mk-label span:last-child { padding:.19em .55em; border:1px solid; border-radius:2em }
+.mk-title { font:400 2.15em/.98 var(--display); margin:.28em 0; text-transform:uppercase }
+.mk-row { border-top:1px solid #8886; padding:.51em 0 }
+.mk-row strong { text-align:right }
+.mk-rule { padding:.6em 0 .85em; border-top:.14em solid var(--red); font-weight:650 }
+.mk-dark { background:var(--ink); color:var(--paper); padding:.83em .9em; border-radius:.71em; margin-top:.6em }
+.mk-phone,.mk-tablet,.mk-laptop,.mk-stock { position:relative; width:100%; --shade:0 1px 1px #000a,0 .23em .22em -.11em #0008,0 1.25em 1.65em -.7em #0006 }
+.mk-phone,.mk-tablet { padding:.46em; background:linear-gradient(130deg,#555,#050505 32% 72%,#303030); border-radius:2.3em; box-shadow:0 0 0 1px #111,0 0 0 2px #ddd,0 0 0 3px #777,0 0 0 4px #353535,var(--shade) }
+.mk-phone { width:min(100% - 14px,16.65em) }
+.mk-phone::before,.mk-phone::after { content:""; position:absolute; width:4px; background:linear-gradient(#555,#ddd 6%,#777 8%,#333 94%,#fff); border-radius:2px; height:12%; top:29%; right:-6px; z-index:-1 }
+.mk-phone::before { left:-6px; top:22%; height:7%; box-shadow:0 2.75em #565656 }
+.mk-glass { position:relative; padding:.5em .8em 1.45em; background:linear-gradient(120deg,#fff 12%,var(--paper)); border-radius:1.89em; overflow:hidden; min-height:27.7em }
+.mk-glass::after { content:""; position:absolute; height:.2em; width:33%; bottom:.42em; left:33.5%; border-radius:1em; background:currentColor }
+.mk-status { margin:0 .48em 1em; height:1.4em }
+.mk-status i { position:absolute; left:36%; width:28%; height:1.3em; border-radius:1em; background:radial-gradient(circle at 84% 48%,#494949,black 12%) }
+.mk-status span { height:.66em; width:1.28em; background:currentColor; border:1px solid; border-radius:.17em; box-shadow:inset 0 0 0 1px var(--paper) }
+.mk-status span::before { content:""; display:block; margin-left:-1.5em; width:1.1em; height:.58em; background:repeating-linear-gradient(90deg,currentColor 0 18%,transparent 18% 26%); clip-path:polygon(0 77%,100% 0,100% 100%,0 100%) }
+.mk-laptop { width:86%; padding:.55em .42em; background:#111; border-radius:.8em .8em .18em .18em; box-shadow:0 0 0 1px #ccc,0 0 0 2px #666,var(--shade) }
+.mk-display { background:#fff; padding:.78em 1.1em .87em; overflow:hidden; min-height:52cqw }
+.mk-chrome { margin:-.78em -1.1em .86em; height:1.36em; background:radial-gradient(circle,#888 .135em,transparent .15em) .5em center/.5em 100% repeat-x,linear-gradient(#ddd,#eee); position:relative }
+.mk-chrome::after { content:""; position:absolute; inset:0 0 0 2.5em; background:linear-gradient(white,white) 44% center/52% 54% no-repeat,linear-gradient(#ddd,#eee) }
+.mk-laptop::after { content:""; position:absolute; inset:99.6% -7.8% auto; height:.73em; border-radius:.08em .08em 1.4em 1.4em/0 0 .47em .47em; background:radial-gradient(ellipse at 50% 0,#555,#999 66%,transparent 72%) center top/18% 55% no-repeat,linear-gradient(transparent 48%,#0007),linear-gradient(90deg,#888,#eee 1%,#888 4%,#ccc 48%,#999 95%,#eee 99%,#777); box-shadow:0 .45em .55em -.22em #000b }
+.mk-tablet { width:min(94%,23em); border-radius:1.26em; padding:.66em }
+.mk-tablet>div { border-radius:.68em; overflow:hidden; background:var(--paper); padding:1.15em }
+.mk-stock { width:min(86%,21em); rotate:-4deg; box-shadow:var(--shade) }
+.mk-stock::before { content:""; position:absolute; inset:0; rotate:8deg; background:linear-gradient(140deg,#aaa,#dad7d2); box-shadow:var(--shade); z-index:-1 }
+.mk-sheet { padding:1.65em 1.1em 1.15em; background:linear-gradient(98deg,#f6f3ee,#fff 48%,#eeeae3 50%,#f6f3ee 53%); box-shadow:0 .25em .6em #0005 }
+.mk-sheet::before { content:""; position:absolute; width:3.1em; height:1em; top:-.3em; left:40%; border-radius:.17em; background:linear-gradient(#111,#555 10%,#111 36%,#222 85%,#555); box-shadow:0 .15em .24em #0005 }
+.mk-sheet::after { content:""; position:absolute; width:1.1em; height:1.36em; left:calc(40% + .87em); top:-1.3em; border:.12em solid #999; border-bottom:none; border-radius:1em 1em 0 0; box-shadow:inset 1px 1px white }
+/* Search and the service page proof */
+.mk-query { padding:.67em .45em; background:white; border-radius:2em; text-align:center; box-shadow:0 1px 3px #0003,0 .3em .84em #0001; font-weight:640; white-space:nowrap }
+.mk-map { height:5.85em; margin:.85em 0; border-radius:.6em; overflow:hidden; position:relative; background:#dedbd5 }
+.mk-map::before { content:""; position:absolute; inset:-60% -10%; rotate:-16deg; background:linear-gradient(60deg,transparent 51%,#fff 51% 53%,transparent 53%),linear-gradient(90deg,transparent 35%,#fff 35% 37%,transparent 37%),repeating-linear-gradient(0deg,transparent 0 1.25em,#fff 1.25em 1.4em),repeating-linear-gradient(90deg,transparent 0 2.25em,#fff 2.25em 2.36em),linear-gradient(115deg,transparent 64%,#c0bdb6 64% 70%,transparent 70%) }
+.mk-map i { position:absolute; top:22%; left:46%; width:1.58em; height:1.58em; background:radial-gradient(circle,white 24%,var(--ink) 27%); border-radius:50% 50% 0; rotate:45deg; box-shadow:.18em .2em .3em #0005 }
+.mk-result .mk-title { font-size:2.42em }
+.mk-search .mk-dark small { display:block; font-size:max(13px,.73em); border-bottom:1px solid #ffffff55; padding-bottom:.55em }
+.mk-ask { font-weight:700; margin:.67em 0 }
+.mk-review .mk-correction,.mk-fix { position:relative; width:fit-content; font:400 2.7em/1.14 var(--display) }
+.mk-correction { color:#777 }
+.mk-correction div { position:absolute; inset:46% -4% auto; height:.06em; rotate:-6deg; background:var(--red) }
+.mk-compare .mk-row { display:grid; grid-template-columns:1fr 1.23fr 1.16fr; font-size:max(13px,.88em) }
+.mk-compare .mk-row strong { text-align:left; font-weight:500 }
+.mk-compare .mk-row div { border-left:2px solid var(--red); padding-left:.48em; font-weight:700 }
+@media(max-width:900px) {
+  .sm .sm-hero h1 { font-size:min(13.4vw,8.5svh); max-width:17ch }
+  .sm .sm-hero .mk,.sm .sm-hero.is-flip .mk { order:2; width:calc(100% - 40px); margin:36px auto 22px }
+  .sm .sm-hero .sm-hero__name { margin-top:86px }
+  .sm .sm-again { right:0 }
+  .sm .r-stack .p-step { padding-block:40px 52px; row-gap:38px!important }
+  .sm .sm-tour__set .r-mobile { width:26%; padding:1.4% }
+  .sm .sm-tour { padding-block:0 1em }
+}
+@media(max-width:500px) {
+  .mk-laptop { width:91% }
+  .mk-display { padding-inline:.7em }
+  .mk-row { padding-block:.54em }
+  .mk .mk-title { font-size:2em }
+  .mk .mk-result .mk-title { font-size:2.32em }
+  .sm .sm-hero .mk { margin-block:30px 18px }
+}
+.mk-keys { position:absolute; z-index:2; bottom:0; left:0; right:0; background:#dfddd9; padding:1em .26em 2em; transform:translateY(105%); opacity:0 }
+.mk-keys div { display:flex; justify-content:center; gap:.19em; margin:.28em auto }
+.mk-keys span { width:8%; text-align:center; background:white; font-size:max(.78em,13px); padding:.55em 0; border-radius:.18em; box-shadow:0 1px 1px #0004 }
+.mk-search .mk-map { height:4.6em; margin:.65em 0 }
+.mk-search .mk-phone { width: min(18.35em,96%) }
+.mk-search .mk-row { padding:.35em 0 }
+.mk-search .mk-dark { margin-top:.34em }
+.mk-search .mk-ask { margin:.47em 0 }
+.mk-search .mk-status,.mk-search .mk-label { margin-bottom:.68em }
+.mk-search .mk-glass { min-height:0 }
+@media(max-width:500px) {
+  .mk-search .mk-map { height:3.1em; margin:.46em 0 }
+  .mk-search .mk-map i { top:16% }
+  .mk-search .mk-result .mk-title { margin:.16em 0; font-size:1.94em }
+  .mk-search .mk-dark { padding:.58em .69em }
+  .mk-search .mk-dark small { padding-bottom:.36em }
+  .mk-search .mk-query { padding:.48em .34em }
+  .mk-search .mk-row { padding:.26em 0 }
+  .mk-search .mk-status,.mk-search .mk-label { margin-bottom:.45em }
+  .sm .sm-hero h1 { font-size:13vw; line-height:.88 }
+}
+/* Keep the launcher reachable without covering the sample reply. */
+body.r .rac-btn { width:46px; height:46px; right:12px; bottom:12px }
+body.r:not(:has(.rac-btn:is(:hover,:focus-visible),.rac-bubble:is(:hover,:focus-within))) .rac-bubble { visibility:hidden }
+body.r .rac-bubble { bottom:58px }
+body.r .rac-bubble button { width:44px; height:44px; top:0; right:0 }
+
+/* Social studio. The crop mask closes over the sides of the proof.
+   A separate thumbnail occupies Monday in the calendar. */
+.mk-social .mk-tablet { width:min(99%,26.3em); rotate:2deg }
+.mk-social .mk-tablet>div { background:#fff; padding:1em }
+.mk-editor,.mk-post { display:grid; grid-template-columns:1.2fr 1fr; gap:.86em; align-items:center }
+.mk-editor>div,.mk-post>div { min-width:0 }
+.mk-proof { position:relative; overflow:hidden; border-radius:.18em; clip-path:inset(0 9%) }
+.mk-proof img,.mk-day img { width:100%; height:auto; display:block }
+.mk-credit { display:block; text-align:center; font-size:max(13px,.75em); margin-top:.55em }
+.mk-caption { font:400 1.94em/1 var(--display); margin:.42em 0 }
+.mk-approved { font-size:max(13px,.82em); font-weight:650; line-height:1.25; text-align:center; background:var(--ink); color:white; border-radius:.32em; padding:.72em .38em }
+.mk-month { display:flex; justify-content:space-between; align-items:baseline; border-top:2px solid var(--red); padding-top:.55em; margin:.72em 0 .42em }
+.mk-month strong { font:400 1.82em/1 var(--display) }
+.mk-month span { font-size:max(13px,.8em); font-weight:600 }
+.mk-days { display:grid; grid-template-columns:repeat(7,1fr); text-align:center; gap:.15em; font-variant-numeric:tabular-nums }
+.mk-days small { color:#666; padding-bottom:.22em }
+.mk-days>span { position:relative; background:#f1efea; border-radius:.13em; font-size:max(13px,.78em); line-height:2.12 }
+.mk-ink,.mk-day { position:absolute; inset:0; display:grid; place-items:center; border-radius:inherit; overflow:hidden }
+.mk-ink { background:#212121; color:white; font-weight:650 }
+
+.mk-day { outline:2px solid var(--red); z-index:1; background:#afafaf }
+.mk-day img { height:100%; object-fit:cover }
+.mk-contact { margin-block:.8em; rotate:3deg; padding:.45em; background:white; box-shadow:0 .2em .5em #0004 }
+.mk-contact .mk-proof,.mk-report .mk-proof,.mk-post .mk-proof { clip-path:none }
+.mk-report .mk-row { margin-top:.8em }
+.mk-style .mk-caption,.mk-ok .mk-caption { text-align:center }
+.mk-style .mk-approved { width:fit-content; margin:auto; padding-inline:1em }
+.mk-ok .mk-proof { aspect-ratio:1.22 }
+.mk-ok .mk-proof img { height:100%; object-fit:cover }
+.mk-ok .mk-glass { min-height:0 }
+.mk-ok .mk-row { margin-top:1em }
+.mk-incoming { background:white; border:1px solid #ddd; padding:.72em; border-radius:.75em .75em .75em .1em; margin-top:1em; width:91% }
+.mk-comment .mk-dark { margin-left:9%; border-radius:.75em .75em .1em }
+.mk-comment small:not(.mk-credit) { display:block; margin-bottom:.38em }
+.sm:has(.mk-social) .sm-mosaic { gap:2vw; align-items:center }
+.sm:has(.mk-social) .sm-mosaic .sm-m { aspect-ratio:auto }
+.sm:has(.mk-social) .sm-mosaic img { height:auto }
+@media(max-width:500px) {
+  .mk-social .mk-tablet { rotate:0deg; padding:.48em }
+  .mk-social .mk-tablet>div { padding:.85em }
+  .mk-editor { gap:.52em }
+  .mk-editor .mk-caption { font-size:1.68em }
+  .mk-social .mk-days>span { line-height:1.96 }
+  .mk-post .mk-title { font-size:1.67em }
+  .sm:has(.mk-social) .sm-mosaic { gap:30px }
+  .sm:has(.mk-social) .sm-mosaic figure { grid-column:1/-1 }
+}
+.r .sm-hero .s-down { position:absolute; left:50%; margin-left:-23px; visibility:visible; opacity:1; pointer-events:auto }
+@media(max-width:900px) {
+  .js .sm .sm-hero .mk { margin-bottom:72px }
+  .r .sm-hero .s-down { position:relative; order:2; align-self:center; left:auto; bottom:auto; margin:-48px 0 2px }
+  .sm .mk-stock { width:min(83%,21em) }
+}
+
+/* A sample tire-service creative, set in four placements. */
+.mk-tire { position:relative; aspect-ratio:1; width:55%; border-radius:50%; background:radial-gradient(circle,transparent 53%,#131313 54% 55%,transparent 56% 59%,#090909 60%,transparent 61% 65%,#000 68%,transparent 69%),repeating-conic-gradient(#131313 0 1deg,#252525 1.6deg 3deg); box-shadow:inset .24em .14em .42em #fff4,inset -.55em -.56em .85em #000,0 .22em .5em #0007 }
+.mk-tire::before,.mk-tire::after,.mk-tire i { content:""; position:absolute; inset:14%; border-radius:50%; background:conic-gradient(#888,#eee,#777,#444,#eee,#555,#eee,#888); box-shadow:0 0 0 1px #ddd,inset 0 0 .3em #000 }
+.mk-tire::after { inset:18%; background:repeating-conic-gradient(from 10deg,#111 0deg,#333 16deg,#050505 21deg,#666 22deg,#ddd 24deg,#888 29deg,#444 32deg,#161616 36deg) }
+.mk-tire i { inset:40%; z-index:1; box-shadow:0 0 0 .12em #222 }
+.mk-ad { position:relative; isolation:isolate; background:linear-gradient(114deg,#111 53%,#343434); color:var(--paper); padding:.7em; overflow:hidden; margin-block:.5em; border-radius:.22em }
+.mk-ad .mk-title { margin:.07em 0; font-size:2.32em }
+.mk-ad .mk-tire { position:absolute; top:50%; right:-11%; translate:0 -50%; z-index:-1; transform:perspective(400px) rotateY(-28deg) }
+.mk-ad small { display:block }
+.mk-watch { display:grid; grid-template-columns:1.14fr 1fr; gap:.42em; align-items:stretch }
+.mk-watch .mk-ad { margin:0; padding:.52em }
+.mk-watch .mk-ad .mk-title { font-size:1.52em }
+.mk-watch .mk-ad small { font-size:max(13px,.65em) }
+.mk-watch .mk-ad .mk-tire { width:44%; right:-14%; top:57% }
+.mk-player { position:relative; overflow:hidden; height:100%; border-radius:.2em; background:linear-gradient(149deg,#ccc,#888) }
+.mk-player .mk-tire { position:absolute; width:112%; top:-48%; left:-8%; transform:perspective(360px) rotateY(38deg) }
+.mk-player>i { position:absolute; inset:auto 0 0; height:1.18em; background:linear-gradient(90deg,var(--red) 40%,#ccc 40%) 86% center/78% 2px no-repeat,#111 }
+.mk-player>i::before { content:""; position:absolute; top:26%; left:5%; border:.31em solid transparent; border-left:.48em solid white }
+.mk-ads .mk-set { min-height:31em; font-size:clamp(16px,min(2.83cqw,1.98svh),22px) }
+.mk-ads .mk-laptop { width:78%; align-self:start; justify-self:start; margin-left:5%; rotate:-3deg }
+.mk-ads .mk-display { min-height:32cqw; padding-bottom:2.3em }
+.mk-ads .mk-phone { justify-self:end; margin-right:3%; align-self:end; z-index:2; width:15.6em; margin-top:10em; rotate:3deg }
+.mk-ads .mk-glass { min-height:0 }
+.mk-feed .mk-ad { margin-block:.32em }
+.mk-skip { font-size:max(13px,.8em); text-align:right; font-weight:650 }
+.mk-when { font-size:max(13px,.8em); text-transform:uppercase; font-weight:650; letter-spacing:.065em; margin:1em 0 .4em; padding-top:.9em; border-top:1px solid #aaa }
+.mk-thought { font-weight:650; margin-bottom:.72em }
+.mk-match { margin-top:.84em }
+.mk-match .mk-title { margin-block:.2em; font-size:1.84em }
+.mk-match span { display:block; text-align:center; background:var(--red); color:white; border-radius:2em; padding:.62em; font-weight:650 }
+.mk-variant { padding:.65em 0 .42em; font-weight:700 }
+.mk-target .mk-map { height:9.2em }
+.mk-target .mk-map i { top:35% }
+.mk-zone { position:absolute; inset:8% 28%; border:2px solid var(--red); border-radius:50%; clip-path:circle(74%); background:#fff7 }
+.mk-switch { display:inline-block; vertical-align:middle; position:relative; width:2.38em; height:1.36em; margin-left:.34em; border-radius:1em; background:#ccc; box-shadow:inset 0 1px 3px #0004 }
+.mk-switch:not(.mk-on)::before,.mk-on>div { content:""; position:absolute; top:.17em; left:.17em; width:1.02em; height:1.02em; background:white; box-shadow:0 1px 3px #0006; border-radius:50% }
+.mk-switch.mk-on { background:var(--red) }
+.mk-on>div { left:1.19em }
+.mk-go .mk-glass { min-height:0 }
+.mk-go .mk-approved { margin:.7em 0 }
+.mk-go .mk-row:last-child { padding-bottom:0 }
+.mk-off .mk-ad,.mk-daily .mk-ad,.mk-wrap .mk-ad { margin-block:1em }
+@media(max-width:1100px) {
+  .mk-ads .mk-laptop { width:91%; margin:0; justify-self:center; rotate:0deg }
+  .mk-ads .mk-phone { rotate:0deg; justify-self:center; margin:11.2em 0 0 }
+}
+@media(max-width:500px) {
+  .mk-ads .mk-phone { width:18em; margin-top:9.35em }
+  .mk-ads .mk-display { padding-bottom:1.28em }
+  .mk-ads .mk-chrome { margin-bottom:.3em }
+  .mk-ads .mk-label { margin-bottom:.5em }
+  .mk-ads .mk-status { margin-bottom:.44em }
+  .mk-ads .mk-set { min-height:0 }
+  .mk-ads .mk-ad .mk-title { font-size:1.65em }
+  .mk-watch .mk-ad .mk-title { font-size:1.36em }
+  .mk-ads .mk-watch .mk-ad .mk-title { font-size:1.3em }
+  .mk-watch .mk-ad .mk-tire { right:-21% }
+  .mk-ads .mk-feed .mk-ad { padding:.43em .68em }
+  .mk-ads .mk-when { margin:.5em 0; padding-top:.55em }
+  .mk-ads .mk-match { margin-top:.4em }
+  .mk-ads .mk-query,.mk-ads .mk-match span { padding:.38em }
+  .mk-ads .mk-match .mk-title { font-size:1.6em }
+  .mk-ads .mk-thought { margin-bottom:.42em }
+}
+
+/* Nurture. Window shadow and cup stay on one tabletop through all four notes. */
+.mk-year .mk-set { padding-block:2.37em; font-size:clamp(16px,min(3cqw,2.1svh),21px) }
+.mk-set>.mk-table { grid-area:auto; position:absolute; inset:0; border-radius:1.2em; isolation:isolate; overflow:hidden; background:repeating-linear-gradient(94deg,#fff2,transparent 2px,#0c0c0c06 3px,transparent 5px),repeating-linear-gradient(92deg,transparent,#0c0c0c06 21px,#fff3 24px,transparent 26px),linear-gradient(103deg,#e3dfd7,#f6f3ee 48%,#d6d2cb); box-shadow:inset 0 0 .76em #0002,0 .15em .7em #0001 }
+.mk-window { position:absolute; inset:-36%; background:linear-gradient(90deg,#15141242 25%,transparent 27% 53%,#14131047 55% 58%,transparent 60% 73%,#19181650 75%),linear-gradient(0deg,transparent 30%,#15141240 31% 33%,transparent 34% 57%,#18171642 59% 61%,transparent 63%); rotate:32deg }
+.mk-envelope { width:56%; aspect-ratio:1.54; position:absolute; bottom:5%; left:-19%; rotate:-24deg; background:linear-gradient(115deg,#fbfaf8,#dfdcd6); box-shadow:0 1px 2px #0006,0 .28em .55em #0003; overflow:hidden }
+.mk-envelope::before,.mk-envelope::after { content:""; position:absolute; width:75%; height:117%; rotate:45deg; left:13%; top:42%; background:var(--paper); box-shadow:0 -1px 1px #0003 }
+.mk-envelope::after { top:-91%; background:linear-gradient(134deg,white,var(--paper)); border-radius:.48em; box-shadow:1px 1px 1px #0004,4px 4px 8px #0002 }
+.mk-cup { position:absolute; width:35%; aspect-ratio:1; right:-11%; top:1%; rotate:24deg; background:radial-gradient(circle at 46% 41%,#fff 58%,#e9e6e0 65%,#aaa 72%); border-radius:50%; box-shadow:0 1px 1px #0008,.3em .65em .64em #0005,1.3em 2em 1em #0003 }
+.mk-cup::before { content:""; position:absolute; inset:5%; border-radius:inherit; background:radial-gradient(ellipse at 52% 40%,#201e1a 55%,#3d3932 65%,#918779 69%,#f6f3ee 71%); box-shadow:inset .25em .53em .46em #0008 }
+.mk-cup::after { content:""; position:absolute; bottom:-19%; left:41%; height:24%; width:16%; background:linear-gradient(90deg,#aaa,#eee 35%,#fff 60%,#aaa); border-radius:.35em; box-shadow:.3em .5em .4em #0004 }
+.mk-year .mk-phone { rotate:-4deg; width:min(97%,17.7em); box-shadow:0 0 0 1px #111,0 0 0 2px #ddd,0 0 0 3px #777,0 0 0 4px #353535,.18em .28em .28em #0006,.73em 1.24em 1.35em #0006 }
+.mk-year .mk-glass { background:#151515; color:var(--paper); min-height:0 }
+.mk-year .mk-status span { box-shadow:inset 0 0 0 1px #111 }
+.mk-year .mk-dark { background:var(--paper); color:var(--ink); border-radius:.76em .76em .08em; margin-left:9% }
+.mk-letter { font-weight:550; padding:.5em 0; border-top:1px solid #8887 }
+.mk-letter small,.mk-thread small,.mk-year .mk-dark small { display:block; margin-bottom:.18em; opacity:.78 }
+.mk-handoff { font-size:max(13px,.8em); text-align:center; margin:.9em 0 .2em; font-weight:650 }
+.mk-inbox .mk-glass { min-height:0 }
+.mk-mailbody { padding:1em 0; margin-top:1em; border-top:1px solid #ddd }
+.mk-mailbody .mk-title { font-size:1.92em }
+.mk-sequence .mk-rule { margin-top:.58em; padding-bottom:0 }
+.mk-send .mk-approved { margin-top:.6em }
+.mk-thread .mk-incoming { margin:0; background:var(--paper) }
+.mk-thread .mk-dark { margin-left:8% }
+@media(max-width:600px) {
+  .mk-year .mk-set { padding-block:1.56em }
+  .mk-year .mk-phone { rotate:-2deg; width:min(86%,17em) }
+  .mk-year .mk-letter { padding-block:.32em }
+  .mk-year .mk-cup { right:-18%; top:-7%; width:44% }
+  .mk-year .mk-envelope { left:-28% }
+  .mk-year .mk-label,.mk-year .mk-status { margin-bottom:.52em }
+  .mk-year .mk-dark { padding:.56em .68em }
+}
+
+/* Keep the surrounding copy quiet. Use the sheet's own arrival observer
+   so words above a tall picture never rewind as that picture comes in. */
+.sm [data-stop].s-go::before { content:none!important }
+.sm .s-word i,.r-doors .s-word i { animation:none!important }
+.sm .p-more .s-films li,.r .r-doors .r-door { transform:none!important }
+.sm .sm-tour :is(.r-laptop,.r-mobile) { transform:none!important; translate:none!important; opacity:1!important; transition:none!important }
+@media(prefers-reduced-motion:no-preference) {
+  .js .sm .p-step:not(.seen) :is(h3,p) { opacity:0; transform:translateY(14px) }
+  .js .sm .p-step.seen :is(h3,p) { transition:opacity .48s,transform .64s var(--out) }
+  .js .sm .p-step.seen p { transition-delay:.12s }
+}
