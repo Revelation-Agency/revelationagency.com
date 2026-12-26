@@ -1,0 +1,91 @@
+/* More screens for the main pages and the single service pages. Loaded after plain.css, which holds the look. */
+.np-card{width:100%;padding:clamp(18px,2vw,34px);border-radius:14px;background:#fff;color:var(--ink);box-shadow:0 0 0 1px #0c0c0c14,0 2.4vw 3vw -1.4vw #0009;font-size:clamp(15px,1.12vw,20px);line-height:1.38}
+.plain .np-card>b{color:var(--ink);display:block;margin-bottom:.7em;font-size:1.28em;font-weight:700;letter-spacing:-.015em}
+.is-list .np-card li{display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:center;padding:.85em 0;border-top:1px solid var(--line)}
+.is-list .np-card strong{font-weight:680}.is-list .np-card span{grid-row:2;color:var(--soft)}
+.is-list .np-card em{grid-column:2;grid-row:1/3;padding:5px 11px;border-radius:99px;background:#ece7df;font-style:normal;font-size:.86em;font-weight:650;white-space:nowrap}
+.is-list .np-card li:first-child em{background:var(--red);color:#fff}
+.is-letter .np-card small{display:block;margin:-.5em 0 1em;color:var(--soft);font-size:.92em}
+.is-letter .np-card p{padding:.7em 0;border-top:1px solid var(--line)}
+.is-letter .np-card div{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:.9em}
+.is-letter :is(.np-yes,.np-no){margin:0;padding:12px;border-radius:7px}
+.plain :is(.np-scene.is-search,.np-scene.is-chat) .np-phone{--phone:min(74vw,300px);height:430px;aspect-ratio:auto;border-radius:44px 44px 0 0;margin-inline:auto;-webkit-mask:linear-gradient(#000 86%,#0000);mask:linear-gradient(#000 86%,#0000)}
+:is(.np-scene.is-search,.np-scene.is-chat) .np-glass{inset:9px 11px 0;border-radius:35px 35px 0 0}
+:is(.np-scene.is-search,.np-scene.is-chat) .np-glass::before{top:7px;height:5.4%}
+.plain .np-query{margin:4cqw;padding:3cqw 4.6cqw;border-radius:99px;background:#f1f0ee;box-shadow:inset 0 0 0 1px #0002}
+.np-query span{display:block}
+.np-results li{padding:4cqw 5cqw;border-top:1.6cqw solid #efedea}
+.np-results small{display:block;font-size:4.3cqw;font-weight:650;color:#555}
+.np-results strong{display:block;font-size:5.9cqw;line-height:1.2;font-weight:700;color:#1b3f9c}
+.np-results p{margin-top:1.4cqw}
+.np-results span{display:block;margin-top:2cqw;padding-left:4cqw;border-left:1cqw solid var(--red);font-size:4.7cqw}
+.is-grey i{display:block;height:3.4cqw;width:80%;margin:2.2cqw 0;border-radius:2cqw;background:#e2dfda}.is-grey i:first-child{width:52%}
+.np-scene.is-month ol{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.np-scene.is-month li{aspect-ratio:1;padding:5px;border-radius:5px;background:#f3f0ea;font-size:clamp(10px,.8vw,14px);line-height:1.15;overflow:hidden}
+.np-scene.is-month small{display:block;font-size:.95em;color:var(--soft)}.np-scene.is-month .is-set{background:var(--red);color:#fff}.np-scene.is-month .is-set small{color:#fff}
+.np-scene.is-month span{font-weight:650}
+.np-scene.is-clips{display:grid;gap:14px}.np-scene.is-clips>div{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.np-scene figure{position:relative;margin:0;overflow:hidden;border-radius:10px;box-shadow:0 0 0 1px #ffffff2e,0 1.8vw 2.4vw -1.2vw #000a}
+.plain .np-scene figure :is(img,video,.np-held){aspect-ratio:auto;width:100%;height:100%;object-fit:cover}
+.is-clips .is-wide{aspect-ratio:16/9}.is-clips>div figure{aspect-ratio:9/14}
+.is-clips figcaption{position:absolute;inset:auto 0 0;padding:9px 11px;background:#0c0c0ce6;color:#fff;font-size:clamp(13px,.95vw,17px);font-weight:650;line-height:1.2}
+.np-go{position:absolute;left:50%;top:44%;width:46px;height:46px;margin:-23px;border-radius:50%;background:var(--red)}
+.np-go::after{content:"";position:absolute;left:18px;top:14px;border:9px solid #0000;border-left:14px solid #fff;border-right:0}
+.is-clips>div .np-go{width:34px;height:34px;margin:-17px}.is-clips>div .np-go::after{left:13px;top:10px;border-width:7px;border-left-width:10px}
+.np-scene.is-picture{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.is-picture figure{aspect-ratio:4/3}.is-picture figure:first-child{grid-column:1/-1;aspect-ratio:16/9}
+
+/* A photo of the trade behind a card. The card covers the lower part, so no words sit on the photo. */
+.plain .has-trade>.np-trade{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:14px;box-shadow:0 0 0 1px #0c0c0c14,0 2.4vw 3vw -1.4vw #0009}
+.has-trade>.np-card{position:relative;width:90%;margin:-15% 0 0 auto}
+
+/* White cards keep dark words on the dark panels too. */
+.np-form,.np-list{color:var(--ink)}
+
+/* Our work, when there are one or two pieces, or no phone among them. */
+.np-case>.np-print{display:block;width:88%;aspect-ratio:16/10;overflow:hidden;border-radius:8px;box-shadow:0 0 0 1px #0c0c0c14,0 2vw 2.4vw -1.2vw #0007}
+.plain .np-print img{width:100%;height:100%;object-fit:cover}
+@media(min-width:960px){
+  .plain .np-cases:not(:has(.np-phone)){grid-template-columns:repeat(3,1fr)}
+  .plain .np-cases:has(>:last-child:nth-child(2)){grid-template-columns:1fr 1fr}
+  .plain .np-cases:has(>:only-child){grid-template-columns:min(58vw,92svh)}
+  .np-print{width:min(87%,62svh)}
+  .np-sheet.is-extra{--lamp:30% 70%;grid-template-columns:1.12fr 1fr;grid-template-rows:auto auto;align-content:center;gap:4.6svh 5vw}
+  .is-extra>.np-show{grid-row:1/3;align-self:center}
+  .is-extra>.np-big{align-self:end}.is-extra>dl{align-self:start}
+  .np-sheet.is-extra:nth-child(even){--lamp:70% 70%;grid-template-columns:1fr 1.12fr}
+  .is-extra:nth-child(even)>.np-show{grid-column:2}
+  .plain .np-sheet.is-extra .np-big{font-size:min(7.4vw,17svh)}
+  .is-extra :is(.np-scene.is-search,.np-scene.is-chat) .np-phone{--phone:min(24vw,40svh);height:auto;aspect-ratio:1/1.9;-webkit-mask:none;mask:none;border-radius:16%/8.4%}
+  .is-extra :is(.np-scene.is-search,.np-scene.is-chat) .np-glass{inset:1.9% 4%;border-radius:13%/6.6%}
+  .is-extra:is(.is-search,.is-chat) .np-note{text-align:center}
+  .is-extra .np-scene:is(.is-clips,.is-picture){width:min(100%,74svh);margin-inline:auto}
+  .is-extra .np-scene.has-trade{width:min(100%,72svh);margin-inline:auto}
+  .has-trade>.np-card{width:78%;margin-top:-17%;padding:clamp(16px,1.5vw,26px);font-size:clamp(14px,.98vw,18px)}
+  .is-extra .np-scene.is-month{width:min(100%,78svh);margin-inline:auto}
+}
+
+/* Motion. Once per part, same timing family as plain.css. */
+.np-live [data-play]:not(.show) :is(.np-card,.np-trade,.np-scene figure,.np-print){opacity:0}
+@media(prefers-reduced-motion:no-preference){
+  .np-live .np-sheet.is-extra.show:not(.done){
+    & :is(.np-card,.np-phone){animation:np-lift 1.1s var(--out) .3s backwards}
+    & .np-trade{animation:np-open 1.2s cubic-bezier(.5,.02,.18,1) .1s backwards}
+    & .has-trade>.np-card{animation-delay:.7s}
+    & .np-query span{animation:np-type 1.1s steps(26) 1s backwards}
+    & .np-results li{animation:np-up .8s var(--out) 2.2s backwards}
+    & .np-results .is-ours{animation-delay:2.5s}
+    & .np-results span{animation:np-up .7s var(--out) 3.1s backwards}
+    & .is-list li{animation:np-up .8s var(--out) calc(.8s + var(--n)*.28s) backwards}
+    & .is-list em{animation:np-pop .6s var(--out) calc(1.5s + var(--n)*.4s) backwards}
+    & .is-letter p{animation:np-type 1s steps(34) calc(.9s + var(--n)*.8s) backwards}
+    & .is-letter :is(.np-yes,.np-no){animation:np-pop .6s var(--out) 3.2s backwards}
+    & .np-chat li{animation:np-ping .65s var(--out) calc(1.1s + var(--n)*1s) backwards}
+    & .np-scene.is-month .is-set{animation:np-pop .6s var(--out) calc(1s + var(--n)*.22s) backwards}
+    & .is-clips .is-wide{animation:np-open 1.2s cubic-bezier(.5,.02,.18,1) .3s backwards}
+    & .is-clips>div figure{animation:np-ping .8s var(--out) calc(1.5s + var(--n)*.35s) backwards}
+    & .is-picture figure{animation:np-lift 1.1s var(--out) calc(.3s + var(--n)*.3s) backwards}
+  }
+}
+/* On a phone the month shows only the days that are filled in, so the words fit. */
+@media(max-width:699px){.np-scene.is-month ol{grid-template-columns:repeat(4,1fr)}.np-scene.is-month li[aria-hidden]{display:none}.np-scene.is-month li{font-size:12px}}
