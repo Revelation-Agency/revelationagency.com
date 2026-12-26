@@ -1,0 +1,170 @@
+/* The motion each part of a page arrives with. Works with steps.js. Everything here is off when a visitor asks for less motion. */
+::view-transition{background:#0c0c0c}
+[data-move=slash]::view-transition,[data-move=open]::view-transition{background:var(--red)}
+/* Pieces that are still tilted or off to one side never make the page wider. */
+main{overflow-x:clip}
+.is-moving::view-transition-group(root){animation:none}
+.is-moving::view-transition-image-pair(root){isolation:auto}
+.is-moving::view-transition-old(root),.is-moving::view-transition-new(root){animation:none;mix-blend-mode:normal;opacity:1}
+.is-moving::view-transition-old(root){z-index:1}
+.is-moving::view-transition-new(root){z-index:2}
+.is-moving.from-front::view-transition-old(root){z-index:3}
+.is-moving .r-mast{view-transition-name:mast}
+.is-moving .s-down{view-transition-name:down}
+.is-moving .rac-btn{view-transition-name:chat}
+
+.r .s-down{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;display:grid;place-items:center;width:46px;height:46px;margin-left:-23px;border-radius:50%;color:#fff;background:#0c0c0ce6;border:1px solid #ffffff80;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .4s,visibility 0s .4s,background .25s}
+.r .s-down.is-left{left:calc(16px + env(safe-area-inset-left,0px));margin-left:0}
+.r .s-down.is-on{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .4s,background .25s}
+.r .s-down:hover{background:var(--red)}
+.r .s-down:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 8px #0c0c0c}
+.r [data-stop]:focus{outline:none}
+.s-down svg{width:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.open-menu .s-down{display:none}
+
+.s-said{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.s-word{display:inline-block;white-space:nowrap}
+.s-word i{display:inline-block;font-style:normal}
+/* Retire the opening headline's animation layers without changing its spacing. */
+.is-home #ra-next .s-set :is(.s-word,.s-word i){animation:none;transform:none;opacity:1;will-change:auto}
+
+@media (prefers-reduced-motion:no-preference){
+  .js [data-letters].r-rise,.js .seen [data-letters].r-rise{clip-path:none;transform:none;transition:none}
+  .js [data-letters] i{opacity:0}
+  .js .seen [data-letters] i{opacity:1}
+  /* build: each letter is set down like a block */
+  .js .seen [data-letters=build] i{animation:s-build .62s cubic-bezier(.3,0,.2,1.25) calc(var(--c)*48ms + .3s) backwards}
+  /* grow: the words swell out from the middle */
+  .js .seen [data-letters=grow] i{animation:s-grow .9s var(--out) calc(var(--wait,.95s) + (var(--c) - var(--of)/2)*(var(--c) - var(--of)/2)*7ms) backwards}
+  /* lock: letters travel in and click into place */
+  .js .seen [data-letters=lock] i{animation:s-lock .8s var(--cut) calc(var(--wait,1.35s) + var(--c)*24ms) backwards}
+  /* sag: the line gives way */
+  .js .seen [data-letters=sag] i{animation:s-sag 1.7s ease-in-out calc(var(--c)*16ms + .1s) backwards}
+  .js .seen [data-letters] .r-cut::after{transition-delay:2.3s}
+}
+@keyframes s-build{from{opacity:0;transform:translateY(-1.1em) rotate(-9deg)}55%{opacity:1}to{opacity:1;transform:none}}
+@keyframes s-grow{from{opacity:0;transform:scale(.1)}to{opacity:1;transform:none}}
+@keyframes s-lock{from{opacity:0;transform:translateX(2.4em)}40%{opacity:1}to{opacity:1;transform:none}}
+@keyframes s-lock-up{from{opacity:0;transform:translateY(.8em)}40%{opacity:1}to{opacity:1;transform:none}}
+@keyframes s-sag{from{opacity:0;transform:translateY(-.3em)}30%{opacity:1;transform:none}52%{transform:none}70%{transform:translateY(.16em) rotate(calc(var(--lean)*2.4deg))}to{opacity:1;transform:none}}
+
+/* Selected work: the pictures that pop up before the screens arrive. */
+.s-pop{display:none}
+@media (prefers-reduced-motion:no-preference){
+  .is-waiting .s-pop{display:block;position:absolute;inset:0;z-index:3;pointer-events:none}
+  .s-pop img{position:absolute;left:50%;top:50%;width:36%;height:auto;opacity:0;border-radius:8px;box-shadow:0 18px 40px #0009}
+  .is-waiting :is(.r-monitor,.r-mobile){opacity:0}
+  .js .seen .h-work__stage{transition:none}
+  .h-work__stage .r-monitor{transition:opacity .25s}
+  .h-work__stage .r-mobile{transition:opacity .5s .15s}
+  /* stamp: pressed into the page */
+  .js .seen [data-letters=stamp] i{animation:s-stamp .5s cubic-bezier(.5,0,.2,1) calc(var(--c)*42ms + .25s) backwards}
+}
+@keyframes s-stamp{from{opacity:0;transform:scale(2.6)}60%{opacity:1;transform:scale(.94)}to{opacity:1;transform:none}}
+@media (min-width:1001px) and (min-height:560px){.h-reads{min-height:100svh;align-content:center}}
+/* The step's name sits clear of the headline above it. */
+.r .h-ring__copy{margin-top:clamp(36px,6svh,72px)}
+
+/* Each part arrives in its own way. */
+@media (prefers-reduced-motion:no-preference){
+  [data-stop=slash],[data-stop=open]{position:relative;overflow:clip}
+  :is([data-stop=slash],[data-stop=open]).s-go::before{content:"";position:absolute;inset:0 -40% auto;height:min(100%,110vh);z-index:6;pointer-events:none;background:linear-gradient(100deg,#0000 41%,var(--red) 41.1% 56%,var(--black) 56.1% 58.5%,#0000 58.6%);animation:s-blade 1.15s cubic-bezier(.6,0,.2,1) both}
+  .s-went.s-go::before{content:none!important}
+  .on-red.s-go::before{background:linear-gradient(100deg,#0000 41%,var(--black) 41.1% 56%,var(--paper) 56.1% 57.5%,#0000 57.6%)}
+  /* problem: each picture is stood up from flat */
+  .js .h-problem li{transform:perspective(1100px) rotateX(-62deg);transform-origin:50% 100%;opacity:0}
+  .js .h-problem li.seen{transform:none;opacity:1;transition:transform 1.1s var(--out) calc(var(--i)*.13s),opacity .4s calc(var(--i)*.13s)}
+  /* sheets: branding rises, marketing comes in from both sides, sales pushes forward */
+  .r-sheet-card::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;background:#0c0c0c;opacity:0;transition:opacity .8s}
+  .r-sheet-card.is-under::after{opacity:.62}
+  .r-sheet-card{transition:scale .9s var(--out)}
+  .r-sheet-card.is-under{scale:.955}
+  .js [data-stop=rise]>.sm-scene{transform:translateY(38%) rotate(3deg);opacity:0}
+  .js [data-stop=side]>.sm-scene{transform:translateX(-46%);opacity:0}
+  .js [data-stop=side]>.h-pillar__foot{transform:translateX(26%)}
+  .js [data-stop=push]>.sm-scene{transform:scale(.55);opacity:0}
+  .js .seen[data-stop]>.sm-scene,.js .seen[data-stop=side]>.h-pillar__foot{transform:none;opacity:1;transition:transform 1.3s var(--out) .1s,opacity .5s .1s}
+  /* process: the dial winds up to the first step */
+  .js .h-ring__dial{transform:scale(.45) rotate(-120deg);opacity:0}
+  .js .seen .h-ring__dial{transform:none;opacity:1;transition:transform 1.5s var(--out),opacity .5s}
+  /* articles and questions slide along their own lines */
+  .js .h-reads .r-rows a{transform:translateX(18%)}
+  .js .h-reads.seen .r-rows a{transform:none}
+  .js .r-faq details{opacity:0;transform:translateY(46px)}
+  .js .r-faq.seen details{opacity:1;transform:none;transition:opacity .5s,transform .9s var(--out)}
+  .js .r-faq.seen details:nth-of-type(2){transition-delay:.08s}.js .r-faq.seen details:nth-of-type(3){transition-delay:.16s}.js .r-faq.seen details:nth-of-type(4){transition-delay:.24s}.js .r-faq.seen details:nth-of-type(5){transition-delay:.32s}
+}
+@keyframes s-blade-up{from{transform:translateY(70%)}99%{visibility:visible}to{transform:translateY(-75%);visibility:hidden}}
+@keyframes s-blade{from{transform:translateX(70%)}99%{visibility:visible}to{transform:translateX(-70%);visibility:hidden}}
+
+/* ---------- Service pages, About and the portfolio ---------- */
+.r-doors{--wait:.35s}.s-two{--wait:.7s}
+@media (prefers-reduced-motion:no-preference){
+  .p-step,.w-job,.a-fit,.s-two,.sm-tour{overflow:clip}
+  /* each step's picture swings in from its own side */
+  .js .p-step>.sm-pic{transform:translateX(38%) rotate(5deg) scale(.86);opacity:0}
+  .js .p-step:nth-child(even)>.sm-pic{transform:translateX(-38%) rotate(-5deg) scale(.86)}
+  .js .p-step.seen>.sm-pic{transform:none;opacity:1;transition:transform 1.2s var(--out) .1s,opacity .4s .1s}
+  .js .p-step dl>div{clip-path:inset(0 100% 0 0)}
+  .js .p-step.seen dl>div{clip-path:inset(-4px 0);transition:clip-path .8s var(--cut) .5s}
+  .js .p-step.seen dl>div+div{transition-delay:.68s}
+  /* what you get: the red dash is struck, then the words follow it out */
+  .js .p-get li::before{transform:skewX(-30deg) scaleX(0);transform-origin:0 50%}
+  .js .p-get.seen li::before{transform:skewX(-30deg);transition:transform .4s var(--cut) calc(.35s + var(--i)*.13s)}
+  .js .p-get li.r-fade{transform:translateX(9%)}
+  .js .p-get.seen li.r-fade{transform:none;transition:opacity .4s calc(.4s + var(--i)*.13s),transform .8s var(--out) calc(.4s + var(--i)*.13s)}
+  /* film cards tip up like cards off a table */
+  .js .s-films li{transform:perspective(1100px) rotateX(-48deg) translateY(50px);transform-origin:50% 100%}
+  .js .s-films li.seen{transform:none}
+  /* real work: the laptop opens, then the phone slides out from behind it */
+  .js .sm-tour .r-laptop,.js .w-job .r-laptop{transform:perspective(1600px) rotateX(-64deg);transform-origin:50% 100%;opacity:0}
+  .js .sm-tour.seen .r-laptop,.js .w-job.seen .r-laptop{transform:none;opacity:1;transition:transform 1.2s var(--out) .1s,opacity .3s .1s}
+  .js .sm-tour .r-mobile,.js .w-job .r-mobile{translate:-70% 8%;opacity:0}
+  .js .sm-tour.seen .r-mobile,.js .w-job.seen .r-mobile{translate:none;opacity:1;transition:translate 1s var(--out) calc(.75s + var(--i,0)*.12s),opacity .3s calc(.75s + var(--i,0)*.12s)}
+  /* two halves close together */
+  .js :is(.s-two,.a-fit)>:first-child{translate:-40% 0}
+  .js :is(.s-two,.a-fit)>:last-child{translate:40% 0}
+  .js :is(.s-two,.a-fit).seen>*{translate:none;transition:translate 1.1s var(--cut)}
+  /* the two doors open on their own hinges */
+  .js .r-doors .r-door{transform:perspective(1000px) rotateX(-70deg);transform-origin:50% 0}
+  .js .r-doors.seen .r-door{transform:none;transition:opacity .4s calc(var(--i)*.12s),transform 1s var(--out) calc(var(--i)*.12s)}
+}
+
+/* ---------- Silent moving pictures ---------- */
+.s-clip{overflow:hidden;background:#0c0c0c}
+.s-clip video{display:block;width:100%;height:100%;object-fit:cover}
+.h-why{position:relative}
+.is-forge{position:absolute;top:0;right:0;width:35%;height:min(46svh,29vw);clip-path:polygon(24% 0,100% 0,100% 100%,0 100%)}
+.is-land video{object-position:50% 0}
+.is-land{grid-column:1/-1;margin:calc(var(--gap)*-1) calc(var(--edge)*-1) clamp(24px,5svh,60px);height:min(38svh,30vw);clip-path:polygon(0 0,100% 0,100% 78%,0 100%)}
+/* The engine comes together out of the dark, so its edges fade into the section. */
+.is-engine{height:min(54svh,42vw);margin:calc(var(--gap)*-1) calc(var(--edge)*-1) 0;-webkit-mask:linear-gradient(#000 78%,#0000);mask:linear-gradient(#000 78%,#0000)}
+.h-problem{position:relative}
+.h-problem__clip{position:absolute;top:0;right:0;width:31%;height:min(62svh,34vw)}
+.is-seized{height:100%;clip-path:polygon(24% 0,100% 0,100% 100%,0 100%)}
+@media (max-width:1000px){
+  .is-engine{height:56vw}
+  .h-problem__clip{position:static;width:auto;height:auto;margin:32px calc(var(--edge)*-1) 0}
+  .is-seized{height:auto;aspect-ratio:16/9;clip-path:polygon(0 12%,100% 0,100% 88%,0 100%)}
+  .is-forge{position:static;width:auto;height:auto;margin:28px calc(var(--edge)*-1);aspect-ratio:16/9;clip-path:polygon(0 12%,100% 0,100% 88%,0 100%)}
+  .is-land{height:58vw;margin-bottom:0}
+}
+@media (prefers-reduced-motion:no-preference){
+  .js .s-clip video{transform:scale(1.18)}
+  .js .seen .s-clip video{transform:none;transition:transform 2.4s var(--out)}
+}
+
+/* On a phone nothing travels sideways: the same parts come up from below. */
+@media (max-width:760px) and (prefers-reduced-motion:no-preference){
+  :is([data-stop=slash],[data-stop=open]).s-go::before{inset:0 0 auto;height:110svh;background:linear-gradient(172deg,#0000 41%,var(--red) 41.1% 56%,var(--black) 56.1% 58.5%,#0000 58.6%);animation-name:s-blade-up}
+  .on-red.s-go::before{background:linear-gradient(172deg,#0000 41%,var(--black) 41.1% 56%,var(--paper) 56.1% 57.5%,#0000 57.6%)}
+  .js .seen [data-letters=lock] i{animation-name:s-lock-up}
+  .js .sm-tour:not(.seen) .r-mobile,.js .w-job:not(.seen) .r-mobile{translate:0 30%}
+  .js [data-stop=side]:not(.seen)>.sm-scene{transform:translateY(34%)}
+  .js [data-stop=side]:not(.seen)>.h-pillar__foot,.js .h-reads:not(.seen) .r-rows a{transform:translateY(28px)}
+  .js .p-step:not(.seen)>.sm-pic{transform:translateY(24%) rotate(3deg) scale(.9)}
+  .js .p-step:nth-child(even):not(.seen)>.sm-pic{transform:translateY(24%) rotate(-3deg) scale(.9)}
+  .js .p-get:not(.seen) li.r-fade{transform:translateY(20px)}
+  .js :is(.s-two,.a-fit):not(.seen)>:first-child{translate:0 -36px}
+  .js :is(.s-two,.a-fit):not(.seen)>:last-child{translate:0 60px}
+}
