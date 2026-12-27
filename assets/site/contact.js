@@ -312,6 +312,7 @@
               }
               form.style.display = 'none';
               successEl.classList.add('is-visible');
+              if(window.raTrack && spam.route === 'standard') window.raTrack('lead');
               successEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
               // Post-send: bounce quarantine-route leads to a generic
               // thank-you (stay on page), real leads to the scheduler.

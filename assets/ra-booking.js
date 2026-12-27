@@ -40,8 +40,11 @@
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
   var q = new URLSearchParams(location.search), pre = { name: q.get('name') || '', phone: q.get('phone') || '', email: q.get('email') || '', business: '', when: '' };
-  try { pre.name = pre.name || sessionStorage.getItem('ra_lead_name') || ''; pre.phone = pre.phone || sessionStorage.getItem('ra_lead_phone') || ''; } catch (e) {}
+  try { pre.name = pre.name || sessionStorage.getItem('ra_lead_name') || ''; pre.phone = pre.phone || sessionStorage.getItem('ra_lead_phone') || ''; pre.email = pre.email || sessionStorage.getItem('ra_lead_email') || ''; } catch (e) {}
   var source = q.get('src') || (function () { try { return sessionStorage.getItem('ra_lead_source') || ''; } catch (e) { return ''; } })() || 'booking-page';
+  // Which campaign brought them: from this link, or the one they arrived on (kept by ra-tracking.js).
+  var campaign = (q.get('utm_campaign') || q.get('campaign') || (function () { try { return sessionStorage.getItem('ra_campaign') || ''; } catch (e) { return ''; } })()).replace(/[^A-Za-z0-9._-]/g, '').slice(0, 60);
+  if (campaign && campaign !== source) source += ' (campaign: ' + campaign + ')';
 
   var data = null, day = null, slot = null, asking = false;
 
@@ -130,7 +133,7 @@
       .then(function (res) {
         if (res.ok) {
           root.innerHTML = '<div class="rb-done"><h3>You’re booked.</h3><p>' + esc(res.j.label || labelFor(slot)) + '</p><p>Blaine will call you at ' + esc(payload.phone) + '. A confirmation with a calendar invite is on its way to ' + esc(payload.email) + '.</p></div>';
-          try { if (window.fbq) fbq('track', 'Schedule'); } catch (x) {}
+          if (window.raTrack) window.raTrack('schedule', q.get('src') || 'booking-page');
           return;
         }
         msg.className = 'rb-msg rb-err'; msg.textContent = (res.j && res.j.error) || 'That didn’t go through. Please try another time.';

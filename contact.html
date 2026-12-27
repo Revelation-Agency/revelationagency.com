@@ -956,6 +956,8 @@ h1, h2, h3, h4, h5, h6,
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <!-- /RA-REFRESH-2026:favicons -->
 <link rel="stylesheet" href="/assets/css/ra-premium-brand-2026.css?v=20260820a">
+<!-- Ad and visitor counting: off until an ID is filled in -->
+<script src="/assets/js/ra-tracking.js?v=20261227b"></script>
 </head>
 
 <body>
@@ -1538,6 +1540,7 @@ h1, h2, h3, h4, h5, h6,
               }
               form.style.display = 'none';
               successEl.classList.add('is-visible');
+              if(window.raTrack && spam.route === 'standard') window.raTrack('lead');
               successEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
               // Post-send: bounce quarantine-route leads to a generic
               // thank-you (stay on page), real leads to the scheduler.
