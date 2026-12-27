@@ -28,6 +28,7 @@
     '#ra-booking .rb-err{color:#c91c1d}',
     '#ra-booking .rb-done{text-align:center;padding:30px 10px}',
     '#ra-booking .rb-done h3{font-size:24px}',
+    '#ra-booking .rb-done:focus{outline:none}',
     '#ra-booking .rb-hp{position:absolute;left:-9999px}',
     '#ra-booking input,#ra-booking textarea{font-size:16px;text-align:left}',
     '#ra-booking .rb-link{display:inline-block;margin:0 0 14px;padding:10px 0;border:0;background:none;color:#6c6862;font:inherit;font-size:15px;text-decoration:underline;cursor:pointer;text-align:left}',
@@ -119,6 +120,16 @@
     if (f.preferred_times) pre.when = f.preferred_times.value;
   }
 
+  // The form is much taller than the message that replaces it, so bring the message into view.
+  function finish(html) {
+    root.innerHTML = '<div class="rb-done" tabindex="-1">' + html + '</div>';
+    var nav = document.getElementById('ra-nav'), gap = (nav ? nav.offsetHeight : 0) + 24;
+    function show() { window.scrollTo({ top: Math.max(0, root.getBoundingClientRect().top + window.pageYOffset - gap), behavior: 'instant' }); }
+    root.firstChild.focus({ preventScroll: true });
+    show();
+    requestAnimationFrame(show);
+  }
+
   function submit(e) {
     e.preventDefault();
     var f = e.target, msg = f.querySelector('.rb-msg'), btn = f.querySelector('.rb-go');
@@ -132,7 +143,7 @@
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok && j.ok, j: j }; }); })
       .then(function (res) {
         if (res.ok) {
-          root.innerHTML = '<div class="rb-done"><h3>You’re booked.</h3><p>' + esc(res.j.label || labelFor(slot)) + '</p><p>Blaine will call you at ' + esc(payload.phone) + '. A confirmation with a calendar invite is on its way to ' + esc(payload.email) + '.</p></div>';
+          finish('<h3>You’re booked.</h3><p>' + esc(res.j.label || labelFor(slot)) + '</p><p>Blaine will call you at ' + esc(payload.phone) + '. A confirmation with a calendar invite is on its way to ' + esc(payload.email) + '.</p>');
           if (window.raTrack) window.raTrack('schedule', q.get('src') || 'booking-page');
           return;
         }
@@ -155,7 +166,7 @@
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok && j.ok, j: j }; }); })
       .then(function (res) {
         if (res.ok) {
-          root.innerHTML = '<div class="rb-done"><h3>Request sent.</h3><p>Blaine will reach out at ' + esc(payload.phone) + ' to set a time.</p></div>';
+          finish('<h3>Request sent.</h3><p>Blaine will reach out at ' + esc(payload.phone) + ' to set a time.</p>');
           return;
         }
         msg.className = 'rb-msg rb-err'; msg.textContent = (res.j && (res.j.message || res.j.error)) || 'That didn’t go through. Please call (559) 201-7039.';
