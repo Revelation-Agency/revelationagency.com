@@ -1,0 +1,55 @@
+/* Shared by the 20 pages with motion. Loaded after the site's own stylesheets. */
+
+/* A scene waits on its first frame until the reader reaches it. */
+.is-held,.is-held *,.is-held::before,.is-held::after,.is-held *::before,.is-held *::after{animation-play-state:paused!important}
+
+/* A covered sheet stays up for a while before the next one slides over it, so what is on it can play. */
+@media (min-height:561px),(orientation:portrait){
+  .r-stack{row-gap:38svh}
+  .is-home .r-stack{row-gap:62svh}
+}
+
+/* Film pictures have words close to their edges. On a phone the whole picture shows, inside the page's margins. */
+@media (max-width:760px),(max-aspect-ratio:4/5){
+  .r .r-film.is-big{margin-inline:0}
+  .r .r-film.is-big .r-film__pic{border-radius:12px}
+  .r .r-film__close{margin-right:0}
+}
+.r .r-film__pic img{object-fit:contain}
+@media (hover:none){.r .r-film:hover img{transform:none}}
+
+/* Social Media: the sample posts, shown the way a feed shows them. */
+.r .sm:has(.mk-social) .sm-mosaic{gap:clamp(20px,2.4vw,44px);align-items:start}
+.r .sm:has(.mk-social) .sm-mosaic .sm-m{padding:0;background:none;border-radius:clamp(8px,.9vw,16px);box-shadow:0 1em 2.2em -.6em #000a}
+.r .sm:has(.mk-social) .sm-mosaic figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:.5em}
+.r .sm:has(.mk-social) .sm-mosaic small{font-size:13px;font-weight:500;border:1px solid;border-radius:4px;padding:1px 6px;opacity:.8}
+@media (max-width:760px){
+  .r .sm:has(.mk-social) .sm-mosaic{gap:22px 12px}
+  .r .sm:has(.mk-social) .sm-mosaic figure:nth-child(n+3){grid-column:span 3}
+}
+.r .sm:has(.mk-social) .sm-mosaic+.sm-more{margin-top:clamp(56px,7vw,120px)}
+.r .sm-more{display:flex;flex-wrap:wrap;gap:.6em 2em;align-items:baseline;justify-content:space-between;margin-bottom:clamp(22px,2.6vw,44px)}
+.r .sm-more h3{font:400 clamp(34px,4vw,72px)/1 var(--display)}
+.r .mk-day.is-more{outline:0;z-index:0}
+
+/* Real posts and ads keep their own shape, side by side at every width. */
+.r .sm .sm-mosaic .sm-m img[src*="/flow/vine/"]{height:auto;object-fit:contain}
+.r .sm .sm-mosaic:has(img[src*="/flow/vine/vendor"]){align-items:start}
+
+/* Portfolio: each site reads down once, then comes back to rest on its first screen. */
+.r .hx-proof .r-screen img{transform:none}
+.r .hx-proof.hx-run .r-screen img{animation-name:ra-look;animation-duration:5.4s}
+@keyframes ra-look{0%,100%{transform:none}48%,58%{transform:translateY(calc(var(--stop)*.6))}}
+
+/* Apps opening: the product screen shows edge to edge. */
+.r .bm-app .r-laptop .r-screen>img{width:100%;margin:0}
+
+/* The Ivory prints never cover the words on the brand guide */
+.r .hx-ivory-pool-services .hx-prints img:nth-child(2){top:27%}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+  .r .hx-ivory-pool-services .hx-prints img:nth-child(2){top:46%}
+  .r .hx-ivory-pool-services .hx-prints img:last-child{bottom:-24%}
+}
+
+/* The film pictures keep their lower left corner clear for the play button. */
+.r .r-film .r-play{left:4%;right:auto;top:auto;bottom:6%;translate:none;width:clamp(24px,12%,104px)}

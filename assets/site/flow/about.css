@@ -1,0 +1,21 @@
+/* The menu keeps its own bar, and the whole opening starts below it. */
+.r:has(.is-below) .r-mast{background:var(--black)}
+.r .is-below{height:calc(100svh - 84px);min-height:560px}
+#main:has(>.is-below){padding-top:84px}
+.r .hx-about.is-below h1{font-size:min(9.8vw,calc((100svh - 84px)*.185))}
+.r .is-below .a-open__words{bottom:clamp(24px,5svh,60px)}
+.r .is-below .r-say{margin-top:clamp(18px,3svh,40px)}
+
+/* The film sits to the right of the words. */
+@media (min-width:761px) and (min-aspect-ratio:4/5){
+  .r .hx-film{grid-template-columns:minmax(0,.72fr) minmax(0,1fr);align-items:center;gap:4vw;padding-block:clamp(44px,8svh,110px)}
+  .r .hx-film .r-theater__words{grid-template-columns:minmax(0,1fr);gap:clamp(20px,4svh,40px);align-items:start}
+  .r .hx-film h2{font-size:min(6.1vw,15svh)}
+}
+@media (max-width:760px),(max-aspect-ratio:4/5){
+  .r .is-below{height:auto;min-height:calc(100svh - 68px)}
+  #main:has(>.is-below){padding-top:68px}
+  .r .hx-about.is-below h1{font-size:min(16.5vw,13svh)}
+  .r .hx-about.is-below .a-open__him,.r .hx-about.is-below .a-open__line{top:0;height:calc(52svh - 42px)}
+  .r .hx-about.is-below .a-open__words{padding-top:calc(52svh - 8px)}
+}
