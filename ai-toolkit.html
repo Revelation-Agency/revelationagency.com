@@ -1,0 +1,1003 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>AI Toolkit: your brand, website and AI, set up to match | Revelation Agency</title>
+  <meta name="description" content="We build your brand, website, post designs and email designs, then set up your AI with your style and rules. Book a call and see a sample.">
+  <link rel="canonical" href="https://www.revelationagency.com/ai-toolkit">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.revelationagency.com/ai-toolkit">
+  <meta property="og:title" content="AI Toolkit: your brand, website and AI, set up to match | Revelation Agency">
+  <meta property="og:description" content="We build your brand, website, post designs and email designs, then set up your AI with your style and rules. Book a call and see a sample.">
+  <meta property="og:image" content="https://www.revelationagency.com/assets/brand/current/ra-social-card.png">
+  <link rel="icon" href="/assets/campaign/ai-toolkit/files/ra-mark-red-eeb6b68e.webp">
+  <link rel="preload" href="/assets/campaign/ai-toolkit/files/bebas-939fea72.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/campaign/ai-toolkit/files/inter-7607354f.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+@font-face {
+  font-family: 'Bebas Neue';
+  src: url('/assets/campaign/ai-toolkit/files/bebas-939fea72.woff2') format('woff2');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Inter;
+  src: url('/assets/campaign/ai-toolkit/files/inter-7607354f.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --red: #c91c1d;
+  --black: #0c0c0c;
+  --ink: #171717;
+  --paper: #f6f3ee;
+  --gutter: max(4.2vw, (100% - 1520px) / 2);
+  --space: clamp(64px, 7vw, 128px);
+  --display: 'Bebas Neue', Impact, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  font: 400 100%/1.55 Inter, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+* { box-sizing: border-box; }
+body, h1, h2, p, blockquote, figure, ol, ul, dl, dd { margin: 0; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; border: 0; }
+img { display: block; width: 100%; height: auto; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 5px; }
+::selection { background: #780a0e; color: white; }
+
+.wrap { margin-inline: var(--gutter); }
+.band { padding-block: var(--space); }
+.dark {
+  color: white;
+  background-color: var(--black);
+  background-position: center top;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath fill='none' stroke='white' stroke-opacity='.045' d='M.5 56V.5H56'/%3E%3C/svg%3E");
+}
+
+h1, h2 {
+  font: 400 clamp(64px, 6.4vw, 112px)/.95 var(--display);
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+em { font-style: normal; color: var(--red); }
+h2 em, .video h2 span { display: block; }
+
+.split {
+  display: grid;
+  grid-template-columns: 40fr 53fr;
+  align-items: center;
+  gap: 7%;
+}
+.split > * { min-width: 0; }
+
+.button, .toolbar button {
+  display: inline-flex;
+  gap: 1.35em;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.1em;
+  padding: .78em 1.4em;
+  background: var(--red);
+  color: white;
+  border-radius: 5px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.button svg, .toolbar svg {
+  width: 1.25em;
+  height: 1.25em;
+  stroke: currentColor;
+  stroke-width: 2;
+  fill: none;
+}
+.button:hover:not(:disabled), .toolbar button:hover { background-color: #a71316; }
+.label, .agency {
+  font-size: .875rem;
+  font-weight: 750;
+  line-height: 1.25;
+  text-transform: uppercase;
+  letter-spacing: .16em;
+}
+.note {
+  color: #5a5753;
+  font-size: clamp(.75rem, .92vw, .875rem);
+  line-height: 1.55;
+}
+.dark .note { color: #b9b7b4; }
+
+/* The booking button stays in reach, also after the sample closes. */
+.bar { position: sticky; top: 0; z-index: 5; }
+html { scroll-padding-top: 90px; }
+
+/* One prompt, two halves. */
+.opening {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100svh - 90px);
+  padding-bottom: clamp(32px, 3.2vw, 56px);
+  text-align: center;
+}
+.masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: clamp(12px, 1.1vw, 20px);
+  border-bottom: 1px solid #ffffff32;
+}
+.agency {
+  display: flex;
+  align-items: center;
+  gap: .8em;
+  letter-spacing: .09em;
+}
+.agency img { width: 56px; margin-left: -5px; }
+.masthead .button { font-size: 1rem; min-height: 2.9em; }
+
+.intro {
+  margin-block: auto;
+  padding-block: clamp(32px, 2.8vw, 54px) clamp(30px, 2.6vw, 48px);
+}
+h1 { font-size: min(5.05vw, 84px); }
+.intro p {
+  margin: 14px auto 0;
+  color: #e0dedc;
+  font-size: clamp(1rem, 1.25vw, 1.25rem);
+  text-wrap: balance;
+}
+.comparison {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4.2vw;
+}
+.comparison::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  border-left: 1px solid #ffffff32;
+}
+.comparison figure {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  row-gap: clamp(14px, 1.35vw, 24px);
+}
+.comparison .label {
+  display: flex;
+  align-items: center;
+  gap: 1.4em;
+}
+.comparison .label::before, .comparison .label::after {
+  content: '';
+  flex: 1;
+  height: 2px;
+  background: #676767;
+}
+.toolkit .label::before, .toolkit .label::after { background: var(--red); }
+.print {
+  display: grid;
+  align-items: center;
+  position: relative;
+}
+.print::before, .print::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  height: 8px;
+  border: solid #757575;
+  border-width: 1px 1px 0;
+  pointer-events: none;
+}
+.print::after { top: auto; transform: rotate(180deg); }
+.posts {
+  --gap: clamp(8px, .85vw, 14px);
+  display: grid;
+  grid-template-columns: calc((200% - var(--gap)) / 3) 1fr;
+  gap: var(--gap);
+}
+.posts a:first-child { grid-row: span 2; }
+.comparison a { display: block; cursor: zoom-in; }
+.comparison a:hover { outline: 2px solid white; outline-offset: 3px; }
+
+.request {
+  margin-top: auto;
+  padding-top: clamp(30px, 2.6vw, 48px);
+}
+blockquote {
+  font-size: clamp(1.125rem, 1.58vw, 1.7rem);
+  font-weight: 600;
+  letter-spacing: -.025em;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+blockquote::before, blockquote::after { color: var(--red); font-size: 1.5em; line-height: 0; vertical-align: -.16em; }
+blockquote::before { content: '“'; margin-right: .16em; }
+blockquote::after { content: '”'; margin-left: .16em; }
+.request .note { margin-top: 10px; text-wrap: balance; }
+
+/* The unmarked panel on the van, followed by the completed identity. */
+.problem {
+  position: relative;
+  display: grid;
+  align-items: center;
+  padding-block: var(--space);
+}
+.copy { width: 43%; }
+.copy p, .closing p {
+  margin-top: 1.35em;
+  font-size: clamp(1.0625rem, 1.4vw, 1.4rem);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.copy p { max-width: 43ch; }
+.van {
+  position: absolute;
+  inset: 0 0 0 50%;
+  overflow: hidden;
+  container-type: size;
+}
+.van img, .van svg {
+  position: absolute;
+  width: max(100%, 177.778cqh);
+  height: auto;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+}
+.van svg { stroke: var(--red); stroke-width: 2.5; }
+
+.setup .split { grid-template-columns: 46fr 47fr; row-gap: 4vw; }
+.setup h2 { align-self: end; font-size: min(6.45vw, 105px); }
+.setup ol { grid-area: 1 / 2 / 3; }
+.board {
+  align-self: start;
+  background: var(--red);
+  box-shadow: 0 18px 40px #0006;
+  rotate: -3deg;
+  margin-inline: 2%;
+}
+.board img { translate: 10px -10px; }
+ol, ul { padding: 0; list-style: none; }
+li { position: relative; font-size: clamp(1rem, 1.22vw, 1.25rem); }
+.dark li { color: #d3d1ce; }
+.dark strong { color: white; }
+.setup li { padding: .95em 0 .95em 3.5em; border-bottom: 1px solid #ffffff35; }
+.setup li:last-child { border-bottom: 0; }
+.setup strong { display: block; font-size: 1.2em; letter-spacing: -.025em; }
+.setup li::before {
+  content: counter(list-item) '.';
+  position: absolute;
+  left: 0;
+  color: var(--red);
+  font: 400 2.9em/1 var(--display);
+}
+
+/* One line through the five days. Each thumbnail opens at reading size. */
+.sample, .included h2 { text-align: center; }
+.sample h2 em, .included h2 em { display: inline; }
+.week {
+  --art: min(19.5vw, 320px);
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin-top: clamp(36px, 4vw, 72px);
+}
+.week a { display: grid; place-items: center; height: var(--art); margin-inline: 6%; cursor: zoom-in; }
+.week img {
+  max-width: 100%;
+  width: auto;
+  max-height: var(--art);
+  object-fit: contain;
+  box-shadow: 0 10px 24px #2518101f, 0 1px 4px #2518101a;
+}
+.week a:hover img { outline: 2px solid var(--red); outline-offset: 3px; }
+.week p { padding: 58px 5% 0; text-wrap: pretty; }
+.week strong, .system strong {
+  display: block;
+  font: 400 clamp(30px, 2.8vw, 48px)/1 var(--display);
+  margin-bottom: .25em;
+}
+.week li::before, .week li::after {
+  content: '';
+  position: absolute;
+  top: calc(var(--art) + 29px);
+  left: 50%;
+  translate: 0 -50%;
+  background: var(--red);
+}
+.week li:not(:last-child)::before { width: 100%; height: 2px; }
+.week li::after, .system li:not(.hub)::after {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  translate: -50% -50%;
+  box-shadow: 0 0 0 4px var(--paper), 0 0 0 5px var(--red);
+}
+.summary {
+  margin-block: clamp(36px, 4vw, 76px);
+  padding-top: clamp(36px, 4vw, 76px);
+  border-top: 1px solid #17171735;
+  font-size: clamp(24px, 2.5vw, 42px);
+  line-height: 1.18;
+  font-weight: 750;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+
+/* A single still preview, with the interactive sample reserved for the dialog. */
+[data-sample] { display: block; width: min(100%, 1120px); margin-inline: auto; }
+.preview {
+  display: grid;
+  grid-template-columns: 34fr 60fr;
+  align-items: center;
+  gap: 6%;
+  margin-bottom: clamp(30px, 3.6vw, 62px);
+}
+.chat {
+  border-radius: 6%;
+  box-shadow: 0 20px 46px #30261e24;
+}
+.book { background: var(--black); margin-top: 14px; min-width: 190px; }
+.book:hover:not(:disabled) { background-color: #3a3836; }
+@media (min-width: 761px) {
+  .sample .wrap { position: relative; }
+  [data-sample] .button { translate: -103px 0; min-width: 265px; }
+  .book { margin: -3.1em 0 0 324px; vertical-align: top; }
+}
+.sample .note { margin-top: 1em; text-wrap: balance; }
+.computer {
+  padding: 1.8%;
+  margin-inline: 4.5%;
+  border-radius: 3% / 5%;
+  background: #080808;
+  border: 2px solid #716f6d;
+  box-shadow: 0 16px 24px #25181033;
+  position: relative;
+}
+.computer::before, .computer::after {
+  content: '';
+  position: absolute;
+  top: 97%;
+  left: -5%;
+  width: 110%;
+  height: 4%;
+  border-radius: 0 0 3% 3% / 0 0 100% 100%;
+  background: #b9b7b4;
+  box-shadow: inset 0 -4px 0 #686868;
+}
+.computer::after {
+  left: 40%;
+  width: 20%;
+  height: 1.65%;
+  border-radius: 0 0 8% 8% / 0 0 100% 100%;
+  background: #6d6b69;
+  box-shadow: none;
+}
+
+/* Six branches terminate on one hub. Lines grow with the copy, including at zoom. */
+.system {
+  --wire: 2px solid var(--red);
+  --node: clamp(226px, 21vw, 344px);
+  margin-top: clamp(36px, 3.5vw, 76px);
+  display: grid;
+  grid-template-columns: 26% 48% 26%;
+  grid-template-rows: repeat(3, 1fr);
+  grid-auto-flow: column;
+}
+.system li {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: 1.4em;
+  text-wrap: pretty;
+}
+.system li:nth-child(-n+3) { text-align: right; }
+.system strong { font-size: clamp(28px, 2.5vw, 42px); }
+.system .hub {
+  grid-area: 1 / 2 / 4;
+  place-self: center;
+  z-index: 1;
+  width: var(--node);
+  aspect-ratio: 1;
+  padding: calc(var(--node) * .11);
+  text-align: center;
+  text-wrap: balance;
+  color: white;
+  background: var(--red);
+  border-radius: 50%;
+  outline: 1px solid var(--red);
+  outline-offset: 10px;
+}
+.hub strong { font-size: clamp(48px, 4.6vw, 76px); margin-bottom: .12em; }
+.system li:not(.hub)::before, .system li:not(.hub)::after {
+  content: '';
+  position: absolute;
+  left: 107%;
+  top: 50%;
+}
+.system li:not(.hub)::after {
+  background: var(--red);
+  box-shadow: 0 0 0 4px var(--black), 0 0 0 5px var(--red);
+}
+.system li:not(.hub)::before {
+  box-sizing: border-box;
+  width: var(--branch, 24%);
+  height: 100%;
+  border-top: var(--wire);
+  border-right: var(--wire);
+  border-top-right-radius: 28px;
+}
+.system li:is(:nth-child(2), :nth-child(5))::before {
+  height: 0;
+  width: 86%;
+  border-radius: 0;
+}
+.system li:is(:nth-child(3), :last-child)::before { transform: scaleY(-1); top: -50%; }
+.system li:is(:nth-child(4), :nth-child(5), :last-child)::before { left: auto; right: 107%; scale: -1 1; }
+.system li:is(:nth-child(4), :nth-child(5), :last-child)::after { left: -7%; }
+
+.video { background: var(--red); color: white; }
+.video h2 span { color: var(--black); }
+.video .label {
+  display: inline-block;
+  margin-top: 2rem;
+  padding: .9em 1.3em;
+  background: var(--black);
+}
+[data-video-slot] {
+  display: grid;
+  grid-template-columns: 1fr .75fr 1.5fr;
+  gap: .35vw;
+  aspect-ratio: 16 / 9;
+  padding-block: 5%;
+  background: var(--black);
+}
+[data-video-slot] img { min-width: 0; height: 100%; object-fit: cover; }
+[data-video-slot] img:first-child { object-position: 40% center; }
+[data-video-slot] img:last-child { object-position: 55% center; }
+
+.print-post {
+  grid-area: 1 / 1;
+  width: 96%;
+  justify-self: center;
+  rotate: -4deg;
+  box-shadow: 0 18px 40px #33271633, 0 3px 8px #33271614;
+}
+dt {
+  font-weight: 750;
+  font-size: clamp(1.2rem, 1.6vw, 1.65rem);
+  line-height: 1.3;
+  letter-spacing: -.035em;
+  text-wrap: pretty;
+}
+dt:not(:first-child) {
+  margin-top: 1em;
+  border-top: 1px solid #17171738;
+  padding-top: 1em;
+}
+dd {
+  margin-top: .55em;
+  font-size: clamp(1rem, 1.22vw, 1.25rem);
+  text-wrap: pretty;
+  color: #484440;
+}
+
+.closing { text-align: center; }
+.closing:focus { outline: none; }
+.closing img { width: 72px; margin: 0 auto 1.5rem; }
+.closing h2 { font-size: clamp(76px, 9vw, 156px); }
+.closing p { max-width: 48ch; margin-inline: auto; text-wrap: balance; }
+.booking { margin-top: 2rem; }
+.booking .button { min-width: 12em; opacity: 1; }
+.booking small { display: block; margin-top: 1em; }
+
+/* A separate toolbar keeps the Close control clear of the sample's own controls. */
+html:has(dialog[open]) { overflow: hidden; }
+dialog {
+  padding: 0;
+  border: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  background: var(--black);
+  color: white;
+}
+dialog[open] { display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); }
+.toolbar {
+  display: flex;
+  justify-content: flex-end;
+  padding: max(8px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 8px;
+}
+.toolbar button { cursor: pointer; gap: .65em; min-height: 44px; padding: .6em 1em; font-size: .95rem; }
+dialog iframe, dialog img { width: 100%; height: 100%; border: none; object-fit: contain; }
+
+@media (min-width: 1051px) and (min-aspect-ratio: 17/10) {
+  .intro { padding-block: 1.6vw; }
+  .request { padding-top: 1.8vw; }
+  .opening { padding-bottom: 1.8vw; }
+}
+
+@media (max-width: 1050px) {
+  h1 { font-size: 8.5vw; }
+  h1 span { white-space: nowrap; }
+  .intro p { max-width: 60ch; }
+  .copy { width: 46%; }
+  h2 { font-size: 6.3vw; }
+  .split { column-gap: 5%; }
+  .van img, .van svg { left: 55%; }
+  .label { font-size: .78rem; }
+  .system { --branch: 13%; }
+  .system li:not(.hub) { padding-inline: 8px; }
+}
+
+@media (max-width: 760px) {
+  :root { --gutter: 5vw; --space: clamp(48px, 12vw, 75px); }
+  .masthead { padding-block: 12px; }
+  .agency { font-size: clamp(.6rem, 2.8vw, .8rem); gap: .5em; }
+  .agency img { width: 42px; }
+  .masthead .button { gap: .65em; font-size: .875rem; padding-inline: 1em; min-height: 44px; }
+  .intro { padding-block: 26px; }
+  h1 { font-size: 10.9vw; }
+  h1 em { display: block; font-size: 1.56em; }
+  .intro p { font-size: 1rem; max-width: 45ch; line-height: 1.5; }
+  .comparison { gap: 5vw; }
+  .comparison .label { font-size: clamp(.625rem, 2.85vw, .8125rem); letter-spacing: .075em; gap: .6em; }
+  .comparison .label::before, .comparison .label::after { height: 1px; }
+  .posts { display: block; }
+  .posts a:not(:first-child) { display: none; }
+  .request { padding-top: 26px; }
+  blockquote { font-size: 1.0625rem; }
+  .request .note { margin-top: 14px; }
+  h2, .closing h2 { font-size: clamp(48px, 13.6vw, 82px); }
+  .split, .setup .split { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .setup ol, .print-post { grid-area: auto; }
+  .setup h2 { font-size: min(13.6vw, 82px); }
+  .copy { width: auto; }
+  .copy p, .closing p { margin-top: 1em; }
+  .copy p { max-width: none; }
+  .problem { padding-bottom: 0; }
+  .van { position: relative; inset: auto; aspect-ratio: 16 / 9; margin-top: 32px; }
+  .van img, .van svg { left: 50%; }
+  .board { margin: 8px 4% 4px 1%; }
+  .board img { translate: 6px -6px; }
+  .setup li { padding-left: 2.9em; }
+  .setup li::before { font-size: 2.4em; }
+  .sample h2 em, .included h2 em { display: block; }
+  .week {
+    --art: clamp(152px, 44vw, 240px);
+    grid-template-columns: 1fr;
+    text-align: left;
+  }
+  .week li {
+    display: grid;
+    grid-template-columns: 1fr 40%;
+    padding: 14px 0 14px 28px;
+    align-items: center;
+    gap: 4%;
+  }
+  .week a { grid-area: 1 / 2; margin: 0; }
+  .week p { padding: 0; }
+  .week li::before, .week li::after { left: 9px; top: 50%; }
+  .week li:not(:last-child)::before { width: 2px; height: 100%; translate: -50% 0; }
+  .summary em { display: block; }
+  .preview { grid-template-columns: 1fr; gap: 28px; }
+  .chat { width: min(86%, 360px); justify-self: center; }
+
+  .system {
+    --node: min(65vw, 270px);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+  .system li:not(.hub) { padding: 14px 0 14px 38px; }
+  .system li:nth-child(-n+3) { text-align: left; }
+  .system li:nth-child(n+4):not(.hub) { order: 1; }
+  .system .hub {
+    padding: 24px;
+    margin-block: 36px;
+  }
+  .system li:not(.hub)::before, .system li:not(.hub)::after {
+    left: 9px;
+    right: auto;
+    scale: 1;
+    transform: none;
+  }
+  .system li:not(.hub)::before {
+    width: 0;
+    height: 100%;
+    border-radius: 0;
+    border: 0;
+    border-left: var(--wire);
+    translate: -50% 0;
+    top: 0;
+  }
+  .system li:first-child::before { height: 50%; top: 50%; }
+  .system li:last-child::before { height: 50%; }
+  .hub::before {
+    content: '';
+    position: absolute;
+    left: calc((var(--node) - 90vw) / 2 + 9px);
+    top: -36px;
+    bottom: -36px;
+    border-left: var(--wire);
+    translate: -50%;
+  }
+  .hub::after {
+    content: '';
+    position: absolute;
+    right: 100%;
+    width: calc((90vw - var(--node)) / 2 - 9px);
+    border-top: var(--wire);
+  }
+  .video .label { margin-top: 1.5rem; }
+  .print-post { width: min(78%, 360px); margin-block: 10px; }
+  .closing img { margin-bottom: 1rem; width: 55px; }
+}
+
+@media (max-width: 355px) {
+  .agency { text-align: left; max-width: 12em; }
+  .masthead .button { white-space: nowrap; }
+  .week p { font-size: .93rem; }
+  .week strong { font-size: 25px; }
+  h2, .closing h2 { font-size: 13.6vw; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .button, .toolbar button { transition: background-color .2s; }
+  .arrived, .posts.arrived a, .week.arrived a, .preview.arrived > * {
+    animation: settle .85s cubic-bezier(.18, .77, .26, 1) backwards;
+  }
+  .posts.arrived, .week.arrived, .preview.arrived, .van.arrived { animation: none; }
+  .arrived > :nth-child(2), .week.arrived li:nth-child(2) a { animation-delay: .12s; }
+  .arrived > :nth-child(3), .week.arrived li:nth-child(3) a { animation-delay: .24s; }
+  .week.arrived li:nth-child(4) a { animation-delay: .36s; }
+  .week.arrived li:nth-child(5) a { animation-delay: .48s; }
+  .van.arrived img { animation: pull-back 1.35s ease-out; }
+  .van.arrived svg { animation: mark .45s .95s backwards; }
+  @keyframes settle {
+    from { opacity: .45; transform: translateY(16px) scale(.975); }
+  }
+  @keyframes pull-back {
+    from { transform: scale(1.08); }
+  }
+  @keyframes mark {
+    from { opacity: 0; }
+  }
+}
+
+/* Links to the rest of the site. */
+footer { padding-block: 34px; border-top: 1px solid #ffffff24; font-size: .95rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 32px; }
+footer p { color: #b9b7b4; }
+.legal { display: flex; flex-wrap: wrap; gap: 0 26px; }
+.legal a { display: inline-flex; align-items: center; min-height: 44px; }
+.legal a:hover { text-decoration: underline; }
+
+
+/* A button to the form in every section. */
+.go { margin: 26px 0 0; max-width: none; }
+.go.mid { grid-column: 1 / -1; text-align: center; margin-top: clamp(34px, 4vw, 56px); }
+.split > .go.mid { margin-top: 0; }
+.intro .go.mid { margin-top: 24px; }
+.go .button { min-width: 210px; min-height: 54px; }
+#lead { scroll-margin-top: 14px; }
+@media (max-width: 560px) { .go .button { width: 100%; } }
+/* The short form before the calendar. */
+form.talk { width: min(100%, 620px); margin: 2.2rem auto 0; padding: clamp(20px, 3.2vw, 36px); display: grid; grid-template-columns: 1fr 1fr; gap: 16px 18px; background: white; color: #171717; border-radius: 10px; text-align: left; box-shadow: 0 24px 60px #0005; }
+form.talk label { display: grid; gap: 6px; align-content: start; color: #171717; font-size: 1rem; font-weight: 650; line-height: 1.35; }
+form.talk label small { display: inline; margin: 0; font-weight: 400; color: #5a5753; font-size: .9rem; }
+form.talk input:not([type=checkbox]) { width: 100%; min-width: 0; min-height: 50px; padding: 10px 14px; border: 1px solid #8a8580; border-radius: 6px; background: white; color: #171717; font: 400 1rem/1.4 Inter, Arial, sans-serif; }
+form.talk input:focus-visible { outline: 3px solid #c91c1d; outline-offset: 1px; }
+form.talk .wide, form.talk button, form.talk output { grid-column: 1 / -1; }
+form.talk .consent { display: flex; gap: 12px; align-items: flex-start; font-size: .92rem; font-weight: 400; line-height: 1.5; color: #484440; cursor: pointer; }
+form.talk .consent input { flex: none; width: 22px; height: 22px; margin: 1px 0 0; accent-color: #c91c1d; }
+form.talk button.button { width: 100%; min-height: 56px; border-radius: 6px; cursor: pointer; background: #c91c1d; color: white; }
+form.talk button.button:hover:not(:disabled) { background: #a71316; }
+form.talk button:disabled { opacity: .65; cursor: default; }
+form.talk output { font-size: .98rem; line-height: 1.5; color: #171717; }
+form.talk output:empty { display: none; }
+form.talk output a { color: #a71316; text-decoration: underline; }
+form.talk .trap { position: absolute; left: -9999px; }
+@media (max-width: 560px) { form.talk { grid-template-columns: 1fr; } }
+</style>
+<!-- Ad counting. How it works and how to turn it off: /privacy#counting -->
+<script src="/assets/js/ra-tracking.js?v=20261227b"></script>
+</head>
+<body>
+  <main>
+    <div class="bar dark">
+      <header class="masthead wrap">
+        <div class="agency">
+          <img src="/assets/campaign/ai-toolkit/files/ra-mark-red-eeb6b68e.webp" alt="" width="640" height="640">
+          Revelation Agency
+        </div>
+        <a class="button" href="#lead">
+          Book a call
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v19m-8-8 8 8 8-8"/></svg>
+        </a>
+      </header>
+    </div>
+
+    <section class="opening dark" aria-labelledby="headline">
+      <div class="intro wrap">
+        <h1 id="headline">Everyone's AI marketing <span>looks the same.</span> <em>Yours won't.</em></h1>
+        <p>One custom system: we build your brand and website, then set up your AI with your own rules and your tools connected. It takes care of your posts, videos, website, search and ads, by itself or with your approval.</p>
+        <p class="go mid"><a class="button" href="#lead">Book a call <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v19m-8-8 8 8 8-8"/></svg></a></p>
+      </div>
+
+      <div class="comparison wrap">
+        <figure class="plain">
+          <figcaption class="label">First AI answer</figcaption>
+          <div class="print">
+            <a href="/assets/campaign/ai-toolkit/files/plain-ai-0fde9a34.webp" data-enlarge aria-label="Enlarge the first AI answer" aria-haspopup="dialog">
+              <img src="/assets/campaign/ai-toolkit/files/plain-ai-0fde9a34.webp" width="1280" height="720" fetchpriority="high"
+                alt="The plain AI post advertises a walk-in cold storage room.">
+            </a>
+          </div>
+        </figure>
+        <figure class="toolkit">
+          <figcaption class="label">Sample by Revelation Agency</figcaption>
+          <div class="posts" data-reveal>
+            <a href="/assets/campaign/ai-toolkit/files/post-1-18e0ec12.webp" data-enlarge aria-label="Enlarge the Apex cold room post" aria-haspopup="dialog">
+              <img src="/assets/campaign/ai-toolkit/files/post-1-18e0ec12.webp" width="1080" height="1080" fetchpriority="high"
+                alt="Apex Climate Co. shows a living room and asks “Cold room? Start here.”">
+            </a>
+            <a href="/assets/campaign/ai-toolkit/files/post-2-d71db6e5.webp" data-enlarge aria-label="Enlarge the Apex filter post" aria-haspopup="dialog">
+              <img src="/assets/campaign/ai-toolkit/files/post-2-d71db6e5.webp" width="1080" height="1080" alt="What your filter is telling you.">
+            </a>
+            <a href="/assets/campaign/ai-toolkit/files/post-3-22f959ec.webp" data-enlarge aria-label="Enlarge the Apex service post" aria-haspopup="dialog">
+              <img src="/assets/campaign/ai-toolkit/files/post-3-22f959ec.webp" width="1080" height="1080" alt="You approve it before we touch it.">
+            </a>
+          </div>
+        </figure>
+      </div>
+
+      <div class="request wrap">
+        <blockquote>Make a social media post for my heating and cooling company about cold rooms.</blockquote>
+        <p class="note">First AI answer: unedited, no brand setup. Sample made by Revelation Agency. Apex Climate Co. is not a real company.</p>
+      </div>
+    </section>
+
+    <section class="problem" aria-labelledby="problem-heading">
+      <div class="wrap">
+        <div class="copy">
+          <h2 id="problem-heading">AI doesn't know your brand. <em>So it guesses.</em></h2>
+          <p>Ever get a post that could belong to any business in town? That's what happens when your AI doesn't have your logo, your photos or the way you talk.</p>
+          <p class="go"><a class="button" href="#lead">Book a call <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v19m-8-8 8 8 8-8"/></svg></a></p>
+        </div>
+      </div>
+      <div class="van" data-reveal>
+        <img src="/assets/campaign/ai-toolkit/files/photo-5-2290a698.webp" width="1600" height="900" alt="An unmarked white service van in a driveway.">
+        <svg viewBox="0 0 900 506" fill="none" aria-hidden="true">
+          <path d="M215 192v-12h12m148-6h12v12m-3 32v12h-12m-147 1h-12v-12"/>
+        </svg>
+      </div>
+    </section>
+
+    <section class="setup dark band" aria-labelledby="setup-heading">
+      <div class="wrap split">
+        <h2 id="setup-heading">We build the whole system. <em>Then it's yours to run.</em></h2>
+        <ol>
+          <li><strong>We set up your brand.</strong> Your logo, colors, fonts, photo style, designs and the way you talk.</li>
+          <li><strong>We build your website and designs.</strong> Your site, plus matching designs for your posts and emails.</li>
+          <li><strong>We set up your AI.</strong> We give it your brand, your business and your own rules, and connect your tools: what to say, what to avoid, and when to ask you first.</li>
+          <li><strong>We plan your week.</strong> A simple plan gives posts, emails, website words and follow-up each their day, so you always know what's next.</li>
+          <li><strong>You choose how it runs.</strong> By itself, or with your approval first.</li>
+        </ol>
+        <div class="board" data-reveal>
+          <img src="/assets/campaign/ai-toolkit/files/brand-pieces-42b42c73.webp" width="1440" height="900" loading="lazy"
+            alt="The Apex brand guide with its logo, colors, type, photos and designs.">
+        </div>
+        <p class="go mid"><a class="button" href="#lead">Book a call <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v19m-8-8 8 8 8-8"/></svg></a></p>
+      </div>
+    </section>
+
+    <section class="sample band" aria-labelledby="sample-heading">
+      <div class="wrap">
+        <h2 id="sample-heading">One week, <em>one look.</em></h2>
+        <ol class="week" data-reveal>
+          <li>
+            <a href="/assets/campaign/ai-toolkit/files/post-1-tall-578c1b1a.webp" data-enlarge aria-label="Enlarge Monday's post" aria-haspopup="dialog">
+              <img src="/assets/campaign/ai-toolkit/files/post-1-tall-578c1b1a.webp" width="1080" height="1350" loading="lazy" alt="Cold room? Start here.">
+            </a>
+            <p><strong>Monday:</strong> your AI makes the week's posts, in your voice and your designs.</p>
+          </li>
+          <li>
+            <a href="/assets/campaign/ai-toolkit/files/newsletter-computer-0c619fcd.webp" data-enlarge aria-label="Enlarge Tuesday's newsletter" aria-haspopup="dialog">
+              <img src="/assets/campaign/ai-toolkit/files/newsletter-computer-0c619fcd.webp" width="600" height="1115" loading="lazy" alt="Three quick checks before the next cold night.">
+            </a>
+            <p><strong>Tuesday:</strong> it turns the same idea into a newsletter.</p>
+          </li>
+          <li>
+            <a href="/assets/campaign/ai-toolkit/files/page-phone-3f434b76.webp" data-enlarge aria-label="Enlarge Wednesday's web page" aria-haspopup="dialog">
+              <img src="/assets/campaign/ai-toolkit/files/page-phone-3f434b76.webp" width="390" height="844" loading="lazy" alt="Apex's seasonal tune-up page on a phone.">
+            </a>
+            <p><strong>Wednesday:</strong> it adds a matching page to your website.</p>
+          </li>
+          <li>
+            <a href="/assets/campaign/ai-toolkit/files/service-request-b4910bf0.webp" data-enlarge aria-label="Enlarge Thursday's service request" aria-haspopup="dialog">
+              <img src="/assets/campaign/ai-toolkit/files/service-request-b4910bf0.webp" width="684" height="992" loading="lazy" alt="A heating service request about a cold room.">
+            </a>
+            <p><strong>Thursday:</strong> someone fills out your form, and it writes back in your voice.</p>
+          </li>
+          <li>
+            <a href="/assets/campaign/ai-toolkit/files/follow-up-84cea5ea.webp" data-enlarge aria-label="Enlarge Friday's email" aria-haspopup="dialog">
+              <img src="/assets/campaign/ai-toolkit/files/follow-up-84cea5ea.webp" width="684" height="992" loading="lazy" alt="Apex follows up to ask if the room is still cold.">
+            </a>
+            <p><strong>Friday:</strong> it checks in with them, so nobody gets forgotten.</p>
+          </li>
+        </ol>
+        <p class="summary">By itself, or with your approval. <em>And it all looks like you.</em></p>
+        <a href="/assets/campaign/ai-toolkit/sample-bfca6bdf" aria-haspopup="dialog" data-sample aria-label="Walk through the sample">
+          <div class="preview" data-reveal>
+            <img class="chat" src="/assets/campaign/ai-toolkit/files/sample-chat-797aec63.webp" width="800" height="728" loading="lazy" alt="An owner asks the Apex marketing AI for this week's marketing.">
+            <div class="computer">
+              <img src="/assets/campaign/ai-toolkit/files/review-computer-02385500.webp" width="1280" height="800" loading="lazy"
+                alt="Apex Climate Co. website with the same living room as the cold room post.">
+            </div>
+          </div>
+          <span class="button">Walk through the sample
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7M3 14v7h7M21 3l-7 7M3 21l7-7M3 10V3h7m11 11v7h-7"/></svg>
+          </span>
+        </a>
+        <a class="button book" href="#lead">Book a call</a>
+        <p class="note">Sample made by Revelation Agency. Apex Climate Co. is not a real company.</p>
+      </div>
+    </section>
+
+    <section class="included dark band" aria-labelledby="included-heading">
+      <div class="wrap">
+        <h2 id="included-heading">Everything <em>works together.</em></h2>
+        <ul class="system" data-reveal>
+          <li><strong>Brand:</strong> your look and voice, written down and given to your AI.</li>
+          <li><strong>Website:</strong> a professional site that matches everything else and stays up to date. Search is part of it.</li>
+          <li><strong>Posts, videos and ads:</strong> in your look, on a weekly plan.</li>
+          <li><strong>Email:</strong> designs for newsletters and customer emails, in your look.</li>
+          <li><strong>Follow-up:</strong> replies and check-ins in your voice, by itself or with your approval.</li>
+          <li class="hub"><strong>Your AI:</strong> set up with your brand, your business and your own rules.</li>
+          <li><strong>Your training:</strong> we show you how to run it, or we run it for you each month.</li>
+        </ul>
+        <p class="go mid"><a class="button" href="#lead">Book a call <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v19m-8-8 8 8 8-8"/></svg></a></p>
+      </div>
+    </section>
+
+    <section class="questions band" aria-label="Questions">
+      <div class="wrap split">
+        <dl>
+          <dt>Do I need to know AI?</dt>
+          <dd>No. We set it up and show you how to use it.</dd>
+          <dt>Does it run by itself?</dt>
+          <dd>It can. It takes care of your posts, videos, website, search and ads, by itself or with your approval. You choose.</dd>
+          <dt>How is this different from using ChatGPT?</dt>
+          <dd>ChatGPT on its own doesn't know your brand, your rules or your business. We set all of that up, and we build the website and designs to go with it.</dd>
+          <dt>I already have a logo or website. Can I keep it?</dt>
+          <dd>We'll look at it with you on the call and talk through what you can keep.</dd>
+          <dt>What if I don't want to run it myself?</dt>
+          <dd>We can run it for you each month. Ask about it on the call.</dd>
+          <dt>What does it cost?</dt>
+          <dd>It depends on what you already have. On the call, we'll look at what you can keep and what we'd need to build.</dd>
+        </dl>
+        <img class="print-post" src="/assets/campaign/ai-toolkit/files/post-3-tall-817b8a37.webp" width="1080" height="1350" loading="lazy" data-reveal
+          alt="Apex service post showing a technician checking a tablet.">
+        <p class="go mid"><a class="button" href="#lead">Book a call <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v19m-8-8 8 8 8-8"/></svg></a></p>
+      </div>
+    </section>
+
+    <section class="closing dark band" id="book" tabindex="-1" aria-labelledby="closing-heading">
+      <div class="wrap">
+        <img src="/assets/campaign/ai-toolkit/files/ra-mark-red-eeb6b68e.webp" alt="Revelation Agency" width="640" height="640">
+        <h2 id="closing-heading" data-reveal>Let's make your AI <em>look like you.</em></h2>
+        <p>On the call, we'll look at what you have now and show you the sample. You'll hear what we set up, what you do and what it costs. Tell us who you are, then pick a time.</p>
+        <div class="booking">
+        <form class="talk" id="lead" data-alert="https://auto.revelationagency.com/webhook/revelation-lead" data-reviii="https://app.reviii.com/api/public/web-form/revelationagency" novalidate>
+          <div class="trap" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+          <label>Your name<input name="name" autocomplete="name" required></label>
+          <label><span>Business name <small>(optional)</small></span><input name="business" autocomplete="organization"></label>
+          <label>Phone<input name="phone" type="tel" autocomplete="tel" required></label>
+          <label>Email<input name="email" type="email" autocomplete="email" required></label>
+          <label class="consent wide"><input type="checkbox" name="texts" value="yes"><span>Text me about my call. Reply STOP any time. Message and data rates may apply. (Optional)</span></label>
+          <button type="submit" class="button">Next: pick a time</button>
+          <output aria-live="polite"></output>
+        </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="dark"><div class="wrap"><nav class="legal" aria-label="Revelation Agency"><a href="/">Home</a><a href="/portfolio">Work</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a></nav><p>Revelation Agency, 55 Shaw Ave. #201, Clovis, CA 93612</p></div></footer>
+
+  <dialog aria-label="Preview">
+    <div class="toolbar">
+      <button type="button" autofocus>
+        Close
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>
+      </button>
+    </div>
+  </dialog>
+<script>
+const viewer = document.querySelector('dialog');
+
+for (const link of document.querySelectorAll('[data-enlarge], [data-sample]')) {
+  link.addEventListener('click', event => {
+    if (!viewer.showModal || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+
+    // Keep the sample out of the page's scroll path until requested.
+    const sample = link.hasAttribute('data-sample');
+    const content = document.createElement(sample ? 'iframe' : 'img');
+    if (sample) {
+      content.title = 'How the AI Toolkit works';
+      content.addEventListener('load', () => {
+        // Escape inside the frame belongs to its own image viewer first.
+        content.contentDocument?.addEventListener('keydown', event => {
+          if (event.key === 'Escape' && !event.currentTarget.querySelector('.view.on')) {
+            viewer.close();
+          }
+        });
+      });
+    } else {
+      content.alt = link.querySelector('img').alt;
+    }
+    content.src = link.href;
+    viewer.append(content);
+    viewer.addEventListener('close', () => content.remove(), { once: true });
+    viewer.showModal();
+  });
+}
+
+viewer.querySelector('button').addEventListener('click', () => viewer.close());
+
+if (matchMedia('(prefers-reduced-motion: no-preference)').matches && 'IntersectionObserver' in window) {
+  const once = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('arrived');
+      once.unobserve(entry.target);
+    }
+  }, { threshold: 0.15 });
+  document.querySelectorAll('[data-reveal]').forEach(piece => once.observe(piece));
+}
+
+
+// The form is saved first. Then the calendar opens with the details filled in, so nothing is lost if they never pick a time.
+(() => {
+  const form = document.querySelector('#lead'), out = form.querySelector('output'), button = form.querySelector('button');
+  const CALENDAR = '/booking?src=ai-toolkit&utm_source=ai-toolkit';
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    const d = new FormData(form), get = (k, n = 200) => String(d.get(k) || '').trim().slice(0, n);
+    const body = {
+      name: get('name'), email: get('email'), phone: get('phone', 40), topic: 'Campaign: AI Toolkit',
+      message: `AI Toolkit call request. Business: ${get('business') || 'not given'}. Texts OK: ${d.get('texts') ? 'yes, ticked the box' : 'no, box not ticked'}. Campaign: ai-toolkit.`,
+      campaign: 'ai-toolkit', smsOptIn: !!d.get('texts'), website: get('website'),
+    };
+    const send = (address, data, more) => fetch(address, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data), ...more });
+    button.disabled = true;
+    out.textContent = 'Saving your details...';
+    if (!body.website) send(form.dataset.alert, { name: body.name, email: body.email, phone: body.phone, message: body.message, source: 'AI Toolkit page', page: location.pathname + location.search, referrer: document.referrer || '' }, { keepalive: true }).catch(() => {});
+    send(form.dataset.reviii, body, { mode: 'cors' }).then(r => {
+      if (!r.ok) throw new Error(r.status);
+      try { for (const [k, v] of [['name', body.name], ['phone', body.phone], ['email', body.email], ['source', 'ai-toolkit']]) sessionStorage.setItem('ra_lead_' + k, v); } catch {}
+      if (window.raTrack && !body.website) window.raTrack('lead', 'ai-toolkit');
+      out.innerHTML = `Thanks, we have your details. Opening the calendar now. <a href="${CALENDAR}">Pick a time</a>`;
+      setTimeout(() => location.assign(CALENDAR), 700);
+    }).catch(() => {
+      out.innerHTML = `Sorry, your details did not go through. <a href="${CALENDAR}">Pick a time here</a>, or call <a href="tel:+15592017039">(559) 201-7039</a>.`;
+      button.disabled = false;
+    });
+  });
+  // Coming back with the Back button.
+  addEventListener('pageshow', e => { if (e.persisted) { button.disabled = false; out.textContent = ''; } });
+})();
+</script>
+</body>
+</html>
