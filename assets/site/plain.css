@@ -329,6 +329,13 @@
   .np-stage .np-lock time{margin-bottom:5cqw;font-size:22cqw}
   .np-stage .np-ping{font-size:6.4cqw}
   .np-stage{-webkit-mask:linear-gradient(#000 88%,#0000);mask:linear-gradient(#000 88%,#0000)}
+  /* A photo opening: the photo stays clear, and the phone rises from the bottom right over its lower third. */
+  .np-stage.has-photo{container-type:inline-size;height:auto;padding:0 0 158px;-webkit-mask:linear-gradient(#000 calc(100% - 30px),#0000);mask:linear-gradient(#000 calc(100% - 30px),#0000)}
+  .np-stage.has-photo .is-lock{--phone:min(56cqw,260px);top:44.6cqw}
+  .np-stage.has-photo .np-lock{padding-top:11cqw}
+  .np-stage.has-photo .np-lock time{margin-bottom:3.4cqw;font-size:16cqw}
+  .np-stage.has-photo .np-ping{margin-bottom:2.2cqw;padding-block:3.2cqw;font-size:6.6cqw}
+  .np-stage.has-photo+.np-note{width:40%;min-height:38px;margin:-144px 0 108px}
 }
 
 /* ---------- Motion. Once per part, on its own clock ---------- */
