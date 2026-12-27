@@ -338,8 +338,25 @@
   .np-stage.has-photo+.np-note{width:40%;min-height:38px;margin:-144px 0 108px}
 }
 
+/* ---------- 2. The explainer. A still until someone presses play ---------- */
+.plain main>.np-explainer{--lamp:50% 0%;--film:min(100%,1240px,calc((100svh - 250px)*16/9));display:grid;justify-items:center;gap:clamp(26px,4.4svh,48px);padding-block:clamp(56px,9svh,112px);background:var(--day);color:var(--ink);text-align:center;scroll-margin-top:0}
+.plain .np-explainer .np-big{font-size:clamp(44px,min(5.6vw,11svh),104px)}
+.np-film{position:relative;display:block;width:var(--film);aspect-ratio:16/9;overflow:hidden;border-radius:clamp(10px,1.1vw,18px);background:#0c0c0c;box-shadow:0 0 0 1px #0c0c0c1f,0 2.6vw 4.4vw -2.4vw #0009}
+.np-film img{display:block;width:100%;height:100%;object-fit:cover;transition:scale .8s var(--out)}
+.np-press{position:absolute;left:2.2%;bottom:3.6%;display:flex;align-items:center;gap:12px;padding:8px 20px 8px 8px;border-radius:99px;background:#0c0c0c;color:#fff;font-size:17px;line-height:1;transition:background .25s}
+.np-press i{position:relative;width:44px;height:44px;border-radius:50%;background:var(--red)}
+.np-press i::after{content:"";position:absolute;inset:0 0 0 3px;margin:auto;width:14px;height:17px;background:#fff;clip-path:polygon(0 0,100% 50%,0 100%)}
+.plain .np-press b{color:#fff;font-weight:650}.np-press small{font-size:15px;color:#cfcac2;font-variant-numeric:tabular-nums}
+a.np-film:focus-visible{outline:3px solid var(--red);outline-offset:4px}
+@media(hover:hover){a.np-film:hover img{scale:1.02}a.np-film:hover .np-press{background:var(--red)}}
+@media(max-width:699px){
+  .plain main>.np-explainer{--film:100%;padding-inline:14px}
+  .plain .np-explainer .np-big{font-size:min(13.6vw,72px)}
+  .np-press{padding:0;background:none}.np-press i{width:46px;height:46px;box-shadow:0 0 0 3px #fff}.np-press :is(b,small){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+
 /* ---------- Motion. Once per part, on its own clock ---------- */
-.np-live [data-play]:not(.show) :is(.np-w i,.np-name,.np-lead,.np-acts,.np-note,.np-sheet dl>div,.np-laptop,.np-phone,.np-form,.np-list,.np-kick,.np-book,.np-cards>div,.np-face,.np-reasons>div,.np-case,.np-cases strong,.np-cases a>span,.np-start li,.np-end,.np-rows>div,.np-wide,.np-shot,video,.r-btn){opacity:0}
+.np-live [data-play]:not(.show) :is(.np-w i,.np-name,.np-lead,.np-acts,.np-note,.np-sheet dl>div,.np-laptop,.np-phone,.np-form,.np-list,.np-kick,.np-book,.np-cards>div,.np-face,.np-reasons>div,.np-case,.np-cases strong,.np-cases a>span,.np-start li,.np-end,.np-rows>div,.np-wide,.np-shot,.np-film,video,.r-btn){opacity:0}
 .np-live .np-sheet:not(.show) :is(dl>div,.np-map){opacity:0}
 .np-live [data-play]:not(.show) .np-cut::after{scale:0 1}
 .np-live .np-sheet .np-landed:not(.is-in){visibility:hidden}
@@ -347,7 +364,7 @@
   .np-live .show:not(.done){
     & .np-w i{animation:np-rise .95s var(--out) calc(var(--n)*65ms) backwards}
     & .np-cut::after{transform-origin:left;animation:np-draw .7s var(--cut) .75s backwards}
-    & :is(.np-lead,.np-acts,.np-name,.np-kick,.np-end,.np-wide){animation:np-up .95s var(--out) .3s backwards}
+    & :is(.np-lead,.np-acts,.np-name,.np-kick,.np-end,.np-wide,a.np-film){animation:np-up .95s var(--out) .3s backwards}
     & .np-acts{animation-delay:.42s}
     & .np-note{animation:np-up .8s var(--out) 1.4s backwards}
     & dl>div{animation:np-up .95s var(--out) calc(.45s + var(--n)*.16s) backwards}
