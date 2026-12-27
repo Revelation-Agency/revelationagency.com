@@ -11,6 +11,16 @@
   const past = () => document.body.classList.toggle('is-past', scrollY > innerHeight * .35);
   addEventListener('scroll', past, { passive: true }); past();
 
+  /* The explainer: the still gives way to the player, which starts with sound because the visitor pressed it. */
+  document.querySelectorAll('[data-film]').forEach(a => a.addEventListener('click', e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    const film = document.createElement('video');
+    Object.assign(film, { className: 'np-film', controls: true, playsInline: true, preload: 'auto', poster: a.querySelector('img').currentSrc, src: a.href });
+    film.setAttribute('aria-label', 'Explainer film');
+    a.replaceWith(film); film.focus({ preventScroll: true }); film.play().catch(() => {});
+  }));
+
   if (calm.matches || !('IntersectionObserver' in window) || !Element.prototype.animate) return;
   const page = document.documentElement, OUT = 'cubic-bezier(.16,1,.3,1)', SET = 'cubic-bezier(.5,.02,.18,1)';
   page.classList.add('np-live');
