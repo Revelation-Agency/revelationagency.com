@@ -690,6 +690,19 @@ footer p { color: #b9b7b4; }
 .go .button { min-width: 210px; min-height: 54px; }
 #lead { scroll-margin-top: 14px; }
 @media (max-width: 560px) { .go .button { width: 100%; } }
+/* The explainer. Nothing but the cover loads until someone presses play. Phones get the upright cut, so its words are readable. */
+.film { margin-bottom: clamp(34px, 3.4vw, 60px); }
+.film .label { margin-bottom: 14px; }
+.film .frame { position: relative; width: min(100%, 1000px); margin-inline: auto; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 8px; background: #000; box-shadow: 0 0 0 1px #ffffff32; }
+.film video, .film .frame button { position: absolute; inset: 0; width: 100%; height: 100%; }
+.film video { display: block; object-fit: contain; }
+.film .frame button { display: grid; place-items: center; padding: 0; background: none; color: white; cursor: pointer; }
+.film .frame button[hidden] { display: none; }
+.film .frame button:focus-visible { outline-offset: -5px; }
+.film .play { display: grid; place-items: center; width: clamp(64px, 7.5vw, 100px); aspect-ratio: 1; border-radius: 50%; background: var(--black); box-shadow: 0 0 0 5px #fff, 0 10px 30px #000a; }
+.film button:hover .play { background: #3a3836; }
+.film .play svg { width: 42%; margin-left: 8%; fill: currentColor; }
+.film .frame.upright { aspect-ratio: 9 / 16; width: min(100%, calc((100svh - 120px) * 9 / 16)); }
 /* The short form before the calendar. */
 form.talk { width: min(100%, 620px); margin: 2.2rem auto 0; padding: clamp(20px, 3.2vw, 36px); display: grid; grid-template-columns: 1fr 1fr; gap: 16px 18px; background: white; color: #171717; border-radius: 10px; text-align: left; box-shadow: 0 24px 60px #0005; }
 form.talk label { display: grid; gap: 6px; align-content: start; color: #171717; font-size: 1rem; font-weight: 650; line-height: 1.35; }
@@ -732,6 +745,14 @@ form.talk .trap { position: absolute; left: -9999px; }
         <p>One custom system: we build your brand and website, then set up your AI with your own rules and your tools connected. It takes care of your posts, videos, website, search and ads, by itself or with your approval.</p>
         <p class="go mid"><a class="button" href="#lead">Book a call <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v19m-8-8 8 8 8-8"/></svg></a></p>
       </div>
+
+      <figure class="film wrap" id="film">
+        <figcaption class="label">See how it works in 90 seconds</figcaption>
+        <div class="frame">
+          <video controls playsinline preload="none" poster="/assets/campaign/ai-toolkit/files/explainer-cover-a237e44e.webp" src="/assets/campaign/ai-toolkit/files/explainer-wide-c03db86d.mp4" data-upright="/assets/campaign/ai-toolkit/files/explainer-upright-214472c4.mp4" aria-label="How the AI Toolkit works, with sound"></video>
+          <button type="button" hidden aria-label="Play the video: how the AI Toolkit works"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5v19L22 12z"/></svg></span></button>
+        </div>
+      </figure>
 
       <div class="comparison wrap">
         <figure class="plain">
@@ -923,6 +944,26 @@ form.talk .trap { position: absolute; left: -9999px; }
     </div>
   </dialog>
 <script>
+// The explainer: one press starts it with sound. On a phone held upright it switches to the upright cut first.
+{
+  const film = document.querySelector('#film video');
+  const play = document.querySelector('#film button');
+  play.hidden = false;
+  film.controls = false;
+  play.addEventListener('click', () => {
+    if (matchMedia('(max-width: 760px) and (orientation: portrait)').matches) {
+      film.removeAttribute('poster');
+      film.src = film.dataset.upright;
+      film.parentElement.classList.add('upright');
+    }
+    play.hidden = true;
+    film.controls = true;
+    film.play().catch(() => {});
+    film.focus({ preventScroll: true });
+    if (film.parentElement.classList.contains('upright')) film.parentElement.scrollIntoView({ block: 'end' });
+  });
+}
+
 const viewer = document.querySelector('dialog');
 
 for (const link of document.querySelectorAll('[data-enlarge], [data-sample]')) {
