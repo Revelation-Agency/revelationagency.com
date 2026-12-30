@@ -19,3 +19,18 @@
   .r .hx-about.is-below .a-open__him,.r .hx-about.is-below .a-open__line{top:0;height:calc(52svh - 42px)}
   .r .hx-about.is-below .a-open__words{padding-top:calc(52svh - 8px)}
 }
+
+/* The opening is one move: the picture opens and the red line stays on its edge the whole way.
+   It is set from the first paint, so the finished picture never shows before it starts. */
+@media (prefers-reduced-motion:no-preference){
+  .r .hx-about.is-below .a-open__him{animation:about-open 2.4s var(--cut) .45s backwards}
+  .r .hx-about.is-below .a-open__line{animation:about-edge 2.4s var(--cut) .45s backwards}
+}
+@keyframes about-open{from{clip-path:polygon(84% 0,100% 0,100% 100%,56% 100%)}}
+@keyframes about-edge{from{clip-path:polygon(83% 0,84.1% 0,56.1% 100%,55% 100%)}}
+@media (prefers-reduced-motion:no-preference) and (max-width:760px){
+  .r .hx-about.is-below .a-open__him{animation-name:about-open-phone}
+  .r .hx-about.is-below .a-open__line{animation-name:about-edge-phone}
+}
+@keyframes about-open-phone{from{clip-path:polygon(0 0,100% 0,100% 8%,0 26%)}}
+@keyframes about-edge-phone{from{clip-path:polygon(0 26%,100% 8%,100% 9%,0 27.2%)}}
