@@ -13,6 +13,7 @@
  */
 (function () {
   'use strict';
+  if (window.top !== window.self) return;   // a page shown inside another page is not a second visit
   var META_PIXEL_ID = '1123547405647040';   // numbers only, from Meta Events Manager
   var GOOGLE_TAG_ID = '';   // starts with G-, from Google Analytics
 
