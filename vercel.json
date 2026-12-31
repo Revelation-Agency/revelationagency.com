@@ -259,6 +259,15 @@
       ]
     },
     {
+      "source": "/assets/campaign/ready-2027/ads/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
       "source": "/assets/(.*)",
       "headers": [
         {
