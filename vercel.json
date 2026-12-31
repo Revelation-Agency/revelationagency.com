@@ -259,7 +259,7 @@
       ]
     },
     {
-      "source": "/assets/campaign/ready-2027/ads/(.*)",
+      "source": "/assets/campaign/service-films/ads/(.*)",
       "headers": [
         {
           "key": "X-Robots-Tag",
