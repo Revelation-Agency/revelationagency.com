@@ -1,5 +1,5 @@
 /*
- * Revelation Agency: ad and visitor counting. Meta is ON, Google is off (blank). Blank an ID to turn it off, and put the
+ * Revelation Agency: ad and visitor counting. Meta and Google are both ON. Blank an ID to turn it off, and put the
  * old sentence back on /privacy the same day.
  *
  * With both IDs blank this file loads nothing from Meta or Google. It only remembers which
@@ -15,7 +15,7 @@
   'use strict';
   if (window.top !== window.self) return;   // a page shown inside another page is not a second visit
   var META_PIXEL_ID = '1123547405647040';   // numbers only, from Meta Events Manager
-  var GOOGLE_TAG_ID = '';   // starts with G-, from Google Analytics
+  var GOOGLE_TAG_ID = 'G-VVC9MBVQ59';   // starts with G-, from Google Analytics
 
   var LIVE_HOSTS = ['www.revelationagency.com', 'revelationagency.com'];
   var OFF_KEY = 'ra_no_tracking';
