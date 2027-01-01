@@ -259,7 +259,7 @@
       ]
     },
     {
-      "source": "/assets/campaign/service-films/ads/(.*)",
+      "source": "/assets/campaign/launch-films/ads/(.*)",
       "headers": [
         {
           "key": "X-Robots-Tag",
