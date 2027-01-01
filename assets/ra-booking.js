@@ -1,5 +1,6 @@
-/* Revelation Agency — strategy call booking (replaces the GoHighLevel calendar).
-   Reads open times from the Revelation n8n booking workflow and books one.
+/* Revelation Agency — booking requests (replaces the GoHighLevel calendar).
+   Reads open times from the Revelation n8n booking workflow and sends a request for one.
+   Blaine approves each request before a confirmation goes out.
    Mount: <div id="ra-booking"></div> */
 (function () {
   'use strict';
@@ -31,25 +32,29 @@
     '#ra-booking .rb-done:focus{outline:none}',
     '#ra-booking .rb-hp{position:absolute;left:-9999px}',
     '#ra-booking input,#ra-booking textarea{font-size:16px;text-align:left}',
+    '#ra-booking select{width:100%;box-sizing:border-box;border:1px solid #d6d2cc;border-radius:8px;padding:11px 12px;font:inherit;font-size:16px;background:#faf9f7;color:#171717}',
+    '#ra-booking .rb-note{margin:6px 0 0;color:#6c6862;font-size:14px}',
+    '#ra-booking [hidden]{display:none}',
     '#ra-booking .rb-link{display:inline-block;margin:0 0 14px;padding:10px 0;border:0;background:none;color:#6c6862;font:inherit;font-size:15px;text-decoration:underline;cursor:pointer;text-align:left}',
     '#ra-booking .rb-link:hover{color:#c91c1d}',
-    '@media(max-width:768px){#ra-booking .rb-link{min-height:46px;box-sizing:border-box}#ra-booking{width:100%;max-width:100%;min-width:0;box-sizing:border-box;text-align:left}#ra-booking h3{font-size:19px;line-height:1.25;letter-spacing:0;text-transform:none}#ra-booking .rb-days{-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;margin-right:-4px}#ra-booking .rb-day{scroll-snap-align:start;min-width:64px;min-height:48px}#ra-booking .rb-slot{min-height:46px}#ra-booking input,#ra-booking textarea{min-height:46px}#ra-booking textarea{min-height:90px}#ra-booking .rb-go{min-height:52px}}',
+    '@media(max-width:768px){#ra-booking .rb-link{min-height:46px;box-sizing:border-box}#ra-booking{width:100%;max-width:100%;min-width:0;box-sizing:border-box;text-align:left}#ra-booking h3{font-size:19px;line-height:1.25;letter-spacing:0;text-transform:none}#ra-booking .rb-days{-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;margin-right:-4px}#ra-booking .rb-day{scroll-snap-align:start;min-width:64px;min-height:48px}#ra-booking .rb-slot{min-height:46px}#ra-booking input,#ra-booking select,#ra-booking textarea{min-height:46px}#ra-booking textarea{min-height:90px}#ra-booking .rb-go{min-height:52px}}',
     '@media(max-width:560px){#ra-booking{padding:20px 16px}#ra-booking .rb-row{grid-template-columns:1fr}#ra-booking .rb-slots{grid-template-columns:repeat(2,1fr)}}'
   ].join('');
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
-  var q = new URLSearchParams(location.search), pre = { name: q.get('name') || '', phone: q.get('phone') || '', email: q.get('email') || '', business: '', when: '' };
+  var q = new URLSearchParams(location.search), pre = { name: q.get('name') || '', phone: q.get('phone') || '', email: q.get('email') || '', business: '', when: '', where: '', place: '', notes: '' };
   try { pre.name = pre.name || sessionStorage.getItem('ra_lead_name') || ''; pre.phone = pre.phone || sessionStorage.getItem('ra_lead_phone') || ''; pre.email = pre.email || sessionStorage.getItem('ra_lead_email') || ''; } catch (e) {}
   var source = q.get('src') || (function () { try { return sessionStorage.getItem('ra_lead_source') || ''; } catch (e) { return ''; } })() || 'booking-page';
   // Which campaign brought them: from this link, or the one they arrived on (kept by ra-tracking.js).
   var campaign = (q.get('utm_campaign') || q.get('campaign') || (function () { try { return sessionStorage.getItem('ra_campaign') || ''; } catch (e) { return ''; } })()).replace(/[^A-Za-z0-9._-]/g, '').slice(0, 60);
   if (campaign && campaign !== source) source += ' (campaign: ' + campaign + ')';
 
-  var data = null, day = null, slot = null, asking = false;
+  var PLACES = [['virtual', 'Virtual meeting'], ['phone', 'Phone call'], ['office', 'Blaine’s office in Clovis'], ['other', 'Another location']];
+  var data = null, day = null, slot = null, asking = false, notice = '';
 
-  root.innerHTML = '<h3>Pick a time for your free strategy call</h3><p class="rb-sub">30 minutes &middot; Blaine calls you &middot; times shown in Pacific Time</p><div class="rb-body"><p class="rb-msg">Loading open times&hellip;</p></div>';
+  root.innerHTML = '<h3>Request a time with Blaine</h3><p class="rb-sub">Free strategy session &middot; 30 minutes &middot; times shown in Pacific Time</p><div class="rb-body"><p class="rb-msg">Loading open times&hellip;</p></div>';
   var body = root.querySelector('.rb-body');
 
   function load() {
@@ -70,18 +75,44 @@
     return '<div class="rb-row"><div><label for="rb-name">Name</label><input id="rb-name" name="name" autocomplete="name" value="' + esc(pre.name) + '"></div>' +
       '<div><label for="rb-phone">Phone</label><input id="rb-phone" name="phone" type="tel" autocomplete="tel" value="' + esc(pre.phone) + '"></div></div>' +
       '<div class="rb-row"><div><label for="rb-email">Email</label><input id="rb-email" name="email" type="email" autocomplete="email" value="' + esc(pre.email) + '"></div>' +
-      '<div><label for="rb-biz">Business</label><input id="rb-biz" name="business" autocomplete="organization" value="' + esc(pre.business) + '"></div></div>';
+      '<div><label for="rb-biz">Business</label><input id="rb-biz" name="business" autocomplete="organization" value="' + esc(pre.business) + '"></div></div>' +
+      '<label for="rb-where">Where would you like to meet?</label><select id="rb-where" name="location_type"><option value="">Choose one</option>' +
+      PLACES.map(function (p) { return '<option value="' + p[0] + '"' + (pre.where === p[0] ? ' selected' : '') + '>' + p[1] + '</option>'; }).join('') + '</select>' +
+      '<p class="rb-note" data-office="1"' + (pre.where === 'office' ? '' : ' hidden') + '>55 Shaw Ave #201, Clovis, CA 93612</p>' +
+      '<div data-place="1"' + (pre.where === 'other' ? '' : ' hidden') + '><label for="rb-place">Where is it?</label><input id="rb-place" name="location_details" maxlength="300" placeholder="Name of the place and its address" value="' + esc(pre.place) + '"></div>';
+  }
+
+  function wireWhere(f) {
+    f.location_type.onchange = function () {
+      var v = f.location_type.value;
+      f.querySelector('[data-office]').hidden = v !== 'office';
+      f.querySelector('[data-place]').hidden = v !== 'other';
+      if (v === 'other') f.location_details.focus();
+    };
+  }
+
+  // What is missing from the form, in words the visitor can act on, or '' when it is complete.
+  function missing(p) {
+    if (!p.name || !p.phone || !/^\S+@\S+\.\S+$/.test(p.email)) return 'Please add your name, phone and a valid email.';
+    if (!p.location_type) return 'Please choose where you would like to meet.';
+    if (p.location_type === 'other' && !p.location_details) return 'Please tell us where you would like to meet.';
+    return '';
+  }
+
+  function whereText(p) {
+    return { virtual: 'Virtual meeting', phone: 'Phone call to ' + p.phone, office: 'Blaine’s office, 55 Shaw Ave #201, Clovis, CA 93612' }[p.location_type] || p.location_details;
   }
 
   function renderRequest() {
     var h = '<button type="button" class="rb-link" data-back="1">&larr; Back to open times</button>' +
       '<form novalidate>' + fieldsHtml() +
       '<label for="rb-when">What days and times work for you?</label><textarea id="rb-when" name="preferred_times" maxlength="500">' + esc(pre.when) + '</textarea>' +
-      '<label for="rb-notes">What would you like to talk about?</label><textarea id="rb-notes" name="notes"></textarea>' +
+      '<label for="rb-notes">What would you like to talk about?</label><textarea id="rb-notes" name="notes">' + esc(pre.notes) + '</textarea>' +
       '<input class="rb-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">' +
       '<button class="rb-go" type="submit">Request a time</button><div class="rb-msg" role="status"></div></form>';
     body.innerHTML = h;
     body.querySelector('[data-back]').onclick = function () { keep(); asking = false; if (data && data.days && data.days.length) render(); else load(); };
+    wireWhere(body.querySelector('form'));
     body.querySelector('form').onsubmit = submitRequest;
   }
 
@@ -98,14 +129,16 @@
     d.slots.forEach(function (s) { h += '<button type="button" class="rb-slot" data-s="' + esc(s.start) + '" aria-pressed="' + (slot === s.start) + '">' + esc(s.label) + '</button>'; });
     h += '</div>' + askLink();
     h += '<form novalidate>' + fieldsHtml() +
-      '<label for="rb-notes">What would you like to talk about?</label><textarea id="rb-notes" name="notes"></textarea>' +
+      '<label for="rb-notes">What would you like to talk about?</label><textarea id="rb-notes" name="notes">' + esc(pre.notes) + '</textarea>' +
       '<input class="rb-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">' +
-      '<button class="rb-go" type="submit">' + (slot ? 'Book ' + esc(labelFor(slot)) : 'Pick a time above') + '</button><div class="rb-msg" role="status"></div></form>';
+      '<button class="rb-go" type="submit">' + (slot ? 'Request ' + esc(labelFor(slot)) : 'Pick a time above') + '</button><p class="rb-note">This sends a request. You get a confirmation by email once Blaine approves it.</p><div class="rb-msg' + (notice ? ' rb-err' : '') + '" role="status">' + esc(notice) + '</div></form>';
+    notice = '';
     body.innerHTML = h;
 
     body.querySelectorAll('.rb-day').forEach(function (b) { b.onclick = function () { keep(); day = +b.dataset.i; slot = null; render(); }; });
     body.querySelectorAll('.rb-slot').forEach(function (b) { b.onclick = function () { keep(); slot = b.dataset.s; render(); var f = body.querySelector('#rb-name'); if (f && !f.value) f.focus(); }; });
     wireAsk();
+    wireWhere(body.querySelector('form'));
     body.querySelector('form').onsubmit = submit;
   }
 
@@ -117,6 +150,7 @@
   function keep() {
     var f = body.querySelector('form'); if (!f) return;
     pre.name = f.name.value; pre.phone = f.phone.value; pre.email = f.email.value; pre.business = f.business.value;
+    pre.where = f.location_type.value; pre.place = f.location_details.value; pre.notes = f.notes.value;
     if (f.preferred_times) pre.when = f.preferred_times.value;
   }
 
@@ -136,19 +170,22 @@
     msg.className = 'rb-msg';
     if (!slot) { msg.className = 'rb-msg rb-err'; msg.textContent = 'Pick a time above first.'; return; }
     var payload = { start_iso: slot, name: f.name.value.trim(), phone: f.phone.value.trim(), email: f.email.value.trim(),
-      business: f.business.value.trim(), notes: f.notes.value.trim(), website: f.website.value, source: source };
-    if (!payload.name || !payload.phone || !/^\S+@\S+\.\S+$/.test(payload.email)) { msg.className = 'rb-msg rb-err'; msg.textContent = 'Please add your name, phone and a valid email.'; return; }
-    btn.disabled = true; msg.textContent = 'Booking your call…';
+      business: f.business.value.trim(), location_type: f.location_type.value, location_details: f.location_type.value === 'other' ? f.location_details.value.trim() : '',
+      notes: f.notes.value.trim(), website: f.website.value, source: source };
+    var need = missing(payload);
+    if (need) { msg.className = 'rb-msg rb-err'; msg.textContent = need; return; }
+    btn.disabled = true; msg.textContent = 'Sending your request…';
     fetch(API + 'booking-create', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok && j.ok, j: j }; }); })
       .then(function (res) {
         if (res.ok) {
-          finish('<h3>You’re booked.</h3><p>' + esc(res.j.label || labelFor(slot)) + '</p><p>Blaine will call you at ' + esc(payload.phone) + '. A confirmation with a calendar invite is on its way to ' + esc(payload.email) + '.</p>');
+          finish('<h3>Request sent.</h3><p>' + esc(res.j.label || labelFor(slot)) + '<br>' + esc(whereText(payload)) + '</p><p>This isn’t confirmed yet. Once Blaine approves it, a confirmation with a calendar invite goes to ' + esc(payload.email) + '.</p>');
           if (window.raTrack) window.raTrack('schedule', q.get('src') || 'booking-page');
           return;
         }
-        msg.className = 'rb-msg rb-err'; msg.textContent = (res.j && res.j.error) || 'That didn’t go through. Please try another time.';
-        btn.disabled = false; keep(); slot = null; load();
+        // The times are read again, which redraws the form, so the reason has to be drawn with it.
+        notice = (res.j && res.j.error) || 'That didn’t go through. Please try another time.';
+        keep(); slot = null; load();
       })
       .catch(function () { msg.className = 'rb-msg rb-err'; msg.innerHTML = 'That didn’t go through. Please call <a href="tel:+15592017039">(559) 201-7039</a>.'; btn.disabled = false; });
   }
@@ -158,8 +195,10 @@
     var f = e.target, msg = f.querySelector('.rb-msg'), btn = f.querySelector('.rb-go');
     msg.className = 'rb-msg';
     var payload = { name: f.name.value.trim(), phone: f.phone.value.trim(), email: f.email.value.trim(), business: f.business.value.trim(),
+      location_type: f.location_type.value, location_details: f.location_type.value === 'other' ? f.location_details.value.trim() : '',
       notes: f.notes.value.trim(), preferred_times: f.preferred_times.value.trim().slice(0, 500), website: f.website.value, source: source };
-    if (!payload.name || !payload.phone || !/^\S+@\S+\.\S+$/.test(payload.email)) { msg.className = 'rb-msg rb-err'; msg.textContent = 'Please add your name, phone and a valid email.'; return; }
+    var need = missing(payload);
+    if (need) { msg.className = 'rb-msg rb-err'; msg.textContent = need; return; }
     if (!payload.preferred_times) { msg.className = 'rb-msg rb-err'; msg.textContent = 'Please tell us what days and times work for you.'; return; }
     btn.disabled = true; msg.textContent = 'Sending your request…';
     fetch(API + 'booking-request', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
